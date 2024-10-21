@@ -1,0 +1,106 @@
+<nav id="sidebar" class="sidebar">
+    <a class="sidebar-brand" href="{{ route('auth') }}">
+        <x-logo />
+    </a>
+    <div class="sidebar-content">
+        <div class="sidebar-user">
+            <img src="{{ auth()->user()->profile() }}" class="img-fluid rounded-circle mb-2"
+                alt="{{ auth()->user()->name }}" />
+            <div class="fw-bold">{{ auth()->user()->name }}</div>
+            <small>{{ auth()->user()->email }}</small>
+        </div>
+
+        <ul class="sidebar-nav">
+            <li class="sidebar-header">
+                Main
+            </li>
+
+            <li class="sidebar-item {{ request()->route()->getName() == 'auth' ? 'active' : '' }}">
+                <a class="sidebar-link" href="{{ route('auth') }}">
+                    <i class="align-middle me-2 fas fa-fw fa-home"></i> <span class="align-middle">Dashboard</span>
+                </a>
+            </li>
+
+            <li class="sidebar-header">
+                Menu
+            </li>
+
+            @if (auth()->user()->can('all_companies') || auth()->user()->can('add_company'))
+                <li
+                    class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'companies.') ? 'active' : '' }}">
+                    <a data-bs-target="#users" data-bs-toggle="collapse" class="sidebar-link collapsed">
+                        <i class="align-middle me-2 fas fa-fw fa-users"></i> <span class="align-middle">Company
+                            Interface</span>
+                    </a>
+                    <ul id="users" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li
+                            class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'companies.') ? 'active' : '' }}">
+                            <a class="sidebar-link" href="{{ route('companies.index') }}">All</a>
+                        </li>
+                        <li
+                            class="sidebar-item {{ request()->route()->getName() == 'companies.create' ? 'active' : '' }}">
+                            <a class="sidebar-link" href="{{ route('companies.create') }}">Create</a>
+                        </li>
+                    </ul>
+                </li>
+            @endif
+
+            @if (!auth()->user()->hasRole(App\Constants\Constants::SUPERADMIN))
+                @if (auth()->user()->can('all_employees') || auth()->user()->can('add_employee'))
+                    <li
+                        class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'employee.') ? 'active' : '' }}">
+                        <a data-bs-target="#employee" data-bs-toggle="collapse" class="sidebar-link collapsed">
+                            <i class="align-middle me-2 fas fa-fw fa-users"></i> <span class="align-middle">Employee
+                                Interface</span>
+                        </a>
+                        <ul id="employee" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                            <li
+                                class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'employee.') ? 'active' : '' }}">
+                                <a class="sidebar-link" href="{{ route('employee.index') }}">All</a>
+                            </li>
+                            <li
+                                class="sidebar-item {{ request()->route()->getName() == 'employee.create' ? 'active' : '' }}">
+                                <a class="sidebar-link" href="{{ route('employee.create') }}">Create</a>
+                            </li>
+                        </ul>
+                    </li>
+                @endif
+            @endif
+
+            @if (auth()->user()->can('all_bookings') || auth()->user()->can('add_booking'))
+                <li
+                    class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'bookings.') ? 'active' : '' }}">
+                    <a class="sidebar-link" href="{{ route('bookings.index', 'new') }}">
+                        <i class="align-middle me-2 fas fa-fw fa-list"></i> <span class="align-middle">Bookings</span>
+                    </a>
+                </li>
+            @endif
+
+            @if (auth()->user()->can('roles') || auth()->user()->can('site_settings'))
+                <li class="sidebar-header">
+                    Configuration
+                </li>
+            @endif
+
+            @if (auth()->user()->can('roles'))
+                <li
+                    class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'roles.') ? 'active' : '' }}">
+                    <a class="sidebar-link" href="{{ route('roles.index') }}">
+                        <i class="align-middle me-2 fas fa-fw fa-book"></i> <span class="align-middle">Roles &
+                            Permissions</span>
+                    </a>
+                </li>
+            @endif
+
+            @if (auth()->user()->can('site_setting'))
+                <li
+                    class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'settings.') ? 'active' : '' }}">
+                    <a class="sidebar-link" href="{{ route('settings.index', 'basic-info') }}">
+                        <i class="align-middle me-1 fas fa-fw fa-cogs"></i> <span class="align-middle">Site
+                            Settings</span>
+                    </a>
+                </li>
+            @endif
+        </ul>
+    </div>
+</nav>

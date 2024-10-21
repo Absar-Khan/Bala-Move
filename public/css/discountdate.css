@@ -1,0 +1,16 @@
+<style>
+        @foreach($discount_dates as $discount)
+            @php
+                $startDate = \Carbon\Carbon::parse($discount->start_date);
+                $endDate = \Carbon\Carbon::parse($discount->end_date);
+            @endphp
+            @while($startDate <= $endDate)
+                span[aria-label="{{ $startDate->format('F d, Y') }}"] {
+                    background-color: #FA4318; /* Change background color */
+                }
+                @php
+                    $startDate->addDay(); // Move to the next day
+                @endphp
+            @endwhile
+        @endforeach
+    </style>

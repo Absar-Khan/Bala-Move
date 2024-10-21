@@ -1,0 +1,64 @@
+.header {
+    margin-bottom: 1rem !important;
+}
+
+.content {
+    margin-top: 1rem !important;
+}
+
+.wrapper:before {
+    height: 200px !important;
+}
+
+.btn-primary,
+.list-group-item.active,
+.bg-primary-dark,
+.splash .splash-icon {
+    background-color: #ed1c24 !important;
+}
+
+.btn-primary,
+.list-group-item.active,
+.bg-primary-dark {
+    border: #ed1c24 !important;
+}
+
+.sidebar-link .fab,
+.sidebar-link .fal,
+.sidebar-link .far,
+.sidebar-link .fas,
+.sidebar-link svg,
+a.sidebar-link .fab,
+a.sidebar-link .fal,
+a.sidebar-link .far,
+a.sidebar-link .fas,
+a.sidebar-link svg {
+    color: #01054c !important;
+}
+
+.sidebar-item.active .sidebar-link:hover .fab,
+.sidebar-item.active .sidebar-link:hover .fal,
+.sidebar-item.active .sidebar-link:hover .far,
+.sidebar-item.active .sidebar-link:hover .fas,
+.sidebar-item.active .sidebar-link:hover svg,
+.sidebar-item.active>.sidebar-link .fab,
+.sidebar-item.active>.sidebar-link .fal,
+.sidebar-item.active>.sidebar-link .far,
+.sidebar-item.active>.sidebar-link .fas,
+.sidebar-item.active>.sidebar-link svg {
+    color: #01054c !important;
+}
+
+.sidebar-brand,
+.sidebar-brand:hover,
+.wrapper:before {
+    background-color: #01054c !important;
+}
+
+.sidebar-item.active>.sidebar-link {
+    background: #ed1c24;
+}
+
+/* .header-title {
+    color: #ed1c24 !important;
+} */

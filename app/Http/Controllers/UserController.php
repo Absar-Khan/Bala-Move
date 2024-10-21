@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Dto\UserDto;
+use App\Repositories\UserRepository;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Http\Requests\User\UpdateProfileRequest;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Support\Facades\Auth;
+
+class UserController extends Controller
+{
+    private $_repo = null;
+    private $_directory = 'auth/pages/profile';
+    private $_route = 'users';
+
+    /**
+     * Create a new controller instance.
+     *
+     * @return $reauest, $modal
+     */
+    public function __construct(UserRepository $repo)
+    {
+        $this->_repo = $repo;
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param $id
+     * @return \Illuminate\Http\Response
+     */
+    public function editprofile()
+    {
+        $data = Auth::user();
+        return view($this->_directory . '.my_profile', compact('data'));
+    }
+
+    /**
+     * Update My profile.
+     *
+     * @param Request Validation $validation
+     * @return \Illuminate\Http\Response
+     */
+    public function updatemyprofile(UpdateProfileRequest $request)
+    {
+        try {
+            $this->_repo->update(Auth::id(), UserDto::fromRequest($request->validated()));
+            return redirect()->route('myprofile')->with('success', 'Profile Updated succesfully');
+        } catch (\Throwable $th) {
+            $message = $th->getMessage();
+            if ($th instanceof NotFoundHttpException) {
+                return redirect()->route('myprofile')->with('error', $message);
+            } else {
+                return redirect()->route('myprofile')->with('error', 'Something went wrong..');
+            }
+        }
+    }
+
+    public function safety_privacy()
+    {
+        return view($this->_directory . '.privacy_safety');
+    }
+}

@@ -1,0 +1,70 @@
+<?php
+
+use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/logout', [HomeController::class, 'logout'])->name('logout');
+
+Route::group(
+    ['middleware' => 'checkMail'],
+    function () {
+        Route::get('/', [HomeController::class, 'index'])->name('auth');
+
+        Route::get('profile', [UserController::class, 'editprofile'])->name('myprofile');
+        Route::put('edit-my-profile', [UserController::class, 'updatemyprofile'])->name('updatemyprofile');
+
+        Route::get('privacy-safety', [UserController::class, 'safety_privacy'])->name('safety_privacy');
+
+        Route::get('password-change', [ResetPasswordController::class, 'changePassword'])->name('change_password');
+        Route::post('change-password/update', [ResetPasswordController::class, 'updatePassword'])->name('update_password');
+
+        Route::prefix('companies')->as('companies.')->controller(CompanyController::class)->middleware(['isAdmin'])->group(function () {
+            Route::get('', 'index')->name('index')->middleware('can:all_companies');
+            Route::get('create', 'create')->name('create')->middleware('can:add_company');
+            Route::get('show/{company}', 'show')->name('show')->middleware('can:view_company');
+            Route::post('store', 'store')->name('store')->middleware('can:add_company');
+            Route::get('{company}/edit', 'edit')->name('edit')->middleware('can:edit_company');
+            Route::put('update/{company}', 'update')->name('update')->middleware('can:edit_company');
+            Route::delete('delete/{company}', 'delete')->name('destroy')->middleware('can:delete_company');
+        });
+
+        Route::prefix('employees')->as('employee.')->controller(EmployeeController::class)->middleware(['isAdmin'])->group(function () {
+            Route::get('', 'index')->name('index')->middleware('can:all_employees');
+            Route::get('create', 'create')->name('create')->middleware('can:add_employee');
+            Route::get('show/{employee}', 'show')->name('show')->middleware('can:view_employee');
+            Route::post('store', 'store')->name('store')->middleware('can:add_employee');
+            Route::get('{employee}/edit', 'edit')->name('edit')->middleware('can:edit_employee');
+            Route::put('update/{employee}', 'update')->name('update')->middleware('can:edit_employee');
+            Route::delete('delete/{employee}', 'delete')->name('destroy')->middleware('can:delete_employee');
+        });
+
+        Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)->middleware(['booking_status'])->group(function () {
+            Route::get('{booking}', 'index')->name('index')->middleware('can:all_bookings');
+        });
+
+        Route::prefix('roles')->as('roles.')->controller(RoleController::class)->group(function () {
+            Route::get('', 'index')->name('index')->middleware('can:roles');
+            Route::post('store', 'store')->name('store')->middleware('can:add_role');
+            Route::put('update/{role}', 'update')->name('update')->middleware('can:edit_role');
+            Route::delete('delete/{role}', 'destroy')->name('destroy')->middleware('can:delete_role');
+
+            Route::post('assign/permission', 'assign_permission')->name('assign_permission')->middleware('can:assgin_permission');
+        });
+
+        Route::prefix('s')->as('settings.')->middleware('can:site_setting')->controller(SettingController::class)->group(function () {
+
+            Route::get('{blade}', 'index')->name('index');
+
+            Route::put('basic_info/update', 'basic_info')->name('basic_info');
+            Route::put('smtp/update', 'smtp_update')->name('smtp_update');
+            Route::post('clear-cache', 'clear_cache')->name('clear_cache');
+        });
+    }
+);
