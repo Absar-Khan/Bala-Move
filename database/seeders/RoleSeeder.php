@@ -35,6 +35,7 @@ class RoleSeeder extends Seeder
             'edit_booking',
             'delete_booking',
             'add_booking',
+            'onsite_create',
         ])->get();
         $company->syncPermissions($employeePermissions);
 

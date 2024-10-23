@@ -32,8 +32,9 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <script>
+        var id = '{{ $id }}';
         $(document).ready(function() {
-            $('.select_2').select2();
+            $('#' + id).select2();
         });
     </script>
 @endsection

@@ -1,7 +1,8 @@
 <x-bookings title="{{ request()->booking }}" sub-title="Complete list of my {{ request()->booking }} bookings">
     <x-auth.card card-header="{{ request()->booking }}" header-button="">
         <x-slot:header-custom>
-            <a href="#" class="btn btn-primary text-white" rel="noopener noreferrer">New Onsite
+            <a href="{{ route('bookings.onsite_create') }}" class="btn btn-primary text-white" rel="noopener noreferrer"><i
+                    class="align-middle me-1 fas fa-plus"></i> New Onsite
                 Visit?</a>
         </x-slot>
 

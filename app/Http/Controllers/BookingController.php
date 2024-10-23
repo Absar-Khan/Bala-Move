@@ -51,6 +51,16 @@ class BookingController extends Controller
         return view($this->_directory . '.create');
     }
 
+    public function onsite_create()
+    {
+        return view($this->_directory . '.onsite_create');
+    }
+
+    public function onsite_store()
+    {
+        dd('ok');
+    }
+
     /**
      * Store a newly created resource in storage.
      *
@@ -113,7 +123,7 @@ class BookingController extends Controller
             return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
-                $message = $th->getMessage(); // Get the exception message
+                $message = $th->getMessage();
                 return redirect()->route($this->_route . '.index')->with('error', $message);
             } else {
                 return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');

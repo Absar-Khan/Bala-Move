@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Company;
 use Illuminate\Http\Request;
 
 class FrontendController extends Controller
@@ -24,5 +25,21 @@ class FrontendController extends Controller
     public function bookdemo()
     {
         return view('site.bookdemo');
+    }
+
+    public function create_booking($tab, $company_id)
+    {
+        try {
+            $company = Company::whereId($company_id)->first();
+
+            if (is_null($company)) {
+                abort(404);
+            }
+
+            $tab = "tab" . $tab;
+            return view('auth.pages.bookings.new_bookings.' . $tab, compact('company'));
+        } catch (\Throwable $th) {
+            return redirect()->route('welcome')->with('error', 'Something went wrong..');
+        }
     }
 }

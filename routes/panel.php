@@ -45,8 +45,13 @@ Route::group(
             Route::delete('delete/{employee}', 'delete')->name('destroy')->middleware('can:delete_employee');
         });
 
-        Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)->middleware(['booking_status'])->group(function () {
-            Route::get('{booking}', 'index')->name('index')->middleware('can:all_bookings');
+        Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)->group(function () {
+            Route::middleware(['booking_status'])->group(function () {
+                Route::get('{booking}', 'index')->name('index')->middleware('can:all_bookings');
+            });
+
+            Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
+            Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');
         });
 
         Route::prefix('roles')->as('roles.')->controller(RoleController::class)->group(function () {
