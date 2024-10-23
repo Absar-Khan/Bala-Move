@@ -30,6 +30,7 @@ class PermissionSeeder extends Seeder
         Permission::create(['name' => 'view_booking', 'title' => 'View Booking']);
         Permission::create(['name' => 'edit_booking', 'title' => 'Edit Booking']);
         Permission::create(['name' => 'delete_booking', 'title' => 'Delete Booking']);
+        Permission::create(['name' => 'onsite_create', 'title' => 'Create Onsite Visit']);
 
         Permission::create(['name' => 'roles', 'title' => 'All Role']);
         Permission::create(['name' => 'add_role', 'title' => 'New Role']);

@@ -1,0 +1,26 @@
+@include('layouts.guest.links')
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-7 mx-auto">
+            <x-auth.card>
+                <div class="text-center">
+                    <img src="{{ $company->logo() }}" alt="site logo" class="img-thumbnail" srcset=""
+                        style="max-height: 110px;">
+                    <h4 class="mt-3" style="color: #ed1c24;">{{ $company->name }}</h4>
+                    <p class="mt-2">{{ $company->tag_line }}</p>
+                </div>
+
+                {{ $slot }}
+            </x-auth.card>
+        </div>
+    </div>
+</div>
+
+@include('layouts.guest.scripts')
+
+@yield('scripts')
+
+</body>
+
+</html>

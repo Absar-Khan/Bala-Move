@@ -23,7 +23,7 @@
     @yield('styles')
 </head>
 
-<body class="theme-blue">
+<body class="theme-blue" style="background-color: #ececec !important">
     <x-splash-screen />
 
     <div class="up">

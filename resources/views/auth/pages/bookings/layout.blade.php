@@ -16,7 +16,7 @@
                         href="{{ route('bookings.index', BookingStatus::NEW->value) }}">
                         <i class="align-middle me-1 fas fa-question-circle"></i> Enquiry
                     </a>
-                    <a class="list-group-item list-group-item-action {{ request()->booking == BookingStatus::ONSITE->value ? 'active' : '' }}"
+                    <a class="list-group-item list-group-item-action {{ request()->booking == BookingStatus::ONSITE->value || request()->route()->getName() == 'bookings.onsite_create' ? 'active' : '' }}"
                         href="{{ route('bookings.index', BookingStatus::ONSITE->value) }}">
                         <i class="align-middle me-1 fas fa-map-marker-alt"></i> Onsite
                     </a>
