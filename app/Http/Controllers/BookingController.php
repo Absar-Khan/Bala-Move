@@ -34,9 +34,10 @@ class BookingController extends Controller
     public function index($booking)
     {
         try {
-            $data['all'] = $this->_repo->index($booking, auth()->user()->company_id);
+            $data['all'] = $this->_repo->index($booking);
             return view($this->_directory . '.' . $booking, compact('data'));
         } catch (\Throwable $th) {
+            dd($th->getMessage());
             return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
         }
     }

@@ -1,5 +1,6 @@
 @php
     use App\Helper\BookingStatus;
+    use App\Constants\Constants;
     $pagetitle = ucfirst(request()->booking) . ' Bookings';
 @endphp
 
@@ -51,11 +52,13 @@
         <div class="col-md-12 col-xl-12">
             <x-auth.card card-header="{{ $pagetitle }}" header-button="">
                 <x-slot:header-custom>
-                    @if (isset($newBooking))
-                        <a href="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => '1']) }}"
-                            target="_blank" class="btn btn-primary text-white" rel="noopener noreferrer">
-                            <i class="align-middle me-1 fas fa-plus"></i> New
-                            Enquiry</a>
+                    @if (auth()->user()->hasRole(Constants::COMPANY))
+                        @if (isset($newBooking))
+                            <a href="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => '1']) }}"
+                                target="_blank" class="btn btn-primary text-white" rel="noopener noreferrer">
+                                <i class="align-middle me-1 fas fa-plus"></i> New
+                                Enquiry</a>
+                        @endif
                     @endif
 
                     @if (isset($onSiteVisit))

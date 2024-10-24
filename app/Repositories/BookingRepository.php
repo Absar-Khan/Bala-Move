@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Constants\Constants;
 use App\Dto\BookingDto;
 use App\Helper\BaseQuery;
 use App\Helper\FileUpload;
@@ -27,9 +28,15 @@ class BookingRepository
     /**
      * Display a listing of the resource.
      */
-    public function index($status, $company)
+    public function index($status)
     {
-        return $this->get_by_column($this->_model, ['status' => $status, 'company_id' => $company]);
+        $columns['status'] = $status;
+
+        if (auth()->user()->hasRole(Constants::COMPANY)) {
+            $columns['company_id'] = auth()->user()->company_id;
+        }
+
+        return $this->get_by_column($this->_model, $columns);
     }
 
     /**
