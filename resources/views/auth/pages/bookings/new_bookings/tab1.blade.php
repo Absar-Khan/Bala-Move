@@ -1,6 +1,11 @@
 <x-new-bookings page-title="Tab 1" :company="$company">
-    <x-auth.form form-action="#" enctype="">
-
+   @php
+        $currentTab = 1;
+        $nextTab = 2;
+    @endphp
+    <x-auth.form
+        form-action="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $nextTab]) }}"
+        enctype="">
         <h3 style="color: red;">{{ __('Basic Details') }}</h3>
 
         <div class="row">
@@ -79,10 +84,22 @@
                 @enderror
             </div>
         </div>
-
         <div class="d-flex justify-content-end">
-            <x-auth.input-button btn-class="mb-3" btn-type="submit" btn-value="{{ __('Next') }}" />
+            @if ($currentTab > 1)
+                <a href="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $currentTab - 1]) }}"
+                    class="mb-3 mx-2 btn btn-secondary">
+                    {{ __('Previous') }}
+                </a>
+            @endif
+
+            @if ($currentTab < 11)
+                <!-- Next Button -->
+                <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit"
+                    btn-value="{{ __('Next') }}" />
+            @endif
         </div>
+
+
 
     </x-auth.form>
 </x-new-bookings>
