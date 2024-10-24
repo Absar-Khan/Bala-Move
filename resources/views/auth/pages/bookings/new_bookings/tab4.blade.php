@@ -1,4 +1,121 @@
-<x-new-bookings page-title="Tab 1" :company="$company">
-    sdf
-    sdf
+<x-new-bookings page-title="Tab 4" :company="$company">
+    @php
+        $currentTab = 4;
+        $nextTab = 5;
+    @endphp
+
+    <x-auth.form
+        form-action="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $nextTab]) }}"
+        enctype="">
+
+        <h3 style="color: red;">{{ __('From') }}</h3>
+
+        <div id="stops-wrapper">
+            <!-- Initial set of inputs for the form -->
+            <div class="stop-section">
+                <div class="row custom-inline-form">
+                    <!-- Full Address Input -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="moving_date">{{ __('Full Address') }}</label>
+                            <input type="text" name="moving_date[]" id="moving_date" class="form-control"
+                                placeholder="{{ __('Full Address') }}">
+                        </div>
+                    </div>
+
+                    <!-- Size Dropdown -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="size">{{ __('Size') }}</label>
+                            <select name="size[]" id="size" class="form-control">
+                                <option value="" disabled selected>{{ __('Select Size') }}</option>
+                                <option value="1BHK">{{ __('1BHK') }}</option>
+                                <option value="2BHK">{{ __('2BHK') }}</option>
+                                <option value="3BHK">{{ __('3BHK') }}</option>
+                                <option value="4BHK">{{ __('4BHK') }}</option>
+                                <option value="4BHK+">{{ __('4BHK+') }}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row custom-inline-form">
+                    <!-- Floor Dropdown with 1-50 Loop -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="floor">{{ __('Floor') }}</label>
+                            <select name="floor[]" id="floor" class="form-control">
+                                <option value="" disabled selected>{{ __('Floor') }}</option>
+                                @foreach (range(1, 50) as $floor)
+                                    <option value="{{ $floor }}">{{ $floor }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Lift Available Dropdown -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="lift">{{ __('Lift Available') }}</label>
+                            <select name="lift[]" id="lift" class="form-control">
+                                <option value="" disabled selected>{{ __('No Lift') }}</option>
+                                <option value="All Items">{{ __('All Items') }}</option>
+                                <option value="Only Small Items">{{ __('Only Small Items') }}</option>
+                                <option value="All item except all furniture">{{ __('All item except all furniture') }}</option>
+                                <option value="All item except 1 to 5 items">{{ __('All item except 1 to 5 items') }}</option>
+                                <option value="All item except 5 to 10 items">{{ __('All item except 5 to 10 items') }}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row custom-inline-form">
+                    <!-- Distance from Vehicle to Stairs -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="distance">{{ __('Distance from vehicle to stairs') }}</label>
+                            <select name="distance[]" id="distance" class="form-control">
+                                <option value="" disabled selected>{{ __('Very Close') }}</option>
+                                <option value="50MT">{{ __('50MT') }}</option>
+                                <option value="100MT">{{ __('100MT') }}</option>
+                                <option value="100MT+">{{ __('100MT+') }}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Button to add a new stop -->
+        <div class="d-flex justify-content-start mb-4">
+            <button type="button" class="btn btn-primary" id="add-stop">{{ __('Add Stop') }}</button>
+        </div>
+
+        <!-- Next and Previous Buttons -->
+        <div class="d-flex justify-content-end">
+            @if ($currentTab > 1)
+                <a href="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $currentTab - 1]) }}"
+                    class="mb-3 mx-2 btn btn-secondary">
+                    {{ __('Previous') }}
+                </a>
+            @endif
+
+            @if ($currentTab < 11)
+                <!-- Next Button -->
+                <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit"
+                    btn-value="{{ __('Next') }}" />
+            @endif
+        </div>
+
+    </x-auth.form>
+
+
+    <script>
+        document.getElementById('add-stop').addEventListener('click', function () {
+
+            let stopsWrapper = document.getElementById('stops-wrapper');
+            let newStop = stopsWrapper.querySelector('.stop-section').cloneNode(true);
+            stopsWrapper.appendChild(newStop);
+        });
+    </script>
 </x-new-bookings>
