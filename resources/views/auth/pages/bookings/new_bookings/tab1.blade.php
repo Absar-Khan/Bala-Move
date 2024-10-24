@@ -40,17 +40,17 @@
         </div>
 
 
-        <div class="col-md-6">
+        <div class="col-md-8">
             <div class="mb-3">
                 <label for="">Service Type</label><span class="text-danger">*</span>
                 <div id="service_type">
-                    <div class="row">
-                        <div class="col-md-2">
+                    <div class="row mt-3">
+                        <div class="col-md-3">
                             <input type="checkbox" name="service_type[]" value="House" id="service_type_house"
                                 {{ (is_array(old('service_type')) && in_array('House', old('service_type'))) || (isset($booking) && in_array('House', explode(',', $booking->service_type))) ? 'checked' : '' }}>
                             <label for="service_type_house">House</label>
                         </div>
-                        <div class="col-md-2">
+                        <div class="col-md-3">
                             <input type="checkbox" name="service_type[]" value="Office" id="service_type_office"
                                 {{ (is_array(old('service_type')) && in_array('Office', old('service_type'))) || (isset($booking) && in_array('Office', explode(',', $booking->service_type))) ? 'checked' : '' }}>
                             <label for="service_type_office">Office</label>

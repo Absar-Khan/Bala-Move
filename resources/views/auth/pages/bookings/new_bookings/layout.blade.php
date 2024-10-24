@@ -2,7 +2,7 @@
 
 <div class="container mt-4">
     <div class="row">
-        <div class="col-md-7 mx-auto">
+        <div class="col-md-9 mx-auto">
             <x-auth.card>
                 <div class="text-center">
                     <img src="{{ $company->logo() }}" alt="site logo" class="img-thumbnail" srcset=""
