@@ -9,7 +9,6 @@
 
         <h3 style="color: red;">{{ __('Save or Quote') }}</h3>
 
-        <!-- Radio Buttons for Save or Quote -->
         <div class="mb-3">
             <input type="radio" id="save_option" name="save_or_quote" value="save">
             <label for="save_option">{{ __('Save') }}</label>
@@ -18,8 +17,7 @@
             <label for="quote_option">{{ __('Quote') }}</label>
         </div>
 
-        <!-- Quote Section -->
-        <div id="quote_form">
+        <div id="quote_form" style="display: block;">
             <h4 style="color: red;">{{ __('Quote') }}</h4>
             <div class="row mb-3">
                 <div class="col">
@@ -36,8 +34,7 @@
                 </div>
             </div>
 
-            <!-- Example rows for Quote input -->
-            @for ($i = 1; $i <= 4; $i++)
+            @for ($i = 1; $i <= 9; $i++)
                 <div class="row mb-3">
                     <div class="col">
                         <input type="text" class="form-control" value="{{ $i }}" readonly>
@@ -55,23 +52,16 @@
             @endfor
         </div>
 
-        <!-- Next and Previous Button Section -->
         <div class="d-flex justify-content-end">
             @if ($currentTab > 1)
                 <a href="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $currentTab - 1]) }}"
-                    class="mb-3 mx-2 btn btn-secondary">
+                    class="mb-3 mx-2 btn btn-secondary" id="previous_button">
                     {{ __('Previous') }}
                 </a>
             @endif
 
-            @if ($currentTab < 10)
-                <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit"
-                    btn-value="{{ __('Next') }}" />
-            @endif
-
-            <!-- Save Button -->
-            <x-auth.input-button btn-class="mb-3 btn-primary" id="save_button" btn-type="submit"
-                    btn-value="{{ __('Save') }}" />
+            <x-auth.input-button btn-class="mb-3 btn-primary w-100" id="dynamic_button" btn-type="submit"
+                btn-value="{{ __('Next') }}" />
         </div>
 
     </x-auth.form>
@@ -82,25 +72,25 @@
         const saveOption = document.getElementById('save_option');
         const quoteOption = document.getElementById('quote_option');
         const quoteForm = document.getElementById('quote_form');
-        const saveButton = document.getElementById('save_button');
+        const dynamicButton = document.getElementById('dynamic_button');
+        const previousButton = document.getElementById('previous_button');
 
-        // Initial state (Quote is selected by default)
-        quoteForm.style.display = 'block';
-        saveButton.style.display = 'block'; // Show Save button initially since Quote is checked by default
 
-        // Listen for changes to radio buttons
-        saveOption.addEventListener('change', function () {
+        function toggleFormAndButton() {
             if (saveOption.checked) {
-                saveButton.style.display = 'block'; // Show Save button when "Save" option is clicked
-                quoteForm.style.display = 'none';   // Hide the quote form
+                quoteForm.style.display = 'none';
+                dynamicButton.value = 'OK';
+            } else if (quoteOption.checked) {
+                quoteForm.style.display = 'block';
+                dynamicButton.value = 'Next';
             }
-        });
+        }
 
-        quoteOption.addEventListener('change', function () {
-            if (quoteOption.checked) {
-                quoteForm.style.display = 'block';  // Show Quote form when "Quote" option is clicked
-                saveButton.style.display = 'block'; // Keep the Save button visible
-            }
-        });
+
+        toggleFormAndButton();
+
+
+        saveOption.addEventListener('change', toggleFormAndButton);
+        quoteOption.addEventListener('change', toggleFormAndButton);
     });
 </script>

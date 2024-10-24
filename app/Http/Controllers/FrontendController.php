@@ -42,4 +42,9 @@ class FrontendController extends Controller
             return redirect()->route('welcome')->with('error', 'Something went wrong..');
         }
     }
+
+
+    public function success(){
+        return view('auth.pages.bookings.success');
+    }
 }

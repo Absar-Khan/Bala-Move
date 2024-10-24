@@ -25,6 +25,7 @@ Route::controller(FrontendController::class)->group(function () {
     Route::get('book-demo', 'bookdemo')->name('bookdemo');
 
     Route::any('booking/{tab}/{company_id}', 'create_booking')->name('create_booking');
+    Route::post('booking/success', 'success')->name('booking.success');
 });
 
 Route::post('/bookdemo', [DemoController::class, 'bookdemo'])->name('savedemorequest');
