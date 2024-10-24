@@ -41,7 +41,7 @@
                 </a>
             @endif
 
-            @if ($currentTab < 11)
+            @if ($currentTab < 10)
                 <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Next') }}" />
             @endif
         </div>

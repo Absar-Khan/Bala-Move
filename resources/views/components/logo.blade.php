@@ -1,1 +1,1 @@
-<img src="{{ config('app.logo') }}" alt="site logo" srcset="" height="40">
+<img src="{{ config('app.logo') }}" alt="site logo"  height="40">

@@ -1,7 +1,7 @@
 <x-new-bookings page-title="Tab 10" :company="$company">
- @php
+    @php
         $currentTab = 10;
-        $nextTab =11;
+        $nextTab = 11;
     @endphp
     <x-auth.form
         form-action="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $nextTab]) }}"
@@ -9,84 +9,54 @@
 
         <h3 style="color: red;">{{ __('Save or Quote') }}</h3>
 
-        <div class="row">
-            <div class="col-md-6">
-                <x-auth.input-field type="text" name="name" id="name" required="" place="{{ __('Name') }}"
-                    val="" extraclasses="mb-3" label="{{ __('Name') }}" />
-            </div>
+        <!-- Radio Buttons for Save or Quote -->
+        <div class="mb-3">
+            <input type="radio" id="save_option" name="save_or_quote" value="save">
+            <label for="save_option">{{ __('Save') }}</label>
 
-            <div class="col-md-6">
-                <x-auth.input-field type="number" name="email" id="email" required=""
-                    place="{{ __('Mobile Number') }}" val="" extraclasses="mb-3"
-                    label="{{ __('Mobile Number') }}" />
-            </div>
+            <input type="radio" id="quote_option" name="save_or_quote" value="quote" checked>
+            <label for="quote_option">{{ __('Quote') }}</label>
         </div>
 
-        <div class="row">
-            <div class="col-md-6">
-                <x-auth.input-field type="text" name="mobile" id="mobile" required=""
-                    place="{{ __('What’s App No') }}" val="" extraclasses="mb-3"
-                    label="{{ __('What’s App No') }}" />
+        <!-- Quote Section -->
+        <div id="quote_form">
+            <h4 style="color: red;">{{ __('Quote') }}</h4>
+            <div class="row mb-3">
+                <div class="col">
+                    <label>{{ __('SR#') }}</label>
+                </div>
+                <div class="col">
+                    <label>{{ __('Particular') }}</label>
+                </div>
+                <div class="col">
+                    <label>{{ __('Unit') }}</label>
+                </div>
+                <div class="col">
+                    <label>{{ __('Amount') }}</label>
+                </div>
             </div>
-            <div class="col-md-6">
-                <x-auth.input-field type="email" name="shift_date" id="shift_date" required=""
-                    place="{{ __('Email') }}" val="" extraclasses="mb-3" label="{{ __('Email') }}" />
-            </div>
-        </div>
 
-        <div class="row">
-            <div class="col-md-6">
-                <x-auth.input-field type="text" name="from" id="from" required=""
-                    place="{{ __('From') }}" val="" extraclasses="mb-3" label="{{ __('From') }}" />
-            </div>
-            <div class="col-md-6">
-                <x-auth.input-field type="text" name="to" id="to" required=""
-                    place="{{ __('To') }}" val="" extraclasses="mb-3" label="{{ __('To') }}" />
-            </div>
-        </div>
-
-
-        <div class="col-md-6">
-            <div class="mb-3">
-                <label for="">Service Type</label><span class="text-danger">*</span>
-                <div id="service_type">
-                    <div class="row">
-                        <div class="col-md-2">
-                            <input type="checkbox" name="service_type[]" value="House" id="service_type_house"
-                                {{ (is_array(old('service_type')) && in_array('House', old('service_type'))) || (isset($booking) && in_array('House', explode(',', $booking->service_type))) ? 'checked' : '' }}>
-                            <label for="service_type_house">House</label>
-                        </div>
-                        <div class="col-md-2">
-                            <input type="checkbox" name="service_type[]" value="Office" id="service_type_office"
-                                {{ (is_array(old('service_type')) && in_array('Office', old('service_type'))) || (isset($booking) && in_array('Office', explode(',', $booking->service_type))) ? 'checked' : '' }}>
-                            <label for="service_type_office">Office</label>
-                        </div>
-                        <div class="col-md-2">
-                            <input type="checkbox" name="service_type[]" value="Car" id="service_type_car"
-                                {{ (is_array(old('service_type')) && in_array('Car', old('service_type'))) || (isset($booking) && in_array('Car', explode(',', $booking->service_type))) ? 'checked' : '' }}>
-                            <label for="service_type_car">Car</label>
-                        </div>
-                        <div class="col-md-2">
-                            <input type="checkbox" name="service_type[]" value="Bike" id="service_type_bike"
-                                {{ (is_array(old('service_type')) && in_array('Bike', old('service_type'))) || (isset($booking) && in_array('Bike', explode(',', $booking->service_type))) ? 'checked' : '' }}>
-                            <label for="service_type_bike">Bike</label>
-                        </div>
-                        <div class="col-md-2">
-                            <input type="checkbox" name="service_type[]" value="Storage" id="service_type_storage"
-                                {{ (is_array(old('service_type')) && in_array('Storage', old('service_type'))) || (isset($booking) && in_array('Storage', explode(',', $booking->service_type))) ? 'checked' : '' }}>
-                            <label for="service_type_storage">Storage</label>
-                        </div>
+            <!-- Example rows for Quote input -->
+            @for ($i = 1; $i <= 4; $i++)
+                <div class="row mb-3">
+                    <div class="col">
+                        <input type="text" class="form-control" value="{{ $i }}" readonly>
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" name="particulars[]" placeholder="Particular">
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" name="units[]" placeholder="Unit">
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" name="amounts[]" placeholder="Amount">
                     </div>
                 </div>
-                @error('service_type')
-                    <p class="text-danger text-xs mt-2">
-                        {{ $message }}
-                    </p>
-                @enderror
-            </div>
+            @endfor
         </div>
 
-         <div class="d-flex justify-content-end">
+        <!-- Next and Previous Button Section -->
+        <div class="d-flex justify-content-end">
             @if ($currentTab > 1)
                 <a href="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $currentTab - 1]) }}"
                     class="mb-3 mx-2 btn btn-secondary">
@@ -94,12 +64,43 @@
                 </a>
             @endif
 
-            @if ($currentTab < 11)
-                <!-- Next Button -->
+            @if ($currentTab < 10)
                 <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit"
                     btn-value="{{ __('Next') }}" />
             @endif
+
+            <!-- Save Button -->
+            <x-auth.input-button btn-class="mb-3 btn-primary" id="save_button" btn-type="submit"
+                    btn-value="{{ __('Save') }}" />
         </div>
 
     </x-auth.form>
 </x-new-bookings>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const saveOption = document.getElementById('save_option');
+        const quoteOption = document.getElementById('quote_option');
+        const quoteForm = document.getElementById('quote_form');
+        const saveButton = document.getElementById('save_button');
+
+        // Initial state (Quote is selected by default)
+        quoteForm.style.display = 'block';
+        saveButton.style.display = 'block'; // Show Save button initially since Quote is checked by default
+
+        // Listen for changes to radio buttons
+        saveOption.addEventListener('change', function () {
+            if (saveOption.checked) {
+                saveButton.style.display = 'block'; // Show Save button when "Save" option is clicked
+                quoteForm.style.display = 'none';   // Hide the quote form
+            }
+        });
+
+        quoteOption.addEventListener('change', function () {
+            if (quoteOption.checked) {
+                quoteForm.style.display = 'block';  // Show Quote form when "Quote" option is clicked
+                saveButton.style.display = 'block'; // Keep the Save button visible
+            }
+        });
+    });
+</script>
