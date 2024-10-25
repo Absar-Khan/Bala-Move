@@ -31,7 +31,6 @@ class FrontendController extends Controller
 
     public function create_booking($tab, $company_id)
     {
-
         try {
             $company = Company::whereId($company_id)->first();
 
@@ -47,20 +46,8 @@ class FrontendController extends Controller
         }
     }
 
-    public function store_tab1(BookingRequest $request){
-        // data stored in booking table
-
-        return redirect()->route('booking.create', ['company-id' => $request->company_id, 'tab' => '2']);
-    }
-
-    public function store_tab2(BookingRequest $request){
-        // data stored in booking table
-
-        return redirect()->route('booking.create', ['company-id' => $request->company_id, 'tab' => '3']);
-    }
-
-
-    public function success(){
+    public function success()
+    {
         return view('auth.pages.bookings.success');
     }
 }

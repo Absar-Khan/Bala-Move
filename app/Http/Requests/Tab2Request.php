@@ -15,6 +15,14 @@ class Tab2Request extends FormRequest
         return auth()->check();
     }
 
+    public function validationData(): array
+    {
+        return array_merge($this->all(), [
+            'company_id' => $this->route('company_id'),
+            'booking_id' => $this->route('booking_id'),
+        ]);
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -22,15 +30,15 @@ class Tab2Request extends FormRequest
      */
     public function rules(): array
     {
-        // dd(request()->all());
+        dd(request()->all());
         return [
-            'user_id' => 'required|integer|exists:users,id',
-            'booking_id' => 'required|uuid|exists:bookings,id',
             'moving_date' => 'required|date|after_or_equal:today',
             'time' => ['required', Rule::in(['Morning', 'Afternoon', 'Evening'])],
             'flexible_date' => 'nullable',
             'one_day_advance' => 'nullable',
             'shift_in_2_days' => 'nullable',
+            'booking_id' => 'required',
+            'company_id' => 'required',
         ];
     }
 
@@ -38,6 +46,7 @@ class Tab2Request extends FormRequest
     {
         return [
             'booking_id.required' => 'Booking ID is required.',
+            'company_id.required' => 'Company ID is required.',
             'moving_date.required' => 'Moving date is required.',
             'time.required' => 'Time is required.',
             'flexible_date.boolean' => 'Flexible date must be true or false.',

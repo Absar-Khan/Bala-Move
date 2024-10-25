@@ -59,8 +59,13 @@ class UserController extends Controller
         }
     }
 
-    public function safety_privacy()
+    public function discount_setting()
     {
-        return view($this->_directory . '.privacy_safety');
+        return view($this->_directory . '.discount_setting');
+    }
+
+    public function schedule()
+    {
+        return view($this->_directory . '.schedule');
     }
 }

@@ -17,10 +17,13 @@ Route::group(
     function () {
         Route::get('/', [HomeController::class, 'index'])->name('auth');
 
-        Route::get('profile', [UserController::class, 'editprofile'])->name('myprofile');
-        Route::put('edit-my-profile', [UserController::class, 'updatemyprofile'])->name('updatemyprofile');
+        Route::controller(UserController::class)->group(function () {
+            Route::get('profile', 'editprofile')->name('myprofile');
+            Route::put('edit-my-profile', 'updatemyprofile')->name('updatemyprofile');
+            Route::get('discount', 'discount_setting')->name('discount_setting');
 
-        Route::get('privacy-safety', [UserController::class, 'safety_privacy'])->name('safety_privacy');
+            Route::get('schedule', 'schedule')->name('schedule');
+        });
 
         Route::get('password-change', [ResetPasswordController::class, 'changePassword'])->name('change_password');
         Route::post('change-password/update', [ResetPasswordController::class, 'updatePassword'])->name('update_password');
@@ -46,12 +49,15 @@ Route::group(
         });
 
         Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)->group(function () {
-            Route::middleware(['booking_status'])->group(function () {
-                Route::get('{booking}', 'index')->name('index')->middleware('can:all_bookings');
-            });
+            Route::get('confirm', 'confirm_bookings')->name('confirm')->middleware('can:all_bookings');
+            Route::get('onsite', 'onsite_bookings')->name('onsite')->middleware('can:all_bookings');
 
             Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
             Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');
+
+            Route::middleware(['booking_status'])->group(function () {
+                Route::get('{booking}', 'index')->name('index')->middleware('can:all_bookings');
+            });
         });
 
         Route::prefix('roles')->as('roles.')->controller(RoleController::class)->group(function () {

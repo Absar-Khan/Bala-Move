@@ -1,23 +1,16 @@
 <x-new-bookings page-title="Tab 1" :company="$company">
-   @php
-        $currentTab = 1;
-        $nextTab = 2;
-    @endphp
 
-    <x-auth.form
-        form-action="{{ route('bookings.store', ['company_id' => request()->company_id, 'tab' => $nextTab]) }}"
-        enctype="">
+    <x-auth.form form-action="{{ route('bookings.store', ['company_id' => request()->company_id]) }}" enctype="">
         <h3 style="color: red;">{{ __('Basic Details') }}</h3>
 
         <div class="row">
-             @if (auth()->check())
-            <input type="hidden" value="{{ auth()->user()->id }}" name="user_id">
-        @endif
-          <input type="hidden" value="{{ $booking->job_no ?? null }}" name="job_no">
-        <input type="hidden" name="company_id" value="{{ $company->id }}">
+            @if (auth()->check())
+                <input type="hidden" value="{{ auth()->user()->id }}" name="user_id">
+            @endif
+
             <div class="col-md-6">
-                <x-auth.input-field type="text" name="name" id="name" required="" place="{{ __('Name') }}"
-                    val="" extraclasses="mb-3" label="{{ __('Name') }}" />
+                <x-auth.input-field type="text" name="name" id="name" required=""
+                    place="{{ __('Name') }}" val="" extraclasses="mb-3" label="{{ __('Name') }}" />
             </div>
 
             <div class="col-md-6">
@@ -91,21 +84,9 @@
             </div>
         </div>
         <div class="d-flex justify-content-end">
-            @if ($currentTab > 1)
-                <a href="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $currentTab - 1]) }}"
-                    class="mb-3 mx-2 btn btn-secondary">
-                    {{ __('Previous') }}
-                </a>
-            @endif
-
-            @if ($currentTab < 10)
-                <!-- Next Button -->
-                <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit"
-                    btn-value="{{ __('Next') }}" />
-            @endif
+            <!-- Next Button -->
+            <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Next') }}" />
         </div>
-
-
 
     </x-auth.form>
 </x-new-bookings>

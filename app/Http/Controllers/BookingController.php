@@ -33,12 +33,10 @@ class BookingController extends Controller
      */
     public function index($booking)
     {
-
         try {
             $data['all'] = $this->_repo->index($booking);
             return view($this->_directory . '.' . $booking, compact('data'));
         } catch (\Throwable $th) {
-            dd($th->getMessage());
             return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
         }
     }
@@ -51,6 +49,18 @@ class BookingController extends Controller
     public function create()
     {
         return view($this->_directory . '.create');
+    }
+
+    public function confirm_bookings()
+    {
+        $data['all'] = [];
+        return view($this->_directory . '.confirm_bookings', compact('data'));
+    }
+
+    public function onsite_bookings()
+    {
+        $data['all'] = [];
+        return view($this->_directory . '.onsite', compact('data'));
     }
 
     public function onsite_create()
@@ -70,13 +80,14 @@ class BookingController extends Controller
      * @return \Illuminate\Http\Response
      */
 
-    public function store(BookingRequest $request, $company_id, $tab)
+    public function store(BookingRequest $request, $company_id)
     {
         try {
-           $bookingId= $this->_repo->store(BookingDto::fromRequest($request->validated()));
-            return redirect()->route('create_booking', ['tab' => $tab, 'company_id' => $company_id,'booking_id'=> $bookingId->id]);
+            $bookingId = $this->_repo->store(BookingDto::fromRequest($request->validated()));
+            return redirect()->route('create_booking', ['tab' => '2', 'company_id' => $company_id, 'booking_id' => $bookingId->id]);
         } catch (\Throwable $th) {
-            return redirect()->route('create_booking', ['tab' => $tab - 1, 'company_id' => $company_id]);
+            dd($th->getMessage());
+            return redirect()->route('create_booking', ['tab' => "1", 'company_id' => $company_id]);
         }
     }
 

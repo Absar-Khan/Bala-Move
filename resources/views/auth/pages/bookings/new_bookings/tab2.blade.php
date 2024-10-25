@@ -3,24 +3,20 @@
         $currentTab = 2;
         $nextTab = 3;
     @endphp
-    <x-auth.form form-action="{{ route('tab2s.store', ['company_id' => request()->company_id, 'tab' => $nextTab]) }}"
-        enctype="">
 
+    <x-auth.form
+        form-action="{{ route('tab2s.store', ['company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+        enctype="">
         <h3 style="color: red;">{{ __('Shifting Date') }}</h3>
 
         <div class="row custom-inline-form">
-            @if (auth()->check())
-                <input type="hidden" value="{{ auth()->user()->id }}" name="user_id">
-            @endif
-            <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
             <div class="col-md-6">
                 <div class="mb-3">
                     <label for="moving_date">{{ __('Moving Date') }}</label>
                     <input type="date" name="moving_date" id="moving_date" class="form-control"
-                        placeholder="{{ __('Moving Date') }}">
+                        placeholder="{{ __('Moving Date') }}" min="{{ \Carbon\Carbon::today()->toDateString() }}">
                 </div>
             </div>
-
 
             <div class="col-md-6">
                 <div class="mb-3">
@@ -35,10 +31,7 @@
             </div>
         </div>
 
-
-
         <div class="col-md-12 d-flex align-items-center justify-content-between">
-
             <div class="d-flex align-items-center"
                 style="color: #FB6946; border: dotted; padding: 22px; white-space: nowrap;">
                 Upto 25% Off on Red Marked Dates
@@ -64,23 +57,15 @@
                     </div>
                 </div>
             </div>
-
         </div>
-
 
         <div class="d-flex justify-content-end">
-            @if ($currentTab > 1)
-                <a href="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $currentTab - 1]) }}"
-                    class="mb-3 mx-2 btn btn-secondary">
-                    {{ __('Previous') }}
-                </a>
-            @endif
+            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '1']) }}"
+                class="mb-3 mx-2 btn btn-secondary">
+                {{ __('Previous') }}
+            </a>
 
-            @if ($currentTab < 10)
-                <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Next') }}" />
-            @endif
+            <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Next') }}" />
         </div>
-
-
     </x-auth.form>
 </x-new-bookings>
