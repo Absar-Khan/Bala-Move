@@ -33,6 +33,7 @@ class BookingController extends Controller
      */
     public function index($booking)
     {
+
         try {
             $data['all'] = $this->_repo->index($booking);
             return view($this->_directory . '.' . $booking, compact('data'));
@@ -68,13 +69,14 @@ class BookingController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(BookingRequest $request)
+
+    public function store(BookingRequest $request, $company_id, $tab)
     {
         try {
-            $this->_repo->store(BookingDto::fromRequest($request->validated()));
-            return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');
+           $bookingId= $this->_repo->store(BookingDto::fromRequest($request->validated()));
+            return redirect()->route('create_booking', ['tab' => $tab, 'company_id' => $company_id,'booking_id'=> $bookingId->id]);
         } catch (\Throwable $th) {
-            return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+            return redirect()->route('create_booking', ['tab' => $tab - 1, 'company_id' => $company_id]);
         }
     }
 

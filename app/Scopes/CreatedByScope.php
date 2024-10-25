@@ -10,13 +10,7 @@ class CreatedByScope
 {
     private static function createdBy($model, $cv = null)
     {
-        if ($cv == null) {
-            $auth = auth()->id() == null ? 1 : auth()->id();
-        } else {
-            $auth = auth()->id() == null ? null : auth()->id();
-        }
-
-        $model->created_by = $auth;
+        $model->job_no = 'JOB-' . str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
     }
 
     public static function setCreatedBy(Model $model)
@@ -24,7 +18,7 @@ class CreatedByScope
         self::createdBy($model);
     }
 
-    public static function cvCreatedBy(Model $model)
+    public static function bookingCreatedBy(Model $model)
     {
         self::createdBy($model, 'cv');
     }
@@ -34,9 +28,9 @@ class CreatedByScope
         $model->slug = GenerateSlug::generate($model->name);
     }
 
-    public static function checkPackageTrailEnds(Model $model)
-    {
-        $model->trial_ends = CheckPackageExpiry::trialExpireDate($model);
-        $model->save();
-    }
+    // public static function checkPackageTrailEnds(Model $model)
+    // {
+    //     $model->trial_ends = CheckPackageExpiry::trialExpireDate($model);
+    //     $model->save();
+    // }
 }

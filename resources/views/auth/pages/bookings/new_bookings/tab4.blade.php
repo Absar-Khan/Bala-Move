@@ -4,13 +4,16 @@
         $nextTab = 5;
     @endphp
 
-    <x-auth.form
-        form-action="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $nextTab]) }}"
+    <x-auth.form form-action="{{ route('tab4s.store', ['company_id' => request()->company_id, 'tab' => $nextTab]) }}"
         enctype="">
 
         <h3 style="color: red;">{{ __('From') }}</h3>
 
         <div id="stops-wrapper">
+        @if (auth()->check())
+                <input type="hidden" value="{{ auth()->user()->id }}" name="user_id">
+            @endif
+            <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
             <!-- Initial set of inputs for the form -->
             <div class="stop-section">
                 <div class="row custom-inline-form">
@@ -18,7 +21,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="moving_date">{{ __('Full Address') }}</label>
-                            <input type="text" name="moving_date[]" id="moving_date" class="form-control"
+                            <input type="text" name="full_address_from" id="full_address_from" class="form-control"
                                 placeholder="{{ __('Full Address') }}">
                         </div>
                     </div>
@@ -44,7 +47,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="floor">{{ __('Floor') }}</label>
-                            <select name="floor[]" id="floor" class="form-control">
+                            <select name="floor_from" id="floor_from" class="form-control">
                                 <option value="" disabled selected>{{ __('Floor') }}</option>
                                 @foreach (range(1, 50) as $floor)
                                     <option value="{{ $floor }}">{{ $floor }}</option>
@@ -57,7 +60,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="lift">{{ __('Lift Available') }}</label>
-                            <select name="lift[]" id="lift" class="form-control">
+                            <select name="lift_from" id="lift_from" class="form-control">
                                 <option value="" disabled selected>{{ __('No Lift') }}</option>
                                 <option value="All Items">{{ __('All Items') }}</option>
                                 <option value="Only Small Items">{{ __('Only Small Items') }}</option>
@@ -74,7 +77,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="distance">{{ __('Distance from vehicle to stairs') }}</label>
-                            <select name="distance[]" id="distance" class="form-control">
+                            <select name="distance_from" id="distance_from" class="form-control">
                                 <option value="" disabled selected>{{ __('Very Close') }}</option>
                                 <option value="50MT">{{ __('50MT') }}</option>
                                 <option value="100MT">{{ __('100MT') }}</option>
