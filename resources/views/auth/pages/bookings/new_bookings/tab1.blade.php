@@ -3,19 +3,25 @@
         $currentTab = 1;
         $nextTab = 2;
     @endphp
+
     <x-auth.form
-        form-action="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $nextTab]) }}"
+        form-action="{{ route('bookings.store', ['company_id' => request()->company_id, 'tab' => $nextTab]) }}"
         enctype="">
         <h3 style="color: red;">{{ __('Basic Details') }}</h3>
 
         <div class="row">
+             @if (auth()->check())
+            <input type="hidden" value="{{ auth()->user()->id }}" name="user_id">
+        @endif
+          <input type="hidden" value="{{ $booking->job_no ?? null }}" name="job_no">
+        <input type="hidden" name="company_id" value="{{ $company->id }}">
             <div class="col-md-6">
                 <x-auth.input-field type="text" name="name" id="name" required="" place="{{ __('Name') }}"
                     val="" extraclasses="mb-3" label="{{ __('Name') }}" />
             </div>
 
             <div class="col-md-6">
-                <x-auth.input-field type="number" name="email" id="email" required=""
+                <x-auth.input-field type="number" name="mobile_number" id="mobile_number" required=""
                     place="{{ __('Mobile Number') }}" val="" extraclasses="mb-3"
                     label="{{ __('Mobile Number') }}" />
             </div>
@@ -23,12 +29,12 @@
 
         <div class="row">
             <div class="col-md-6">
-                <x-auth.input-field type="text" name="mobile" id="mobile" required=""
+                <x-auth.input-field type="text" name="whatsaap" id="whatsaap" required=""
                     place="{{ __('What’s App No') }}" val="" extraclasses="mb-3"
                     label="{{ __('What’s App No') }}" />
             </div>
             <div class="col-md-6">
-                <x-auth.input-field type="email" name="shift_date" id="shift_date" required=""
+                <x-auth.input-field type="email" name="email" id="email" required=""
                     place="{{ __('Email') }}" val="" extraclasses="mb-3" label="{{ __('Email') }}" />
             </div>
         </div>

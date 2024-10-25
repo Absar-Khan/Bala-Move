@@ -3,14 +3,16 @@
         $currentTab = 2;
         $nextTab = 3;
     @endphp
-    <x-auth.form
-        form-action="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $nextTab]) }}"
+    <x-auth.form form-action="{{ route('tab2s.store', ['company_id' => request()->company_id, 'tab' => $nextTab]) }}"
         enctype="">
 
         <h3 style="color: red;">{{ __('Shifting Date') }}</h3>
 
         <div class="row custom-inline-form">
-
+            @if (auth()->check())
+                <input type="hidden" value="{{ auth()->user()->id }}" name="user_id">
+            @endif
+            <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
             <div class="col-md-6">
                 <div class="mb-3">
                     <label for="moving_date">{{ __('Moving Date') }}</label>
@@ -41,28 +43,28 @@
                 style="color: #FB6946; border: dotted; padding: 22px; white-space: nowrap;">
                 Upto 25% Off on Red Marked Dates
             </div>
-
             <div id="service_type" class="ms-3">
                 <div class="row">
                     <div class="col-md-4 d-flex align-items-center">
-                        <input type="checkbox" name="service_type[]" value="House" id="service_type_house"
-                            {{ (is_array(old('service_type')) && in_array('House', old('service_type'))) || (isset($booking) && in_array('House', explode(',', $booking->service_type))) ? 'checked' : '' }}>
-                        <label for="service_type_house" class="ms-2">Selected date is flexible</label>
+                        <input type="checkbox" name="flexible_date" value="1" id="flexible_date"
+                            {{ old('flexible_date', isset($booking) && $booking->flexible_date) ? 'checked' : '' }}>
+                        <label for="flexible_date" class="ms-2">Selected date is flexible</label>
                     </div>
 
                     <div class="col-md-4 d-flex align-items-center">
-                        <input type="checkbox" name="service_type[]" value="Office" id="service_type_office"
-                            {{ (is_array(old('service_type')) && in_array('Office', old('service_type'))) || (isset($booking) && in_array('Office', explode(',', $booking->service_type))) ? 'checked' : '' }}>
-                        <label for="service_type_office" class="ms-2">One day advance packing</label>
+                        <input type="checkbox" name="one_day_advance" value="1" id="one_day_advance"
+                            {{ old('one_day_advance', isset($booking) && $booking->one_day_advance) ? 'checked' : '' }}>
+                        <label for="one_day_advance" class="ms-2">One day advance packing</label>
                     </div>
 
                     <div class="col-md-4 d-flex align-items-center">
-                        <input type="checkbox" name="service_type[]" value="Car" id="service_type_car"
-                            {{ (is_array(old('service_type')) && in_array('Car', old('service_type'))) || (isset($booking) && in_array('Car', explode(',', $booking->service_type))) ? 'checked' : '' }}>
-                        <label for="service_type_car" class="ms-2">Shifting in 2 days</label>
+                        <input type="checkbox" name="shift_in_2_days" value="1" id="shift_in_2_days"
+                            {{ old('shift_in_2_days', isset($booking) && $booking->shift_in_2_days) ? 'checked' : '' }}>
+                        <label for="shift_in_2_days" class="ms-2">Shifting in 2 days</label>
                     </div>
                 </div>
             </div>
+
         </div>
 
 

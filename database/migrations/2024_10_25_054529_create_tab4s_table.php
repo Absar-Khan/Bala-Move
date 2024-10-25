@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('tab4s', function (Blueprint $table) {
+            $table->UUID('id')->primary();
+            $table->foreignUuid('booking_id')->references('id')->on('bookings')->onDelete('cascade')->onUpdate('cascade');
+
+            $table->string('full_address_from')->nullable();
+            $table->string('size')->nullable();
+            $table->integer('floor_from')->nullable();
+            $table->string('lift_from')->nullable();
+            $table->string('distance_from')->nullable();
+            $table->string('status')->default(1);
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('tab4s');
+    }
+};

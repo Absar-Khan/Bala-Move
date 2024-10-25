@@ -3,16 +3,19 @@
         $currentTab = 3;
         $nextTab = 4;
     @endphp
-    <x-auth.form
-        form-action="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $nextTab]) }}"
+    <x-auth.form form-action="{{ route('tab3s.store', ['company_id' => request()->company_id, 'tab' => $nextTab]) }}"
         enctype="">
 
         <h3 style="color: red;">{{ __('Inventory') }}</h3>
 
         <div class="row">
+            @if (auth()->check())
+                <input type="hidden" value="{{ auth()->user()->id }}" name="user_id">
+            @endif
+            <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
             <div class="col-md-6">
-                <x-auth.input-field type="text" name="name" id="name" required="" place="{{ __('Name') }}"
-                    val="" extraclasses="mb-3" label="{{ __('Name') }}" />
+                <x-auth.input-field type="text" name="name" id="name" required=""
+                    place="{{ __('Name') }}" val="" extraclasses="mb-3" label="{{ __('Name') }}" />
             </div>
 
             <div class="col-md-6">
@@ -86,7 +89,7 @@
             </div>
         </div>
 
-      <div class="d-flex justify-content-end">
+        <div class="d-flex justify-content-end">
             @if ($currentTab > 1)
                 <a href="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $currentTab - 1]) }}"
                     class="mb-3 mx-2 btn btn-secondary">

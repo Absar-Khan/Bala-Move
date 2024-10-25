@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Repositories;
+
+use App\Dto\BookingForm\Tab2Dto;
+use App\Helper\BaseQuery;
+use App\Helper\FileUpload;
+use App\Models\Tab2;
+
+class Tab2Repository
+{
+    use BaseQuery, FileUpload;
+
+    private $_imgPath = 'files/';
+    private $_model = null;
+
+    /**
+     * Create a new service instance.
+     *
+     * @return $reauest, $modal
+     */
+    public function __construct(Tab2 $model)
+    {
+        $this->_model = $model;
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        return $this->get_all($this->_model);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Tab2Dto $data)
+    {
+
+        $dataArray = $data->toArray();
+
+
+        $dataResult = $this->add($this->_model, $dataArray);
+
+
+
+        return $dataResult;
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show($id)
+    {
+        return $this->get_by_id($this->_model, $id);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update($id, Tab2Dto $data)
+    {
+        $result = $this->checkRecord($id);
+
+        $dataArray = $data->toArray();
+        return $result->update($dataArray);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy($id)
+    {
+        $result = $this->checkRecord($id);
+        return $result->delete();
+    }
+
+    private function checkRecord($id)
+    {
+        $result = $this->show($id);
+
+        if ($result == null) {
+            return null;
+        }
+
+        return $result;
+    }
+}
