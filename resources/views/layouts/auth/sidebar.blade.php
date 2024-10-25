@@ -76,12 +76,39 @@
                     </a>
                 </li>
             @endif
+            @if (!auth()->user()->hasRole(App\Constants\Constants::SUPERADMIN))
+                <li class="sidebar-item">
+                    <a class="sidebar-link" href="#">
+                        <i class="align-middle me-2 fas fa-fw fa-bell"></i> <span
+                            class="align-middle">Alert/Reminder</span>
+                    </a>
+                </li>
 
-            <li class="sidebar-item">
-                <a class="sidebar-link" href="#">
-                    <i class="align-middle me-2 fas fa-fw fa-bell"></i> <span class="align-middle">Alert/Reminder</span>
-                </a>
-            </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link" href="#">
+                        <i class="align-middle me-2 fas fa-fw fa-street-view"></i> <span
+                            class="align-middle">Reviews</span>
+                    </a>
+                </li>
+
+                <li class="sidebar-item">
+                    <a data-bs-target="#users" data-bs-toggle="collapse" class="sidebar-link collapsed">
+                        <i class="align-middle me-2 fas fa-fw fa-building"></i> <span class="align-middle">Bills &
+                            Bilty</span>
+                    </a>
+                    <ul id="users" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="#">Bills</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="#">Bilty</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="#">Car Condition</a>
+                        </li>
+                    </ul>
+                </li>
+            @endif
 
             <li class="sidebar-header">
                 Configuration
