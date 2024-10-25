@@ -60,23 +60,18 @@
                                 Enquiry</a>
                         @endif
                     @endif
-
-                    @if (isset($onSiteVisit))
-                        <a href="{{ route('bookings.onsite_create') }}" class="btn btn-primary text-white"
-                            rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> New Onsite
-                            Visit?</a>
-                    @endif
-
-
                 </x-slot>
 
                 <x-slot:card-header>
                     <select name="booking_status" id="booking_status" class="">
-                        <option value="" selected disabled>Select Booking Status</option>
+                        <option value="" selected disabled>Select Booking Status to filter</option>
                         @foreach (BookingStatus::cases() as $status)
-                            <option value="{{ $status->value }}"
-                                {{ request()->booking == $status->value ? 'selected' : '' }}>
-                                {{ $status->name }}</option>
+                            @if (!in_array($status->name, ['ONSITE', 'CONFIRM']))
+                                <option value="{{ $status->value }}"
+                                    {{ request()->booking == $status->value ? 'selected' : '' }}>
+                                    {{ $status->name }}
+                                </option>
+                            @endif
                         @endforeach
                     </select>
                 </x-slot:card-header>

@@ -1,3 +1,6 @@
+@php
+    use App\Helper\BookingStatus;
+@endphp
 <nav id="sidebar" class="sidebar">
     <a class="sidebar-brand" href="{{ route('auth') }}">
         <x-logo />
@@ -45,42 +48,44 @@
                 </li>
             @endif
 
-            @if (!auth()->user()->hasRole(App\Constants\Constants::SUPERADMIN))
-                @if (auth()->user()->can('all_employees') || auth()->user()->can('add_employee'))
-                    <li
-                        class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'employee.') ? 'active' : '' }}">
-                        <a data-bs-target="#employee" data-bs-toggle="collapse" class="sidebar-link collapsed">
-                            <i class="align-middle me-2 fas fa-fw fa-users"></i> <span class="align-middle">Employee
-                                Interface</span>
-                        </a>
-                        <ul id="employee" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
-                            <li
-                                class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'employee.') ? 'active' : '' }}">
-                                <a class="sidebar-link" href="{{ route('employee.index') }}">All</a>
-                            </li>
-                            <li
-                                class="sidebar-item {{ request()->route()->getName() == 'employee.create' ? 'active' : '' }}">
-                                <a class="sidebar-link" href="{{ route('employee.create') }}">Create</a>
-                            </li>
-                        </ul>
-                    </li>
-                @endif
-            @endif
+            <li class="sidebar-item {{ request()->route()->getName() == 'schedule' ? 'active' : '' }}">
+                <a class="sidebar-link" href="{{ route('schedule') }}">
+                    <i class="align-middle me-2 fas fa-fw fa-building"></i> <span class="align-middle">Schedule</span>
+                </a>
+            </li>
 
             @if (auth()->user()->can('all_bookings') || auth()->user()->can('add_booking'))
+                <li class="sidebar-item {{ request()->route()->getName() == 'bookings.confirm' ? 'active' : '' }}">
+                    <a class="sidebar-link" href="{{ route('bookings.confirm') }}">
+                        <i class="align-middle me-2 fas fa-fw fa-check"></i> <span class="align-middle">Confirm</span>
+                    </a>
+                </li>
+
                 <li
-                    class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'bookings.') ? 'active' : '' }}">
-                    <a class="sidebar-link" href="{{ route('bookings.index', 'new') }}">
-                        <i class="align-middle me-2 fas fa-fw fa-list"></i> <span class="align-middle">Bookings</span>
+                    class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'bookings.') && request()->route()->getName() !== 'bookings.confirm' && request()->route()->getName() !== 'bookings.onsite' ? 'active' : '' }}">
+                    <a class="sidebar-link" href="{{ route('bookings.index', BookingStatus::NEW) }}">
+                        <i class="align-middle me-2 fas fa-fw fa-bullhorn"></i> <span
+                            class="align-middle">Enquiry</span>
+                    </a>
+                </li>
+
+                <li class="sidebar-item {{ request()->route()->getName() == 'bookings.onsite' ? 'active' : '' }}">
+                    <a class="sidebar-link" href="{{ route('bookings.onsite') }}">
+                        <i class="align-middle me-2 fas fa-fw fa-sitemap"></i> <span class="align-middle">Onsite
+                            Visit</span>
                     </a>
                 </li>
             @endif
 
-            @if (auth()->user()->can('roles') || auth()->user()->can('site_settings'))
-                <li class="sidebar-header">
-                    Configuration
-                </li>
-            @endif
+            <li class="sidebar-item">
+                <a class="sidebar-link" href="#">
+                    <i class="align-middle me-2 fas fa-fw fa-bell"></i> <span class="align-middle">Alert/Reminder</span>
+                </a>
+            </li>
+
+            <li class="sidebar-header">
+                Configuration
+            </li>
 
             @if (auth()->user()->can('roles'))
                 <li
@@ -100,6 +105,35 @@
                             Settings</span>
                     </a>
                 </li>
+            @endif
+
+            <li
+                class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'discount_setting') ? 'active' : '' }}">
+                <a class="sidebar-link" href="{{ route('discount_setting') }}">
+                    <i class="align-middle me-1 fas fa-fw fa-cogs"></i> <span class="align-middle">Settings</span>
+                </a>
+            </li>
+
+            @if (!auth()->user()->hasRole(App\Constants\Constants::SUPERADMIN))
+                @if (auth()->user()->can('all_employees') || auth()->user()->can('add_employee'))
+                    <li
+                        class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'employee.') ? 'active' : '' }}">
+                        <a data-bs-target="#employee" data-bs-toggle="collapse" class="sidebar-link collapsed">
+                            <i class="align-middle me-2 fas fa-fw fa-users"></i> <span
+                                class="align-middle">Employee</span>
+                        </a>
+                        <ul id="employee" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                            <li
+                                class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'employee.') ? 'active' : '' }}">
+                                <a class="sidebar-link" href="{{ route('employee.index') }}">My All Employees</a>
+                            </li>
+                            <li
+                                class="sidebar-item {{ request()->route()->getName() == 'employee.create' ? 'active' : '' }}">
+                                <a class="sidebar-link" href="{{ route('employee.create') }}">Add New Employee</a>
+                            </li>
+                        </ul>
+                    </li>
+                @endif
             @endif
         </ul>
     </div>

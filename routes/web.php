@@ -34,31 +34,29 @@ Route::controller(FrontendController::class)->group(function () {
     Route::post('booking/success', 'success')->name('booking.success');
 });
 
-
 Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)->group(function () {
-    Route::post('store/{company_id}/{tab}', 'store')->name('store');
+    Route::post('store/{company_id}', 'store')->name('store');
 });
 // Tab2 routes
 Route::prefix('tab2s')->as('tab2s.')->controller(Tab2Controller::class)->group(function () {
-    Route::post('store/{company_id}/{tab}', 'store')->name('store');
+    Route::post('store/{company_id}', 'store')->name('store');
 });
 // Tab3 routes
 Route::prefix('tab3s')->as('tab3s.')->controller(Tab3Controller::class)->group(function () {
-    Route::post('store/{company_id}/{tab}', 'store')->name('store');
+    Route::post('store/{company_id}', 'store')->name('store');
 });
 // Tab4 routes
 Route::prefix('tab4s')->as('tab4s.')->controller(Tab4Controller::class)->group(function () {
-    Route::post('store/{company_id}/{tab}', 'store')->name('store');
+    Route::post('store/{company_id}', 'store')->name('store');
 });
 // Tab5 routes
 Route::prefix('tab5s')->as('tab5s.')->controller(Tab5Controller::class)->group(function () {
-    Route::post('store/{company_id}/{tab}', 'store')->name('store');
+    Route::post('store/{company_id}', 'store')->name('store');
 });
 // Tab6 routes
 Route::prefix('tab6s')->as('tab6s.')->controller(Tab6Controller::class)->group(function () {
-    Route::post('store/{company_id}/{tab}', 'store')->name('store');
+    Route::post('store/{company_id}', 'store')->name('store');
 });
-
 
 Route::post('/bookdemo', [DemoController::class, 'bookdemo'])->name('savedemorequest');
 Route::post('/contact', [ContactController::class, 'contact'])->name('savecontactrequest');

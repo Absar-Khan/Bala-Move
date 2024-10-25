@@ -9,15 +9,15 @@
                 <div class="list-group list-group-flush" role="tablist">
                     <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'myprofile' ? 'active' : '' }}"
                         href="{{ route('myprofile') }}">
-                        <i class="align-middle me-1 fas fa-fw fa-id-card"></i> Account
+                        <i class="align-middle me-1 fas fa-fw fa-id-card"></i> My Profile
                     </a>
                     <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'change_password' ? 'active' : '' }}"
                         href="{{ route('change_password') }}">
                         <i class="align-middle me-1 fas fa-fw fa-lock"></i> Password
                     </a>
-                    <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'safety_privacy' ? 'active' : '' }}"
-                        href="{{ route('safety_privacy') }}">
-                        <i class="align-middle me-1 fas fa-fw fa-shield-alt"></i> Privacy and safety
+                    <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'discount_setting' ? 'active' : '' }}"
+                        href="{{ route('discount_setting') }}">
+                        <i class="align-middle me-1 fas fa-fw fa-shield-alt"></i> Date of discount callendar
                     </a>
                 </div>
             </x-auth.card>

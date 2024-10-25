@@ -16,10 +16,11 @@
             @foreach ($data['all'] as $key => $item)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <td>d</td>
+                    <td>d</td>
+                    <td>d</td>
+                    <td>d</td>
+                    <td>d</td>
                     <td style="display: flex; justify-content: space-between; align-items: center;"></td>
                 </tr>
             @endforeach

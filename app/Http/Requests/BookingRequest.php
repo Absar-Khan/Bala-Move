@@ -14,6 +14,13 @@ class BookingRequest extends FormRequest
         return auth()->check();
     }
 
+    public function validationData(): array
+    {
+        return array_merge($this->all(), [
+            'company_id' => $this->route('company_id'),
+        ]);
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -21,11 +28,8 @@ class BookingRequest extends FormRequest
      */
     public function rules(): array
     {
-        // dd(request()->all());
         return [
-            'company_id' => 'required|exists:companies,id',
             'user_id' => 'required|integer|exists:users,id',
-            'job_no' => 'nullable|string|max:255',
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'mobile_number' => 'required|string|max:20',
@@ -34,16 +38,13 @@ class BookingRequest extends FormRequest
             'to' => 'required|string|max:255',
             'service_type' => 'required|array',
             'service_type.*' => 'string|max:255',
+            'company_id' => 'required',
         ];
     }
+
     public function messages(): array
     {
         return [
-            'company_id.required' => 'The company ID is required.',
-            'company_id.exists' => 'The selected company does not exist.',
-            'user_id.required' => 'The user ID is required.',
-            'user_id.exists' => 'The selected user does not exist.',
-            'job_no.max' => 'Job number may not be greater than 255 characters.',
             'name.required' => 'Name is required.',
             'name.string' => 'Name must be a string.',
             'name.max' => 'Name may not be greater than 255 characters.',
