@@ -51,6 +51,7 @@ Route::group(
         Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)->group(function () {
             Route::get('confirm', 'confirm_bookings')->name('confirm')->middleware('can:all_bookings');
             Route::get('onsite', 'onsite_bookings')->name('onsite')->middleware('can:all_bookings');
+            Route::get('detail/{booking_id}', 'show')->name('show')->middleware('can:view_booking');
 
             Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
             Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');

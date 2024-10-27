@@ -57,9 +57,10 @@ class Tab10Controller extends Controller
     {
         try {
             $this->_repo->store(Tab10Dto::fromRequest($request->validated()));
-            return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');
+            return redirect()->route('create_booking', ['tab' => $tab, 'company_id' => $company_id, 'booking_id' => $bookingId->booking_id]);
         } catch (\Throwable $th) {
-            return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+            dd($th);
+            return redirect()->route('create_booking', ['tab' => $tab - 1, 'company_id' => $company_id]);
         }
     }
 

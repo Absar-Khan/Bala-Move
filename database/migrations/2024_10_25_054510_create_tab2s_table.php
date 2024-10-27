@@ -18,6 +18,7 @@ return new class extends Migration
             $table->foreignUuid('booking_id')->references('id')->on('bookings')->onDelete('cascade')->onUpdate('cascade');
 
             $table->date('moving_date')->nullable();
+            $table->date('visit_date')->nullable();
             $table->string('time')->nullable();
             $table->boolean('flexible_date')->default(false);
             $table->boolean('one_day_advance')->default(false);

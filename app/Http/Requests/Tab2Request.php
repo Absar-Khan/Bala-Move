@@ -12,15 +12,7 @@ class Tab2Request extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check();
-    }
-
-    public function validationData(): array
-    {
-        return array_merge($this->all(), [
-            'company_id' => $this->route('company_id'),
-            'booking_id' => $this->route('booking_id'),
-        ]);
+        return true;
     }
 
     /**
@@ -30,15 +22,14 @@ class Tab2Request extends FormRequest
      */
     public function rules(): array
     {
-        dd(request()->all());
         return [
             'moving_date' => 'required|date|after_or_equal:today',
             'time' => ['required', Rule::in(['Morning', 'Afternoon', 'Evening'])],
             'flexible_date' => 'nullable',
             'one_day_advance' => 'nullable',
             'shift_in_2_days' => 'nullable',
-            'booking_id' => 'required',
-            'company_id' => 'required',
+            'booking_id' => 'required|uuid|exists:bookings,id',
+            'company_id' => 'required|uuid|exists:companies,id',
         ];
     }
 

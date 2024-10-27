@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Tab4 extends Model
+class Tab4 extends TabBaseModel
 {
     use HasFactory, HasUuids;
 
@@ -16,7 +16,6 @@ class Tab4 extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'user_id',
         'booking_id',
         'full_address_from',
         'size',
@@ -25,8 +24,24 @@ class Tab4 extends Model
         'distance_from',
         'status',
     ];
+
+    public function setSizeAttribute($value)
+    {
+        $this->attributes['size'] = is_array($value) ? json_encode($value) : $value;
+    }
+
+    public function getSizeAttribute($value)
+    {
+        return json_decode($value, true);
+    }
+
     public function booking()
     {
         return $this->belongsTo(Booking::class);
+    }
+
+    protected function getBookingStage(): int
+    {
+        return 4;
     }
 }

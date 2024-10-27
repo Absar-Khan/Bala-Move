@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Dto\BookingDto;
+use App\Dto\OnsiteDto;
 use App\Helper\BookingStatus;
 use App\Helper\InvalidStageException;
 use App\Repositories\BookingRepository;
 use App\Http\Requests\BookingRequest;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ChangeBookingStatusRequest;
+use App\Http\Requests\OnsiteCreateRequest;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -78,9 +80,15 @@ class BookingController extends Controller
         return view($this->_directory . '.onsite_create');
     }
 
-    public function onsite_store()
+    public function onsite_store(OnsiteCreateRequest $request)
     {
-        dd('ok');
+        try {
+            $this->_repo->onsite_store(OnsiteDto::fromRequest($request->validated()));
+            return redirect()->route($this->_route . '.onsite_create')->with('success', 'Onsite form created');
+        } catch (\Throwable $th) {
+            dd($th->getMessage());
+            return redirect()->route($this->_route . '.onsite_create')->with('error', 'Something went wrong..');
+        }
     }
 
     public function change_status(ChangeBookingStatusRequest $request)

@@ -37,15 +37,7 @@ class Tab2Repository
      */
     public function store(Tab2Dto $data)
     {
-
-        $dataArray = $data->toArray();
-
-
-        $dataResult = $this->add($this->_model, $dataArray);
-
-
-
-        return $dataResult;
+        return $this->add($this->_model, $data->toArray());
     }
 
     /**

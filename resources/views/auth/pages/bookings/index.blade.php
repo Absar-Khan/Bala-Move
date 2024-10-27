@@ -50,7 +50,7 @@
                         @foreach ($data['all'] as $key => $item)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
-                                <td>{{ $item->job_no }}</td>
+                                <td><a href="{{ route('bookings.show', $item->id) }}">{{ $item->job_no }}</a></td>
                                 <td>{{ $item->created_date }}</td>
                                 <td>{{ $item->from }}</td>
                                 <td>{{ $item->to }}</td>
