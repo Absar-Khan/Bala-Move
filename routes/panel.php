@@ -54,6 +54,7 @@ Route::group(
 
             Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
             Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');
+            Route::post('change/status/booking', 'change_status')->name('change_status');
 
             Route::middleware(['booking_status'])->group(function () {
                 Route::get('{booking}', 'index')->name('index')->middleware('can:all_bookings');

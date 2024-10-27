@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Dto\BookingDto;
 use App\Helper\BookingStatus;
+use App\Helper\InvalidStageException;
 use App\Repositories\BookingRepository;
 use App\Http\Requests\BookingRequest;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ChangeBookingStatusRequest;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -35,7 +37,7 @@ class BookingController extends Controller
     {
         try {
             $data['all'] = $this->_repo->index($booking);
-            return view($this->_directory . '.' . $booking, compact('data'));
+            return view($this->_directory . '.index', compact('data'));
         } catch (\Throwable $th) {
             return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
         }
@@ -53,14 +55,22 @@ class BookingController extends Controller
 
     public function confirm_bookings()
     {
-        $data['all'] = [];
-        return view($this->_directory . '.confirm_bookings', compact('data'));
+        try {
+            $data['all'] = $this->_repo->index(BookingStatus::CONFIRM);
+            return view($this->_directory . '.confirm_bookings', compact('data'));
+        } catch (\Throwable $th) {
+            return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
+        }
     }
 
     public function onsite_bookings()
     {
-        $data['all'] = [];
-        return view($this->_directory . '.onsite', compact('data'));
+        try {
+            $data['all'] = $this->_repo->index(BookingStatus::ONSITE);
+            return view($this->_directory . '.onsite', compact('data'));
+        } catch (\Throwable $th) {
+            return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
+        }
     }
 
     public function onsite_create()
@@ -71,6 +81,26 @@ class BookingController extends Controller
     public function onsite_store()
     {
         dd('ok');
+    }
+
+    public function change_status(ChangeBookingStatusRequest $request)
+    {
+        try {
+            $this->_repo->change_status($request->validated());
+            return redirect()->back()->with('success', 'Status updated');
+        } catch (\Throwable $th) {
+            if ($th instanceof NotFoundHttpException) {
+                $message = $th->getMessage();
+                return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', $message);
+            } elseif ($th instanceof InvalidStageException) {
+                $requiredStage = $th->getRequiredStage();
+                $message = $th->getMessage();
+                // dd(route("create_booking", $requiredStage));
+                return redirect()->route("create_booking", $requiredStage)->with('error', $message);
+            } else {
+                return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
+            }
+        }
     }
 
     /**
