@@ -5,8 +5,11 @@ namespace App\Repositories;
 use App\Constants\Constants;
 use App\Dto\BookingDto;
 use App\Helper\BaseQuery;
+use App\Helper\BookingStatus;
 use App\Helper\FileUpload;
 use App\Models\Booking;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use App\Helper\InvalidStageException;
 
 class BookingRepository
 {
@@ -64,6 +67,42 @@ class BookingRepository
 
         $dataArray = $data->toArray();
         return $result->update($dataArray);
+    }
+
+    public function change_status($data)
+    {
+        $booking = $this->show($data['booking_id']);
+
+        if ($booking == null) {
+            throw new NotFoundHttpException('Booking not found');
+        }
+
+        $requiredStages = [
+            BookingStatus::SAVED->value => 6,
+            BookingStatus::QUOTED->value => 7,
+            BookingStatus::CONFIRM->value => 8,
+            BookingStatus::COMPLETED->value => 11,
+        ];
+
+        $statusChange = $data['status_change'];
+
+        if (isset($requiredStages[$statusChange])) {
+            $requiredStage['tab'] = $requiredStages[$statusChange];
+            $requiredStage['booking_id'] = $booking->id;
+            $requiredStage['company_id'] = $booking->company_id;
+
+            if ($booking->stage != $requiredStage['tab']) {
+                throw new InvalidStageException(
+                    "Cannot change status to {$statusChange} unless stage is {$requiredStage['tab']}",
+                    $requiredStage
+                );
+            }
+        }
+
+        $booking->status = $statusChange;
+        $booking->update();
+
+        return true;
     }
 
     /**

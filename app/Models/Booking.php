@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Helper\DateFormat;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -27,6 +28,7 @@ class Booking extends Model
         'to',
         'service_type',
         'status',
+        'stage',
     ];
 
     protected $casts = [
@@ -42,9 +44,19 @@ class Booking extends Model
         });
     }
 
+    public function getCreatedDateAttribute()
+    {
+        return DateFormat::format($this->attributes['created_at']);
+    }
+
     public function company()
     {
         return $this->belongsTo(Company::class, 'company_id');
+    }
+
+    public function tab2()
+    {
+        return $this->hasOne(Tab2::class, 'booking_id');
     }
 
     public function user()

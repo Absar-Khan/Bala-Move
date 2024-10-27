@@ -16,6 +16,7 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td>234</td>
+                                <td>234</td>
                                 <td style="display: flex; justify-content: space-between; align-items: center;"></td>
                             </tr>
                         @endforeach
