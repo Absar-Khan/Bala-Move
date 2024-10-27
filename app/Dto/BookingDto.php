@@ -2,16 +2,19 @@
 
 namespace App\Dto;
 
+use App\Helper\BookingStatus;
+
 class BookingDto
 {
     public readonly string $name;
-    public readonly int $user_id;
+    public $user_id;
     public readonly string $company_id;
     public readonly string $email;
     public readonly string $mobile_number;
     public readonly string $whatsaap;
     public readonly string $from;
     public readonly string $to;
+    public readonly string $status;
     public readonly array $service_type;
 
     /**
@@ -21,15 +24,24 @@ class BookingDto
      */
     public function __construct($request)
     {
-        $this->user_id = $request['user_id'];
+        $this->user_id = isset($request['user_id']) ? $request['user_id'] : null;
         $this->name = $request['name'];
-        $this->company_id = request()->company_id;
+
+        if (isset(request()->company_id)) {
+            $this->company_id = request()->company_id;
+        } else {
+            $this->company_id = auth()->user() && auth()->user()->hasRole('company')
+                ? auth()->user()->company_id
+                : null;
+        }
+
         $this->email = $request['email'];
         $this->mobile_number = $request['mobile_number'];
         $this->whatsaap = $request['whatsaap'];
         $this->from = $request['from'];
         $this->to = $request['to'];
-        $this->service_type = $request['service_type'];
+        $this->status = isset($request['status']) ? $request['status'] : BookingStatus::NEW;
+        $this->service_type = isset($request['service_type']) ? $request['service_type'] : [];
     }
 
     public static function fromRequest($request)
@@ -48,6 +60,7 @@ class BookingDto
             'whatsaap' => $this->whatsaap,
             'from' => $this->from,
             'to' => $this->to,
+            'status' => $this->status,
             'service_type' => $this->service_type,
         ];
     }

@@ -4,9 +4,10 @@
         $nextTab = 3;
     @endphp
 
-    <x-auth.form
-        form-action="{{ route('tab2s.store', ['company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
-        enctype="">
+    <x-auth.form form-action="{{ route('tab2s.store') }}" enctype="">
+        <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
+        <input type="hidden" name="company_id" value="{{ request()->company_id }}">
+
         <h3 style="color: red;">{{ __('Shifting Date') }}</h3>
 
         <div class="row custom-inline-form">

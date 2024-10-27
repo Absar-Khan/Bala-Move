@@ -4,18 +4,20 @@ namespace App\Dto\BookingForm;
 
 class Tab2Dto
 {
-    public readonly string $booking_id;
-    public readonly ?string $moving_date;
-    public readonly ?string $time;
-    public readonly bool $flexible_date;
-    public readonly bool $one_day_advance;
-    public readonly bool $shift_in_2_days;
+    public $booking_id;
+    public $moving_date;
+    public $visit_date;
+    public $time;
+    public $flexible_date;
+    public $one_day_advance;
+    public $shift_in_2_days;
 
     public function __construct($request)
     {
-        $this->booking_id = $request['booking_id'];
-        $this->moving_date = $request['moving_date'];
-        $this->time = $request['time'];
+        $this->booking_id = isset($request['booking_id']) ? $request['booking_id'] : null;
+        $this->moving_date = isset($request['moving_date']) ? $request['moving_date'] : null;
+        $this->visit_date = isset($request['visit_date']) ? $request['visit_date'] : null;
+        $this->time = isset($request['time']) ? $request['time'] : null;
         $this->flexible_date = isset($request['flexible_date']) && $request['flexible_date'] === '1';
         $this->one_day_advance = isset($request['one_day_advance']) && $request['one_day_advance'] === '1';
         $this->shift_in_2_days = isset($request['shift_in_2_days']) && $request['shift_in_2_days'] === '1';
@@ -31,6 +33,7 @@ class Tab2Dto
         return [
             'booking_id' => $this->booking_id,
             'moving_date' => $this->moving_date,
+            'visit_date' => $this->visit_date,
             'time' => $this->time,
             'flexible_date' => $this->flexible_date,
             'one_day_advance' => $this->one_day_advance,

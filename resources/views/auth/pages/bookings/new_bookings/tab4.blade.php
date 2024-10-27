@@ -1,19 +1,12 @@
 <x-new-bookings page-title="Tab 4" :company="$company">
-    @php
-        $currentTab = 4;
-        $nextTab = 5;
-    @endphp
-
-    <x-auth.form form-action="{{ route('tab4s.store', ['company_id' => request()->company_id, 'tab' => $nextTab]) }}"
-        enctype="">
+    <x-auth.form form-action="{{ route('tab4s.store') }}" enctype="">
 
         <h3 style="color: red;">{{ __('From') }}</h3>
 
         <div id="stops-wrapper">
-        @if (auth()->check())
-                <input type="hidden" value="{{ auth()->user()->id }}" name="user_id">
-            @endif
             <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
+            <input type="hidden" name="company_id" value="{{ request()->company_id }}">
+
             <!-- Initial set of inputs for the form -->
             <div class="stop-section">
                 <div class="row custom-inline-form">
@@ -64,9 +57,12 @@
                                 <option value="" disabled selected>{{ __('No Lift') }}</option>
                                 <option value="All Items">{{ __('All Items') }}</option>
                                 <option value="Only Small Items">{{ __('Only Small Items') }}</option>
-                                <option value="All item except all furniture">{{ __('All item except all furniture') }}</option>
-                                <option value="All item except 1 to 5 items">{{ __('All item except 1 to 5 items') }}</option>
-                                <option value="All item except 5 to 10 items">{{ __('All item except 5 to 10 items') }}</option>
+                                <option value="All item except all furniture">{{ __('All item except all furniture') }}
+                                </option>
+                                <option value="All item except 1 to 5 items">{{ __('All item except 1 to 5 items') }}
+                                </option>
+                                <option value="All item except 5 to 10 items">{{ __('All item except 5 to 10 items') }}
+                                </option>
                             </select>
                         </div>
                     </div>
@@ -96,25 +92,21 @@
 
         <!-- Next and Previous Buttons -->
         <div class="d-flex justify-content-end">
-            @if ($currentTab > 1)
-                <a href="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $currentTab - 1]) }}"
-                    class="mb-3 mx-2 btn btn-secondary">
-                    {{ __('Previous') }}
-                </a>
-            @endif
 
-            @if ($currentTab < 10)
-                <!-- Next Button -->
-                <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit"
-                    btn-value="{{ __('Next') }}" />
-            @endif
+            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '3']) }}"
+                class="mb-3 mx-2 btn btn-secondary">
+                {{ __('Previous') }}
+            </a>
+
+            <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Next') }}" />
+
         </div>
 
     </x-auth.form>
 
 
     <script>
-        document.getElementById('add-stop').addEventListener('click', function () {
+        document.getElementById('add-stop').addEventListener('click', function() {
 
             let stopsWrapper = document.getElementById('stops-wrapper');
             let newStop = stopsWrapper.querySelector('.stop-section').cloneNode(true);

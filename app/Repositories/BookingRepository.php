@@ -4,6 +4,8 @@ namespace App\Repositories;
 
 use App\Constants\Constants;
 use App\Dto\BookingDto;
+use App\Dto\BookingForm\Tab2Dto;
+use App\Dto\OnsiteDto;
 use App\Helper\BaseQuery;
 use App\Helper\BookingStatus;
 use App\Helper\FileUpload;
@@ -50,6 +52,19 @@ class BookingRepository
         return $this->add($this->_model, $data->toArray());
     }
 
+    public function onsite_store(OnsiteDto $data)
+    {
+        $dataArr = $data->toArray();
+        $dataArr['status'] = BookingStatus::ONSITE->value;
+
+        $booking = $this->store(BookingDto::fromRequest($dataArr));
+
+        $dataArr['moving_date'] = $dataArr['shift_date'];
+        $tab2Dto = Tab2Dto::fromRequest($dataArr);
+
+        return $booking->tab2()->create($tab2Dto->toArray());
+    }
+
     /**
      * Display the specified resource.
      */
@@ -87,7 +102,7 @@ class BookingRepository
         $statusChange = $data['status_change'];
 
         if (isset($requiredStages[$statusChange])) {
-            $requiredStage['tab'] = $requiredStages[$statusChange];
+            $requiredStage['tab'] = $booking->stage + 1;
             $requiredStage['booking_id'] = $booking->id;
             $requiredStage['company_id'] = $booking->company_id;
 

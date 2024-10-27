@@ -55,13 +55,15 @@
                         <div class="col-md-6">
                             <x-auth.input-field type="date" name="shift_date" id="shift_date" required="true"
                                 place="{{ __('Shifting Date') }}" val="" extraclasses="mb-3"
-                                label="{{ __('Shifting Date') }}" />
+                                label="{{ __('Shifting Date') }}"
+                                extra-attributes="min={{ \Carbon\Carbon::today()->toDateString() }}" />
                         </div>
 
                         <div class="col-md-6">
                             <x-auth.input-field type="date" name="visit_date" id="visit_date" required="true"
                                 place="{{ __('Visit Date') }}" val="" extraclasses="mb-3"
-                                label="{{ __('Visit Date') }}" />
+                                label="{{ __('Visit Date') }}"
+                                extra-attributes="min={{ \Carbon\Carbon::today()->toDateString() }}" />
                         </div>
                     </div>
 
@@ -76,13 +78,14 @@
 
                     <div class="row">
                         <div class="col-md-3">
-                            <x-auth.input-field type="date" name="reminder_date" id="reminder_date" required="true"
+                            <x-auth.input-field type="date" name="reminder_date" id="reminder_date" required=""
                                 place="{{ __('Shifting Date') }}" val="" extraclasses="mb-3"
-                                label="{{ __('Shifting Date') }}" />
+                                label="{{ __('Shifting Date') }}"
+                                extra-attributes="min={{ \Carbon\Carbon::today()->toDateString() }}" />
                         </div>
 
                         <div class="col-md-9">
-                            <x-auth.text-area name="reminder_note" id="reminder_note" required="true"
+                            <x-auth.text-area name="reminder_note" id="reminder_note" required=""
                                 place="{{ __('Reminder Note') }}" val="" extraclasses="mb-3"
                                 label="{{ __('Reminder Note') }}" />
                         </div>

@@ -52,15 +52,13 @@ class Tab4Controller extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Tab4Request $request, $company_id, $tab)
+    public function store(Tab4Request $request)
     {
-        // dd($request->all(),$company_id,$tab);
         try {
-            $bookingId = $this->_repo->store(Tab4Dto::fromRequest($request->validated()));
-            return redirect()->route('create_booking', ['tab' => $tab, 'company_id' => $company_id, 'booking_id' => $bookingId->booking_id]);
+            $this->_repo->store(Tab4Dto::fromRequest($request->validated()));
+            return redirect()->route('create_booking', ['tab' => 5, 'company_id' => $request->company_id, 'booking_id' => $request->booking_id]);
         } catch (\Throwable $th) {
-            dd($th);
-            return redirect()->route('create_booking', ['tab' => $tab - 1, 'company_id' => $company_id]);
+            return redirect()->route('create_booking', ['tab' => 4, 'company_id' => $request->company_id, 'booking_id' => $request->booking_id]);
         }
     }
 

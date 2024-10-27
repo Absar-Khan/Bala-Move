@@ -11,7 +11,7 @@ class Tab5Request extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check();
+        return true;
     }
 
     /**
@@ -22,7 +22,13 @@ class Tab5Request extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'booking_id' => 'required|exists:bookings,id',
+            'company_id' => 'required|exists:companies,id',
+            'full_address_to_add_stop' => 'required|string|max:255',
+            'size_from.*' => 'nullable|string|in:1BHK,2BHK,3BHK,4BHK,4BHK+',
+            'floor_from' => 'nullable|integer|between:1,50',
+            'lift_from' => 'nullable|string|max:255',
+            'distance_from' => 'nullable|string|max:255',
         ];
     }
 }

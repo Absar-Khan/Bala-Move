@@ -31,12 +31,11 @@ class Tab2Controller extends Controller
         return view($this->_directory . '.create');
     }
 
-    public function store(Tab2Request $request, $company_id)
+    public function store(Tab2Request $request)
     {
-        dd($request->all(), $company_id);
         try {
             $this->_repo->store(Tab2Dto::fromRequest($request->validated()));
-            return redirect()->route('create_booking', ['tab' => "3", 'company_id' => $company_id, 'booking_id' => request()->booking_id]);
+            return redirect()->route('create_booking', ['tab' => "3", 'company_id' => $request->company_id, 'booking_id' => $request->booking_id]);
         } catch (\Throwable $th) {
             dd($th->getMessage());
             return redirect()->back()->with('error', 'Somthing went Wroung');

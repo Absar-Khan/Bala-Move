@@ -1,105 +1,210 @@
 <x-new-bookings page-title="Tab 5" :company="$company">
-    @php
-        $currentTab = 5;
-        $nextTab = 6;
-    @endphp
-     <x-auth.form form-action="{{ route('tab5s.store', ['company_id' => request()->company_id, 'tab' => $nextTab]) }}"
-        enctype="">
+    <x-auth.form form-action="{{ route('tab5s.store') }}" enctype="">
 
         <h3 style="color: red;">{{ __('To') }}</h3>
 
         <div id="stops-wrapper">
-         @if (auth()->check())
-                <input type="hidden" value="{{ auth()->user()->id }}" name="user_id">
-            @endif
             <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
-            <div class="stop-section">
-                <div class="row custom-inline-form">
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="moving_date">{{ __('Full Address') }}</label>
-                            <input type="text" name="full_address_to_add_stop" id="full_address_to_add_stop" class="form-control"
-                                placeholder="{{ __('Full Address') }}">
-                        </div>
-                    </div>
+            <input type="hidden" name="company_id" value="{{ request()->company_id }}">
 
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="size">{{ __('Size') }}</label>
-                            <select name="size_from" id="size_from" class="form-control">
-                                <option value="" disabled selected>{{ __('Select Size') }}</option>
-                                <option value="1BHK">{{ __('1BHK') }}</option>
-                                <option value="2BHK">{{ __('2BHK') }}</option>
-                                <option value="3BHK">{{ __('3BHK') }}</option>
-                                <option value="4BHK">{{ __('4BHK') }}</option>
-                                <option value="4BHK+">{{ __('4BHK+') }}</option>
-                            </select>
-                        </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="">Full Address</label><span class="text-danger">*</span>
+                        <input type="text" class="form-control" placeholder="Full Address" name="full_address_to"
+                            id="full_address_to"
+                            value="{{ old('full_address_to') ?? ($booking->full_address_to ?? '') }}" required>
+                        @error('full_address_to')
+                            <p class="text-danger text-xs mt-2">
+                                {{ $message }}
+                            </p>
+                        @enderror
                     </div>
                 </div>
-
-                <div class="row custom-inline-form">
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="floor">{{ __('Floor') }}</label>
-                            <select name="floor_to_add_stop" id="floor_to_add_stop" class="form-control">
-                                <option value="" disabled selected>{{ __('Floor') }}</option>
-                                @foreach (range(1, 50) as $floor)
-                                    <option value="{{ $floor }}">{{ $floor }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="lift">{{ __('Lift Available') }}</label>
-                            <select name="lift_to_add_stop" id="lift_to_add_stop" class="form-control">
-                                <option value="" disabled selected>{{ __('No Lift') }}</option>
-                                <option value="All Items">{{ __('All Items') }}</option>
-                                <option value="Only Small Items">{{ __('Only Small Items') }}</option>
-                                <option value="All item except all furniture">{{ __('All item except all furniture') }}
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="">Size</label><span class="text-danger">*</span>
+                        <select id="" class="form-control" name="size_from">
+                            <option value="">Select Size</option>
+                            @foreach ($sizes as $item)
+                                <option value="{{ $item->size }}"
+                                    {{ $booking->size_from == $item->size ? 'selected' : '' }}>
+                                    {{ $item->size }}
                                 </option>
-                                <option value="All item except 1 to 5 items">{{ __('All item except 1 to 5 items') }}
-                                </option>
-                                <option value="All item except 5 to 10 items">{{ __('All item except 5 to 10 items') }}
-                                </option>
-                            </select>
-                        </div>
+                            @endforeach
+                        </select>
+                        @error('size_from')
+                            <p class="text-danger text-xs mt-2">
+                                {{ $message }}
+                            </p>
+                        @enderror
                     </div>
                 </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="">Floor</label><span class="text-danger">*</span>
+                        <select name="floor_to" id="floor_to" class="form-control" required>
+                            @for ($i = 1; $i <= 50; $i++)
+                                <option value="{{ $i }}" {{ $booking->floor_to == $i ? 'selected' : '' }}>
+                                    {{ $i }}</option>
+                            @endfor
+                        </select>
 
-                <div class="row custom-inline-form">
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="distance">{{ __('Distance from vehicle to stairs') }}</label>
-                            <select name="distance_to" id="distance_to" class="form-control">
-                                <option value="" disabled selected>{{ __('Very Close') }}</option>
-                                <option value="50MT">{{ __('50MT') }}</option>
-                                  <option value="100MT">{{ __('100MT') }}</option>
-                                <option value="100MT+">{{ __('100MT+') }}</option>
-                            </select>
-                        </div>
+                        @error('floor_to')
+                            <p class="text-danger text-xs mt-2">
+                                {{ $message }}
+                            </p>
+                        @enderror
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="">Lift Available</label><span class="text-danger">*</span>
+                        <select name="lift_to" id="" class="form-control">
+                            <option value="No Lift" {{ $booking->lift_to == 'No Lift' ? 'selected' : '' }}>No Lift
+                            </option>
+                            <option value="All Items" {{ $booking->lift_to == 'All Items' ? 'selected' : '' }}>All
+                                Items</option>
+                            <option value="Only Small Items"
+                                {{ $booking->lift_to == 'Only Small Items' ? 'selected' : '' }}>Only Small Items
+                            </option>
+                            <option value="All items except all furniture"
+                                {{ $booking->lift_to == 'All items except all furniture' ? 'selected' : '' }}>All items
+                                except all furniture</option>
+                            <option value="All items except 1 to 5 items"
+                                {{ $booking->lift_to == 'All items except 1 to 5 items' ? 'selected' : '' }}>All items
+                                except 1 to 5 items</option>
+                            <option value="All items except 5 to 10 items"
+                                {{ $booking->lift_to == 'All items except 5 to 10 items' ? 'selected' : '' }}>All items
+                                except 5 to 10 items</option>
+                        </select>
+                        @error('lift_to')
+                            <p class="text-danger text-xs mt-2">
+                                {{ $message }}
+                            </p>
+                        @enderror
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="">Distance from vehicle to stairs</label><span class="text-danger">*</span>
+                        <select name="distance_to" id="" class="form-control">
+                            <option value="Very close" {{ $booking->distance_to == 'Very close' ? 'selected' : '' }}>
+                                Very close</option>
+                            <option value="50 Mt" {{ $booking->distance_to == '50 Mt' ? 'selected' : '' }}>50 Mt
+                            </option>
+                            <option value="100 Mt" {{ $booking->distance_to == '100 Mt' ? 'selected' : '' }}>100 Mt
+                            </option>
+                            <option value="100 Mt+" {{ $booking->distance_to == '100 Mt+' ? 'selected' : '' }}>100 Mt+
+                            </option>
+                        </select>
+                        @error('distance_to')
+                            <p class="text-danger text-xs mt-2">
+                                {{ $message }}
+                            </p>
+                        @enderror
                     </div>
                 </div>
             </div>
-        </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <a class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#collapseExample-1"
+                        aria-expanded="true" aria-controls="collapseExample-1">
+                        Add Stop
+                    </a>
+                </div>
+            </div>
+            <div class="collapse" id="collapseExample-1">
 
-        <div class="d-flex justify-content-start mb-4">
-            <button type="button" class="btn btn-primary" id="add-stop">{{ __('Add Stop') }}</button>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="">Full Address</label>
+                            <input type="text" class="form-control" placeholder="Address"
+                                name="full_address_to_add_stop" id=""
+                                value="{{ old('full_address_to_add_stop') ?? ($booking->full_address_to_add_stop ?? 'null') }}">
+                            @error('full_address_to_add_stop')
+                                <p class="text-danger text-xs mt-2">
+                                    {{ $message }}
+                                </p>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="">Lift Available</label>
+                            <select name="lift_to_add_stop" id="" class="form-control">
+                                <option value="No Lift"
+                                    {{ $booking->lift_to_add_stop == 'No Lift' ? 'selected' : '' }}>No Lift</option>
+                                <option value="All Items"
+                                    {{ $booking->lift_to_add_stop == 'All Items' ? 'selected' : '' }}>All Items
+                                </option>
+                                <option value="Only Small Items"
+                                    {{ $booking->lift_to_add_stop == 'Only Small Items' ? 'selected' : '' }}>Only Small
+                                    Items</option>
+                                <option value="All items except all furniture"
+                                    {{ $booking->lift_to_add_stop == 'All items except all furniture' ? 'selected' : '' }}>
+                                    All items except all furniture</option>
+                                <option value="All items except 1 to 5 items"
+                                    {{ $booking->lift_to_add_stop == 'All items except 1 to 5 items' ? 'selected' : '' }}>
+                                    All items except 1 to 5 items</option>
+                                <option value="All items except 5 to 10 items"
+                                    {{ $booking->lift_to_add_stop == 'All items except 5 to 10 items' ? 'selected' : '' }}>
+                                    All items except 5 to 10 items</option>
+                            </select>
+                            @error('lift_to_add_stop')
+                                <p class="text-danger text-xs mt-2">
+                                    {{ $message }}
+                                </p>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="">Floor</label>
+                            <select name="floor_to_add_stop" id="floor_from" class="form-control">
+                                @for ($i = 1; $i <= 50; $i++)
+                                    <option value="{{ $i }}"
+                                        {{ $booking->floor_to_add_stop == $i ? 'selected' : '' }}>
+                                        {{ $i }}</option>
+                                @endfor
+                            </select>
+
+                            @error('floor_to_add_stop')
+                                <p class="text-danger text-xs mt-2">
+                                    {{ $message }}
+                                </p>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label for="">Notes</label>
+                            <textarea class="form-control" placeholder="Describe information about person or goods" name="notes_to_add_stop"
+                                id="" aria-label="" aria-describedby="">{{ old('notes_to_add_stop') ?? $booking->notes_to_add_stop }}</textarea>
+
+                            @error('notes_from_to_stop')
+                                <p class="text-danger text-xs mt-2">
+                                    {{ $message }}
+                                </p>
+                            @enderror
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
         </div>
 
         <div class="d-flex justify-content-end">
-            @if ($currentTab > 1)
-                <a href="{{ route('create_booking', ['company_id' => auth()->user()->company_id, 'tab' => $currentTab - 1]) }}"
-                    class="mb-3 mx-2 btn btn-secondary">
-                    {{ __('Previous') }}
-                </a>
-            @endif
+            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '4']) }}"
+                class="mb-3 mx-2 btn btn-secondary">
+                {{ __('Previous') }}
+            </a>
 
-            @if ($currentTab < 10)
-                <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Next') }}" />
-            @endif
+            <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Next') }}" />
         </div>
 
     </x-auth.form>
