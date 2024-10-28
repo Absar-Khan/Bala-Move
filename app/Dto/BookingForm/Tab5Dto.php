@@ -4,21 +4,23 @@ namespace App\Dto\BookingForm;
 
 class Tab5Dto
 {
-    // here create public properties same name with database column.
-    // public readonly string $name;
-    // public $file;
+    public readonly string $booking_id;
+    public readonly string $full_address_to;
+    public readonly ?string $size;
+    public readonly ?int $floor_to;
+    public readonly ?string $lift_to;
+    public readonly ?string $distance_to;
 
-    /**
-     * Create a new controller instance.
-     *
-     * @return $reauest, $modal
-     */
     public function __construct($request)
     {
-        // here add all fields which are comming from request and assign it to database column names
-        // $this->name = $request['name'];
-        // $this->file = isset(request()->file) ? request()->file : null;
+        $this->booking_id = $request['booking_id'];
+        $this->full_address_to = $request['full_address_to'];
+        $this->size = isset($request['size']) ? implode(',', $request['size']) : null;
+        $this->floor_to = $request['floor_to'] ?? null;
+        $this->lift_to = $request['lift_to'] ?? null;
+        $this->distance_to = $request['distance_to'] ?? null;
     }
+
 
     public static function fromRequest($request)
     {
@@ -28,8 +30,12 @@ class Tab5Dto
     public function toArray()
     {
         return [
-            // 'name' => $this->name,
-            // 'image' => $this->file
+            'booking_id' => $this->booking_id,
+            'full_address_to' => $this->full_address_to,
+            'size' => $this->size,
+            'floor_to' => $this->floor_to,
+            'lift_to' => $this->lift_to,
+            'distance_to' => $this->distance_to,
         ];
     }
 }

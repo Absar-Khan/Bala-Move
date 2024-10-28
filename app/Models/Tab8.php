@@ -15,7 +15,11 @@ class Tab8 extends TabBaseModel
      *
      * @var array<int, string>
      */
-    protected $fillable = ['name', 'status'];
+    protected $fillable = [
+        'booking_id',
+        'note_for_customer',
+        'note_for_company',
+    ];
 
     protected function getBookingStage(): int
     {

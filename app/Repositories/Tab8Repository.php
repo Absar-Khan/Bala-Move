@@ -2,7 +2,7 @@
 
 namespace App\Repositories;
 
-use App\Dto\Tab8Dto;
+use App\Dto\BookingForm\Tab8Dto;
 use App\Helper\BaseQuery;
 use App\Helper\FileUpload;
 use App\Models\Tab8;
@@ -38,16 +38,7 @@ class Tab8Repository
     public function store(Tab8Dto $data)
     {
         $dataArray = $data->toArray();
-        $image = $dataArray['image'];
-
-        unset($dataArray['image']);
-
         $dataResult = $this->add($this->_model, $dataArray);
-
-        if ($image != null) {
-            $imageUploaded = $this->uploadFile($image, $this->_imgPath);
-            $dataResult->images()->create($imageUploaded);
-        }
 
         return true;
     }

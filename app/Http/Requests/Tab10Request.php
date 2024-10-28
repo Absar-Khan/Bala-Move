@@ -3,7 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Validation\ValidationException;
 class Tab10Request extends FormRequest
 {
     /**
@@ -22,7 +23,17 @@ class Tab10Request extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'booking_id' => 'required|exists:bookings,id',
+            'company_id' => 'required|exists:companies,id',
+            'save_or_quote' => 'required|in:save,quote',
+            'particulars.*' => 'nullable|string|max:255',
+            'units.*' => 'nullable|string|max:50',
+            'amounts.*' => 'nullable|numeric',
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        throw new ValidationException($validator);
     }
 }

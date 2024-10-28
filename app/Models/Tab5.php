@@ -15,10 +15,23 @@ class Tab5 extends TabBaseModel
      *
      * @var array<int, string>
      */
-    protected $fillable = ['name', 'status'];
+    protected $fillable = [
+        'booking_id',
+        'full_address_to',
+        'size',
+        'floor_to',
+        'lift_to',
+        'distance_to',
+        'status',
+    ];
 
     protected function getBookingStage(): int
     {
         return 5;
     }
+    public function getSizeAttribute($value)
+    {
+        return $value ? explode(',', $value) : [];
+    }
+
 }

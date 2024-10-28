@@ -3,6 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Validation\ValidationException;
 
 class Tab8Request extends FormRequest
 {
@@ -22,7 +24,20 @@ class Tab8Request extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'booking_id' => 'required|exists:bookings,id',
+            'company_id' => 'required|exists:companies,id',
+            'note_for_customer' => 'required|string|max:255',
+            'note_for_company' => 'required|string|max:255',
         ];
     }
+
+    /**
+     * Override the failed validation to check errors.
+     */
+    protected function failedValidation(Validator $validator)
+    {
+
+        throw new ValidationException($validator);
+    }
+
 }

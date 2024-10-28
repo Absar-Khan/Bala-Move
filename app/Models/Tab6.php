@@ -15,7 +15,11 @@ class Tab6 extends TabBaseModel
      *
      * @var array<int, string>
      */
-    protected $fillable = ['name', 'status'];
+    protected $fillable = [
+        'booking_id',
+        'special_items',
+        'special_item_details',
+    ];
 
     protected function getBookingStage(): int
     {

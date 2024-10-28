@@ -15,10 +15,25 @@ class Tab10 extends TabBaseModel
      *
      * @var array<int, string>
      */
-    protected $fillable = ['name', 'status'];
+    protected $fillable = [
+        'booking_id',
+        'save_or_quote',
+        'particulars',
+        'units',
+        'amounts',
+    ];
 
+    protected $casts = [
+        'particulars' => 'array',
+        'units' => 'array',
+        'amounts' => 'array',
+    ];
     protected function getBookingStage(): int
     {
         return 10;
+    }
+    public function booking()
+    {
+        return $this->belongsTo(Booking::class, 'booking_id');
     }
 }

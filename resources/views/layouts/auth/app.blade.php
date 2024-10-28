@@ -3,6 +3,8 @@
 <x-auth.sidebar />
 
 <div class="main">
+
+
     @include('layouts.auth.header')
 
     <main class="content">

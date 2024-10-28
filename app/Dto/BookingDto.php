@@ -40,7 +40,7 @@ class BookingDto
         $this->whatsaap = $request['whatsaap'];
         $this->from = $request['from'];
         $this->to = $request['to'];
-        $this->status = isset($request['status']) ? $request['status'] : BookingStatus::NEW;
+        $this->status = isset($request['status']) ? $request['status'] : BookingStatus::NEW->value;
         $this->service_type = isset($request['service_type']) ? $request['service_type'] : [];
     }
 

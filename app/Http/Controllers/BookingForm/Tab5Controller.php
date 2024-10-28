@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\BookingForm;
 
 
-use App\Dto\Tab5Dto;
+use App\Dto\BookingForm\Tab5Dto;
 use App\Repositories\Tab5Repository;
 use App\Http\Requests\Tab5Request;
 use App\Http\Controllers\Controller;
@@ -13,7 +13,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 class Tab5Controller extends Controller
 {
     private $_repo = null;
-    private $_directory = '{{directory_name}}';
+    private $_directory = 'auth.pages.bookings';
     private $_route = 'tab5s';
 
     /**
@@ -57,10 +57,9 @@ class Tab5Controller extends Controller
     {
         try {
             $this->_repo->store(Tab5Dto::fromRequest($request->validated()));
-            return redirect()->route('create_booking', ['tab' => $tab, 'company_id' => $company_id, 'booking_id' => $bookingId->booking_id]);
+            return redirect()->route('create_booking', ['tab' => "6", 'company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Data Successfully created.');
         } catch (\Throwable $th) {
-            dd($th);
-            return redirect()->route('create_booking', ['tab' => $tab - 1, 'company_id' => $company_id]);
+            return redirect()->back()->with('error', 'Something went wrong. Please try again.');
         }
     }
 
