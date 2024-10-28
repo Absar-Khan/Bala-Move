@@ -238,7 +238,7 @@
 
         {{-- ====================================== Tab 4 ================================= --}}
         <br>
-        <x-auth.card card-header="Shifting Date">
+        <x-auth.card card-header="From">
 
             <div id="stops-wrapper">
                 <!-- Initial set of inputs for the form -->
@@ -324,7 +324,7 @@
 
         {{-- ====================================== Tab 5 ================================= --}}
         <br>
-        <x-auth.card card-header="Shifting Date">
+        <x-auth.card card-header="To">
             <div id="stops-wrapper">
                 <div class="stop-section">
                     <div class="row custom-inline-form">
@@ -405,7 +405,7 @@
 
         {{-- ====================================== Tab 6 ================================= --}}
         <br>
-        <x-auth.card card-header="Shifting Date">
+        <x-auth.card card-header="Additional Details">
 
             <div class="mb-3">
                 <label>{{ __('Do you have any specific items that may require special packing/handling/storage packing?') }}</label>
@@ -433,7 +433,7 @@
 
         {{-- ====================================== Tab 7 ================================= --}}
         <br>
-        <x-auth.card card-header="Shifting Date">
+        <x-auth.card card-header="Additional Services">
             <div id="additional-services-wrapper">
 
                 <div class="row mb-3 additional-service">
@@ -480,7 +480,7 @@
 
         {{-- ====================================== Tab 8 ================================= --}}
         <br>
-        <x-auth.card card-header="Shifting Date">
+        <x-auth.card card-header="Note">
             <x-auth.text-area name="note_for_customer" id="note_for_customer" required=""
                 place="{{ __('Note for Customer') }}" val="" extraclasses="mb-3"
                 label="{{ __('Note for Customer') }}" />
@@ -495,7 +495,7 @@
 
         {{-- ====================================== Tab 9 ================================= --}}
         <br>
-        <x-auth.card card-header="Shifting Date">
+        <x-auth.card card-header="Insurance Details">
 
             <div id="additional-services-wrapper">
 

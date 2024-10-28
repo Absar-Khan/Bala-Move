@@ -24,7 +24,9 @@ class Tab4 extends TabBaseModel
         'distance_from',
         'status',
     ];
-
+    protected $casts = [
+        'service_type' => 'array',
+    ];
     public function setSizeAttribute($value)
     {
         $this->attributes['size'] = is_array($value) ? json_encode($value) : $value;
