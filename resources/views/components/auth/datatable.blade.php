@@ -4,7 +4,7 @@
         rel="stylesheet">
 @endsection
 
-<table id="myTable" class="table table-striped">
+<table id="{{ $tableId }}" class="table table-striped">
     {{ $slot }}
 </table>
 
@@ -13,13 +13,14 @@
     <script src="https://cdn.datatables.net/v/bs5/jq-3.7.0/dt-2.1.8/b-3.1.2/fc-5.0.3/r-3.0.3/datatables.min.js"></script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            $("#myTable").DataTable({
-                responsive: true,
-                order: [
-                    [1, "asc"]
-                ]
-            });
+        // document.addEventListener("DOMContentLoaded", function() {
+        let id = "{{ $tableId }}";
+        $("#" + id).DataTable({
+            responsive: true,
+            order: [
+                [1, "asc"]
+            ]
         });
+        // });
     </script>
 @endsection

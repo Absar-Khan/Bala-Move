@@ -60,8 +60,18 @@ class BookingController extends Controller
     public function confirm_bookings()
     {
         try {
-            $data['all'] = $this->_repo->index(BookingStatus::CONFIRM);
+            $data['all'] = $this->_repo->getBookingsCountByDate();
             return view($this->_directory . '.confirm_bookings', compact('data'));
+        } catch (\Throwable $th) {
+            return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
+        }
+    }
+
+    public function confirm_bookings_date($date)
+    {
+        try {
+            $data['all'] = $this->_repo->getConfirmedBookingByDate($date);
+            return view($this->_directory . '.index', compact('data'));
         } catch (\Throwable $th) {
             return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
         }
@@ -144,7 +154,8 @@ class BookingController extends Controller
         }
         return view($this->_directory . '.show', compact('data'));
     }
-    public function preview($company_id,$id)
+
+    public function preview($company_id, $id)
     {
         $company = Company::whereId($company_id)->first();
         $data = $this->_repo->show($id);

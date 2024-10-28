@@ -8,12 +8,14 @@ use Illuminate\View\Component;
 
 class Datatable extends Component
 {
+    public $tableId;
+
     /**
      * Create a new component instance.
      */
-    public function __construct()
+    public function __construct($tableId = 'myTable')
     {
-        //
+        $this->tableId = $tableId;
     }
 
     /**
