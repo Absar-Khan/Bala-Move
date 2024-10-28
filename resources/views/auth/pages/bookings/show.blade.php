@@ -1,6 +1,7 @@
 @php
     use App\Helper\BookingStatus;
 @endphp
+
 <x-layouts.auth page-title="Booking Details" sub-title="This is the booking details of Mr./Miss {{ $data->name }}">
     <x-auth.card card-header="{{ $data->company->name }}">
         {{-- @dd($data) --}}
@@ -49,7 +50,8 @@
         <div class="row">
             <div class="col-md-4">
                 <div class="text-muted">Service Type</div>
-                <strong>{{ $data->services }}</strong>
+                <strong>{{ is_array($data->service_type) ? implode(', ', $data->service_type) : $data->service_type }}</strong>
+
             </div>
             <div class="col-md-4 text-center">
                 <div class="text-muted">Moving Date</div>
@@ -65,7 +67,7 @@
         <div class="row">
             <h3>From</h3>
             <p>{{ $data->tab4?->full_address_from }}</p>
-            <p>{{ $data->tab4?->size }}</p>
+             <strong>{{ is_array($data->tab4?->size) ? implode(', ', $data->tab4?->size) : $data->tab4?->size }}</strong>
             <p>{{ $data->tab4?->floor_from }}</p>
             <p>{{ $data->tab4?->lift_from }}</p>
             <p>{{ $data->tab4?->distance_from }}</p>
@@ -74,11 +76,11 @@
 
         <div class="row">
             <h3>To</h3>
-            <p>{{ $data->tab4?->full_address_to }}</p>
-            <p>{{ $data->tab4?->size }}</p>
-            <p>{{ $data->tab4?->floor_to }}</p>
-            <p>{{ $data->tab4?->lift_to }}</p>
-            <p>{{ $data->tab4?->distance_to }}</p>
+            <p>{{ $data->tab5?->full_address_to }}</p>
+             <strong>{{ is_array($data->tab5?->size) ? implode(', ', $data->tab5?->size) : $data->tab5?->size }}</strong>
+            <p>{{ $data->tab5?->floor_to }}</p>
+            <p>{{ $data->tab5?->lift_to }}</p>
+            <p>{{ $data->tab5?->distance_to }}</p>
         </div>
     </x-auth.card>
 </x-layouts.auth>
