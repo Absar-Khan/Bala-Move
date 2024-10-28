@@ -4,32 +4,36 @@ namespace App\Dto\BookingForm;
 
 class Tab7Dto
 {
-    // here create public properties same name with database column.
-    // public readonly string $name;
-    // public $file;
+    public readonly string $booking_id;
 
-    /**
-     * Create a new controller instance.
-     *
-     * @return $reauest, $modal
-     */
-    public function __construct($request)
+    public array $services;
+    public array $amounts;
+    public array $quantities;
+    public array $notes;
+
+    public function __construct(array $request)
     {
-        // here add all fields which are comming from request and assign it to database column names
-        // $this->name = $request['name'];
-        // $this->file = isset(request()->file) ? request()->file : null;
+        $this->booking_id = $request['booking_id'];
+
+        $this->services = $request['services'];
+        $this->amounts = $request['amounts'];
+        $this->quantities = $request['quantities'];
+        $this->notes = $request['notes'] ?? [];
     }
 
-    public static function fromRequest($request)
+    public static function fromRequest(array $request): self
     {
         return new self($request);
     }
 
-    public function toArray()
+    public function toArray(): array
     {
         return [
-            // 'name' => $this->name,
-            // 'image' => $this->file
+            'booking_id' => $this->booking_id,
+            'services' => $this->services,
+            'amounts' => $this->amounts,
+            'quantities' => $this->quantities,
+            'notes' => $this->notes,
         ];
     }
 }

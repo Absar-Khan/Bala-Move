@@ -52,17 +52,15 @@ class Tab3Controller extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Tab3Request $request, $company_id, $tab)
+    public function store(Tab3Request $request)
     {
-        dd($tab);
         try {
-            $bookingId = $this->_repo->store(Tab3Dto::fromRequest($request->validated()));
-            return redirect()->route('create_booking', ['tab' => $tab, 'company_id' => $company_id, 'booking_id' => $bookingId->booking_id]);
+            $this->_repo->store(Tab3Dto::fromRequest($request->validated()));
+            return redirect()->route('create_booking', ['tab' => "4", 'company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Booking successfully created.');
         } catch (\Throwable $th) {
-            return redirect()->route('create_booking', ['tab' => $tab - 1, 'company_id' => $company_id]);
+            return redirect()->back()->with('error', 'Something went wrong. Please try again.');
         }
     }
-
     /**
      * Display the specified resource.
      *

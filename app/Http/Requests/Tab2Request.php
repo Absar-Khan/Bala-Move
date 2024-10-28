@@ -4,6 +4,8 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Validation\ValidationException;
 
 class Tab2Request extends FormRequest
 {
@@ -44,5 +46,10 @@ class Tab2Request extends FormRequest
             'one_day_advance.boolean' => 'One day advance packing must be true or false.',
             'shift_in_2_days.boolean' => 'Shifting in 2 days must be true or false.',
         ];
+    }
+    protected function failedValidation(Validator $validator)
+    {
+
+        throw new ValidationException($validator);
     }
 }

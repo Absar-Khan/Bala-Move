@@ -2,8 +2,7 @@
 
 namespace App\Http\Controllers\BookingForm;
 
-
-use App\Dto\Tab10Dto;
+use App\Dto\BookingForm\Tab10Dto;
 use App\Repositories\Tab10Repository;
 use App\Http\Requests\Tab10Request;
 use App\Http\Controllers\Controller;
@@ -57,10 +56,9 @@ class Tab10Controller extends Controller
     {
         try {
             $this->_repo->store(Tab10Dto::fromRequest($request->validated()));
-            return redirect()->route('create_booking', ['tab' => $tab, 'company_id' => $company_id, 'booking_id' => $bookingId->booking_id]);
+            return redirect()->route('create_booking', ['tab' => "11", 'company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Data Successfully created.');
         } catch (\Throwable $th) {
-            dd($th);
-            return redirect()->route('create_booking', ['tab' => $tab - 1, 'company_id' => $company_id]);
+            return redirect()->back()->with('error', 'Something went wrong. Please try again.');
         }
     }
 

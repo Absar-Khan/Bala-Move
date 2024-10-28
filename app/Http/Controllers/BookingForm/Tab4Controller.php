@@ -6,13 +6,15 @@ use App\Dto\BookingForm\Tab4Dto;
 use App\Repositories\Tab4Repository;
 use App\Http\Requests\Tab4Request;
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
+use App\Models\HouseSize;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class Tab4Controller extends Controller
 {
     private $_repo = null;
-    private $_directory = '{{directory_name}}';
+    private $_directory = 'auth.pages.bookings';
     private $_route = 'tab4s';
 
     /**
@@ -56,11 +58,12 @@ class Tab4Controller extends Controller
     {
         try {
             $this->_repo->store(Tab4Dto::fromRequest($request->validated()));
-            return redirect()->route('create_booking', ['tab' => 5, 'company_id' => $request->company_id, 'booking_id' => $request->booking_id]);
+            return redirect()->route('create_booking', ['tab' => "5", 'company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Data Successfully created.');
         } catch (\Throwable $th) {
-            return redirect()->route('create_booking', ['tab' => 4, 'company_id' => $request->company_id, 'booking_id' => $request->booking_id]);
+            return redirect()->back()->with('error', 'Something went wrong. Please try again.');
         }
     }
+
 
     /**
      * Display the specified resource.

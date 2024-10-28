@@ -3,6 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Validation\ValidationException;
 
 class Tab3Request extends FormRequest
 {
@@ -24,5 +26,10 @@ class Tab3Request extends FormRequest
         return [
             //
         ];
+    }
+    protected function failedValidation(Validator $validator)
+    {
+
+        throw new ValidationException($validator);
     }
 }

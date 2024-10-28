@@ -3,11 +3,15 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\BookingForm\Tab10Controller;
 use App\Http\Controllers\BookingForm\Tab2Controller;
 use App\Http\Controllers\BookingForm\Tab3Controller;
 use App\Http\Controllers\BookingForm\Tab4Controller;
 use App\Http\Controllers\BookingForm\Tab5Controller;
 use App\Http\Controllers\BookingForm\Tab6Controller;
+use App\Http\Controllers\BookingForm\Tab7Controller;
+use App\Http\Controllers\BookingForm\Tab8Controller;
+use App\Http\Controllers\BookingForm\Tab9Controller;
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DemoController;
@@ -55,6 +59,18 @@ Route::prefix('tab5s')->as('tab5s.')->controller(Tab5Controller::class)->group(f
 });
 
 Route::prefix('tab6s')->as('tab6s.')->controller(Tab6Controller::class)->group(function () {
+    Route::post('store', 'store')->name('store');
+});
+Route::prefix('tab7s')->as('tab7s.')->controller(Tab7Controller::class)->group(function () {
+    Route::post('store', 'store')->name('store');
+});
+Route::prefix('tab8s')->as('tab8s.')->controller(Tab8Controller::class)->group(function () {
+    Route::post('store', 'store')->name('store');
+});
+Route::prefix('tab9s')->as('tab9s.')->controller(Tab9Controller::class)->group(function () {
+    Route::post('store', 'store')->name('store');
+});
+Route::prefix('tab10s')->as('tab10s.')->controller(Tab10Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
 });
 

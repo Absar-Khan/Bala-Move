@@ -3,6 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Validation\ValidationException;
 
 class Tab5Request extends FormRequest
 {
@@ -24,11 +26,16 @@ class Tab5Request extends FormRequest
         return [
             'booking_id' => 'required|exists:bookings,id',
             'company_id' => 'required|exists:companies,id',
-            'full_address_to_add_stop' => 'required|string|max:255',
-            'size_from.*' => 'nullable|string|in:1BHK,2BHK,3BHK,4BHK,4BHK+',
-            'floor_from' => 'nullable|integer|between:1,50',
-            'lift_from' => 'nullable|string|max:255',
-            'distance_from' => 'nullable|string|max:255',
+            'full_address_to' => 'required|string|max:255',
+            'size.*' => 'nullable|string|in:1BHK,2BHK,3BHK,4BHK,4BHK+',
+            'floor_to' => 'nullable|integer|between:1,50',
+            'lift_to' => 'nullable|string|max:255',
+            'distance_to' => 'nullable|string|max:255',
         ];
+    }
+    protected function failedValidation(Validator $validator)
+    {
+
+        throw new ValidationException($validator);
     }
 }

@@ -3,6 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Validation\ValidationException;
 
 class BookingRequest extends FormRequest
 {
@@ -68,5 +70,10 @@ class BookingRequest extends FormRequest
             'service_type.*.string' => 'Each service type must be a string.',
             'service_type.*.max' => 'Each service type may not be greater than 255 characters.',
         ];
+    }
+    protected function failedValidation(Validator $validator)
+    {
+
+        throw new ValidationException($validator);
     }
 }

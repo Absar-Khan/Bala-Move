@@ -2,8 +2,9 @@
 
 namespace App\Repositories;
 
-use App\Dto\Tab10Dto;
+use App\Dto\BookingForm\Tab10Dto;
 use App\Helper\BaseQuery;
+use App\Helper\BookingStatus;
 use App\Helper\FileUpload;
 use App\Models\Tab10;
 
@@ -38,15 +39,11 @@ class Tab10Repository
     public function store(Tab10Dto $data)
     {
         $dataArray = $data->toArray();
-        $image = $dataArray['image'];
-
-        unset($dataArray['image']);
-
         $dataResult = $this->add($this->_model, $dataArray);
-
-        if ($image != null) {
-            $imageUploaded = $this->uploadFile($image, $this->_imgPath);
-            $dataResult->images()->create($imageUploaded);
+        if ($dataArray['save_or_quote'] === 'save') {
+            $dataResult->booking->update(['status' => BookingStatus::SAVED->value]);
+        } elseif ($dataArray['save_or_quote'] === 'quote') {
+            $dataResult->booking->update(['status' => BookingStatus::QUOTED->value]);
         }
 
         return true;

@@ -15,10 +15,23 @@ class Tab7 extends TabBaseModel
      *
      * @var array<int, string>
      */
-    protected $fillable = ['name', 'status'];
+    protected $fillable = [
+        'booking_id',
+        'services',
+        'amounts',
+        'quantities',
+        'notes',
+        'status'
+    ];
 
     protected function getBookingStage(): int
     {
         return 7;
     }
+    protected $casts = [
+        'services' => 'json',
+        'amounts' => 'json',
+        'quantities' => 'json',
+        'notes' => 'json',
+    ];
 }
