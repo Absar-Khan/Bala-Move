@@ -11,6 +11,7 @@ use App\Http\Requests\BookingRequest;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ChangeBookingStatusRequest;
 use App\Http\Requests\OnsiteCreateRequest;
+use App\Models\Company;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -18,6 +19,7 @@ class BookingController extends Controller
 {
     private $_repo = null;
     private $_directory = 'auth.pages.bookings';
+    private $_preview = 'auth.pages.bookings.new_bookings';
     private $_route = 'bookings';
 
     /**
@@ -141,6 +143,17 @@ class BookingController extends Controller
             abort(404);
         }
         return view($this->_directory . '.show', compact('data'));
+    }
+    public function preview($company_id,$id)
+    {
+        $company = Company::whereId($company_id)->first();
+        $data = $this->_repo->show($id);
+
+        if ($data == null) {
+            abort(404);
+        }
+
+        return view($this->_preview . '.preview6tab', compact('data', 'company'));
     }
 
     /**

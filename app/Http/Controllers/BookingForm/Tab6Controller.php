@@ -56,7 +56,8 @@ class Tab6Controller extends Controller
     {
         try {
             $this->_repo->store(Tab6Dto::fromRequest($request->validated()));
-            return redirect()->route('create_booking', ['tab' => "7", 'company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Data Successfully created.');
+            return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Data Successfully created.');
+            return redirect()->route('bookings.preview', ['booking_id' => $request->booking_id]);
         } catch (\Throwable $th) {
             return redirect()->back()->with('error', 'Something went wrong. Please try again.');
         }
