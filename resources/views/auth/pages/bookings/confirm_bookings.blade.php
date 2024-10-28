@@ -15,9 +15,13 @@
                         @foreach ($data['all'] as $key => $item)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
-                                <td>234</td>
-                                <td>234</td>
-                                <td style="display: flex; justify-content: space-between; align-items: center;"></td>
+                                <td>{{ $item['date'] }}</td>
+                                <td>{{ $item['count'] }}</td>
+                                <td style="display: flex; justify-content: space-between; align-items: center;">
+                                    <a href="{{ route('bookings.confirm_date', $item['date']) }}"
+                                        class="btn btn-info btn-sm"> <i class="fa fa-eye"></i>
+                                    </a>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
