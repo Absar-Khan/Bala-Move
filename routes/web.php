@@ -35,11 +35,13 @@ Route::controller(FrontendController::class)->group(function () {
     Route::get('book-demo', 'bookdemo')->name('bookdemo');
 
     Route::get('booking/{tab}/{company_id}/{booking_id?}', 'create_booking')->name('create_booking');
+    Route::post('booking/preview', 'preview')->name('booking.success');
     Route::post('booking/success', 'success')->name('booking.success');
 });
 
 Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)->group(function () {
     Route::post('store/{company_id}', 'store')->name('store');
+    Route::get('preview/{company_id}/{booking_id}', 'preview')->name('preview');
 });
 
 Route::prefix('tab2s')->as('tab2s.')->controller(Tab2Controller::class)->group(function () {
@@ -61,6 +63,8 @@ Route::prefix('tab5s')->as('tab5s.')->controller(Tab5Controller::class)->group(f
 Route::prefix('tab6s')->as('tab6s.')->controller(Tab6Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
 });
+
+
 Route::prefix('tab7s')->as('tab7s.')->controller(Tab7Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
 });
