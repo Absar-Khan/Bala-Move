@@ -49,6 +49,11 @@ class Booking extends Model
         return DateFormat::format($this->attributes['created_at']);
     }
 
+    public function getServicesAttribute()
+    {
+        return is_array($this->services_type) ? implode(', ', $this->services_type) : 'No service selected';
+    }
+
     public function company()
     {
         return $this->belongsTo(Company::class, 'company_id');
@@ -59,8 +64,64 @@ class Booking extends Model
         return $this->hasOne(Tab2::class, 'booking_id');
     }
 
+    public function tab3()
+    {
+        return $this->hasOne(Tab3::class, 'booking_id');
+    }
+
+    public function tab4()
+    {
+        return $this->hasOne(Tab4::class, 'booking_id');
+    }
+
+    public function tab5()
+    {
+        return $this->hasOne(Tab5::class, 'booking_id');
+    }
+
+    public function tab6()
+    {
+        return $this->hasOne(Tab6::class, 'booking_id');
+    }
+
+    public function tab7()
+    {
+        return $this->hasOne(Tab7::class, 'booking_id');
+    }
+
+    public function tab8()
+    {
+        return $this->hasOne(Tab8::class, 'booking_id');
+    }
+
+    public function tab9()
+    {
+        return $this->hasOne(Tab9::class, 'booking_id');
+    }
+
+    public function tab10()
+    {
+        return $this->hasOne(Tab10::class, 'booking_id');
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function representative()
+    {
+        return $this->belongsTo(User::class, 'representative_id');
+    }
+
+    public function representative_name()
+    {
+        if (is_null($this->representative)) {
+            $data = "Not Assigned Yet";
+        } else {
+            $data = $this->representative->name;
+        }
+
+        return $data;
     }
 }
