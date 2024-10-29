@@ -502,7 +502,7 @@ $(function() {
         }
     });
 });
-// sliding door wardrobe 
+// sliding door wardrobe
 $(function() {
     $('#plusBtn_sliding_wardrobe').on('click', function() {
         $('#sliding_wardrobe').val(parseInt($('#sliding_wardrobe').val()) + 1);
@@ -780,7 +780,7 @@ $(function() {
         }
     });
 });
-// plastic table 
+// plastic table
 $(function() {
     $('#plusBtn_plastic_table').on('click', function() {
         $('#plastic_table').val(parseInt($('#plastic_table').val()) + 1);
@@ -1471,7 +1471,7 @@ $(function() {
     });
 });
 
-//Water Purifier 
+//Water Purifier
 $(function() {
     $('#plusBtn_water_purifier').on('click', function() {
         $('#water_purifier').val(parseInt($('#water_purifier').val()) + 1);
@@ -1587,7 +1587,7 @@ $(function() {
 
 // ******************************Bags**************************
 
-//Small suitcase/Bags 
+//Small suitcase/Bags
 
 $(function() {
     $('#plusBtn_small_suitcase').on('click', function() {
@@ -1626,7 +1626,7 @@ $(function() {
 });
 // ******************************Trunk**************************
 
-//Iron/wooden trunk (small) 
+//Iron/wooden trunk (small)
 
 $(function() {
     $('#plusBtn_iron_wooden_trunk_small').on('click', function() {
