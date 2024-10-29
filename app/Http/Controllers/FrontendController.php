@@ -50,4 +50,63 @@ class FrontendController extends Controller
     {
         return view('auth.pages.bookings.success');
     }
+
+    public function booking_search($search)
+    {
+        try {
+            if (stripos($search, 'sofa') !== false || stripos($search, 'Settee') !== false || stripos($search, 'Setty') !== false) {
+                $subtab = 1;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'bed') !== false || stripos($search, 'Diwan') !== false || stripos($search, 'cot') !== false || stripos($search, 'Cradle') !== false) {
+                $subtab = 2;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'mattress ') !== false) {
+                $subtab = 3;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'almirah') !== false || stripos($search, 'drawer') !== false || stripos($search, 'wardrobe') !== false) {
+                $subtab = 4;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'chair') !== false || stripos($search, 'Bench') !== false || stripos($search, 'Bean Bag') !== false) {
+                $subtab = 5;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'Table') !== false) {
+                $subtab = 6;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'trolley') !== false || stripos($search, 'Wall unit') !== false || stripos($search, 'Crockery') !== false || stripos($search, 'Showcase') !== false || stripos($search, 'mandir') !== false || stripos($search, 'Shoe rack') !== false || stripos($search, 'Bar Unit') !== false || stripos($search, 'Mirror') !== false || stripos($search, 'Corner stand') !== false || stripos($search, 'File Rack') !== false) {
+                $subtab = 7;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'tv') !== false) {
+                $subtab = 8;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'fridge') !== false) {
+                $subtab = 9;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'ac') !== false || stripos($search, 'cooler') !== false || stripos($search, 'fan') !== false) {
+                $subtab = 10;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'computer') !== false || stripos($search, 'printer') !== false) {
+                $subtab = 11;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'Swing Machine') !== false || stripos($search, 'Vaccum Cleaner') !== false || stripos($search, 'Lamp') !== false || stripos($search, 'Iron Board') !== false || stripos($search, 'Dish Antenna') !== false || stripos($search, 'Decorative Items') !== false || stripos($search, 'Mirror Big') !== false || stripos($search, 'Ladder') !== false) {
+                $subtab = 12;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'Washing Machine') !== false || stripos($search, 'Bucket') !== false || stripos($search, 'Tub') !== false || stripos($search, 'Geyser') !== false || stripos($search, 'Bath Tub') !== false || stripos($search, 'Water Drum') !== false) {
+                $subtab = 13;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'Kitchen') !== false || stripos($search, 'Gas') !== false || stripos($search, 'Cooking') !== false || stripos($search, 'Microwave') !== false || stripos($search, 'Water Purifier') !== false || stripos($search, 'Exhaust') !== false || stripos($search, 'Chimney') !== false) {
+                $subtab = 14;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'box') !== false || stripos($search, 'bag') !== false || stripos($search, 'trunk') !== false || stripos($search, 'cartoon') !== false) {
+                $subtab = 15;
+                return redirect()->back()->with('subtab', $subtab);
+            } elseif (stripos($search, 'gym') !== false || stripos($search, 'vehicle') !== false || stripos($search, 'music') !== false || stripos($search, 'plants') !== false || stripos($search, 'battery') !== false) {
+                $subtab = 16;
+                return redirect()->back()->with('subtab', $subtab);
+            } else {
+                return redirect()->back();
+            }
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', $th->getMessage());
+        }
+    }
 }

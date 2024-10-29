@@ -37,6 +37,8 @@ Route::controller(FrontendController::class)->group(function () {
     Route::get('booking/{tab}/{company_id}/{booking_id?}', 'create_booking')->name('create_booking');
     Route::post('booking/preview', 'preview')->name('booking.success');
     Route::post('booking/success', 'success')->name('booking.success');
+    Route::post('booking-search/{search}', 'booking_search')->name('booking_search');
+
 });
 
 Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)->group(function () {

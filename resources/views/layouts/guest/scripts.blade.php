@@ -21,6 +21,7 @@
 <script src="{{ asset('website/assets/js/jquery.nice-select.min.js') }}"></script>
 <script src="{{ asset('website/assets/js/knob.js') }}"></script>
 <script src="{{ asset('website/assets/js/gmaps.min.js') }}"></script>
+<script src="{{ asset('assets/js/inventory.js') }}"></script>
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDk2HrmqE4sWSei0XdKGbOMOHN3Mm2Bf-M&amp;ver=2.1.6">
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>

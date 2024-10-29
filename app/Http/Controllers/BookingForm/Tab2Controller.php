@@ -35,7 +35,7 @@ class Tab2Controller extends Controller
     {
         try {
             $this->_repo->store(Tab2Dto::fromRequest($request->validated()));
-            return redirect()->route('create_booking', ['tab' => "4", 'company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Shifting Date Successfully created.');;
+            return redirect()->route('create_booking', ['tab' => "3", 'company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Shifting Date Successfully created.');;
         } catch (\Throwable $th) {
             return redirect()->back()->with('error', 'Something went wrong. Please try again.');
         }
