@@ -1,6 +1,7 @@
 <div class='required field mt-3'>
     @if ($label != null)
-        <label for="{{ $id }}" class="form-label fs  fw-semibold">{{ $label }}</label>
+        <label for="{{ $id }}"
+            class="form-label fs  fw-semibold {{ $extraclasses }}">{{ $label }}</label>
     @endif
     <input type='{{ $type }}' class='form-control {{ $extraclasses }} @error($name)
     is-invalid

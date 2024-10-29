@@ -1,4 +1,3 @@
-
 <x-new-bookings page-title="Tab 4" :company="$company">
     <x-auth.form form-action="{{ route('tab5s.store') }}" enctype="">
 
@@ -107,11 +106,49 @@
 
 
     <script>
-        document.getElementById('add-stop').addEventListener('click', function() {
+        // Counter for the number of stops added
+        let stopCount = 0;
 
+        document.getElementById('add-stop').addEventListener('click', function() {
             let stopsWrapper = document.getElementById('stops-wrapper');
-            let newStop = stopsWrapper.querySelector('.stop-section').cloneNode(true);
-            stopsWrapper.appendChild(newStop);
+            let addStopButton = document.getElementById('add-stop'); // The "Add Stop" button itself
+
+            // Allow adding only one new stop
+            if (stopCount === 0) { // This allows only one new stop
+                let newStop = stopsWrapper.querySelector('.stop-section').cloneNode(true);
+
+                // Clear the values of the cloned stop to make it ready for new input
+                newStop.querySelectorAll('input[type="text"], select').forEach(input => {
+                    input.value = '';
+                    input.selectedIndex = 0; // Reset select dropdowns
+                });
+
+                // Create a border element
+                let borderDiv = document.createElement('div');
+                borderDiv.style.borderBottom = '2px solid #ccc'; // Adjust thickness and color
+                borderDiv.style.marginBottom = '5px'; // Optional margin below the border
+
+                // Append the new section and the border before the "Add Stop" button
+                stopsWrapper.appendChild(borderDiv);
+                stopsWrapper.appendChild(newStop);
+
+                // Increment the stop count
+                stopCount++;
+
+                // No need to disable the button or change its color
+            } else {
+                // If button is clicked again, show alert message
+                alert("You can only add 1 stop.");
+            }
         });
     </script>
+
+
+
+
+
+
+
+
+
 </x-new-bookings>
