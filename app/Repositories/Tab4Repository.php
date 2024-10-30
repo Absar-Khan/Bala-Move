@@ -37,7 +37,10 @@ class Tab4Repository
      */
     public function store(Tab4Dto $data)
     {
-        return $this->add($this->_model, $data->toArray());
+
+        $data= $this->add($this->_model, $data->toArray());
+
+
     }
 
     /**

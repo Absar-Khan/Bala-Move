@@ -41,7 +41,7 @@ class AppServiceProvider extends ServiceProvider
 
             Route::middleware('web', 'auth',)->prefix('/my-account')->group(base_path('routes/panel.php'));
 
-            $this->configSet();
+             $this->configSet();
         } else {
             abort(500, 'Database connection failed');
         }

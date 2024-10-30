@@ -24,7 +24,13 @@ class Tab5 extends TabBaseModel
         'distance_to',
         'status',
     ];
-
+    protected $casts = [
+        'full_address_to' => 'array',
+        'size' => 'array',
+        'floor_to' => 'array',
+         'lift_to' => 'array',
+         'distance_to' => 'array',
+    ];
     protected function getBookingStage(): int
     {
         return 5;

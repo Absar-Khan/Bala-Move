@@ -1,4 +1,4 @@
-<x-new-bookings page-title="Tab 4" :company="$company">
+<x-new-bookings page-title="Tab 5" :company="$company">
     <x-auth.form form-action="{{ route('tab5s.store') }}" enctype="">
 
         <h3 style="color: red;">{{ __('To') }}</h3>
@@ -14,7 +14,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="moving_date">{{ __('Full Address') }}</label>
-                            <input type="text" name="full_address_to" id="full_address_from" class="form-control"
+                            <input type="text" name="full_address_to[]" id="full_address_from" class="form-control"
                                 placeholder="{{ __('Full Address') }}">
                         </div>
                     </div>
@@ -40,7 +40,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="floor">{{ __('Floor') }}</label>
-                            <select name="floor_to" id="floor_to" class="form-control">
+                            <select name="floor_to[]" id="floor_to" class="form-control">
                                 <option value="" disabled selected>{{ __('Floor') }}</option>
                                 @foreach (range(1, 50) as $floor)
                                     <option value="{{ $floor }}">{{ $floor }}</option>
@@ -53,7 +53,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="lift">{{ __('Lift Available') }}</label>
-                            <select name="lift_to" id="lift_to" class="form-control">
+                            <select name="lift_to[]" id="lift_to" class="form-control">
                                 <option value="" disabled selected>{{ __('No Lift') }}</option>
                                 <option value="All Items">{{ __('All Items') }}</option>
                                 <option value="Only Small Items">{{ __('Only Small Items') }}</option>
@@ -73,7 +73,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="distance">{{ __('Distance from vehicle to stairs') }}</label>
-                            <select name="distance_to" id="distance_to" class="form-control">
+                            <select name="distance_to[]" id="distance_to" class="form-control">
                                 <option value="" disabled selected>{{ __('Very Close') }}</option>
                                 <option value="50MT">{{ __('50MT') }}</option>
                                 <option value="100MT">{{ __('100MT') }}</option>

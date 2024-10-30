@@ -16,12 +16,12 @@ return new class extends Migration
         Schema::create('tab5s', function (Blueprint $table) {
             $table->UUID('id')->primary();
             $table->foreignUuid('booking_id')->references('id')->on('bookings')->onDelete('cascade')->onUpdate('cascade');            $table->string('full_address_to_add_stop')->nullable();
-            $table->string('full_address_to')->nullable();
-            $table->string('size')->nullable();
-            $table->integer('floor_to')->nullable();
-            $table->string('lift_to')->nullable();
-            $table->string('distance_to')->nullable();
-            $table->string('status')->default(1);
+            $table->json('full_address_to')->nullable();
+            $table->json('size')->nullable();
+            $table->json('floor_to')->nullable();
+            $table->json('lift_to')->nullable();
+            $table->json('distance_to')->nullable();
+            $table->json('status')->nullable();
 
 
             $table->timestamps();
