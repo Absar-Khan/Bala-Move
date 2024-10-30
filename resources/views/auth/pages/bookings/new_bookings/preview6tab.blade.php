@@ -4,19 +4,21 @@
         <h3 style="color: red;" class="mb-4 text-center">{{ __('Kindly Review Your Booking Details') }}</h3>
 
         {{-- ====================================== Tab 1 ================================= --}}
-        <x-auth.card card-header="Basic Details">
 
+  <x-auth.card card-header="Basic Details" >
             <div class="row">
                 <div class="col-md-6">
-                    <x-auth.input-field type="text" name="name" id="name" required=""
+                    <x-auth.input-field type="text" name="name" id="name" required
                         place="{{ __('Name') }}" val="{{ $data?->name }}" extraclasses="mb-3"
-                        label="{{ __('Name') }}" />
+                        label="{{ __('Name') }}" extra_attributes="disabled=disabled"
+                        />
                 </div>
 
                 <div class="col-md-6">
-                    <x-auth.input-field type="number" name="email" id="email" required=""
-                        place="{{ __('Mobile Number') }}" val="{{ $data?->mobile_number }}" extraclasses="mb-3"
-                        label="{{ __('Mobile Number') }}" />
+                    <x-auth.input-field type="number" name="mobile_number" id="mobile_number" required
+                    place="{{ __('Mobile Number') }}" val="{{ $data?->mobile_number }}" extraclasses="mb-3"
+                    label="{{ __('Mobile Number') }}" extra_attributes="disabled=disabled" />
+
                 </div>
             </div>
 
@@ -24,12 +26,12 @@
                 <div class="col-md-6">
                     <x-auth.input-field type="text" name="mobile" id="mobile" required=""
                         place="{{ __('What’s App No') }}" val="{{ $data?->whatsaap }}" extraclasses="mb-3"
-                        label="{{ __('What’s App No') }}" />
+                        label="{{ __('What’s App No') }}" extra_attributes="disabled=disabled" />
                 </div>
                 <div class="col-md-6">
                     <x-auth.input-field type="email" name="shift_date" id="shift_date" required=""
                         place="{{ __('Email') }}" val="{{ $data?->email }}" extraclasses="mb-3"
-                        label="{{ __('Email') }}" />
+                        label="{{ __('Email') }}" extra_attributes="disabled=disabled"/>
                 </div>
             </div>
 
@@ -37,15 +39,13 @@
                 <div class="col-md-6">
                     <x-auth.input-field type="text" name="from" id="from" required=""
                         place="{{ __('From') }}" val="{{ $data?->from }}" extraclasses="mb-3"
-                        label="{{ __('From') }}" />
+                        label="{{ __('From') }}" extra_attributes="disabled=disabled"/>
                 </div>
                 <div class="col-md-6">
                     <x-auth.input-field type="text" name="to" id="to" required=""
-                        place="{{ __('To') }}" val="" extraclasses="mb-3" label="{{ __('To') }}" />
+                        place="{{ __('To') }}" val="{{ $data?->to }}" extraclasses="mb-3" label="{{ __('To') }}" extra_attributes="disabled=disabled"/>
                 </div>
             </div>
-
-
             <div class="col-md-8">
                 <div class="mb-3">
                     <label for="">Service Type</label><span class="text-danger">*</span>
@@ -53,30 +53,42 @@
                         <div class="row mt-3">
                             <div class="col-md-3">
                                 <input type="checkbox" name="service_type[]" value="House" id="service_type_house"
-                                    {{ (is_array(old('service_type')) && in_array('House', old('service_type'))) || (isset($booking) && in_array('House', explode(',', $booking->service_type))) ? 'checked' : '' }}>
+                                    {{ (is_array(old('service_type')) && in_array('House', old('service_type'))) ||
+                                       (isset($booking) && in_array('House', explode(',', $booking->service_type))) ||
+                                       (isset($data) && (is_array($data->service_type) ? in_array('House', $data->service_type) : in_array('House', explode(',', $data->service_type)))) ? 'checked' : '' }} disabled>
                                 <label for="service_type_house">House</label>
                             </div>
                             <div class="col-md-3">
                                 <input type="checkbox" name="service_type[]" value="Office" id="service_type_office"
-                                    {{ (is_array(old('service_type')) && in_array('Office', old('service_type'))) || (isset($booking) && in_array('Office', explode(',', $booking->service_type))) ? 'checked' : '' }}>
+                                    {{ (is_array(old('service_type')) && in_array('Office', old('service_type'))) ||
+                                       (isset($booking) && in_array('Office', explode(',', $booking->service_type))) ||
+                                       (isset($data) && (is_array($data->service_type) ? in_array('Office', $data->service_type) : in_array('Office', explode(',', $data->service_type)))) ? 'checked' : '' }} disabled>
                                 <label for="service_type_office">Office</label>
                             </div>
                             <div class="col-md-2">
                                 <input type="checkbox" name="service_type[]" value="Car" id="service_type_car"
-                                    {{ (is_array(old('service_type')) && in_array('Car', old('service_type'))) || (isset($booking) && in_array('Car', explode(',', $booking->service_type))) ? 'checked' : '' }}>
+                                    {{ (is_array(old('service_type')) && in_array('Car', old('service_type'))) ||
+                                       (isset($booking) && in_array('Car', explode(',', $booking->service_type))) ||
+                                       (isset($data) && (is_array($data->service_type) ? in_array('Car', $data->service_type) : in_array('Car', explode(',', $data->service_type)))) ? 'checked' : '' }} disabled>
                                 <label for="service_type_car">Car</label>
                             </div>
                             <div class="col-md-2">
                                 <input type="checkbox" name="service_type[]" value="Bike" id="service_type_bike"
-                                    {{ (is_array(old('service_type')) && in_array('Bike', old('service_type'))) || (isset($booking) && in_array('Bike', explode(',', $booking->service_type))) ? 'checked' : '' }}>
+                                    {{ (is_array(old('service_type')) && in_array('Bike', old('service_type'))) ||
+                                       (isset($booking) && in_array('Bike', explode(',', $booking->service_type))) ||
+                                       (isset($data) && (is_array($data->service_type) ? in_array('Bike', $data->service_type) : in_array('Bike', explode(',', $data->service_type)))) ? 'checked' : '' }} disabled>
                                 <label for="service_type_bike">Bike</label>
                             </div>
                             <div class="col-md-2">
                                 <input type="checkbox" name="service_type[]" value="Storage" id="service_type_storage"
-                                    {{ (is_array(old('service_type')) && in_array('Storage', old('service_type'))) || (isset($booking) && in_array('Storage', explode(',', $booking->service_type))) ? 'checked' : '' }}>
+                                    {{ (is_array(old('service_type')) && in_array('Storage', old('service_type'))) ||
+                                       (isset($booking) && in_array('Storage', explode(',', $booking->service_type))) ||
+                                       (isset($data) && (is_array($data->service_type) ? in_array('Storage', $data->service_type) : in_array('Storage', explode(',', $data->service_type)))) ? 'checked' : '' }} disabled>
                                 <label for="service_type_storage">Storage</label>
                             </div>
                         </div>
+                    </div>
+
                     </div>
                     @error('service_type')
                         <p class="text-danger text-xs mt-2">
@@ -101,7 +113,7 @@
                     <div class="mb-3">
                         <label for="moving_date">{{ __('Moving Date') }}</label>
                         <input type="date" name="moving_date" id="moving_date" class="form-control"
-                            placeholder="{{ __('Moving Date') }}">
+                          value="{{ $data?->tab2?->moving_date }}"  placeholder="{{ __('Moving Date') }}" disabled>
                     </div>
                 </div>
 
@@ -109,11 +121,11 @@
                 <div class="col-md-6">
                     <div class="mb-3">
                         <label for="time">{{ __('Time') }}</label>
-                        <select name="time" id="time" class="form-control">
-                            <option value="" disabled selected>{{ __('Select Time') }}</option>
-                            <option value="Morning">{{ __('Morning') }}</option>
-                            <option value="Afternoon">{{ __('Afternoon') }}</option>
-                            <option value="Evening">{{ __('Evening') }}</option>
+                        <select name="time" id="time" class="form-control" disabled>
+                            <option value="" disabled {{ !$data?->tab2?->time ? 'selected' : '' }}>{{ __('Select Time') }}</option>
+                            <option value="Morning" {{ $data?->tab2?->time === 'Morning' ? 'selected' : '' }}>{{ __('Morning') }}</option>
+                            <option value="Afternoon" {{ $data?->tab2?->time === 'Afternoon' ? 'selected' : '' }}>{{ __('Afternoon') }}</option>
+                            <option value="Evening" {{ $data?->tab2?->time === 'Evening' ? 'selected' : '' }}>{{ __('Evening') }}</option>
                         </select>
                     </div>
                 </div>
@@ -132,19 +144,19 @@
                     <div class="row">
                         <div class="col-md-4 d-flex align-items-center">
                             <input type="checkbox" name="service_type[]" value="House" id="service_type_house"
-                                {{ (is_array(old('service_type')) && in_array('House', old('service_type'))) || (isset($booking) && in_array('House', explode(',', $booking->service_type))) ? 'checked' : '' }}>
+                                {{ (is_array(old('service_type')) && in_array('House', old('service_type'))) || (isset($booking) && in_array('House', explode(',', $booking->service_type))) ? 'checked' : '' }} disabled>
                             <label for="service_type_house" class="ms-2">Selected date is flexible</label>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center">
                             <input type="checkbox" name="service_type[]" value="Office" id="service_type_office"
-                                {{ (is_array(old('service_type')) && in_array('Office', old('service_type'))) || (isset($booking) && in_array('Office', explode(',', $booking->service_type))) ? 'checked' : '' }}>
+                                {{ (is_array(old('service_type')) && in_array('Office', old('service_type'))) || (isset($booking) && in_array('Office', explode(',', $booking->service_type))) ? 'checked' : '' }} disabled>
                             <label for="service_type_office" class="ms-2">One day advance packing</label>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center">
                             <input type="checkbox" name="service_type[]" value="Car" id="service_type_car"
-                                {{ (is_array(old('service_type')) && in_array('Car', old('service_type'))) || (isset($booking) && in_array('Car', explode(',', $booking->service_type))) ? 'checked' : '' }}>
+                                {{ (is_array(old('service_type')) && in_array('Car', old('service_type'))) || (isset($booking) && in_array('Car', explode(',', $booking->service_type))) ? 'checked' : '' }} disabled>
                             <label for="service_type_car" class="ms-2">Shifting in 2 days</label>
                         </div>
                     </div>
@@ -154,7 +166,8 @@
 
         {{-- ====================================== Tab 3 ================================= --}}
         {{-- ====================================== Tab 3 ================================= --}}
-        <br>
+
+          <br>
         <x-auth.card card-header="Inventory">
 
             <div class="text-center py-5">
@@ -165,6 +178,7 @@
 
 
         {{-- ====================================== Tab 4 ================================= --}}
+        {{-- @dd($data->tab4) --}}
         <br>
         <x-auth.card card-header="From">
 
@@ -177,7 +191,7 @@
                             <div class="mb-3">
                                 <label for="moving_date">{{ __('Full Address') }}</label>
                                 <input type="text" name="moving_date[]" id="moving_date" class="form-control"
-                                    placeholder="{{ __('Full Address') }}">
+                                 value="{{ $data?->tab4?->full_address_from }}"   placeholder="{{ __('Full Address') }}" disabled>
                             </div>
                         </div>
 
@@ -185,45 +199,48 @@
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="size">{{ __('Size') }}</label>
-                                <select name="size[]" id="size" class="form-control">
-                                    <option value="" disabled selected>{{ __('Select Size') }}</option>
-                                    <option value="1BHK">{{ __('1BHK') }}</option>
-                                    <option value="2BHK">{{ __('2BHK') }}</option>
-                                    <option value="3BHK">{{ __('3BHK') }}</option>
-                                    <option value="4BHK">{{ __('4BHK') }}</option>
-                                    <option value="4BHK+">{{ __('4BHK+') }}</option>
+                                <select name="size[]" id="size" class="form-control" disabled>
+                                    <option value="" disabled {{ !$data?->tab4?->size ? 'selected' : '' }}>{{ __('Select Size') }}</option>
+                                    <option value="1BHK" {{ $data?->tab4?->size == '1BHK' ? 'selected' : '' }}>{{ __('1BHK') }}</option>
+                                    <option value="2BHK" {{ $data?->tab4?->size == '2BHK' ? 'selected' : '' }}>{{ __('2BHK') }}</option>
+                                    <option value="3BHK" {{ $data?->tab4?->size == '3BHK' ? 'selected' : '' }}>{{ __('3BHK') }}</option>
+                                    <option value="4BHK" {{ $data?->tab4?->size == '4BHK' ? 'selected' : '' }}>{{ __('4BHK') }}</option>
+                                    <option value="4BHK+" {{ $data?->tab4?->size == '4BHK+' ? 'selected' : '' }}>{{ __('4BHK+') }}</option>
                                 </select>
                             </div>
                         </div>
-                    </div>
+
 
                     <div class="row custom-inline-form">
                         <!-- Floor Dropdown with 1-50 Loop -->
+
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="floor">{{ __('Floor') }}</label>
-                                <select name="floor[]" id="floor" class="form-control">
-                                    <option value="" disabled selected>{{ __('Floor') }}</option>
+                                <select name="floor[]" id="floor" class="form-control" disabled>
+                                    <option value="" disabled {{ is_null($data?->tab4?->floor_from) ? 'selected' : '' }}>{{ __('Floor') }}</option>
                                     @foreach (range(1, 50) as $floor)
-                                        <option value="{{ $floor }}">{{ $floor }}</option>
+                                        <option value="{{ $floor }}" {{ $floor == $data?->tab4?->floor_from ? 'selected' : '' }}>{{ $floor }}</option>
                                     @endforeach
                                 </select>
                             </div>
                         </div>
+                        </div>
+
 
                         <!-- Lift Available Dropdown -->
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="lift">{{ __('Lift Available') }}</label>
-                                <select name="lift[]" id="lift" class="form-control">
-                                    <option value="" disabled selected>{{ __('No Lift') }}</option>
-                                    <option value="All Items">{{ __('All Items') }}</option>
-                                    <option value="Only Small Items">{{ __('Only Small Items') }}</option>
-                                    <option value="All item except all furniture">
+                                <select name="lift[]" id="lift" class="form-control" disabled>
+                                    <option value="" disabled {{ is_null($data?->tab4?->lift_from) ? 'selected' : '' }}>{{ __('No Lift') }}</option>
+                                    <option value="All Items" {{ $data?->tab4?->lift_from === 'All Items' ? 'selected' : '' }}>{{ __('All Items') }}</option>
+                                    <option value="Only Small Items" {{ $data?->tab4?->lift_from === 'Only Small Items' ? 'selected' : '' }}>{{ __('Only Small Items') }}</option>
+                                    <option value="All item except all furniture" {{ $data?->tab4?->lift_from === 'All item except all furniture' ? 'selected' : '' }}>
                                         {{ __('All item except all furniture') }}</option>
-                                    <option value="All item except 1 to 5 items">
+                                    <option value="All item except 1 to 5 items" {{ $data?->tab4?->lift_from === 'All item except 1 to 5 items' ? 'selected' : '' }}>
                                         {{ __('All item except 1 to 5 items') }}</option>
-                                    <option value="All item except 5 to 10 items">
+                                    <option value="All item except 5 to 10 items" {{ $data?->tab4?->lift_from === 'All item except 5 to 10 items' ? 'selected' : '' }}>
                                         {{ __('All item except 5 to 10 items') }}</option>
                                 </select>
                             </div>
@@ -234,13 +251,16 @@
                         <!-- Distance from Vehicle to Stairs -->
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label for="distance">{{ __('Distance from vehicle to stairs') }}</label>
-                                <select name="distance[]" id="distance" class="form-control">
-                                    <option value="" disabled selected>{{ __('Very Close') }}</option>
-                                    <option value="50MT">{{ __('50MT') }}</option>
-                                    <option value="100MT">{{ __('100MT') }}</option>
-                                    <option value="100MT+">{{ __('100MT+') }}</option>
-                                </select>
+                                <div class="mb-3">
+                                    <label for="distance">{{ __('Distance from vehicle to stairs') }}</label>
+                                    <select name="distance[]" id="distance" class="form-control" disabled>
+                                        <option value="" disabled {{ is_null($data?->tab4?->distance_from) ? 'selected' : '' }}>{{ __('Very Close') }}</option>
+                                        <option value="50MT" {{ $data?->tab4?->distance_from === '50MT' ? 'selected' : '' }}>{{ __('50MT') }}</option>
+                                        <option value="100MT" {{ $data?->tab4?->distance_from === '100MT' ? 'selected' : '' }}>{{ __('100MT') }}</option>
+                                        <option value="100MT+" {{ $data?->tab4?->distance_from === '100MT+' ? 'selected' : '' }}>{{ __('100MT+') }}</option>
+                                    </select>
+                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -251,6 +271,7 @@
         </x-auth.card>
 
         {{-- ====================================== Tab 5 ================================= --}}
+       {{-- @dump($data->tab5) --}}
         <br>
         <x-auth.card card-header="To">
             <div id="stops-wrapper">
@@ -260,20 +281,20 @@
                             <div class="mb-3">
                                 <label for="moving_date">{{ __('Full Address') }}</label>
                                 <input type="text" name="moving_date[]" id="moving_date" class="form-control"
-                                    placeholder="{{ __('Full Address') }}">
+                                 value="{{ $data?->tab5?->full_address_to }}"   placeholder="{{ __('Full Address') }}" disabled>
                             </div>
                         </div>
 
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="size">{{ __('Size') }}</label>
-                                <select name="size[]" id="size" class="form-control">
-                                    <option value="" disabled selected>{{ __('Select Size') }}</option>
-                                    <option value="1BHK">{{ __('1BHK') }}</option>
-                                    <option value="2BHK">{{ __('2BHK') }}</option>
-                                    <option value="3BHK">{{ __('3BHK') }}</option>
-                                    <option value="4BHK">{{ __('4BHK') }}</option>
-                                    <option value="4BHK+">{{ __('4BHK+') }}</option>
+                                <select name="size[]" id="size" class="form-control" disabled>
+                                    <option value="" disabled {{ !$data?->tab4?->size ? 'selected' : '' }}>{{ __('Select Size') }}</option>
+                                    <option value="1BHK" {{ $data?->tab4?->size === '1BHK' ? 'selected' : '' }}>{{ __('1BHK') }}</option>
+                                    <option value="2BHK" {{ $data?->tab4?->size === '2BHK' ? 'selected' : '' }}>{{ __('2BHK') }}</option>
+                                    <option value="3BHK" {{ $data?->tab4?->size === '3BHK' ? 'selected' : '' }}>{{ __('3BHK') }}</option>
+                                    <option value="4BHK" {{ $data?->tab4?->size === '4BHK' ? 'selected' : '' }}>{{ __('4BHK') }}</option>
+                                    <option value="4BHK+" {{ $data?->tab4?->size === '4BHK+' ? 'selected' : '' }}>{{ __('4BHK+') }}</option>
                                 </select>
                             </div>
                         </div>
@@ -283,10 +304,10 @@
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="floor">{{ __('Floor') }}</label>
-                                <select name="floor[]" id="floor" class="form-control">
-                                    <option value="" disabled selected>{{ __('Floor') }}</option>
+                                <select name="floor[]" id="floor" class="form-control" disabled>
+                                    <option value="" disabled {{ is_null($data?->tab5?->floor_to) ? 'selected' : '' }}>{{ __('Floor') }}</option>
                                     @foreach (range(1, 50) as $floor)
-                                        <option value="{{ $floor }}">{{ $floor }}</option>
+                                        <option value="{{ $floor }}" {{ $floor == $data?->tab5?->floor_to ? 'selected' : '' }}>{{ $floor }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -295,19 +316,16 @@
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="lift">{{ __('Lift Available') }}</label>
-                                <select name="lift[]" id="lift" class="form-control">
-                                    <option value="" disabled selected>{{ __('No Lift') }}</option>
-                                    <option value="All Items">{{ __('All Items') }}</option>
-                                    <option value="Only Small Items">{{ __('Only Small Items') }}</option>
-                                    <option value="All item except all furniture">
-                                        {{ __('All item except all furniture') }}
-                                    </option>
-                                    <option value="All item except 1 to 5 items">
-                                        {{ __('All item except 1 to 5 items') }}
-                                    </option>
-                                    <option value="All item except 5 to 10 items">
-                                        {{ __('All item except 5 to 10 items') }}
-                                    </option>
+                                <select name="lift[]" id="lift" class="form-control" disabled>
+                                    <option value="" disabled {{ is_null($data?->tab5?->lift_to) ? 'selected' : '' }}>{{ __('No Lift') }}</option>
+                                    <option value="All Items" {{ $data?->tab5?->lift_to === 'All Items' ? 'selected' : '' }}>{{ __('All Items') }}</option>
+                                    <option value="Only Small Items" {{ $data?->tab5?->lift_to === 'Only Small Items' ? 'selected' : '' }}>{{ __('Only Small Items') }}</option>
+                                    <option value="All item except all furniture" {{ $data?->tab5?->lift_to === 'All item except all furniture' ? 'selected' : '' }}>
+                                        {{ __('All item except all furniture') }}</option>
+                                    <option value="All item except 1 to 5 items" {{ $data?->tab5?->lift_to === 'All item except 1 to 5 items' ? 'selected' : '' }}>
+                                        {{ __('All item except 1 to 5 items') }}</option>
+                                    <option value="All item except 5 to 10 items" {{ $data?->tab5?->lift_to === 'All item except 5 to 10 items' ? 'selected' : '' }}>
+                                        {{ __('All item except 5 to 10 items') }}</option>
                                 </select>
                             </div>
                         </div>
@@ -317,12 +335,12 @@
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="distance">{{ __('Distance from vehicle to stairs') }}</label>
-                                <select name="distance[]" id="distance" class="form-control">
-                                    <option value="" disabled selected>{{ __('Very Close') }}</option>
-                                    <option value="50MT">{{ __('50MT') }}</option>
-                                    <option value="100MT">{{ __('100MT') }}</option>
-                                    <option value="100MT+">{{ __('100MT+') }}</option>
-                                </select>
+                                    <select name="distance[]" id="distance" class="form-control" disabled>
+                                        <option value="" disabled {{ is_null($data?->tab5?->distance_to) ? 'selected' : '' }}>{{ __('Very Close') }}</option>
+                                        <option value="50MT" {{ $data?->tab5?->distance_to === '50MT' ? 'selected' : '' }}>{{ __('50MT') }}</option>
+                                        <option value="100MT" {{ $data?->tab5?->distance_to === '100MT' ? 'selected' : '' }}>{{ __('100MT') }}</option>
+                                        <option value="100MT+" {{ $data?->tab5?->distance_to === '100MT+' ? 'selected' : '' }}>{{ __('100MT+') }}</option>
+                                    </select>
                             </div>
                         </div>
                     </div>
@@ -331,6 +349,7 @@
 
         </x-auth.card>
 
+
         {{-- ====================================== Tab 6 ================================= --}}
         <br>
         <x-auth.card card-header="Additional Details">
@@ -338,23 +357,24 @@
             <div class="mb-3">
                 <label>{{ __('Do you have any specific items that may require special packing/handling/storage packing?') }}</label>
 
-
                 <div class="form-check">
                     <input type="radio" name="special_items" id="special_items_yes" class="form-check-input"
-                        value="yes" onclick="toggleDetails(true)">
+                        value="yes" onclick="toggleDetails(true)"
+                        {{ $data->tab6->special_items === 'yes' ? 'checked' : '' }} disabled>
                     <label for="special_items_yes" class="form-check-label">{{ __('Yes') }}</label>
                 </div>
                 <div class="form-check">
                     <input type="radio" name="special_items" id="special_items_no" class="form-check-input"
-                        value="no" onclick="toggleDetails(false)">
+                        value="no" onclick="toggleDetails(false)"
+                        {{ $data->tab6->special_items === 'no' ? 'checked' : '' }} disabled>
                     <label for="special_items_no" class="form-check-label">{{ __('No') }}</label>
                 </div>
             </div>
 
-            <div id="additional-details" class="mb-3" style="display: none;">
+            <div id="additional-details" class="mb-3" style="{{ $data->tab6->special_items === 'yes' ? 'display: block;' : 'display: none;' }}">
                 <label for="special_item_details">{{ __('If Yes, please specify here') }}</label>
                 <textarea name="special_item_details" id="special_item_details" class="form-control"
-                    placeholder="{{ __('Specify special items here') }}" rows="4"></textarea>
+                    placeholder="{{ __('Specify special items here') }}" rows="4" disabled>{{ $data->tab6->special_item_details ?? '' }}</textarea>
             </div>
 
         </x-auth.card>
