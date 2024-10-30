@@ -17,12 +17,13 @@ return new class extends Migration
             $table->UUID('id')->primary();
             $table->foreignUuid('booking_id')->references('id')->on('bookings')->onDelete('cascade')->onUpdate('cascade');
 
-            $table->string('full_address_from')->nullable();
-            $table->string('size')->nullable();
-            $table->integer('floor_from')->nullable();
-            $table->string('lift_from')->nullable();
-            $table->string('distance_from')->nullable();
-            $table->string('status')->default(1);
+            $table->json('full_address_from')->nullable();
+            $table->json('size')->nullable();
+            $table->json('floor_from')->nullable();
+            $table->json('lift_from')->nullable();
+            $table->json('distance_from')->nullable();
+          $table->json('status')->nullable();
+
 
             $table->timestamps();
         });
