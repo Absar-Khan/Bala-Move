@@ -5,8 +5,16 @@
         <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
         <input type="hidden" name="company_id" value="{{ request()->company_id }}">
 
-        <h3 style="color: red;">{{ __('Inventory') }}</h3>
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h3 style="color: red;">{{ __('Inventory') }}</h3>
+            </div>
 
+            <div class="col-md-6 text-right">
+                <input type="text" id="item-search" class="form-control d-inline w-75" placeholder="Search items here....">
+                <a id="search-link" href="#" class="btn btn-primary btn-sm ml-2">Search</a>
+            </div>
+        </div>
 
 
 
@@ -3114,25 +3122,6 @@
             </div>
         </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         <div class="d-flex justify-content-end pt-4">
             <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '1']) }}"
                 class="mb-3 mx-2 btn btn-secondary">
@@ -3145,23 +3134,6 @@
 
 
     </x-auth.form>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <script>
         const inputField = document.getElementById('item-search');
         const searchLink = document.getElementById('search-link');
@@ -3341,16 +3313,5 @@
             sofaSubTab.show();
         });
     </script>
-
-
-
-
-
-
-
-
-
-
-
 
 </x-new-bookings>
