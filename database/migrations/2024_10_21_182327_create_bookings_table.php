@@ -35,6 +35,9 @@ return new class extends Migration
 
             $table->string('service_type')->nullable();
 
+            $table->string('reminder_date')->nullable();
+            $table->string('reminder_note')->nullable();
+
             $table->string('status')->default(BookingStatus::NEW);
             $table->string('stage')->default(1);
 

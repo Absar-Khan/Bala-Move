@@ -29,6 +29,8 @@ class Booking extends Model
         'service_type',
         'status',
         'stage',
+        'reminder_date',
+        'reminder_note',
     ];
 
     protected $casts = [
@@ -102,6 +104,11 @@ class Booking extends Model
     public function tab10()
     {
         return $this->hasOne(Tab10::class, 'booking_id');
+    }
+
+    public function reminder()
+    {
+        return $this->hasMany(Reminder::class);
     }
 
     public function user()

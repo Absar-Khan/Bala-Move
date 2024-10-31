@@ -6,12 +6,14 @@ use App\Constants\Constants;
 use App\Dto\BookingDto;
 use App\Dto\BookingForm\Tab2Dto;
 use App\Dto\OnsiteDto;
+use App\Dto\ReminderDto;
 use App\Helper\BaseQuery;
 use App\Helper\BookingStatus;
 use App\Helper\FileUpload;
 use App\Models\Booking;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use App\Helper\InvalidStageException;
+use App\Models\Reminder;
 use Illuminate\Support\Facades\DB;
 
 class BookingRepository
@@ -56,10 +58,12 @@ class BookingRepository
             ->get()
             ->groupBy('status');
 
+        $alerts = Reminder::with('booking')->whereDate('date', $date)->get();
+
         $data = [
             BookingStatus::CONFIRM->value => $bookings->get(BookingStatus::CONFIRM->value, collect()),
             BookingStatus::ONSITE->value => $bookings->get(BookingStatus::ONSITE->value, collect()),
-            'alerts' => []
+            'alerts' => $alerts
         ];
 
         return $data;
@@ -113,7 +117,12 @@ class BookingRepository
         $dataArr['moving_date'] = $dataArr['shift_date'];
         $tab2Dto = Tab2Dto::fromRequest($dataArr);
 
-        return $booking->tab2()->create($tab2Dto->toArray());
+        $booking->tab2()->create($tab2Dto->toArray());
+
+        $reminderDto = ReminderDto::fromRequest($dataArr);
+        $booking->reminder()->create($reminderDto->toArray());
+
+        return true;
     }
 
     /**
