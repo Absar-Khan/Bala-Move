@@ -1,4 +1,4 @@
-<div class='required field mt-3'>
+<div class='required field'>
     @if ($label != null)
         <label for="{{ $id }}"
             class="form-label fs  fw-semibold {{ $extraclasses }}">{{ $label }}</label>

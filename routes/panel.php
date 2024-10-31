@@ -22,7 +22,7 @@ Route::group(
             Route::put('edit-my-profile', 'updatemyprofile')->name('updatemyprofile');
             Route::get('discount', 'discount_setting')->name('discount_setting');
 
-            Route::get('schedule', 'schedule')->name('schedule');
+            Route::get('schedule/{date?}', 'schedule')->name('schedule');
         });
 
         Route::get('password-change', [ResetPasswordController::class, 'changePassword'])->name('change_password');

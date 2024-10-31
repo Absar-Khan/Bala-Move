@@ -2,6 +2,14 @@
     <div class="row">
         <div class="col-md-12 col-xl-12">
             <x-auth.card card-header="My Schedule" header-button="">
+                <x-slot:header-custom>
+
+                    <x-auth.input-field type="date" name="date" id="datesearch" required="true" place=""
+                        val="{{ request()->date == null ? now()->format('Y-m-d') : request()->date }}" label=""
+                        extra-attributes="onchange=changeDate()" />
+
+                </x-slot>
+
                 <div class="accordion border border-1 rounded-2" id="confirm">
                     <div class="bg-light p-2 rounded-2" for="factivate" data-bs-toggle="collapse"
                         data-bs-target="#confirmAcording" aria-expanded="true" aria-controls="confirmAcording">
@@ -13,7 +21,7 @@
                         data-bs-parent="confirm">
                         <div class="row">
                             <div class="col-md-12">
-                                <x-auth.datatable table-id="confirmTable">
+                                <x-auth.datatable datatable="false" table-id="confirmTable">
                                     <thead>
                                         <tr>
                                             <th>SR#</th>
@@ -23,12 +31,14 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>1</td>
-                                            <td>sdjkfh</td>
-                                            <td>sdf</td>
-                                            <td>sdf</td>
-                                        </tr>
+                                        @foreach ($bookings['confirm'] as $item)
+                                            <tr>
+                                                <td>{{ $loop->iteration }}</td>
+                                                <td>{{ $item->job_no }}</td>
+                                                <td>{{ $item->from }}</td>
+                                                <td>{{ $item->to }}</td>
+                                            </tr>
+                                        @endforeach
                                     </tbody>
                                 </x-auth.datatable>
                             </div>
@@ -47,7 +57,7 @@
                         data-bs-parent="onsite">
                         <div class="row">
                             <div class="col-md-12">
-                                <x-auth.datatable table-id="onsiteTable">
+                                <x-auth.datatable datatable="false" table-id="onsiteTable">
                                     <thead>
                                         <tr>
                                             <th>SR#</th>
@@ -58,13 +68,15 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>1</td>
-                                            <td>sdjkfh</td>
-                                            <td>sdf</td>
-                                            <td>sdf</td>
-                                            <td>sdf</td>
-                                        </tr>
+                                        @foreach ($bookings['onsite'] as $onsite)
+                                            <tr>
+                                                <td>{{ $loop->iteration }}</td>
+                                                <td>{{ $onsite->job_no }}</td>
+                                                <td>{{ $onsite->representative_name() }}</td>
+                                                <td>{{ $onsite->from }}</td>
+                                                <td>{{ $onsite->to }}</td>
+                                            </tr>
+                                        @endforeach
                                     </tbody>
                                 </x-auth.datatable>
                             </div>
@@ -83,7 +95,7 @@
                         data-bs-parent="reminder">
                         <div class="row">
                             <div class="col-md-12">
-                                <x-auth.datatable table-id="reminderTable">
+                                <x-auth.datatable datatable="false" table-id="reminderTable">
                                     <thead>
                                         <tr>
                                             <th>SR#</th>
@@ -94,13 +106,15 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>1</td>
-                                            <td>sdjkfh</td>
-                                            <td>sdf</td>
-                                            <td>sdf</td>
-                                            <td>sdf</td>
-                                        </tr>
+                                        @foreach ($bookings['alerts'] as $alert)
+                                            <tr>
+                                                <td>{{ $loop->iteration }}</td>
+                                                <td>{{ $alert->job_no }}</td>
+                                                <td>{{ $alert->representative_name() }}</td>
+                                                <td>{{ $alert->from }}</td>
+                                                <td>{{ $alert->to }}</td>
+                                            </tr>
+                                        @endforeach
                                     </tbody>
                                 </x-auth.datatable>
                             </div>
@@ -110,4 +124,15 @@
             </x-auth.card>
         </div>
     </div>
+
+    @section('auth_scripts')
+        <script>
+            function changeDate() {
+                let date = document.getElementById('datesearch').value;
+                let baseUrl = "{{ route('schedule', ['date' => '']) }}/";
+                let fullUrl = `${baseUrl}${date}`;
+                window.location.href = fullUrl;
+            }
+        </script>
+    @endsection
 </x-layouts.auth>

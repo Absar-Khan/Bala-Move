@@ -9,13 +9,15 @@ use Illuminate\View\Component;
 class Datatable extends Component
 {
     public $tableId;
+    public $datatable;
 
     /**
      * Create a new component instance.
      */
-    public function __construct($tableId = 'myTable')
+    public function __construct($tableId = 'myTable', $datatable = "true")
     {
         $this->tableId = $tableId;
+        $this->datatable = $datatable == 'false' ? "false" : "true";
     }
 
     /**

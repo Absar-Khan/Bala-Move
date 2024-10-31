@@ -45,6 +45,26 @@ class BookingRepository
         return $this->get_by_column($this->_model, $columns);
     }
 
+    public function getSchedule($date)
+    {
+        if (is_null($date)) {
+            $date = now()->format('Y-m-d');
+        }
+
+        $bookings = $this->_model->whereDate('created_at', $date)
+            ->whereIn('status', [BookingStatus::CONFIRM->value, BookingStatus::ONSITE->value])
+            ->get()
+            ->groupBy('status');
+
+        $data = [
+            BookingStatus::CONFIRM->value => $bookings->get(BookingStatus::CONFIRM->value, collect()),
+            BookingStatus::ONSITE->value => $bookings->get(BookingStatus::ONSITE->value, collect()),
+            'alerts' => []
+        ];
+
+        return $data;
+    }
+
     public function getBookingsCountByDate()
     {
         $startDate = now()->subDays(6)->startOfDay();
