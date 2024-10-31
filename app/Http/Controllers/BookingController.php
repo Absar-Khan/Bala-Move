@@ -201,7 +201,8 @@ class BookingController extends Controller
         try {
             $this->_repo->update($id, BookingDto::fromRequest($request->validated()));
             // return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
-        return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
+            return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
+
 
         } catch (\Throwable $th) {
 
