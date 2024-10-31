@@ -85,7 +85,7 @@
                 </li>
 
                 <li class="sidebar-item">
-                    <a class="sidebar-link" href="#">
+                    <a class="sidebar-link" href="{{route('reviews.index')}}">
                         <i class="align-middle me-2 fas fa-fw fa-street-view"></i> <span
                             class="align-middle">Reviews</span>
                     </a>
