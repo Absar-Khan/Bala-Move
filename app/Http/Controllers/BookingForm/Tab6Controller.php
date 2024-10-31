@@ -97,7 +97,7 @@ class Tab6Controller extends Controller
         }
 
         // return view($this->_directory . '.edit', compact('data'));
-        return view('auth.pages.bookings.new_bookings.edit_booking.tab6', compact('data', 'company','$booking_id'));
+        return view('auth.pages.bookings.new_bookings.edit_booking.tab6', compact('data', 'company','booking_id'));
 
     }
 

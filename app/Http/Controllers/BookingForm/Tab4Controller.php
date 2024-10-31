@@ -97,11 +97,13 @@ class Tab4Controller extends Controller
      */
     public function edit($id, $company_id, $booking_id)
     {
+
         $data = $this->_repo->show($id);
+
         $company = Company::whereId($company_id)->first();
-        if ($data == null) {
-            abort(404);
-        }
+        // if ($data == null) {
+        //     abort(404);
+        // }
 
         // return view($this->_directory . '.edit', compact('data'));
         return view('auth.pages.bookings.new_bookings.edit_booking.tab4', compact('data', 'company','booking_id'));

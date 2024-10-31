@@ -30,7 +30,7 @@ class BookingRequest extends FormRequest
      */
     public function rules(): array
     {
-        // dd(request()->all());
+
         return [
             'user_id' => 'required|integer|exists:users,id',
             'name' => 'required|string|max:255',

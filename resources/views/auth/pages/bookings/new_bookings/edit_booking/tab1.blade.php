@@ -1,6 +1,6 @@
 <x-new-bookings page-title="Tab 1" :company="$company">
 
-    <x-auth.form form-action="{{ route('bookings.update', ['id' => $data->id , 'company_id'=> request()->company_id]) }}" enctype="">
+    <x-auth.form form-action="{{ route('bookings.update',['id' => $data->id, 'company_id'=> request()->company_id]) }}" enctype="">
         @method('POST')
         @csrf
 
@@ -122,6 +122,7 @@
                          </div>
                      </div>
                  </div>
+                 <input type="hidden" value="{{  request()->booking_id }}" name="booking_id">
                  <input type="hidden" value="{{  request()->company_id }}" name="company_id">
              </div>
              @error('service_type')

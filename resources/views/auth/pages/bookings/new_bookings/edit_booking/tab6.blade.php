@@ -32,10 +32,21 @@
                     placeholder="{{ __('Specify special items here') }}" rows="4" >{{ $data?->special_item_details ?? '' }}</textarea>
             </div>
             <input type="hidden" value="{{  request()->company_id }}" name="company_id">
+            <input type="hidden" value="{{  request()->booking_id }}" name="booking_id">
 
             <x-auth.input-button btn-class=" mt-3mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Update') }}" />
         </x-auth.card>
 
 
         </x-auth.form>
+        <script>
+            function toggleDetails(show) {
+                var additionalDetails = document.getElementById('additional-details');
+                if (show) {
+                    additionalDetails.style.display = 'block';
+                } else {
+                    additionalDetails.style.display = 'none';
+                }
+            }
+        </script>
 </x-new-bookings>

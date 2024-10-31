@@ -65,7 +65,43 @@
         <hr />
 
         <div class="row">
+            <div class="row">
+                <h3>From</h3>
+
+                    @foreach (json_decode($data?->tab4?->full_address_from ?? '[]') as $index => $fullAddressFrom)
+                    <div class="col-5">
+                    <div><strong>Full Address: {{ $fullAddressFrom }}</strong></div>
+                        <div><strong>Size: {{ is_array(json_decode($data?->tab4?->size)[$index] ?? null) ? implode(', ', json_decode($data?->tab4?->size)[$index]) : json_decode($data?->tab4?->size)[$index] }}</strong></div>
+                        <div><strong>Floor: {{ json_decode($data?->tab4?->floor_from)[$index] }}</strong></div>
+                        <div><strong>Lift: {{ json_decode($data?->tab4?->lift_from)[$index] }}</strong></div>
+                        <div class="mb-2"><strong>Distance: {{ json_decode($data?->tab4?->distance_from)[$index] }}</strong></div>
+                    </div>
+                        @endforeach
+
+            </div>
+        </div>
+
+
+        <hr>
+        <div class="row">
+            <h3>To</h3>
+            @foreach (json_decode($data?->tab5?->full_address_to ?? '[]') as $index => $fullAddressTo)
+                <div class="col-5">
+                    <div><strong>Full Address: {{ $fullAddressTo }}</strong></div>
+                    <div>
+                        <strong>Size: {{ is_array($data?->tab5?->size) ? implode(', ', array_map('trim', $data->tab5->size)) : $data?->tab5?->size }}</strong>
+                    </div>
+
+                    <div><strong>Floor: {{ json_decode($data?->tab5?->floor_to)[$index] }}</strong></div>
+                    <div><strong>Lift: {{ json_decode($data?->tab5?->lift_to)[$index] }}</strong></div>
+                    <div class="mb-2"><strong>Distance: {{ json_decode($data?->tab5?->distance_to)[$index] }}</strong></div>
+                </div>
+            @endforeach
+        </div>
+
+        {{-- <div class="row">
             <h3>From</h3>
+
             <p>{{ $data?->tab4?->full_address_from }}</p>
             <strong>{{ is_array($data?->tab4?->size) ? implode(', ', $data?->tab4?->size) : $data?->tab4?->size }}</strong>
             <p>{{ $data?->tab4?->floor_from }}</p>
@@ -81,6 +117,6 @@
             <p>{{ $data?->tab5?->floor_to }}</p>
             <p>{{ $data?->tab5?->lift_to }}</p>
             <p>{{ $data?->tab5?->distance_to }}</p>
-        </div>
+        </div> --}}
     </x-auth.card>
 </x-layouts.auth>
