@@ -13,7 +13,7 @@ class BookingRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check();
+        return true;
     }
 
     public function validationData(): array
@@ -30,9 +30,9 @@ class BookingRequest extends FormRequest
      */
     public function rules(): array
     {
-        // dd(request()->all());
+
         return [
-            'user_id' => 'required|integer|exists:users,id',
+            'user_id' => 'nullable|integer|exists:users,id',
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'mobile_number' => 'required|string|max:20',
