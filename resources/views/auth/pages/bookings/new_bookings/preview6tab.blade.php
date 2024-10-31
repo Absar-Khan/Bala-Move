@@ -1,132 +1,142 @@
+<style>
+    .btn {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+</style>
 <x-new-bookings page-title="Preview" :company="$company">
     <x-auth.form form-action="{{ route('booking.success') }}" enctype="">
 
         <h3 style="color: red;" class="mb-4 text-center">{{ __('Kindly Review Your Booking Details') }}</h3>
+                {{-- ====================================== Tab 1 ================================= --}}
 
-        {{-- ====================================== Tab 1 ================================= --}}
-
-        <x-auth.card card-header="Basic Details">
-            <div class="row">
-                <div class="col-md-6">
-                    <x-auth.input-field type="text" name="name" id="name" required place="{{ __('Name') }}"
-                        val="{{ $data?->name }}" extraclasses="mb-3" label="{{ __('Name') }}"
-                        extra_attributes="disabled=disabled" />
-                </div>
-
-                <div class="col-md-6">
-                    <x-auth.input-field type="number" name="mobile_number" id="mobile_number" required
-                        place="{{ __('Mobile Number') }}" val="{{ $data?->mobile_number }}" extraclasses="mb-3"
-                        label="{{ __('Mobile Number') }}" extra_attributes="disabled=disabled" />
-
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-md-6">
-                    <x-auth.input-field type="text" name="mobile" id="mobile" required=""
-                        place="{{ __('What’s App No') }}" val="{{ $data?->whatsaap }}" extraclasses="mb-3"
-                        label="{{ __('What’s App No') }}" extra_attributes="disabled=disabled" />
-                </div>
-                <div class="col-md-6">
-                    <x-auth.input-field type="email" name="shift_date" id="shift_date" required=""
-                        place="{{ __('Email') }}" val="{{ $data?->email }}" extraclasses="mb-3"
-                        label="{{ __('Email') }}" extra_attributes="disabled=disabled" />
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-md-6">
-                    <x-auth.input-field type="text" name="from" id="from" required=""
-                        place="{{ __('From') }}" val="{{ $data?->from }}" extraclasses="mb-3"
-                        label="{{ __('From') }}" extra_attributes="disabled=disabled" />
-                </div>
-                <div class="col-md-6">
-                    <x-auth.input-field type="text" name="to" id="to" required=""
-                        place="{{ __('To') }}" val="{{ $data?->to }}" extraclasses="mb-3"
-                        label="{{ __('To') }}" extra_attributes="disabled=disabled" />
-                </div>
-            </div>
-            <div class="col-md-8">
-                <div class="mb-3">
-                    <label for="">Service Type</label><span class="text-danger">*</span>
-                    <div id="service_type">
-                        <div class="row mt-3">
-                            <div class="col-md-3">
-                                <input type="checkbox" name="service_type[]" value="House" id="service_type_house"
-                                    {{ (is_array(old('service_type')) && in_array('House', old('service_type'))) ||
-                                    (isset($booking) && in_array('House', explode(',', $booking->service_type))) ||
-                                    (isset($data) &&
-                                        (is_array($data->service_type)
-                                            ? in_array('House', $data->service_type)
-                                            : in_array('House', explode(',', $data->service_type))))
-                                        ? 'checked'
-                                        : '' }}
-                                    disabled>
-                                <label for="service_type_house">House</label>
-                            </div>
-                            <div class="col-md-3">
-                                <input type="checkbox" name="service_type[]" value="Office" id="service_type_office"
-                                    {{ (is_array(old('service_type')) && in_array('Office', old('service_type'))) ||
-                                    (isset($booking) && in_array('Office', explode(',', $booking->service_type))) ||
-                                    (isset($data) &&
-                                        (is_array($data->service_type)
-                                            ? in_array('Office', $data->service_type)
-                                            : in_array('Office', explode(',', $data->service_type))))
-                                        ? 'checked'
-                                        : '' }}
-                                    disabled>
-                                <label for="service_type_office">Office</label>
-                            </div>
-                            <div class="col-md-2">
-                                <input type="checkbox" name="service_type[]" value="Car" id="service_type_car"
-                                    {{ (is_array(old('service_type')) && in_array('Car', old('service_type'))) ||
-                                    (isset($booking) && in_array('Car', explode(',', $booking->service_type))) ||
-                                    (isset($data) &&
-                                        (is_array($data->service_type)
-                                            ? in_array('Car', $data->service_type)
-                                            : in_array('Car', explode(',', $data->service_type))))
-                                        ? 'checked'
-                                        : '' }}
-                                    disabled>
-                                <label for="service_type_car">Car</label>
-                            </div>
-                            <div class="col-md-2">
-                                <input type="checkbox" name="service_type[]" value="Bike" id="service_type_bike"
-                                    {{ (is_array(old('service_type')) && in_array('Bike', old('service_type'))) ||
-                                    (isset($booking) && in_array('Bike', explode(',', $booking->service_type))) ||
-                                    (isset($data) &&
-                                        (is_array($data->service_type)
-                                            ? in_array('Bike', $data->service_type)
-                                            : in_array('Bike', explode(',', $data->service_type))))
-                                        ? 'checked'
-                                        : '' }}
-                                    disabled>
-                                <label for="service_type_bike">Bike</label>
-                            </div>
-                            <div class="col-md-2">
-                                <input type="checkbox" name="service_type[]" value="Storage" id="service_type_storage"
-                                    {{ (is_array(old('service_type')) && in_array('Storage', old('service_type'))) ||
-                                    (isset($booking) && in_array('Storage', explode(',', $booking->service_type))) ||
-                                    (isset($data) &&
-                                        (is_array($data->service_type)
-                                            ? in_array('Storage', $data->service_type)
-                                            : in_array('Storage', explode(',', $data->service_type))))
-                                        ? 'checked'
-                                        : '' }}
-                                    disabled>
-                                <label for="service_type_storage">Storage</label>
-                            </div>
-                        </div>
+            <x-auth.card card-header="Basic Details">
+               <x-slot:header-custom>
+                    <a href="{{ route('bookings.edit', ['id' => $data->id,'company_id' => request()->company_id, 'booking_id' => request()->booking_id ]) }}" class="btn btn-white m-2 text-black"
+                        rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> Edit</a>
+                </x-slot>
+                {{-- @dd(request()->company_id) --}}
+                <div class="row">
+                    <div class="col-md-6">
+                        <x-auth.input-field type="text" name="name" id="name" required
+                            place="{{ __('Name') }}" val="{{ $data?->name }}" extraclasses="mb-3"
+                            label="{{ __('Name') }}" extra_attributes="disabled=disabled" />
                     </div>
 
+
+                    <div class="col-md-6">
+                        <x-auth.input-field type="number" name="mobile_number" id="mobile_number" required
+                            place="{{ __('Mobile Number') }}" val="{{ $data?->mobile_number }}" extraclasses="mb-3"
+                            label="{{ __('Mobile Number') }}" extra_attributes="disabled=disabled" />
+
+
+                    </div>
                 </div>
-                @error('service_type')
-                    <p class="text-danger text-xs mt-2">
-                        {{ $message }}
-                    </p>
-                @enderror
-            </div>
-            </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <x-auth.input-field type="text" name="mobile" id="mobile" required=""
+                            place="{{ __('What’s App No') }}" val="{{ $data?->whatsaap }}" extraclasses="mb-3"
+                            label="{{ __('What’s App No') }}" extra_attributes="disabled=disabled" />
+                    </div>
+                    <div class="col-md-6">
+                        <x-auth.input-field type="email" name="shift_date" id="shift_date" required=""
+                            place="{{ __('Email') }}" val="{{ $data?->email }}" extraclasses="mb-3"
+                            label="{{ __('Email') }}" extra_attributes="disabled=disabled" />
+                    </div>
+
+
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <x-auth.input-field type="text" name="from" id="from" required=""
+                            place="{{ __('From') }}" val="{{ $data?->from }}" extraclasses="mb-3"
+                            label="{{ __('From') }}" extra_attributes="disabled=disabled" />
+                    </div>
+                    <div class="col-md-6">
+                        <x-auth.input-field type="text" name="to" id="to" required=""
+                            place="{{ __('To') }}" val="{{ $data?->to }}" extraclasses="mb-3"
+                            label="{{ __('To') }}" extra_attributes="disabled=disabled" />
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="mb-3">
+                        <label for="">Service Type</label><span class="text-danger">*</span>
+                        <div id="service_type">
+                            <div class="row mt-3">
+                                <div class="col-md-3">
+                                    <input type="checkbox" name="service_type[]" value="House" id="service_type_house"
+                                        {{ (is_array(old('service_type')) && in_array('House', old('service_type'))) ||
+                                        (isset($booking) && in_array('House', explode(',', $booking->service_type))) ||
+                                        (isset($data) &&
+                                            (is_array($data->service_type)
+                                                ? in_array('House', $data->service_type)
+                                                : in_array('House', explode(',', $data->service_type))))
+                                            ? 'checked'
+                                            : '' }}
+                                        disabled>
+                                    <label for="service_type_house">House</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="checkbox" name="service_type[]" value="Office" id="service_type_office"
+                                        {{ (is_array(old('service_type')) && in_array('Office', old('service_type'))) ||
+                                        (isset($booking) && in_array('Office', explode(',', $booking->service_type))) ||
+                                        (isset($data) &&
+                                            (is_array($data->service_type)
+                                                ? in_array('Office', $data->service_type)
+                                                : in_array('Office', explode(',', $data->service_type))))
+                                            ? 'checked'
+                                            : '' }}
+                                        disabled>
+                                    <label for="service_type_office">Office</label>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="checkbox" name="service_type[]" value="Car" id="service_type_car"
+                                        {{ (is_array(old('service_type')) && in_array('Car', old('service_type'))) ||
+                                        (isset($booking) && in_array('Car', explode(',', $booking->service_type))) ||
+                                        (isset($data) &&
+                                            (is_array($data->service_type)
+                                                ? in_array('Car', $data->service_type)
+                                                : in_array('Car', explode(',', $data->service_type))))
+                                            ? 'checked'
+                                            : '' }}
+                                        disabled>
+                                    <label for="service_type_car">Car</label>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="checkbox" name="service_type[]" value="Bike" id="service_type_bike"
+                                        {{ (is_array(old('service_type')) && in_array('Bike', old('service_type'))) ||
+                                        (isset($booking) && in_array('Bike', explode(',', $booking->service_type))) ||
+                                        (isset($data) &&
+                                            (is_array($data->service_type)
+                                                ? in_array('Bike', $data->service_type)
+                                                : in_array('Bike', explode(',', $data->service_type))))
+                                            ? 'checked'
+                                            : '' }}
+                                        disabled>
+                                    <label for="service_type_bike">Bike</label>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="checkbox" name="service_type[]" value="Storage"
+                                        id="service_type_storage"
+                                        {{ (is_array(old('service_type')) && in_array('Storage', old('service_type'))) ||
+                                        (isset($booking) && in_array('Storage', explode(',', $booking->service_type))) ||
+                                        (isset($data) &&
+                                            (is_array($data->service_type)
+                                                ? in_array('Storage', $data->service_type)
+                                                : in_array('Storage', explode(',', $data->service_type))))
+                                            ? 'checked'
+                                            : '' }}
+                                        disabled>
+                                    <label for="service_type_storage">Storage</label>
+                                </div>
+
+                            </div>
+                        </div>
+
+                </div>
+
+                </div>
+
 
 
         </x-auth.card>
@@ -135,8 +145,11 @@
 
         <br>
         <x-auth.card card-header="Shifting Date">
-
-
+   {{-- @dump(request()->company_id) --}}
+            <x-slot:header-custom>
+                <a href="{{ route('tab2s.edit', ['id' => $data?->tab2?->id ,'company_id' => request()->company_id , 'booking_id' => request()->booking_id]) }}" class="btn btn-white m-2 text-black"
+                    rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> Edit</a>
+            </x-slot>
             <div class="row custom-inline-form">
 
                 <div class="col-md-6">
@@ -178,24 +191,43 @@
                     <div class="row">
                         <div class="col-md-4 d-flex align-items-center">
                             <input type="checkbox" name="service_type[]" value="House" id="service_type_house"
-                                {{ (is_array(old('service_type')) && in_array('House', old('service_type'))) || (isset($booking) && in_array('House', explode(',', $booking->service_type))) ? 'checked' : '' }}
+
+                                {{ (is_array(old('service_type')) && in_array('House', old('service_type'))) ||
+                                (isset($booking) && in_array('House', explode(',', $booking->service_type))) ||
+                                ($data->tab2->flexible_date ?? 0)
+                                    ? 'checked'
+                                    : '' }}
+
                                 disabled>
                             <label for="service_type_house" class="ms-2">Selected date is flexible</label>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center">
                             <input type="checkbox" name="service_type[]" value="Office" id="service_type_office"
-                                {{ (is_array(old('service_type')) && in_array('Office', old('service_type'))) || (isset($booking) && in_array('Office', explode(',', $booking->service_type))) ? 'checked' : '' }}
+
+                                {{ (is_array(old('service_type')) && in_array('Office', old('service_type'))) ||
+                                (isset($booking) && in_array('Office', explode(',', $booking->service_type))) ||
+                                ($data->tab2->one_day_advance ?? 0)
+                                    ? 'checked'
+                                    : '' }}
+
                                 disabled>
                             <label for="service_type_office" class="ms-2">One day advance packing</label>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center">
                             <input type="checkbox" name="service_type[]" value="Car" id="service_type_car"
-                                {{ (is_array(old('service_type')) && in_array('Car', old('service_type'))) || (isset($booking) && in_array('Car', explode(',', $booking->service_type))) ? 'checked' : '' }}
+
+                                {{ (is_array(old('service_type')) && in_array('Car', old('service_type'))) ||
+                                (isset($booking) && in_array('Car', explode(',', $booking->service_type))) ||
+                                ($data->tab2->shift_in_2_days ?? 0)
+                                    ? 'checked'
+                                    : '' }}
+
                                 disabled>
                             <label for="service_type_car" class="ms-2">Shifting in 2 days</label>
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -206,7 +238,10 @@
 
         <br>
         <x-auth.card card-header="Inventory">
-
+            {{-- <x-slot:header-custom>
+                <a href="{{ route('tab3s.edit', ['id' => $data->id , 'company_id' => request()->company_id]) }}" class="btn btn-white m-2 text-black"
+                    rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> Edit</a>
+            </x-slot> --}}
             <div class="text-center py-5">
                 <h4 class="text-muted">{{ __('Coming Soon') }}</h4>
                 <p class="text-muted">{{ __('This feature will be available shortly. Please check back later.') }}</p>
@@ -217,7 +252,12 @@
         {{-- ====================================== Tab 4 ================================= --}}
         {{-- @dd($data->tab4) --}}
         <br>
-        {{-- <x-auth.card card-header="From">
+
+        <x-auth.card card-header="From">
+            <x-slot:header-custom>
+                <a href="{{ route('tab4s.edit',['id' => $data?->tab4?->id, 'company_id' => request()->company_id ,'booking_id'=> request()->booking_id]) }}" class="btn btn-white m-2 text-black"
+                    rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> Edit</a>
+            </x-slot>
 
             <div id="stops-wrapper">
                 <!-- Initial set of inputs for the form -->
@@ -460,9 +500,15 @@
 
 
         {{-- ====================================== Tab 5 ================================= --}}
-        {{-- @dump($data->tab5) --}}
+
+
+
         <br>
         <x-auth.card card-header="To">
+            <x-slot:header-custom>
+                <a href="{{ route('tab5s.edit', ['id' => $data?->tab5?->id ,'company_id' => request()->company_id ,'booking_id' => request()->booking_id])  }}" class="btn btn-white m-2 text-black"
+                    rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> Edit</a>
+            </x-slot>
             <div id="stops-wrapper">
                 <div class="stop-section">
                     <div class="row custom-inline-form">
@@ -570,7 +616,10 @@
         {{-- ====================================== Tab 6 ================================= --}}
         <br>
         <x-auth.card card-header="Additional Details">
-
+            <x-slot:header-custom>
+                <a href="{{ route('tab6s.edit', ['id' => $data?->tab6?->id ,'company_id' => request()->company_id ,'booking_id'=> request()->booking_id])  }}" class="btn btn-white m-2 text-black"
+                    rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> Edit</a>
+            </x-slot>
             <div class="mb-3">
                 <label>{{ __('Do you have any specific items that may require special packing/handling/storage packing?') }}</label>
 

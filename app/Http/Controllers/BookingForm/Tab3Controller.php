@@ -389,7 +389,7 @@ class Tab3Controller extends Controller
      * @param $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id,$company,$booking_id)
     {
         $data = $this->_repo->show($id);
 
@@ -397,7 +397,7 @@ class Tab3Controller extends Controller
             abort(404);
         }
 
-        return view($this->_directory . '.edit', compact('data'));
+        return view($this->_directory . '.edit', compact('data', 'booking_id'));
     }
 
     /**
@@ -406,11 +406,12 @@ class Tab3Controller extends Controller
      * @param Request Validation $validation
      * @return \Illuminate\Http\Response
      */
-    public function update(Tab3Request $request, $id)
+    public function update(Tab3Request $request, $id,)
     {
         try {
             $this->_repo->update($id, Tab3Dto::fromRequest($request->validated()));
-            return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
+            return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
+
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage(); // Get the exception message

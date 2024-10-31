@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers\BookingForm;
 
-use App\Dto\BookingForm\Tab4Dto;
-use App\Repositories\Tab4Repository;
-use App\Http\Requests\Tab4Request;
-use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\Company;
 use App\Models\HouseSize;
 use Illuminate\Http\Request;
+use App\Dto\BookingForm\Tab4Dto;
+use App\Http\Requests\Tab4Request;
+use App\Http\Controllers\Controller;
+use App\Repositories\Tab4Repository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class Tab4Controller extends Controller
@@ -94,15 +95,17 @@ class Tab4Controller extends Controller
      * @param $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id, $company_id, $booking_id)
     {
         $data = $this->_repo->show($id);
-
+        $company = Company::whereId($company_id)->first();
         if ($data == null) {
             abort(404);
         }
 
-        return view($this->_directory . '.edit', compact('data'));
+        // return view($this->_directory . '.edit', compact('data'));
+        return view('auth.pages.bookings.new_bookings.edit_booking.tab4', compact('data', 'company','booking_id'));
+
     }
 
     /**
@@ -115,7 +118,8 @@ class Tab4Controller extends Controller
     {
         try {
             $this->_repo->update($id, Tab4Dto::fromRequest($request->validated()));
-            return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
+            return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
+
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage(); // Get the exception message

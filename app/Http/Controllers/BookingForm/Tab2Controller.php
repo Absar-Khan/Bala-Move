@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\BookingForm;
 
+use App\Models\Company;
+use Illuminate\Http\Request;
 use App\Dto\BookingForm\Tab2Dto;
-use App\Repositories\Tab2Repository;
 use App\Http\Requests\Tab2Request;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Repositories\Tab2Repository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class Tab2Controller extends Controller
@@ -52,22 +53,27 @@ class Tab2Controller extends Controller
         return view($this->_directory . '.show', compact('data'));
     }
 
-    public function edit($id)
+    public function edit($id,$company_id,$booking_id)
     {
+        // dd($company_id);
+        $company = Company::whereId($company_id)->first();
         $data = $this->_repo->show($id);
 
         if ($data == null) {
             abort(404);
         }
 
-        return view($this->_directory . '.edit', compact('data'));
+        // return view($this->_directory , compact('data'));
+        return view('auth.pages.bookings.new_bookings.edit_booking.tab2', compact('data','company','booking_id'));
     }
 
     public function update(Tab2Request $request, $id)
     {
+
         try {
             $this->_repo->update($id, Tab2Dto::fromRequest($request->validated()));
-            return redirect()->route($this->_route . '.index')->with('success', 'Updated successfully');
+            return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
+
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage();

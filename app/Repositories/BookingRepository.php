@@ -112,6 +112,7 @@ class BookingRepository
         $result = $this->checkRecord($id);
 
         $dataArray = $data->toArray();
+
         return $result->update($dataArray);
     }
 
