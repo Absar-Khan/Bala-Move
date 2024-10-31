@@ -7,6 +7,8 @@ use App\Repositories\UserRepository;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\User\UpdateProfileRequest;
+use App\Models\Booking;
+use App\Repositories\BookingRepository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Illuminate\Support\Facades\Auth;
 
@@ -64,8 +66,11 @@ class UserController extends Controller
         return view($this->_directory . '.discount_setting');
     }
 
-    public function schedule()
+    public function schedule($date = null)
     {
-        return view($this->_directory . '.schedule');
+        $bookingRepo = app(BookingRepository::class);
+        $bookings = $bookingRepo->getSchedule($date);
+
+        return view($this->_directory . '.schedule', compact('bookings'));
     }
 }

@@ -18,7 +18,6 @@
                             <th>To</th>
                             <th>Moving Date</th>
                             <th>Status</th>
-                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -36,7 +35,6 @@
                                         {{ $item->status }}
                                     </button>
                                 </td>
-                                <td style="display: flex; justify-content: space-between; align-items: center;"></td>
                             </tr>
 
                             <div class="modal fade" id="{{ $item->id }}" data-bs-backdrop="static"
