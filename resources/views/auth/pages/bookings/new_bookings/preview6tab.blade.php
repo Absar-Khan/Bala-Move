@@ -22,10 +22,12 @@
                             label="{{ __('Name') }}" extra_attributes="disabled=disabled" />
                     </div>
 
+
                     <div class="col-md-6">
                         <x-auth.input-field type="number" name="mobile_number" id="mobile_number" required
                             place="{{ __('Mobile Number') }}" val="{{ $data?->mobile_number }}" extraclasses="mb-3"
                             label="{{ __('Mobile Number') }}" extra_attributes="disabled=disabled" />
+
 
                     </div>
                 </div>
@@ -41,7 +43,8 @@
                             place="{{ __('Email') }}" val="{{ $data?->email }}" extraclasses="mb-3"
                             label="{{ __('Email') }}" extra_attributes="disabled=disabled" />
                     </div>
-                </div>
+
+
 
                 <div class="row">
                     <div class="col-md-6">
@@ -126,17 +129,14 @@
                                         disabled>
                                     <label for="service_type_storage">Storage</label>
                                 </div>
+
                             </div>
                         </div>
 
-                    </div>
-                    @error('service_type')
-                        <p class="text-danger text-xs mt-2">
-                            {{ $message }}
-                        </p>
-                    @enderror
                 </div>
+
                 </div>
+
 
 
         </x-auth.card>
@@ -191,33 +191,39 @@
                     <div class="row">
                         <div class="col-md-4 d-flex align-items-center">
                             <input type="checkbox" name="service_type[]" value="House" id="service_type_house"
+
                                 {{ (is_array(old('service_type')) && in_array('House', old('service_type'))) ||
                                 (isset($booking) && in_array('House', explode(',', $booking->service_type))) ||
                                 ($data->tab2->flexible_date ?? 0)
                                     ? 'checked'
                                     : '' }}
+
                                 disabled>
                             <label for="service_type_house" class="ms-2">Selected date is flexible</label>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center">
                             <input type="checkbox" name="service_type[]" value="Office" id="service_type_office"
+
                                 {{ (is_array(old('service_type')) && in_array('Office', old('service_type'))) ||
                                 (isset($booking) && in_array('Office', explode(',', $booking->service_type))) ||
                                 ($data->tab2->one_day_advance ?? 0)
                                     ? 'checked'
                                     : '' }}
+
                                 disabled>
                             <label for="service_type_office" class="ms-2">One day advance packing</label>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center">
                             <input type="checkbox" name="service_type[]" value="Car" id="service_type_car"
+
                                 {{ (is_array(old('service_type')) && in_array('Car', old('service_type'))) ||
                                 (isset($booking) && in_array('Car', explode(',', $booking->service_type))) ||
                                 ($data->tab2->shift_in_2_days ?? 0)
                                     ? 'checked'
                                     : '' }}
+
                                 disabled>
                             <label for="service_type_car" class="ms-2">Shifting in 2 days</label>
                         </div>
@@ -246,11 +252,13 @@
         {{-- ====================================== Tab 4 ================================= --}}
         {{-- @dd($data->tab4) --}}
         <br>
+
         <x-auth.card card-header="From">
             <x-slot:header-custom>
                 <a href="{{ route('tab4s.edit',['id' => $data?->tab4?->id, 'company_id' => request()->company_id ,'booking_id'=> request()->booking_id]) }}" class="btn btn-white m-2 text-black"
                     rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> Edit</a>
             </x-slot>
+
             <div id="stops-wrapper">
                 <!-- Initial set of inputs for the form -->
                 <div class="stop-section">
@@ -365,9 +373,135 @@
             </div>
 
 
+        </x-auth.card> --}}
+        <x-auth.card card-header="From">
+            <div id="stops-wrapper">
+                <!-- Initial set of inputs for the form -->
+                <div class="stop-section">
+                    <div class="row custom-inline-form">
+                        <!-- Full Address Input -->
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="moving_date">{{ __('Full Address') }}</label>\
+                                <input type="text" name="moving_date[]" id="moving_date" class="form-control"
+                                    value="{{ json_decode($data?->tab4?->full_address_from)[0] }}"
+                                    placeholder="{{ __('Full Address') }}" disabled>
+                            </div>
+                        </div>
+
+                        {{ isset(json_decode($data?->tab4?->full_address_from)[1]) ? json_decode($data?->tab4?->full_address_from)[1] : '' }}
+
+                        <!-- Size Dropdown -->
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="size">{{ __('Size') }}</label>
+                                <select name="size[]" id="size" class="form-control" disabled>
+                                    <option value="" disabled {{ !$data?->tab4?->size ? 'selected' : '' }}>
+                                        {{ __('Select Size') }}</option>
+                                    @if (is_array($data?->tab4?->size))
+                                        <!-- Check if size is an array -->
+                                        @foreach ($data->tab4->size as $size)
+                                            <!-- Iterate only if it's an array -->
+                                            <option value="{{ $size }}"
+                                                {{ $size == $data?->tab4?->size ? 'selected' : '' }}>
+                                                {{ $size }}</option>
+                                        @endforeach
+                                    @else
+                                        <option value="{{ $data->tab4?->size }}" selected>
+                                            {{ $data->tab4?->size }} <!-- Handle the case when it's a single value -->
+                                        </option>
+                                    @endif
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row custom-inline-form">
+                            <!-- Floor Dropdown with 1-50 Loop -->
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="floor">{{ __('Floor') }}</label>
+                                    <select name="floor[]" id="floor" class="form-control" disabled>
+                                        <option value="" disabled
+                                            {{ is_null($data?->tab4?->floor_from) ? 'selected' : '' }}>
+                                            {{ __('Floor') }}</option>
+                                        @if (is_array($data?->tab4?->floor_from))
+                                            <!-- Check if floor_from is an array -->
+                                            @foreach ($data->tab4->floor_from as $floor)
+                                                <!-- Iterate only if it's an array -->
+                                                <option value="{{ $floor }}"
+                                                    {{ $floor == $data?->tab4?->floor_from ? 'selected' : '' }}>
+                                                    {{ $floor }}</option>
+                                            @endforeach
+                                        @else
+                                            <option value="{{ $data?->tab4?->floor_from }}" selected>
+                                                {{ $data?->tab4?->floor_from }} <!-- Handle single floor value -->
+                                            </option>
+                                        @endif
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lift Available Dropdown -->
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="lift">{{ __('Lift Available') }}</label>
+                                <select name="lift[]" id="lift" class="form-control" disabled>
+                                    <option value="" disabled
+                                        {{ is_null($data?->tab4?->lift_from) ? 'selected' : '' }}>
+                                        {{ __('No Lift') }}</option>
+                                    @if (is_array($data?->tab4?->lift_from))
+                                        <!-- Check if lift_from is an array -->
+                                        @foreach ($data->tab4->lift_from as $lift)
+                                            <!-- Iterate only if it's an array -->
+                                            <option value="{{ $lift }}"
+                                                {{ $lift == $data?->tab4?->lift_from ? 'selected' : '' }}>
+                                                {{ $lift }}</option>
+                                        @endforeach
+                                    @else
+                                        <option value="{{ $data?->tab4?->lift_from }}" selected>
+                                            {{ $data?->tab4?->lift_from }} <!-- Handle single lift value -->
+                                        </option>
+                                    @endif
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row custom-inline-form">
+                        <!-- Distance from Vehicle to Stairs -->
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="distance">{{ __('Distance from vehicle to stairs') }}</label>
+                                <select name="distance[]" id="distance" class="form-control" disabled>
+                                    <option value="" disabled
+                                        {{ is_null($data?->tab4?->distance_from) ? 'selected' : '' }}>
+                                        {{ __('Very Close') }}</option>
+                                    @if (is_array($data?->tab4?->distance_from))
+                                        <!-- Check if distance_from is an array -->
+                                        @foreach ($data->tab4->distance_from as $distance)
+                                            <!-- Iterate only if it's an array -->
+                                            <option value="{{ $distance }}"
+                                                {{ $distance == $data?->tab4?->distance_from ? 'selected' : '' }}>
+                                                {{ $distance }}</option>
+                                        @endforeach
+                                    @else
+                                        <option value="{{ $data?->tab4?->distance_from }}" selected>
+                                            {{ $data?->tab4?->distance_from }} <!-- Handle single distance value -->
+                                        </option>
+                                    @endif
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </x-auth.card>
 
+
         {{-- ====================================== Tab 5 ================================= --}}
+
+
 
         <br>
         <x-auth.card card-header="To">

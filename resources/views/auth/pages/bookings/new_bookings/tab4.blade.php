@@ -21,7 +21,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="moving_date">{{ __('Full Address') }}</label>
-                            <input type="text" name="full_address_from" id="full_address_from" class="form-control"
+                            <input type="text" name="full_address_from[]" id="full_address_from" class="form-control"
                                 placeholder="{{ __('Full Address') }}" required>
                         </div>
                     </div>
@@ -47,7 +47,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="floor">{{ __('Floor') }}</label>
-                            <select name="floor_from" id="floor_from" class="form-control" required>
+                            <select name="floor_from[]" id="floor_from" class="form-control" required>
                                 <option value="" disabled selected>{{ __('Floor') }}</option>
                                 @foreach (range(1, 50) as $floor)
                                     <option value="{{ $floor }}">{{ $floor }}</option>
@@ -60,7 +60,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="lift">{{ __('Lift Available') }}</label>
-                            <select name="lift_from" id="lift_from" class="form-control" required>
+                            <select name="lift_from[]" id="lift_from" class="form-control" required>
                                 <option value="" disabled selected>{{ __('No Lift') }}</option>
                                 <option value="All Items">{{ __('All Items') }}</option>
                                 <option value="Only Small Items">{{ __('Only Small Items') }}</option>
@@ -80,7 +80,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="distance">{{ __('Distance from vehicle to stairs') }}</label>
-                            <select name="distance_from" id="distance_from" class="form-control" required>
+                            <select name="distance_from[]" id="distance_from" class="form-control" required>
                                 <option value="" disabled selected>{{ __('Very Close') }}</option>
                                 <option value="50MT">{{ __('50MT') }}</option>
                                 <option value="100MT">{{ __('100MT') }}</option>
@@ -90,6 +90,7 @@
                     </div>
                 </div>
             </div>
+
         </div>
 
         <!-- Button to add a new stop -->

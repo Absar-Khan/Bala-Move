@@ -57,10 +57,17 @@ class Tab4Controller extends Controller
      */
     public function store(Tab4Request $request)
     {
+
+        // dd($request->all());
         try {
+
             $this->_repo->store(Tab4Dto::fromRequest($request->validated()));
+
             return redirect()->route('create_booking', ['tab' => "5", 'company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Data Successfully created.');
+
         } catch (\Throwable $th) {
+
+            dd($th);
             return redirect()->back()->with('error', 'Something went wrong. Please try again.');
         }
     }
