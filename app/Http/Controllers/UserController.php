@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\User\UpdateProfileRequest;
 use App\Models\Booking;
+use App\Models\Reminder;
 use App\Repositories\BookingRepository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Illuminate\Support\Facades\Auth;
@@ -72,5 +73,11 @@ class UserController extends Controller
         $bookings = $bookingRepo->getSchedule($date);
 
         return view($this->_directory . '.schedule', compact('bookings'));
+    }
+
+    public function reminder()
+    {
+        $reminder = Reminder::with('booking')->get();
+        return view($this->_directory . '.reminder', compact('reminder'));
     }
 }

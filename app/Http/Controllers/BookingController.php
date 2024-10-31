@@ -98,7 +98,6 @@ class BookingController extends Controller
             $this->_repo->onsite_store(OnsiteDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.onsite_create')->with('success', 'Onsite form created');
         } catch (\Throwable $th) {
-            dd($th->getMessage());
             return redirect()->route($this->_route . '.onsite_create')->with('error', 'Something went wrong..');
         }
     }
@@ -173,7 +172,7 @@ class BookingController extends Controller
      * @param $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id,$company_id)
+    public function edit($id, $company_id)
     {
 
         $company = Company::whereId($company_id)->first();
@@ -184,7 +183,6 @@ class BookingController extends Controller
 
         // return view($this->_directory . '.edit', compact('data'));
         return view('auth.pages.bookings.new_bookings.edit_booking.tab1', compact('data', 'company'));
-
     }
 
     /**
@@ -202,8 +200,6 @@ class BookingController extends Controller
             $this->_repo->update($id, BookingDto::fromRequest($request->validated()));
             // return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
             return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
-
-
         } catch (\Throwable $th) {
 
             if ($th instanceof NotFoundHttpException) {

@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
             'booking_status' => \App\Http\Middleware\ValidateBookingStatus::class,
+            'check_booking_tab' => \App\Http\Middleware\CheckBookingTab::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

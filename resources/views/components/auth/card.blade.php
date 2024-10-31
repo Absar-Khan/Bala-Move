@@ -1,4 +1,4 @@
-<div class="card shadow border-0">
+<div class="card shadow border-0 border-bottom border-danger">
     @if ($cardHeader != null)
         <div class="card-header pb-0">
             <div class="card-actions float-end">

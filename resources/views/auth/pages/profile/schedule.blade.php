@@ -100,8 +100,9 @@
                                         <tr>
                                             <th>SR#</th>
                                             <th>Job Id</th>
-                                            <th>Action</th>
+                                            <th>Representative</th>
                                             <th>Note</th>
+                                            <th>Date</th>
                                             <th>Time</th>
                                         </tr>
                                     </thead>
@@ -109,10 +110,11 @@
                                         @foreach ($bookings['alerts'] as $alert)
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $alert->job_no }}</td>
-                                                <td>{{ $alert->representative_name() }}</td>
-                                                <td>{{ $alert->from }}</td>
-                                                <td>{{ $alert->to }}</td>
+                                                <td>{{ $alert->booking->job_no }}</td>
+                                                <td>{{ $alert->booking->representative_name() }}</td>
+                                                <td>{{ $alert->note }}</td>
+                                                <td>{{ $alert->date }}</td>
+                                                <td>{{ $alert->time }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>

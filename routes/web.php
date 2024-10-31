@@ -34,11 +34,10 @@ Route::controller(FrontendController::class)->group(function () {
     Route::get('contact', 'contact')->name('contact');
     Route::get('book-demo', 'bookdemo')->name('bookdemo');
 
-    Route::get('booking/{tab}/{company_id}/{booking_id?}', 'create_booking')->name('create_booking');
+    Route::get('booking/{tab}/{company_id}/{booking_id?}', 'create_booking')->middleware('check_booking_tab')->name('create_booking');
     Route::post('booking/preview', 'preview')->name('booking.success');
     Route::post('booking/success', 'success')->name('booking.success');
     Route::post('booking-search/{search}', 'booking_search')->name('booking_search');
-
 });
 
 Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)->group(function () {
@@ -53,8 +52,6 @@ Route::prefix('tab2s')->as('tab2s.')->controller(Tab2Controller::class)->group(f
     Route::post('store', 'store')->name('store');
     Route::get('edit/{id}/{company_id}/{booking_id}', 'edit')->name('edit');
     Route::post('update/{id}/{company_id}', 'update')->name('update');
-
-
 });
 
 Route::prefix('tab3s')->as('tab3s.')->controller(Tab3Controller::class)->group(function () {
@@ -69,22 +66,18 @@ Route::prefix('tab4s')->as('tab4s.')->controller(Tab4Controller::class)->group(f
     Route::post('store', 'store')->name('store');
     Route::get('edit/{id}/{company_id}/{booking_id}', 'edit')->name('edit');
     Route::post('update/{id}/{company_id}', 'update')->name('update');
-
-
 });
 
 Route::prefix('tab5s')->as('tab5s.')->controller(Tab5Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
     Route::get('edit/{id}/{company_id}/{booking_id}', 'edit')->name('edit');
     Route::post('update/{id}/{company_id}', 'update')->name('update');
-
 });
 
 Route::prefix('tab6s')->as('tab6s.')->controller(Tab6Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
     Route::get('edit/{id}/{company_id}/{booking_id}', 'edit')->name('edit');
     Route::post('update/{id}/{company_id}', 'update')->name('update');
-
 });
 
 
@@ -92,23 +85,19 @@ Route::prefix('tab7s')->as('tab7s.')->controller(Tab7Controller::class)->group(f
     Route::post('store', 'store')->name('store');
     Route::get('edit/{id}/{company_id}', 'edit')->name('edit');
     Route::post('update/{id}/{company_id}', 'update')->name('update');
-
 });
 Route::prefix('tab8s')->as('tab8s.')->controller(Tab8Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
     Route::get('edit/{id}', 'edit')->name('edit');
     Route::post('edit/{id}', 'update');
-
 });
 Route::prefix('tab9s')->as('tab9s.')->controller(Tab9Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
     Route::get('edit/{id}', 'edit')->name('edit');
-
 });
 Route::prefix('tab10s')->as('tab10s.')->controller(Tab10Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
     Route::get('edit/{id}', 'edit')->name('edit');
-
 });
 
 Route::post('/bookdemo', [DemoController::class, 'bookdemo'])->name('savedemorequest');
