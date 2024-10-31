@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Constants\Constants;
 use App\Dto\ReviewsDto;
 use App\Helper\BaseQuery;
 use App\Helper\FileUpload;
@@ -38,16 +39,11 @@ class ReviewsRepository
     public function store(ReviewsDto $data)
     {
         $dataArray = $data->toArray();
-        $image = $dataArray['image'];
 
-        unset($dataArray['image']);
 
         $dataResult = $this->add($this->_model, $dataArray);
 
-        if ($image != null) {
-            $imageUploaded = $this->uploadFile($image, $this->_imgPath);
-            $dataResult->images()->create($imageUploaded);
-        }
+
 
         return true;
     }

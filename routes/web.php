@@ -15,6 +15,7 @@ use App\Http\Controllers\BookingForm\Tab9Controller;
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DemoController;
+use App\Http\Controllers\ReviewsController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 
@@ -98,6 +99,11 @@ Route::prefix('tab9s')->as('tab9s.')->controller(Tab9Controller::class)->group(f
 Route::prefix('tab10s')->as('tab10s.')->controller(Tab10Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
     Route::get('edit/{id}', 'edit')->name('edit');
+});
+
+Route::prefix('reviews')->as('reviews.')->controller(ReviewsController::class)->group(function () {
+    Route::post('store', 'store')->name('store');
+    Route::get('create/{company_id}', 'create')->name('create');
 });
 
 Route::post('/bookdemo', [DemoController::class, 'bookdemo'])->name('savedemorequest');

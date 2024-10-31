@@ -11,7 +11,7 @@ class ReviewsRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check();
+        return true;
     }
 
     /**
@@ -21,8 +21,12 @@ class ReviewsRequest extends FormRequest
      */
     public function rules(): array
     {
+
         return [
-            //
+            'user_id' => 'nullable|integer|exists:users,id',
+            'booking_id' => 'required|exists:bookings,id',
+            'star' => 'required|string',
+            'message' => 'required|string|max:255',
         ];
     }
 }

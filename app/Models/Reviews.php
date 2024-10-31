@@ -15,5 +15,9 @@ class Reviews extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['name', 'status'];
+    protected $fillable = ['user_id', 'booking_id' ,'star' ,'message'];
+
+    public function booking(){
+        return $this->belongsTo(Booking::class, 'booking_id');
+    }
 }
