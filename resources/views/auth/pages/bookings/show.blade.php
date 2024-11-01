@@ -68,15 +68,18 @@
             <div class="row">
                 <h3>From</h3>
 
-                    @foreach (json_decode($data?->tab4?->full_address_from ?? '[]') as $index => $fullAddressFrom)
+                @foreach (json_decode($data?->tab4?->full_address_from ?? '[]') as $index => $fullAddressFrom)
                     <div class="col-5">
-                    <div><strong>Full Address: {{ $fullAddressFrom }}</strong></div>
-                        <div><strong>Size: {{ is_array(json_decode($data?->tab4?->size)[$index] ?? null) ? implode(', ', json_decode($data?->tab4?->size)[$index]) : json_decode($data?->tab4?->size)[$index] }}</strong></div>
+                        <div><strong>Full Address: {{ $fullAddressFrom }}</strong></div>
+                        <div><strong>Size:
+                                {{ is_array(json_decode($data?->tab4?->size)[$index] ?? null) ? implode(', ', json_decode($data?->tab4?->size)[$index]) : json_decode($data?->tab4?->size)[$index] }}</strong>
+                        </div>
                         <div><strong>Floor: {{ json_decode($data?->tab4?->floor_from)[$index] }}</strong></div>
                         <div><strong>Lift: {{ json_decode($data?->tab4?->lift_from)[$index] }}</strong></div>
-                        <div class="mb-2"><strong>Distance: {{ json_decode($data?->tab4?->distance_from)[$index] }}</strong></div>
+                        <div class="mb-2"><strong>Distance:
+                                {{ json_decode($data?->tab4?->distance_from)[$index] }}</strong></div>
                     </div>
-                        @endforeach
+                @endforeach
 
             </div>
         </div>
@@ -89,12 +92,14 @@
                 <div class="col-5">
                     <div><strong>Full Address: {{ $fullAddressTo }}</strong></div>
                     <div>
-                        <strong>Size: {{ is_array($data?->tab5?->size) ? implode(', ', array_map('trim', $data->tab5->size)) : $data?->tab5?->size }}</strong>
+                        <strong>Size:
+                            {{ is_array($data?->tab5?->size) ? implode(', ', array_map('trim', $data->tab5->size)) : $data?->tab5?->size }}</strong>
                     </div>
 
                     <div><strong>Floor: {{ json_decode($data?->tab5?->floor_to)[$index] }}</strong></div>
                     <div><strong>Lift: {{ json_decode($data?->tab5?->lift_to)[$index] }}</strong></div>
-                    <div class="mb-2"><strong>Distance: {{ json_decode($data?->tab5?->distance_to)[$index] }}</strong></div>
+                    <div class="mb-2"><strong>Distance:
+                            {{ json_decode($data?->tab5?->distance_to)[$index] }}</strong></div>
                 </div>
             @endforeach
         </div>
@@ -105,65 +110,71 @@
             <div class="row">
                 <h3>Additional Services</h3>
 
-                @foreach ($data->tab7['services'] as $index => $service)
-                    <div class="col-5">
-                        <div><strong>Service:
-                            {{ match($service) {
-                                'furniture_removal_fitting' => 'Remove and fitting of basic furniture',
-                                'ac_remove_only' => 'AC remove only',
-                                'ac_fitting_only' => 'AC fitting only',
-                                'ac_remove_fitting' => 'AC remove and fitting',
-                                'tv_remove' => 'TV remove',
-                                'tv_fitting' => 'TV fitting',
-                                'tv_remove_fitting' => 'TV remove and fitting',
-                                'fan_remove' => 'Fan remove',
-                                'fan_fitting' => 'Fan fitting',
-                                'fan_remove_fitting' => 'Fan remove and fitting',
-                                'geaser_remove' => 'Geaser remove',
-                                default => 'Unknown Service'
-                            } }}
-                        </strong></div>
+                @if (!empty($data->tab7['services']))
+                    @foreach ($data->tab7['services'] as $index => $service)
+                        <div class="col-5">
+                            <div><strong>Service:
+                                    {{ match ($service) {
+                                        'furniture_removal_fitting' => 'Remove and fitting of basic furniture',
+                                        'ac_remove_only' => 'AC remove only',
+                                        'ac_fitting_only' => 'AC fitting only',
+                                        'ac_remove_fitting' => 'AC remove and fitting',
+                                        'tv_remove' => 'TV remove',
+                                        'tv_fitting' => 'TV fitting',
+                                        'tv_remove_fitting' => 'TV remove and fitting',
+                                        'fan_remove' => 'Fan remove',
+                                        'fan_fitting' => 'Fan fitting',
+                                        'fan_remove_fitting' => 'Fan remove and fitting',
+                                        'geaser_remove' => 'Geaser remove',
+                                        default => 'Unknown Service',
+                                    } }}
+                                </strong></div>
 
-                        <div><strong>Amount: {{ $data->tab7['amounts'][$index] ?? '' }}</strong></div>
-                        <div><strong>Quantity: {{ $data->tab7['quantities'][$index] ?? '' }}</strong></div>
-                        <div class="mb-2"><strong>Note: {{ $data->tab7['notes'][$index] ?? '' }}</strong></div>
-                    </div>
-                @endforeach
+                            <div><strong>Amount: {{ $data->tab7['amounts'][$index] ?? 'N/A' }}</strong></div>
+                            <div><strong>Quantity: {{ $data->tab7['quantities'][$index] ?? 'N/A' }}</strong></div>
+                            <div class="mb-2"><strong>Note: {{ $data->tab7['notes'][$index] ?? 'N/A' }}</strong>
+                            </div>
+                        </div>
+                    @endforeach
+                @else
+                    <p>No additional services available.</p>
+                @endif
             </div>
         </div>
 
+
         <hr>
-<div class="row">
-    <h3>Notes</h3>
+        <div class="row">
+            <h3>Notes</h3>
 
 
-    <div class="col-5">
-        <div><strong>{{ __('Note for Customer') }}:</strong></div>
-        <div>
-            <strong>{{ $data->tab8->note_for_customer ?? 'No note available' }}</strong>
+            <div class="col-5">
+                <div><strong>{{ __('Note for Customer') }}:</strong></div>
+                <div>
+                    <strong>{{ $data->tab8->note_for_customer ?? 'No note available' }}</strong>
+                </div>
+            </div>
+
+            <div class="col-5">
+                <div><strong>{{ __('Note for Company') }}:</strong></div>
+                <div>
+                    <strong>{{ $data->tab8->note_for_company ?? 'No note available' }}</strong>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <div class="col-5">
-        <div><strong>{{ __('Note for Company') }}:</strong></div>
-        <div>
-            <strong>{{ $data->tab8->note_for_company ?? 'No note available' }}</strong>
+        {{-- @dump($data->tab8) --}}
+        <hr>
+        <div class="row">
+            <h3>Insurance Details</h3>
+            <div class="col-5">
+                <div><strong>Amount: {{ $data->tab9->amount ?? 'No amount available' }}</strong></div>
+                <div><strong>Premium: {{ $data->tab9->premium ?? 'No premium available' }}</strong></div>
+                <div><strong>Type: {{ $data->tab9->type ?? 'No type available' }}</strong></div>
+            </div>
         </div>
-    </div>
-</div>
-
-@dump($data->tab8)
-<hr>
-<div class="row">
-    <h3>Insurance Details</h3>
-    <div class="col-5">
-        <div><strong>Amount: {{ $data->tab9->amount ?? 'No amount available' }}</strong></div>
-        <div><strong>Premium: {{ $data->tab9->premium ?? 'No premium available' }}</strong></div>
-        <div><strong>Type: {{ $data->tab9->type ?? 'No type available' }}</strong></div>
-    </div>
-</div>
-<hr>
-{{-- <div class="row">
+        <hr>
+        {{-- <div class="row">
     <h3>Shifting Date</h3>
     <div class="col-12 mb-3">
         <input type="radio" id="save_option" name="save_or_quote" value="save"
