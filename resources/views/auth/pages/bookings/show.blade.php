@@ -68,15 +68,18 @@
             <div class="row">
                 <h3>From</h3>
 
-                    @foreach (json_decode($data?->tab4?->full_address_from ?? '[]') as $index => $fullAddressFrom)
+                {{-- @foreach (json_decode($data?->tab4?->full_address_from ?? '[]') as $index => $fullAddressFrom)
                     <div class="col-5">
-                    <div><strong>Full Address: {{ $fullAddressFrom }}</strong></div>
-                        <div><strong>Size: {{ is_array(json_decode($data?->tab4?->size)[$index] ?? null) ? implode(', ', json_decode($data?->tab4?->size)[$index]) : json_decode($data?->tab4?->size)[$index] }}</strong></div>
+                        <div><strong>Full Address: {{ $fullAddressFrom }}</strong></div>
+                        <div><strong>Size:
+                                {{ is_array(json_decode($data?->tab4?->size)[$index] ?? null) ? implode(', ', json_decode($data?->tab4?->size)[$index]) : json_decode($data?->tab4?->size)[$index] }}</strong>
+                        </div>
                         <div><strong>Floor: {{ json_decode($data?->tab4?->floor_from)[$index] }}</strong></div>
                         <div><strong>Lift: {{ json_decode($data?->tab4?->lift_from)[$index] }}</strong></div>
-                        <div class="mb-2"><strong>Distance: {{ json_decode($data?->tab4?->distance_from)[$index] }}</strong></div>
+                        <div class="mb-2"><strong>Distance:
+                                {{ json_decode($data?->tab4?->distance_from)[$index] }}</strong></div>
                     </div>
-                        @endforeach
+                @endforeach --}}
 
             </div>
         </div>
@@ -85,18 +88,20 @@
         <hr>
         <div class="row">
             <h3>To</h3>
-            @foreach (json_decode($data?->tab5?->full_address_to ?? '[]') as $index => $fullAddressTo)
+            {{-- @foreach (json_decode($data?->tab5?->full_address_to ?? '[]') as $index => $fullAddressTo)
                 <div class="col-5">
                     <div><strong>Full Address: {{ $fullAddressTo }}</strong></div>
                     <div>
-                        <strong>Size: {{ is_array($data?->tab5?->size) ? implode(', ', array_map('trim', $data->tab5->size)) : $data?->tab5?->size }}</strong>
+                        <strong>Size:
+                            {{ is_array($data?->tab5?->size) ? implode(', ', array_map('trim', $data->tab5->size)) : $data?->tab5?->size }}</strong>
                     </div>
 
                     <div><strong>Floor: {{ json_decode($data?->tab5?->floor_to)[$index] }}</strong></div>
                     <div><strong>Lift: {{ json_decode($data?->tab5?->lift_to)[$index] }}</strong></div>
-                    <div class="mb-2"><strong>Distance: {{ json_decode($data?->tab5?->distance_to)[$index] }}</strong></div>
+                    <div class="mb-2"><strong>Distance:
+                            {{ json_decode($data?->tab5?->distance_to)[$index] }}</strong></div>
                 </div>
-            @endforeach
+            @endforeach --}}
         </div>
 
         <hr />
@@ -153,8 +158,8 @@
 </div> --}}
 
 
-{{-- <hr> --}}
-{{-- <div class="row">
+        {{-- <hr> --}}
+        {{-- <div class="row">
     <h3>Insurance Details</h3>
     <div class="col-5">
         <div><strong>Amount: {{ $data->tab9->amount ?? 'No amount available' }}</strong></div>
@@ -162,8 +167,8 @@
         <div><strong>Type: {{ $data->tab9->type ?? 'No type available' }}</strong></div>
     </div>
 </div> --}}
-{{-- <hr> --}}
-{{-- <div class="row">
+        {{-- <hr> --}}
+        {{-- <div class="row">
     <h3>Shifting Date</h3>
     <div class="col-12 mb-3">
         <input type="radio" id="save_option" name="save_or_quote" value="save"
