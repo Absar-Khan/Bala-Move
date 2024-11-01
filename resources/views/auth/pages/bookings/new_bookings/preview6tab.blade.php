@@ -14,7 +14,7 @@
                     <a href="{{ route('bookings.edit', ['id' => $data->id,'company_id' => request()->company_id, 'booking_id' => request()->booking_id ]) }}" class="btn btn-white m-2 text-black"
                         rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> Edit</a>
                 </x-slot>
-                {{-- @dd(request()->company_id) --}}
+
                 <div class="row">
                     <div class="col-md-6">
                         <x-auth.input-field type="text" name="name" id="name" required
@@ -475,45 +475,71 @@
 
         </x-auth.card>
         <br>
-{{-- @dd($data->tab7) --}}
+
          {{-- ====================================== Tab 7 ================================= --}}
          <br>
          <x-auth.card card-header="Additional Services">
+            <x-slot:header-custom>
+                <a href="{{ route('bookings.edit', ['id' => $data->id,'company_id' => request()->company_id, 'booking_id' => request()->booking_id ]) }}" class="btn btn-white m-2 text-black"
+                    rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> Edit</a>
+            </x-slot>
              <div id="additional-services-wrapper">
 
                  <div class="row mb-3 additional-service">
                      <div class="col" style="padding-top: 14px">
                          <label class="fw-bold" style="color: red;">{{ __('Service') }}</label>
-                         <select name="services[]" class="form-control">
+
+                         <select name="services[]" class="form-control" disabled>
                              <option value="">{{ __('Select Service') }}</option>
-                             <option value="furniture_removal_fitting">
-                                 {{ __('Remove and fitting of basic furniture') }}</option>
-                             <option value="ac_remove_only">{{ __('AC remove only') }}</option>
-                             <option value="ac_fitting_only">{{ __('AC fitting only') }}</option>
-                             <option value="ac_remove_fitting">{{ __('AC remove and fitting') }}</option>
-                             <option value="tv_remove">{{ __('TV remove') }}</option>
-                             <option value="tv_fitting">{{ __('TV fitting') }}</option>
-                             <option value="tv_remove_fitting">{{ __('TV remove and fitting') }}</option>
-                             <option value="fan_remove">{{ __('Fan remove') }}</option>
-                             <option value="fan_fitting">{{ __('Fan fitting') }}</option>
-                             <option value="fan_remove_fitting">{{ __('Fan remove and fitting') }}</option>
-                             <option value="geaser_remove">{{ __('Geaser remove') }}</option>
+                             <option value="furniture_removal_fitting" {{ in_array('furniture_removal_fitting', $data->tab7['services'] ?? []) ? 'selected' : '' }}>
+                                 {{ __('Remove and fitting of basic furniture') }}
+                             </option>
+                             <option value="ac_remove_only" {{ in_array('ac_remove_only', $data->tab7['services'] ?? []) ? 'selected' : '' }}>
+                                 {{ __('AC remove only') }}
+                             </option>
+                             <option value="ac_fitting_only" {{ in_array('ac_fitting_only', $data->tab7['services'] ?? []) ? 'selected' : '' }}>
+                                 {{ __('AC fitting only') }}
+                             </option>
+                             <option value="ac_remove_fitting" {{ in_array('ac_remove_fitting', $data->tab7['services'] ?? []) ? 'selected' : '' }}>
+                                 {{ __('AC remove and fitting') }}
+                             </option>
+                             <option value="tv_remove" {{ in_array('tv_remove', $data->tab7['services'] ?? []) ? 'selected' : '' }}>
+                                 {{ __('TV remove') }}
+                             </option>
+                             <option value="tv_fitting" {{ in_array('tv_fitting', $data->tab7['services'] ?? []) ? 'selected' : '' }}>
+                                 {{ __('TV fitting') }}
+                             </option>
+                             <option value="tv_remove_fitting" {{ in_array('tv_remove_fitting', $data->tab7['services'] ?? []) ? 'selected' : '' }}>
+                                 {{ __('TV remove and fitting') }}
+                             </option>
+                             <option value="fan_remove" {{ in_array('fan_remove', $data->tab7['services'] ?? []) ? 'selected' : '' }}>
+                                 {{ __('Fan remove') }}
+                             </option>
+                             <option value="fan_fitting" {{ in_array('fan_fitting', $data->tab7['services'] ?? []) ? 'selected' : '' }}>
+                                 {{ __('Fan fitting') }}
+                             </option>
+                             <option value="fan_remove_fitting" {{ in_array('fan_remove_fitting', $data->tab7['services'] ?? []) ? 'selected' : '' }}>
+                                 {{ __('Fan remove and fitting') }}
+                             </option>
+                             <option value="geaser_remove" {{ in_array('geaser_remove', $data->tab7['services'] ?? []) ? 'selected' : '' }}>
+                                 {{ __('Geaser remove') }}
+                             </option>
                          </select>
                      </div>
                      <div class="col">
                          <label class="fw-bold" style="color: red;">{{ __('Amount') }}</label>
                          <x-auth.input-field type="text" name="amounts[]" id="amounts[]" required=""
-                             place="{{ __('Amount') }}" val="" extraclasses="mb-3" />
+                             place="{{ __('Amount') }}" val="{{ implode(', ', $data->tab7->amounts ?? []) }}" extraclasses="mb-3"  extra_attributes="disabled=disabled" />
                      </div>
                      <div class="col">
                          <label class="fw-bold" style="color: red;">{{ __('Quantity') }}</label>
                          <x-auth.input-field type="number" name="quantities[]" id="quantities[]" required=""
-                             place="{{ __('Quantity') }}" val=""  extraclasses="mb-3" />
+                             place="{{ __('Quantity') }}" val="{{ implode(', ', $data->tab7->quantities ??  []) }}" extraclasses="mb-3" extra_attributes="disabled=disabled" />
                      </div>
                      <div class="col">
                          <label class="fw-bold" style="color: red;">{{ __('Note') }}</label>
                          <x-auth.input-field type="text" name="notes[]" id="notes[]" required=""
-                             place="{{ __('Note') }}" val="" extraclasses="mb-3" />
+                             place="{{ __('Note') }}" val="{{ implode(', ', $data->tab7->notes ?? []) }}" extraclasses="mb-3" extra_attributes="disabled=disabled" />
                      </div>
                      <div class="col-auto pt-5">
                          <button type="button" class="btn btn-success add-service-btn">+</button>
@@ -527,14 +553,18 @@
         <br>
 
         <x-auth.card card-header="Note">
+            <x-slot:header-custom>
+                <a href="{{ route('bookings.edit', ['id' => $data->id,'company_id' => request()->company_id, 'booking_id' => request()->booking_id ]) }}" class="btn btn-white m-2 text-black"
+                    rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> Edit</a>
+            </x-slot>
             <x-auth.text-area name="note_for_customer" id="note_for_customer" required=""
                 place="{{ __('Note for Customer') }}" val="{{ $data->tab8->note_for_customer }}" extraclasses="mb-3"
-                label="{{ __('Note for Customer') }}" />
+                label="{{ __('Note for Customer') }}" extra_attributes="disabled=disabled" />
 
 
             <x-auth.text-area name="note_for_company" id="note_for_company" required=""
                 place="{{ __('Note for Company') }}" val="{{$data->tab8->note_for_company  }}" extraclasses="mb-3"
-                label="{{ __('Note for Company') }}" />
+                label="{{ __('Note for Company') }}" extra_attributes="disabled=disabled" />
 
 
         </x-auth.card>
@@ -543,6 +573,10 @@
         <br>
 
         <x-auth.card card-header="Insurance Details">
+            <x-slot:header-custom>
+                <a href="{{ route('bookings.edit', ['id' => $data->id,'company_id' => request()->company_id, 'booking_id' => request()->booking_id ]) }}" class="btn btn-white m-2 text-black"
+                    rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> Edit</a>
+            </x-slot>
 
             <div id="additional-services-wrapper">
 
@@ -551,18 +585,18 @@
                     <div class="col">
                         <label class="fw-bold" style="color: red;">{{ __('Amount') }}</label>
                         <x-auth.input-field type="text" name="amounts[]" id="amounts[]" required=""
-                            place="{{ __('Amount') }}" val="{{ $data->tab9->amount }}" extraclasses="mb-3" />
+                            place="{{ __('Amount') }}" val="{{ $data->tab9->amount }}" extraclasses="mb-3" extra_attributes="disabled=disabled"/>
                     </div>
                     <div class="col">
                         <label class="fw-bold" style="color: red;">{{ __('
                                             Premium') }}</label>
                         <x-auth.input-field type="number" name="quantities[]" id="quantities[]" required=""
-                            place="{{ __('Premium') }}" val="{{ $data->tab9->premium }}" extraclasses="mb-3" />
+                            place="{{ __('Premium') }}" val="{{ $data->tab9->premium }}" extraclasses="mb-3" extra_attributes="disabled=disabled" />
                     </div>
                     <div class="col">
                         <label class="fw-bold" style="color: red;">{{ __('Type') }}</label>
                         <x-auth.input-field type="text" name="notes[]" id="notes[]" required=""
-                            place="{{ __('Type') }}" val="{{ $data->tab9->type }}" extraclasses="mb-3" />
+                            place="{{ __('Type') }}" val="{{ $data->tab9->type }}" extraclasses="mb-3"  extra_attributes="disabled=disabled"/>
                     </div>
 
                 </div>
@@ -572,17 +606,23 @@
         {{-- ====================================== Tab 10 ================================= --}}
          {{-- ====================================== Tab 10 ================================= --}}
          <br>
- @dump($data->tab10)
+
  <x-auth.card card-header="Shifting Date">
+    <x-slot:header-custom>
+        <a href="{{ route('bookings.edit', ['id' => $data->id,'company_id' => request()->company_id, 'booking_id' => request()->booking_id ]) }}" class="btn btn-white m-2 text-black"
+            rel="noopener noreferrer"><i class="align-middle me-1 fas fa-plus"></i> Edit</a>
+    </x-slot>
     <div class="mb-3">
-        <input type="radio" id="save_option" name="save_or_quote" value="save">
+        <input type="radio" id="save_option" name="save_or_quote" value="save"
+               {{ $data->tab10->save_or_quote === 'save' ? 'checked' : '' }}>
         <label for="save_option">{{ __('Save') }}</label>
 
-        <input type="radio" id="quote_option" name="save_or_quote" value="quote" checked>
+        <input type="radio" id="quote_option" name="save_or_quote" value="quote"
+               {{ $data->tab10->save_or_quote === 'quote' ? 'checked' : '' }}>
         <label for="quote_option">{{ __('Quote') }}</label>
     </div>
 
-    <div id="quote_form" style="display: block;">
+    <div id="quote_form" style="display: {{ $data->save_or_quote === 'quote' ? 'block' : 'none' }};">
         <h4 style="color: red;">{{ __('Quote') }}</h4>
         <div class="row mb-3">
             <div class="col">
@@ -600,27 +640,26 @@
         </div>
 
         @foreach ($data->tab10->particulars as $index => $particular)
-
-              <div class="row mb-3">
-                <div class="col">
-                    <input type="text" class="form-control" value="{{ $index + 1 }}" readonly>
-                </div>
-                <div class="col">
-                    <input type="text" class="form-control" name="particulars[]" placeholder="Particular" value="{{ $particular }}">
-                </div>
-                <div class="col">
-                    <input type="text" class="form-control" name="units[]" placeholder="Unit" value="" >
-                </div>
-                <div class="col">
-                    <input type="text" class="form-control" name="amounts[]" placeholder="Amount" value="">
-                </div>
+        <div class="row mb-3">
+            <div class="col">
+                <input type="text" class="form-control" value="{{ $index + 1 }}" readonly>
             </div>
+            <div class="col">
+                <input type="text" class="form-control" name="particulars[]" placeholder="Particular" value="{{ $particular }}" disabled>
+            </div>
+            <div class="col">
+                <input type="text" class="form-control" name="units[]" placeholder="Unit" value="{{ $data->tab10->units[$index] ?? '' }}" disabled>
+            </div>
+            <div class="col">
+                <input type="text" class="form-control" name="amounts[]" placeholder="Amount" value="{{ $data->tab10->amounts[$index] ?? '' }}" disabled>
+            </div>
+        </div>
+    @endforeach
 
-        @endforeach
     </div>
 </x-auth.card>
 
-        <x-auth.input-button btn-class="mb-3 btn-primary w-100" btn-type="submit"
+        <x-auth.input-button btn-class="mb-3 mt-2 btn-primary w-100" btn-type="submit"
             btn-value="{{ __('Submit') }}" />
     </x-auth.form>
 </x-new-bookings>
