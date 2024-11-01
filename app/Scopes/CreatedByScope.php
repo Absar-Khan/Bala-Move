@@ -2,7 +2,6 @@
 
 namespace App\Scopes;
 
-use App\Helper\CheckPackageExpiry;
 use App\Helper\GenerateSlug;
 use Illuminate\Database\Eloquent\Model;
 
@@ -10,7 +9,7 @@ class CreatedByScope
 {
     private static function createdBy($model)
     {
-        $model->created_by = auth()->id();
+        $model->user_id = auth()->id();
     }
 
     public static function setCreatedBy(Model $model)

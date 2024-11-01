@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Constants\Constants;
+use App\Models\Scopes\RoleBasedScope;
 use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,6 +20,7 @@ class Reminder extends Model
         static::creating(function ($model) {
             CreatedByScope::setCreatedBy($model);
         });
+        static::addGlobalScope(new RoleBasedScope);
     }
 
     /**
@@ -25,7 +28,7 @@ class Reminder extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['booking_id', 'date', 'note', 'time', 'status', 'created_by'];
+    protected $fillable = ['booking_id', 'date', 'note', 'time', 'status', 'user_id'];
 
     public function booking()
     {
@@ -34,7 +37,7 @@ class Reminder extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function getCreatedAttribute()
