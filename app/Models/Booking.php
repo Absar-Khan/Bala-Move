@@ -106,6 +106,10 @@ class Booking extends Model
     {
         return $this->hasOne(Tab10::class, 'booking_id');
     }
+    public function furnituresofa()
+    {
+        return $this->hasOne(FurnitureSofa::class, 'booking_id');
+    }
 
     public function reminder()
     {
@@ -131,5 +135,10 @@ class Booking extends Model
         }
 
         return $data;
+    }
+
+    public function review()
+    {
+        return $this->hasMany(Reviews::class);
     }
 }

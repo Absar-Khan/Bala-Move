@@ -15,6 +15,8 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
+        User::factory()->count(10)->create();
+
         $user1 = new User();
         $user1->username = 'admin';
         $user1->name = 'admin';
