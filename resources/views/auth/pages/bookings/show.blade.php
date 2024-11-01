@@ -72,11 +72,13 @@
                     <div class="col-5">
                         <div><strong>Full Address: {{ $fullAddressFrom }}</strong></div>
 
+
                         <div><strong>Size:
                                 {{ is_array($sizeData = json_decode($data?->tab4?->size)[$index] ?? null)
                                     ? implode(', ', $sizeData)
                                     : str_replace(['[', ']', '"'], '', $sizeData) }}
                             </strong></div>
+
 
                         <div><strong>Floor: {{ json_decode($data?->tab4?->floor_from)[$index] }}</strong></div>
                         <div><strong>Lift: {{ json_decode($data?->tab4?->lift_from)[$index] }}</strong></div>
@@ -147,7 +149,21 @@
             <h3>Notes</h3>
 
 
+        <hr>
+        <div class="row">
+            <h3>Notes</h3>
+
             <div class="col-5">
+                <div><strong>{{ __('Note for Customer') }}:</strong></div>
+                <div>
+                    <strong>
+                        {{ isset($data->tab8) && isset($data->tab8->note_for_customer) ? $data->tab8->note_for_customer : 'No note available' }}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="col-5">
+
                 <div><strong>{{ __('Note for Customer') }}:</strong></div>
                 <div>
                     <strong>{{ $data->tab8->note_for_customer ?? 'No note available' }}</strong>
@@ -169,6 +185,7 @@
                 <div><strong>Premium: {{ $data->tab9->premium ?? 'No premium available' }}</strong></div>
                 <div><strong>Type: {{ $data->tab9->type ?? 'No type available' }}</strong></div>
             </div>
+
         </div>
         <hr>
         <div class="row">

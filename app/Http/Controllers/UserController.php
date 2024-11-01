@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Dto\UserDto;
 use App\Repositories\UserRepository;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ReminderRequest;
 use Illuminate\Http\Request;
 use App\Http\Requests\User\UpdateProfileRequest;
 use App\Models\Booking;
@@ -75,14 +76,13 @@ class UserController extends Controller
         return view($this->_directory . '.schedule', compact('bookings'));
     }
 
-    public function reminder()
-    {
-        $reminder = Reminder::with('booking')->get();
-        return view($this->_directory . '.reminder', compact('reminder'));
-    }
-
     public function reminder_create()
     {
         return view($this->_directory . '.reminder_create');
+    }
+
+    public function reminder_store(ReminderRequest $request)
+    {
+        dd($request->all());
     }
 }

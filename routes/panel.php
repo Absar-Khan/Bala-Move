@@ -5,6 +5,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
@@ -24,10 +25,14 @@ Route::group(
             Route::get('discount', 'discount_setting')->name('discount_setting');
 
             Route::get('schedule/{date?}', 'schedule')->name('schedule');
+        });
 
-            Route::get('reminder', 'reminder')->name('reminder');
-            Route::get('reminder/create', 'reminder_create')->name('reminder.create');
-            Route::post('reminder/store', 'reminder_store')->name('reminder.store');
+        Route::prefix('reminder')->as('reminder.')->controller(ReminderController::class)->group(function () {
+            Route::get('', 'index')->name('index');
+            Route::get('create', 'create')->name('create');
+            Route::post('store', 'store')->name('store');
+            Route::get('{id}/edit', 'edit')->name('edit');
+            Route::put('{id}/update', 'update')->name('update');
         });
 
         Route::get('password-change', [ResetPasswordController::class, 'changePassword'])->name('change_password');
