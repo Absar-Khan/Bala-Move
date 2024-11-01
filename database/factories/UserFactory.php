@@ -2,6 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Constants\Constants;
+use App\Models\Company;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -24,10 +27,13 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
+            'username'=>'companyname',
             'name' => fake()->name(),
+            'about'=>fake()->text(20),
             'email' => fake()->unique()->safeEmail(),
+            'mobile_number'=>fake()->phoneNumber,
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
+            'password' => Hash::make('company123'),
             'remember_token' => Str::random(10),
         ];
     }
@@ -40,5 +46,22 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
         ]);
+    }
+
+    public function configure(): static
+    {
+        return $this->afterCreating(function (User $user) {
+            $user->assignRole(Constants::COMPANY);
+            $user->company()->create(
+                [            'name' => $this->faker->company,
+                'owner_name' => $this->faker->name,
+                'ph_no' => $this->faker->phoneNumber,
+                'email' => $this->faker->unique()->safeEmail,
+                'address' => $this->faker->address,
+                'tag_line' => $this->faker->catchPhrase,
+                'domain' => $this->faker->domainName,
+                'status' => $this->faker->randomElement([0, 1]),]
+            );
+        });
     }
 }

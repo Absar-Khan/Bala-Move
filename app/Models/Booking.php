@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Helper\DateFormat;
+use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -42,7 +43,7 @@ class Booking extends Model
         parent::boot();
 
         static::creating(function ($model) {
-            $model->job_no = 'JOB-' . str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
+            CreatedByScope::bookingCreatedBy($model);
         });
     }
 
@@ -104,6 +105,10 @@ class Booking extends Model
     public function tab10()
     {
         return $this->hasOne(Tab10::class, 'booking_id');
+    }
+    public function furnituresofa()
+    {
+        return $this->hasOne(FurnitureSofa::class, 'booking_id');
     }
 
     public function reminder()
@@ -222,5 +227,10 @@ class Booking extends Model
         }
 
         return $data;
+    }
+
+    public function review()
+    {
+        return $this->hasMany(Reviews::class);
     }
 }

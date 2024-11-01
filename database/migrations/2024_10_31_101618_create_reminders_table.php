@@ -23,6 +23,9 @@ return new class extends Migration
             $table->string('note')->nullable();
             $table->string('time')->nullable();
 
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+
             $table->string('status')->default(BookingStatus::ONSITE);
 
             $table->timestamps();
