@@ -4,6 +4,7 @@ namespace App\Helper;
 
 enum BookingStatus: string
 {
+    case ALL = 'all';
     case NEW = 'new';
     case ONSITE = 'onsite';
     case CONFIRM = 'confirm';

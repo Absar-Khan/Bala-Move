@@ -16,6 +16,13 @@
                                 <i class="align-middle me-1 fas fa-plus"></i> New
                                 Enquiry</a>
                         @endif
+
+                        <p id="text-to-copy" style="opacity: 0; position: absolute;">
+                            {{ route('create_booking', ['tab' => 1, 'company_id' => auth()->user()->company_id]) }}</p>
+
+                        <a href="javascript:void(0)" class="btn btn-outline-primary" rel="noopener noreferrer"
+                            id="copy-button">
+                            <i class="align-middle me-1 fas fa-clipboard"></i> Copy Link</a>
                     </x-slot>
                 @endif
 
@@ -98,5 +105,29 @@
             url = url.replace(':status', selectedValue);
             window.location.href = url;
         });
+    </script>
+
+    <script>
+        const copyButton = document.getElementById('copy-button');
+        const textToCopy = document.getElementById('text-to-copy');
+
+        copyButton.addEventListener('click',
+            () => {
+                // Select the text
+                const range = document.createRange();
+                range.selectNodeContents(textToCopy);
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+
+                // Copy the selected text
+                document.execCommand('copy');
+
+
+                // Remove the selection
+                window.getSelection().removeAllRanges();
+
+                // Optional: Display a message to confirm the copy
+                alert('Text copied to clipboard!');
+            });
     </script>
 </x-layouts.auth>
