@@ -14,7 +14,18 @@
                     {{ $pageTitle }}
                 </h1>
                 <p class="header-subtitle">{{ $subTitle }}</p>
+
+                @if ($errors->any())
+                    <div class="bg-danger shadow p-3 text-white">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
             </div>
+
 
             <div class="row">
                 <div class="col-12">

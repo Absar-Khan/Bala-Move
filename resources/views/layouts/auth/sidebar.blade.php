@@ -77,8 +77,9 @@
                 </li>
             @endif
             @if (!auth()->user()->hasRole(App\Constants\Constants::SUPERADMIN))
-                <li class="sidebar-item {{ request()->route()->getName() == 'reminder' ? 'active' : '' }}">
-                    <a class="sidebar-link" href="{{ route('reminder') }}">
+                <li
+                    class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'reminder.') == 'reminder' ? 'active' : '' }}">
+                    <a class="sidebar-link" href="{{ route('reminder.index') }}">
                         <i class="align-middle me-2 fas fa-fw fa-bell"></i> <span
                             class="align-middle">Alert/Reminder</span>
                     </a>

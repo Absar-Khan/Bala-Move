@@ -6,22 +6,37 @@
                 <x-auth.form form-action="{{ route('reminder.store') }}" enctype="true">
                     <div class="row">
                         <div class="col-md-12">
-                            <x-auth.booking-list label="Repersentative" />
+                            <x-auth.booking-list label="Job Number" />
                         </div>
                     </div>
 
                     <div class="row mt-3">
                         <div class="col-md-12">
-                            <x-auth.input-field type="date" name="date" id="date" required="true"
+                            <x-auth.input-field type="date" name="reminder_date" id="date" required="true"
                                 place="{{ __('Reminder Date') }}" val="" extraclasses=""
                                 label="{{ __('Reminder Date') }}" />
                         </div>
                     </div>
 
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <label for="status" class="form-label fs  fw-semibold">Action</label>
+                            <select name="action" id="action" class="form-control">
+                                <option value="" selected disabled>Select Action</option>
+                                <option value="Visit">Visit</option>
+                                <option value="FollowUp">FollowUp</option>
+                                <option value="Reminder">Reminder</option>
+                                <option value="Payment Alert">Payment Alert</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <div class="row">
                         <div class="col-md-12">
-                            <x-auth.text-area name="note" id="note" required="true" place="{{ __('Note') }}"
-                                val="" extraclasses="" label="{{ __('Note') }}" />
+                            <x-auth.text-area name="reminder_note" id="note" required="true"
+                                place="{{ __('Note') }}" val="" extraclasses=""
+                                label="{{ __('Note') }}" />
                         </div>
                     </div>
 

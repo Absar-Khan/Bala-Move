@@ -13,17 +13,21 @@ class Select2 extends Component
     public $id = null;
     public $loopData = [];
     public $existingId = null;
+    public $column = null;
+    public $multiple = null;
 
     /**
      * Create a new component instance.
      */
-    public function __construct($label, $name, $id, $data = null, $existingId = null)
+    public function __construct($label, $name, $id, $data = null, $existingId = null, $column = 'name', $multiple = null)
     {
         $this->label = $label;
         $this->name = $name;
         $this->id = $id;
         $this->loopData = $data;
         $this->existingId = $existingId;
+        $this->column = $column;
+        $this->multiple = $multiple;
     }
 
     /**
