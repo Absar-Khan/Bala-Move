@@ -135,8 +135,7 @@
          <x-auth.input-button btn-class=" mt-3mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Update') }}" />
 
     </x-auth.card>
-    <div class="d-flex justify-content-end">
-        <!-- Next Button -->
+
 
     </div>
     </x-auth.form>

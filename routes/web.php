@@ -57,8 +57,8 @@ Route::prefix('tab2s')->as('tab2s.')->controller(Tab2Controller::class)->group(f
 
 Route::prefix('tab3s')->as('tab3s.')->controller(Tab3Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
-    // Route::get('edit/{id}/{company_id}/{booking_id}', 'edit')->name('edit');
-    // Route::post('update/{id}/{company_id}', 'update')->name('update');
+    Route::get('edit/{company_id}/{booking_id}', 'edit')->name('edit');
+    Route::post('update/{company_id}', 'update')->name('update');
 
 
 });
@@ -84,21 +84,23 @@ Route::prefix('tab6s')->as('tab6s.')->controller(Tab6Controller::class)->group(f
 
 Route::prefix('tab7s')->as('tab7s.')->controller(Tab7Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
-    Route::get('edit/{id}/{company_id}', 'edit')->name('edit');
+    Route::get('edit/{id}/{company_id}/{booking_id}', 'edit')->name('edit');
     Route::post('update/{id}/{company_id}', 'update')->name('update');
 });
 Route::prefix('tab8s')->as('tab8s.')->controller(Tab8Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
-    Route::get('edit/{id}', 'edit')->name('edit');
-    Route::post('edit/{id}', 'update');
+    Route::get('edit/{id}/{company_id}/{booking_id}', 'edit')->name('edit');
+    Route::post('update/{id}/{company_id}', 'update')->name('update');
 });
 Route::prefix('tab9s')->as('tab9s.')->controller(Tab9Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
-    Route::get('edit/{id}', 'edit')->name('edit');
+    Route::get('edit/{id}/{company_id}/{booking_id}', 'edit')->name('edit');
+    Route::post('update/{id}/{company_id}', 'update')->name('update');
 });
 Route::prefix('tab10s')->as('tab10s.')->controller(Tab10Controller::class)->group(function () {
     Route::post('store', 'store')->name('store');
-    Route::get('edit/{id}', 'edit')->name('edit');
+    Route::get('edit/{id}/{company_id}/{booking_id}', 'edit')->name('edit');
+    Route::post('update/{id}/{company_id}', 'update')->name('update');
 });
 
 Route::prefix('reviews')->as('reviews.')->controller(ReviewsController::class)->group(function () {

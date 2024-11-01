@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\BookingForm;
 
+use App\Models\Company;
+use Illuminate\Http\Request;
 use App\Dto\BookingForm\Tab7Dto;
-use App\Repositories\Tab7Repository;
 use App\Http\Requests\Tab7Request;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Repositories\Tab7Repository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class Tab7Controller extends Controller
@@ -84,15 +85,18 @@ class Tab7Controller extends Controller
      * @param $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id,$company_id,$booking_id)
     {
+        $company = Company::whereId($company_id)->first();
         $data = $this->_repo->show($id);
+
 
         if ($data == null) {
             abort(404);
         }
 
-        return view($this->_directory . '.edit', compact('data'));
+        // return view($this->_directory . '.edit', compact('data','company_id','booking_id'));
+        return view('auth.pages.bookings.new_bookings.edit_booking.tab7', compact('data', 'company','booking_id'));
     }
 
     /**

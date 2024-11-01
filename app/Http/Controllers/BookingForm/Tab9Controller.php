@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\BookingForm;
 
+use App\Models\Company;
+use Illuminate\Http\Request;
 use App\Dto\BookingForm\Tab9Dto;
-use App\Repositories\Tab9Repository;
 use App\Http\Requests\Tab9Request;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Repositories\Tab9Repository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class Tab9Controller extends Controller
@@ -84,15 +85,21 @@ class Tab9Controller extends Controller
      * @param $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id,$company_id,$booking_id)
     {
+
+        $company = Company::whereId($company_id)->first();
+
         $data = $this->_repo->show($id);
+
+
 
         if ($data == null) {
             abort(404);
         }
 
-        return view($this->_directory . '.edit', compact('data'));
+        // return view($this->_directory . '.edit', compact('data'));
+         return view('auth.pages.bookings.new_bookings.edit_booking.tab9', compact('data', 'company','booking_id'));
     }
 
     /**
@@ -105,13 +112,14 @@ class Tab9Controller extends Controller
     {
         try {
             $this->_repo->update($id, Tab9Dto::fromRequest($request->validated()));
-            return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
+            // return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
+            return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage(); // Get the exception message
-                return redirect()->route($this->_route . '.index')->with('error', $message);
+                return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('error', $message);
             } else {
-                return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+                 return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('error', 'Something went wrong..');
             }
         }
     }
