@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class CreatedByScope
 {
-    private static function createdBy($model, $cv = null)
+    private static function createdBy($model)
     {
-        $model->job_no = 'JOB-' . str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
+        $model->created_by = auth()->id();
     }
 
     public static function setCreatedBy(Model $model)
@@ -20,17 +20,11 @@ class CreatedByScope
 
     public static function bookingCreatedBy(Model $model)
     {
-        self::createdBy($model, 'cv');
+        $model->job_no = 'JOB-' . str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
     }
 
     public static function setSlug(Model $model)
     {
         $model->slug = GenerateSlug::generate($model->name);
     }
-
-    // public static function checkPackageTrailEnds(Model $model)
-    // {
-    //     $model->trial_ends = CheckPackageExpiry::trialExpireDate($model);
-    //     $model->save();
-    // }
 }
