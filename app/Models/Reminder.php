@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,15 +11,34 @@ class Reminder extends Model
 {
     use HasFactory, HasUuids;
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            CreatedByScope::setCreatedBy($model);
+        });
+    }
+
     /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
-    protected $fillable = ['booking_id', 'date', 'note', 'time', 'status'];
+    protected $fillable = ['booking_id', 'date', 'note', 'time', 'status', 'created_by'];
 
     public function booking()
     {
         return $this->belongsTo(Booking::class, 'booking_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function getCreatedAttribute()
+    {
+        return $this->user ? $this->user->name : 'Not Assigned';
     }
 }

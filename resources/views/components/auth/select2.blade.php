@@ -10,14 +10,14 @@
     <select class="select_2 form-control @error($name)
     is-invalid
     @enderror" name="{{ $name }}"
-        id="{{ $id }}">
+        id="{{ $id }}" @if ($multiple == 'true') multiple="multiple" @endif>
         <option value="" selected disabled>Select {{ $label }}</option>
 
         @if ($loopData == null)
         @else
             @foreach ($loopData as $item)
                 <option value="{{ $item->id }}" {{ $item->id == $existingId ? 'selected' : '' }}>
-                    {{ $item->name }}
+                    {{ $item->$column }}
                 </option>
             @endforeach
         @endif
