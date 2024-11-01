@@ -23,7 +23,10 @@ Route::group(
             Route::get('discount', 'discount_setting')->name('discount_setting');
 
             Route::get('schedule/{date?}', 'schedule')->name('schedule');
+
             Route::get('reminder', 'reminder')->name('reminder');
+            Route::get('reminder/create', 'reminder_create')->name('reminder.create');
+            Route::post('reminder/store', 'reminder_store')->name('reminder.store');
         });
 
         Route::get('password-change', [ResetPasswordController::class, 'changePassword'])->name('change_password');

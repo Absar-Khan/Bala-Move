@@ -34,7 +34,7 @@
     <script>
         var id = '{{ $id }}';
         $(document).ready(function() {
-            $('#' + id).select2();
+            $('.select_2').select2();
         });
     </script>
 @endsection

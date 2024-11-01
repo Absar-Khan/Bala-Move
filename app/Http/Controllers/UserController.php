@@ -80,4 +80,9 @@ class UserController extends Controller
         $reminder = Reminder::with('booking')->get();
         return view($this->_directory . '.reminder', compact('reminder'));
     }
+
+    public function reminder_create()
+    {
+        return view($this->_directory . '.reminder_create');
+    }
 }

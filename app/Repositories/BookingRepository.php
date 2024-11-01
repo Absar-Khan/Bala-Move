@@ -38,6 +38,10 @@ class BookingRepository
      */
     public function index($status)
     {
+        if ($status == BookingStatus::ALL->value) {
+            return $this->get_all($this->_model);
+        }
+
         $columns['status'] = $status;
 
         if (auth()->user()->hasRole(Constants::COMPANY)) {
