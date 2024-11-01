@@ -110,7 +110,7 @@
             <div class="row">
                 <h3>Additional Services</h3>
 
-                @if (!empty($data->tab7['services']))
+                @if (!empty($data->tab7['services'])) {{-- Check if services exist --}}
                     @foreach ($data->tab7['services'] as $index => $service)
                         <div class="col-5">
                             <div><strong>Service:
@@ -131,13 +131,15 @@
                                 </strong></div>
 
                             <div><strong>Amount: {{ $data->tab7['amounts'][$index] ?? 'N/A' }}</strong></div>
+                            {{-- Default to 'N/A' --}}
                             <div><strong>Quantity: {{ $data->tab7['quantities'][$index] ?? 'N/A' }}</strong></div>
+                            {{-- Default to 'N/A' --}}
                             <div class="mb-2"><strong>Note: {{ $data->tab7['notes'][$index] ?? 'N/A' }}</strong>
-                            </div>
+                            </div> {{-- Default to 'N/A' --}}
                         </div>
                     @endforeach
                 @else
-                    <p>No additional services available.</p>
+                    <div>No additional services available.</div> {{-- Handle the case where services are empty --}}
                 @endif
             </div>
         </div>
@@ -147,21 +149,25 @@
         <div class="row">
             <h3>Notes</h3>
 
-
             <div class="col-5">
                 <div><strong>{{ __('Note for Customer') }}:</strong></div>
                 <div>
-                    <strong>{{ $data->tab8->note_for_customer ?? 'No note available' }}</strong>
+                    <strong>
+                        {{ isset($data->tab8) && isset($data->tab8->note_for_customer) ? $data->tab8->note_for_customer : 'No note available' }}
+                    </strong>
                 </div>
             </div>
 
             <div class="col-5">
                 <div><strong>{{ __('Note for Company') }}:</strong></div>
                 <div>
-                    <strong>{{ $data->tab8->note_for_company ?? 'No note available' }}</strong>
+                    <strong>
+                        {{ isset($data->tab8) && isset($data->tab8->note_for_company) ? $data->tab8->note_for_company : 'No note available' }}
+                    </strong>
                 </div>
             </div>
         </div>
+
 
         {{-- @dump($data->tab8) --}}
         <hr>
