@@ -99,24 +99,109 @@
             @endforeach
         </div>
 
-        {{-- <div class="row">
-            <h3>From</h3>
-
-            <p>{{ $data?->tab4?->full_address_from }}</p>
-            <strong>{{ is_array($data?->tab4?->size) ? implode(', ', $data?->tab4?->size) : $data?->tab4?->size }}</strong>
-            <p>{{ $data?->tab4?->floor_from }}</p>
-            <p>{{ $data?->tab4?->lift_from }}</p>
-            <p>{{ $data?->tab4?->distance_from }}</p>
-        </div>
-        <hr>
+        <hr />
 
         <div class="row">
-            <h3>To</h3>
-            <p>{{ $data?->tab5?->full_address_to }}</p>
-            <strong>{{ is_array($data?->tab5?->size) ? implode(', ', $data?->tab5?->size) : $data?->tab5?->size }}</strong>
-            <p>{{ $data?->tab5?->floor_to }}</p>
-            <p>{{ $data?->tab5?->lift_to }}</p>
-            <p>{{ $data?->tab5?->distance_to }}</p>
-        </div> --}}
+            <div class="row">
+                <h3>Additional Services</h3>
+
+                @foreach ($data->tab7['services'] as $index => $service)
+                    <div class="col-5">
+                        <div><strong>Service:
+                            {{ match($service) {
+                                'furniture_removal_fitting' => 'Remove and fitting of basic furniture',
+                                'ac_remove_only' => 'AC remove only',
+                                'ac_fitting_only' => 'AC fitting only',
+                                'ac_remove_fitting' => 'AC remove and fitting',
+                                'tv_remove' => 'TV remove',
+                                'tv_fitting' => 'TV fitting',
+                                'tv_remove_fitting' => 'TV remove and fitting',
+                                'fan_remove' => 'Fan remove',
+                                'fan_fitting' => 'Fan fitting',
+                                'fan_remove_fitting' => 'Fan remove and fitting',
+                                'geaser_remove' => 'Geaser remove',
+                                default => 'Unknown Service'
+                            } }}
+                        </strong></div>
+
+                        <div><strong>Amount: {{ $data->tab7['amounts'][$index] ?? '' }}</strong></div>
+                        <div><strong>Quantity: {{ $data->tab7['quantities'][$index] ?? '' }}</strong></div>
+                        <div class="mb-2"><strong>Note: {{ $data->tab7['notes'][$index] ?? '' }}</strong></div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+        <hr>
+<div class="row">
+    <h3>Notes</h3>
+
+
+    <div class="col-5">
+        <div><strong>{{ __('Note for Customer') }}:</strong></div>
+        <div>
+            <strong>{{ $data->tab8->note_for_customer ?? 'No note available' }}</strong>
+        </div>
+    </div>
+
+    <div class="col-5">
+        <div><strong>{{ __('Note for Company') }}:</strong></div>
+        <div>
+            <strong>{{ $data->tab8->note_for_company ?? 'No note available' }}</strong>
+        </div>
+    </div>
+</div>
+
+@dump($data->tab8)
+<hr>
+<div class="row">
+    <h3>Insurance Details</h3>
+    <div class="col-5">
+        <div><strong>Amount: {{ $data->tab9->amount ?? 'No amount available' }}</strong></div>
+        <div><strong>Premium: {{ $data->tab9->premium ?? 'No premium available' }}</strong></div>
+        <div><strong>Type: {{ $data->tab9->type ?? 'No type available' }}</strong></div>
+    </div>
+</div>
+<hr>
+{{-- <div class="row">
+    <h3>Shifting Date</h3>
+    <div class="col-12 mb-3">
+        <input type="radio" id="save_option" name="save_or_quote" value="save"
+               {{ $data->tab10->save_or_quote === 'save' ? 'checked' : '' }}>
+        <label for="save_option">{{ __('Save') }}</label>
+
+        <input type="radio" id="quote_option" name="save_or_quote" value="quote"
+               {{ $data->tab10->save_or_quote === 'quote' ? 'checked' : '' }}>
+        <label for="quote_option">{{ __('Quote') }}</label>
+    </div>
+
+    <div id="quote_form" style="display: {{ $data->tab10->save_or_quote === 'quote' ? 'block' : 'none' }};">
+        <h4 style="color: red;">{{ __('Quote') }}</h4>
+        <div class="row mb-3">
+            <div class="col"><strong>{{ __('SR#') }}</strong></div>
+            <div class="col"><strong>{{ __('Particular') }}</strong></div>
+            <div class="col"><strong>{{ __('Unit') }}</strong></div>
+            <div class="col"><strong>{{ __('Amount') }}</strong></div>
+        </div>
+
+        @foreach ($data->tab10->particulars as $index => $particular)
+            <div class="row mb-3">
+                <div class="col">
+                    <input type="text" class="form-control" value="{{ $index + 1 }}" readonly>
+                </div>
+                <div class="col">
+                    <input type="text" class="form-control" name="particulars[]" placeholder="Particular" value="{{ $particular }}" disabled>
+                </div>
+                <div class="col">
+                    <input type="text" class="form-control" name="units[]" placeholder="Unit" value="{{ $data->tab10->units[$index] ?? '' }}" disabled>
+                </div>
+                <div class="col">
+                    <input type="text" class="form-control" name="amounts[]" placeholder="Amount" value="{{ $data->tab10->amounts[$index] ?? '' }}" disabled>
+                </div>
+            </div>
+        @endforeach
+    </div>
+</div> --}}
+
     </x-auth.card>
 </x-layouts.auth>
