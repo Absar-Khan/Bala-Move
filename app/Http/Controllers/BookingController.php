@@ -155,6 +155,17 @@ class BookingController extends Controller
         return view($this->_directory . '.show', compact('data'));
     }
 
+    // public function preview($company_id, $id)
+    // {
+    //     $company = Company::whereId($company_id)->first();
+    //     $data = $this->_repo->show($id);
+
+    //     if ($data == null) {
+    //         abort(404);
+    //     }
+
+    //     return view($this->_preview . '.preview6tab', compact('data', 'company'));
+    // }
     public function preview($company_id, $id)
     {
         $company = Company::whereId($company_id)->first();
@@ -163,6 +174,12 @@ class BookingController extends Controller
         if ($data == null) {
             abort(404);
         }
+
+        // Decode JSON fields
+        $data->services = json_decode($data->services, true);
+        $data->amounts = json_decode($data->amounts, true);
+        $data->quantities = json_decode($data->quantities, true);
+        $data->notes = json_decode($data->notes, true);
 
         return view($this->_preview . '.preview6tab', compact('data', 'company'));
     }
