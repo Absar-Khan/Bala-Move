@@ -389,16 +389,57 @@ class Tab3Controller extends Controller
      * @param $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id,$company,$booking_id)
+    public function edit(Tab3Request $request, $company,$booking_id)
     {
-        $data = $this->_repo->show($id);
 
-        if ($data == null) {
-            abort(404);
+            // Get IDs from the request
+            $sofaId = $request->query('sofa_id');
+            $bedId = $request->query('bed_id');
+            $materessId = $request->query('materess_id');
+            $almirahId = $request->query('almirah_id');
+            $chairId = $request->query('chair_id');
+            $tableId = $request->query('table_id');
+            $othersId = $request->query('others_id');
+            $tvId = $request->query('tv_id');
+            $fridgeId = $request->query('fridge_id');
+            $acId = $request->query('ac_id');
+            $computerId = $request->query('computer_id');
+            $homeutilityId = $request->query('homeutility_id');
+            $bathroomutilityId = $request->query('bathroomutility_id');
+            $kitchenutilityId = $request->query('kitchenutility_id');
+            $cartoonId = $request->query('cartoon_id');
+            $gunnybagId = $request->query('gunnybag_id');
+            $suitcaseId = $request->query('suitcase_id');
+            $trunkId = $request->query('trunk_id');
+            $vehicleId = $request->query('vehicle_id');
+            $gymEquipmentId = $request->query('gym_equipment_id');
+            $musicalInstrumentId = $request->query('musical_instrument_id');
+            $plantId = $request->query('plant_id');
+            $invertorId = $request->query('invertor_id');
+
+            $data = new \stdClass();
+
+
+            $data->sofa = FurnitureSofa::find($sofaId);
+            $data->bed = FurnitureBed::find($bedId);
+            $data->materess = FurnitureMateress::find($materessId);
+            $data->almirah = FurnitureAlmirah::find($almirahId);
+            $data->chair = FurnitureChair::find($chairId);
+            $data->table = FurnitureTable::find($tableId);
+            $data->others = FurnitureOthers::find($othersId);
+
+
+
+            if (!$data->sofa || !$data->bed || !$data->materess || !$data->almirah || !$data->chair || !$data->table || !$data->others) {
+                abort(404);
+            }
+
+            // Return view with the combined data object
+            return view('auth.pages.bookings.new_bookings.edit_booking.tab3', compact('data', 'company', 'booking_id'));
         }
 
-        return view($this->_directory . '.edit', compact('data', 'booking_id'));
-    }
+
+
 
     /**
      * Update the specified resource in storage.
