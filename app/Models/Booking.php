@@ -34,11 +34,9 @@ class Booking extends Model
         'reminder_note',
     ];
 
-    // protected $casts = [
-    //     'service_type' => 'array',
-    // ];
-
-
+    protected $casts = [
+        'service_type' => 'array',
+    ];
 
     protected static function boot()
     {
@@ -235,42 +233,4 @@ class Booking extends Model
     {
         return $this->hasMany(Reviews::class);
     }
-
-
-
-    protected $casts = [
-        'service_type' => 'array',
-        'full_address_from' => 'array',
-        'size' => 'array',
-        'floor_from' => 'array',
-        'lift_from' => 'array',
-        'distance_from' => 'array',
-    ];
-
-    public function getFullAddressFromAttribute($value)
-    {
-        return json_decode($value, true) ?? [];
-    }
-
-    public function getSizeAttribute($value)
-    {
-        return json_decode($value, true) ?? [];
-    }
-
-    public function getFloorFromAttribute($value)
-    {
-        return json_decode($value, true) ?? [];
-    }
-
-    public function getLiftFromAttribute($value)
-    {
-        return json_decode($value, true) ?? [];
-    }
-
-    public function getDistanceFromAttribute($value)
-    {
-        return json_decode($value, true) ?? [];
-    }
 }
-
-
