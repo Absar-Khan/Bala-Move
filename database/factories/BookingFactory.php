@@ -50,7 +50,9 @@ class BookingFactory extends Factory
                     'one_day_advance' => fake()->boolean(),
                     'shift_in_2_days' => fake()->boolean(),
                     'status' => fake()->randomElement([0, 1]),
-                ]);
+                ]
+            );
+
 
                 $booking->furnituresofa()->create([
                     'booking_id' => Booking::inRandomOrder()->first()->id,
