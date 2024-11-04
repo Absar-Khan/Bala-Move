@@ -35,9 +35,13 @@ class Tab5 extends TabBaseModel
     {
         return 5;
     }
-    public function getSizeAttribute($value)
+    // public function getSizeAttribute($value)
+    // {
+    //     return $value ? explode(',', $value) : [];
+    // }
+      public function getSizeAttribute($value)
     {
-        return $value ? explode(',', $value) : [];
+        return json_decode($value, true);
     }
 
 }

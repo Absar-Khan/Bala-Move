@@ -37,7 +37,55 @@ class Booking extends Model
     protected $casts = [
         'service_type' => 'array',
     ];
+      public function getFullAddressFromAttribute($value)
+    {
+        return json_decode($value, true) ?? [];
+    }
 
+    public function getSizeFromAttribute($value)
+    {
+        return json_decode($value, true) ?? [];
+    }
+
+    public function getFloorFromAttribute($value)
+    {
+        return json_decode($value, true) ?? [];
+    }
+
+    public function getLiftFromAttribute($value)
+    {
+        return json_decode($value, true);
+    }
+    public function getDistanceFromAttribute($value)
+    {
+        return json_decode($value, true);
+    }
+    //To
+    // Accessor methods
+
+public function getFullAddressToAttribute($value)
+{
+    return json_decode($value, true) ?? [];
+}
+public function getSizeToAttribute($value)
+    {
+        return json_decode($value, true) ?? [];
+    }
+
+public function getFloorToAttribute($value)
+{
+    return json_decode($value, true) ?? [];
+}
+
+public function getLiftToAttribute($value)
+{
+    return json_decode($value, true) ?? [];
+}
+
+public function getDistanceToAttribute($value)
+{
+    return json_decode($value, true) ?? [];
+}
     protected static function boot()
     {
         parent::boot();
