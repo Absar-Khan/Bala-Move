@@ -3981,6 +3981,7 @@
                 auth()->user()->hasRole(Constants::COMPANY))
         {{-- ====================================== Tab 7 ================================= --}}
         <br>
+
         <x-auth.card card-header="Additional Services">
             <x-slot:header-custom>
                 <a href="{{ route('tab7s.edit', ['id' => $data?->tab7?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
@@ -4105,7 +4106,11 @@
                     <div class="col">
                         <label class="fw-bold"
                             style="color: red;">{{ __('
+
+                                                                                                                                                           Premium') }}</label>
+
                                                                         Premium') }}</label>
+
                         <x-auth.input-field type="number" name="quantities[]" id="quantities[]" required=""
                             place="{{ __('Premium') }}" val="{{ $data->tab9->premium }}" extraclasses="mb-3"
                             extra_attributes="disabled=disabled" />
