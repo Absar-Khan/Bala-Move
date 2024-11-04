@@ -43,7 +43,6 @@ class BookingRepository
         }
 
         $columns['status'] = $status;
-
         if (auth()->user()->hasRole(Constants::COMPANY)) {
             $columns['company_id'] = auth()->user()->company_id;
         }
