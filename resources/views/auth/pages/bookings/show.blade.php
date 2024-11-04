@@ -67,8 +67,9 @@
         <div class="row">
             <div class="row">
                 <h3>From</h3>
-
-                    @foreach (json_decode($data?->tab4?->full_address_from ?? '[]') as $index => $fullAddressFrom)
+  @dd($data->tab4)
+                <div><strong>Floor: {{ $data->from}}</strong></div>
+                    {{-- @foreach (json_decode($data?->tab4?->full_address_from ?? '[]') as $index => $fullAddressFrom)
                     <div class="col-5">
                     <div><strong>Full Address: {{ $fullAddressFrom }}</strong></div>
                         <div><strong>Size: {{ is_array(json_decode($data?->tab4?->size)[$index] ?? null) ? implode(', ', json_decode($data?->tab4?->size)[$index]) : json_decode($data?->tab4?->size)[$index] }}</strong></div>
@@ -76,7 +77,7 @@
                         <div><strong>Lift: {{ json_decode($data?->tab4?->lift_from)[$index] }}</strong></div>
                         <div class="mb-2"><strong>Distance: {{ json_decode($data?->tab4?->distance_from)[$index] }}</strong></div>
                     </div>
-                        @endforeach
+                        @endforeach --}}
 
             </div>
         </div>

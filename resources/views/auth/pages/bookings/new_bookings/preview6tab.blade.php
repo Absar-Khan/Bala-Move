@@ -238,7 +238,7 @@
 
   <x-auth.card card-header="Inventory">
 
-    {{-- <x-slot:header-custom>
+    <x-slot:header-custom>
         <a href="{{ route('tab3s.edit', [
 
     'sofa_id' => $data->sofa->id ?? null,
@@ -268,7 +268,7 @@
      'booking_id' => request()->booking_id]) }}"
             class="btn btn-white m-2 text-black" rel="noopener noreferrer"><i
                 class="align-middle me-1 fas fa-plus"></i> Edit</a>
-    </x-slot> --}}
+    </x-slot>
             <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
             <input type="hidden" name="company_id" value="{{ request()->company_id }}">
 
