@@ -35,12 +35,7 @@ class Booking extends Model
         'email_sent',
     ];
 
-    protected $casts = [
-        'service_type' => 'array',
-    ];
-
-
-    protected $casts = [
+   protected $casts = [
         'service_type' => 'array',
     ];
       public function getFullAddressFromAttribute($value)
@@ -66,7 +61,7 @@ class Booking extends Model
     {
         return json_decode($value, true);
     }
- 
+
 
 
 

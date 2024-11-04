@@ -136,7 +136,7 @@ $distances = safeJsonDecode($data?->tab5?->distance_to ?? '[]');
                     <div><strong>Lift: {{ $lifts[$index] ?? 'N/A' }}</strong></div>
                     <div class="mb-2"><strong>Distance: {{ $distances[$index] ?? 'N/A' }}</strong></div>
                 </div>
-            @endforeach --}}
+            @endforeach
         </div>
 
 
@@ -146,20 +146,20 @@ $distances = safeJsonDecode($data?->tab5?->distance_to ?? '[]');
         <div class="row">
             <div class="row">
                 <h3>Addetional Details</h3>
-            <div class="col-md-4">
-                <div class="text-muted">Special Items</div>
-                <strong>
-                    {{ $data?->tab6?->special_items === 'yes' ? 'Yes' : 'No' }}
-                </strong>
+                <div class="col-md-4">
+                    <div class="text-muted">Special Items</div>
+                    <strong>
+                        {{ $data?->tab6?->special_items === 'yes' ? 'Yes' : 'No' }}
+                    </strong>
+                </div>
+                @if ($data?->tab6?->special_items === 'yes')
+                    <div class="col-md-8">
+                        <div class="text-muted">Special Item Details</div>
+                        <strong>{{ $data?->tab6?->special_item_details ?? 'N/A' }}</strong>
+                    </div>
+                @endif
             </div>
-            @if ($data?->tab6?->special_items === 'yes')
-            <div class="col-md-8">
-                <div class="text-muted">Special Item Details</div>
-                <strong>{{ $data?->tab6?->special_item_details ?? 'N/A' }}</strong>
-            </div>
-            @endif
         </div>
-    </div>
         <hr />
 
         <div class="row">
