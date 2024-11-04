@@ -32,6 +32,7 @@ class Booking extends Model
         'stage',
         'reminder_date',
         'reminder_note',
+        'email_sent',
     ];
 
     // protected $casts = [
