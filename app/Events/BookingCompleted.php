@@ -10,6 +10,8 @@ use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
+
 
 class BookingCompleted
 {
@@ -22,6 +24,7 @@ class BookingCompleted
 
     public function __construct(Booking $booking)
     {
+        Log::info('BookingCompleted event triggered.', ['booking' => $booking]);
         $this->booking = $booking;
     }
 

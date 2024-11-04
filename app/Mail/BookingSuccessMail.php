@@ -22,7 +22,7 @@ class BookingSuccessMail extends Mailable
     {
         $reviewUrl = route('reviews.create', ['company_id' => $this->booking->company_id]);
 
-        return $this->markdown('auth.emails.booking_success')
+        return $this->markdown('emails.booking_success')
             ->with([
                 'booking' => $this->booking,
                 'reviewUrl' => $reviewUrl,
