@@ -68,7 +68,9 @@
             <div class="row">
                 <h3>From</h3>
 
+
                 {{-- @foreach (json_decode($data?->tab4?->full_address_from ?? '[]') as $index => $fullAddressFrom)
+
                     <div class="col-5">
                         <div><strong>Full Address: {{ $fullAddressFrom }}</strong></div>
                         <div><strong>Size:
@@ -79,7 +81,9 @@
                         <div class="mb-2"><strong>Distance:
                                 {{ json_decode($data?->tab4?->distance_from)[$index] }}</strong></div>
                     </div>
-                @endforeach --}}
+
+                        @endforeach --}}
+
 
             </div>
         </div>
