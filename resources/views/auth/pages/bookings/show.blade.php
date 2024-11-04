@@ -122,6 +122,7 @@ $distances = safeJsonDecode($data?->tab5?->distance_to ?? '[]');
             @foreach ($fullAddresses as $index => $fullAddressTo)
                 <div class="col-5">
                     <div><strong>Full Address: {{ $fullAddressTo }}</strong></div>
+
                     <div><strong>Size:
                             @if (isset($sizes[$index]))
                                 {{ is_array($sizes[$index]) ? implode(', ', $sizes[$index]) : $sizes[$index] }}
@@ -129,6 +130,7 @@ $distances = safeJsonDecode($data?->tab5?->distance_to ?? '[]');
                                 N/A
                             @endif
                         </strong></div>
+
 
                     <div><strong>Floor: {{ $floors[$index] ?? 'N/A' }}</strong></div>
                     <div><strong>Lift: {{ $lifts[$index] ?? 'N/A' }}</strong></div>
@@ -141,108 +143,65 @@ $distances = safeJsonDecode($data?->tab5?->distance_to ?? '[]');
 
         <hr />
 
-
-        {{-- <div class="row">
+        <div class="row">
             <div class="row">
-                <h3>Additional Services</h3>
-
-                @foreach ($data->tab7['services'] as $index => $service)
-                    <div class="col-5">
-                        <div><strong>Service:
-                            {{ match($service) {
-                                'furniture_removal_fitting' => 'Remove and fitting of basic furniture',
-                                'ac_remove_only' => 'AC remove only',
-                                'ac_fitting_only' => 'AC fitting only',
-                                'ac_remove_fitting' => 'AC remove and fitting',
-                                'tv_remove' => 'TV remove',
-                                'tv_fitting' => 'TV fitting',
-                                'tv_remove_fitting' => 'TV remove and fitting',
-                                'fan_remove' => 'Fan remove',
-                                'fan_fitting' => 'Fan fitting',
-                                'fan_remove_fitting' => 'Fan remove and fitting',
-                                'geaser_remove' => 'Geaser remove',
-                                default => 'Unknown Service'
-                            } }}
-                        </strong></div>
-
-                        <div><strong>Amount: {{ $data->tab7['amounts'][$index] ?? '' }}</strong></div>
-                        <div><strong>Quantity: {{ $data->tab7['quantities'][$index] ?? '' }}</strong></div>
-                        <div class="mb-2"><strong>Note: {{ $data->tab7['notes'][$index] ?? '' }}</strong></div>
-                    </div>
-                @endforeach
+                <h3>Addetional Details</h3>
+            <div class="col-md-4">
+                <div class="text-muted">Special Items</div>
+                <strong>
+                    {{ $data?->tab6?->special_items === 'yes' ? 'Yes' : 'No' }}
+                </strong>
             </div>
-        </div> --}}
-
-        {{-- <hr>
-<div class="row">
-    <h3>Notes</h3>
-
-
-    <div class="col-5">
-        <div><strong>{{ __('Note for Customer') }}:</strong></div>
-        <div>
-            <strong>{{ $data->tab8->note_for_customer ?? 'No note available' }}</strong>
-        </div>
-    </div>
-
-    <div class="col-5">
-        <div><strong>{{ __('Note for Company') }}:</strong></div>
-        <div>
-            <strong>{{ $data->tab8->note_for_company ?? 'No note available' }}</strong>
-        </div>
-    </div>
-</div> --}}
-
-
-        {{-- <hr> --}}
-        {{-- <div class="row">
-    <h3>Insurance Details</h3>
-    <div class="col-5">
-        <div><strong>Amount: {{ $data->tab9->amount ?? 'No amount available' }}</strong></div>
-        <div><strong>Premium: {{ $data->tab9->premium ?? 'No premium available' }}</strong></div>
-        <div><strong>Type: {{ $data->tab9->type ?? 'No type available' }}</strong></div>
-    </div>
-</div> --}}
-        {{-- <hr> --}}
-        {{-- <div class="row">
-    <h3>Shifting Date</h3>
-    <div class="col-12 mb-3">
-        <input type="radio" id="save_option" name="save_or_quote" value="save"
-               {{ $data->tab10->save_or_quote === 'save' ? 'checked' : '' }}>
-        <label for="save_option">{{ __('Save') }}</label>
-
-        <input type="radio" id="quote_option" name="save_or_quote" value="quote"
-               {{ $data->tab10->save_or_quote === 'quote' ? 'checked' : '' }}>
-        <label for="quote_option">{{ __('Quote') }}</label>
-    </div>
-
-    <div id="quote_form" style="display: {{ $data->tab10->save_or_quote === 'quote' ? 'block' : 'none' }};">
-        <h4 style="color: red;">{{ __('Quote') }}</h4>
-        <div class="row mb-3">
-            <div class="col"><strong>{{ __('SR#') }}</strong></div>
-            <div class="col"><strong>{{ __('Particular') }}</strong></div>
-            <div class="col"><strong>{{ __('Unit') }}</strong></div>
-            <div class="col"><strong>{{ __('Amount') }}</strong></div>
-        </div>
-
-        @foreach ($data->tab10->particulars as $index => $particular)
-            <div class="row mb-3">
-                <div class="col">
-                    <input type="text" class="form-control" value="{{ $index + 1 }}" readonly>
-                </div>
-                <div class="col">
-                    <input type="text" class="form-control" name="particulars[]" placeholder="Particular" value="{{ $particular }}" disabled>
-                </div>
-                <div class="col">
-                    <input type="text" class="form-control" name="units[]" placeholder="Unit" value="{{ $data->tab10->units[$index] ?? '' }}" disabled>
-                </div>
-                <div class="col">
-                    <input type="text" class="form-control" name="amounts[]" placeholder="Amount" value="{{ $data->tab10->amounts[$index] ?? '' }}" disabled>
-                </div>
+            @if ($data?->tab6?->special_items === 'yes')
+            <div class="col-md-8">
+                <div class="text-muted">Special Item Details</div>
+                <strong>{{ $data?->tab6?->special_item_details ?? 'N/A' }}</strong>
             </div>
-        @endforeach
+            @endif
+        </div>
     </div>
-</div> --}}
+        <hr />
+
+        <div class="row">
+            <h3>Additional Services</h3>
+            <div id="additional-services-wrapper">
+                @if (!empty($data->tab7['services']))
+                    @foreach ($data->tab7['services'] as $index => $service)
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="text-muted">Service Type</div>
+                                <strong>
+                                    {{ ucfirst(str_replace('_', ' ', $service)) }}
+                                </strong>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <div class="text-muted">Amount</div>
+                                <strong>
+                                    {{ $data->tab7['amounts'][$index] ?? 'N/A' }}
+                                </strong>
+                            </div>
+                            <div class="col-md-3 text-md-end">
+                                <div class="text-muted">Quantity</div>
+                                <strong>
+                                    {{ $data->tab7['quantities'][$index] ?? 'N/A' }}
+                                </strong>
+                            </div>
+                            <div class="col-md-3 text-md-end">
+                                <div class="text-muted">Notes</div>
+                                <strong>
+                                    {{ $data->tab7['notes'][$index] ?? 'N/A' }}
+                                </strong>
+                            </div>
+                        </div>
+                        <hr />
+                    @endforeach
+                @else
+                    <div class="text-muted">No additional services selected.</div>
+                @endif
+            </div>
+        </div>
+
+
 
     </x-auth.card>
 </x-layouts.auth>
