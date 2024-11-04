@@ -20,11 +20,9 @@ class OneDayReminder extends Mailable
 
     public function build()
     {
-        return $this->view('emails.one_day_reminder')
-            ->with([
-                'customerName' => $this->booking->name,
-                'bookingDate' => now()->format('F j, Y'),
-                'companyName' => config('app.name'),
-            ]);
+
+        return $this->markdown('emails.one_day_reminder')
+        ->with(['booking' => $this->booking])
+            ->subject('');
     }
 }
