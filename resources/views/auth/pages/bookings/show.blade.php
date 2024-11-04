@@ -65,50 +65,82 @@
         <hr />
 
         <div class="row">
-            <div class="row">
-                <h3>From</h3>
 
+            <h3>From</h3>
 
-                {{-- @foreach (json_decode($data?->tab4?->full_address_from ?? '[]') as $index => $fullAddressFrom)
+            @php
+                // Decode the JSON attributes once for efficiency
+                $fullAddresses = json_decode($data?->tab4?->full_address_from ?? '[]', true);
+                $sizes = json_decode($data?->tab4?->size ?? '[]', true);
+                $floors = json_decode($data?->tab4?->floor_from ?? '[]', true);
+                $lifts = json_decode($data?->tab4?->lift_from ?? '[]', true);
+                $distances = json_decode($data?->tab4?->distance_from ?? '[]', true);
+            @endphp
 
-                    <div class="col-5">
-                        <div><strong>Full Address: {{ $fullAddressFrom }}</strong></div>
-                        <div><strong>Size:
-                                {{ is_array(json_decode($data?->tab4?->size)[$index] ?? null) ? implode(', ', json_decode($data?->tab4?->size)[$index]) : json_decode($data?->tab4?->size)[$index] }}</strong>
-                        </div>
-                        <div><strong>Floor: {{ json_decode($data?->tab4?->floor_from)[$index] }}</strong></div>
-                        <div><strong>Lift: {{ json_decode($data?->tab4?->lift_from)[$index] }}</strong></div>
-                        <div class="mb-2"><strong>Distance:
-                                {{ json_decode($data?->tab4?->distance_from)[$index] }}</strong></div>
-                    </div>
+            @foreach ($fullAddresses as $index => $fullAddressFrom)
+                <div class="col-5">
+                    <div><strong>Full Address: {{ $fullAddressFrom }}</strong></div>
 
-                        @endforeach --}}
+                    <div><strong>Size:
+                            @if (isset($sizes[$index]))
+                                {{ is_array($sizes[$index]) ? implode(', ', $sizes[$index]) : $sizes[$index] }}
+                            @else
+                                N/A
+                            @endif
+                        </strong></div>
 
+                    <div><strong>Floor: {{ $floors[$index] ?? 'N/A' }}</strong></div>
+                    <div><strong>Lift: {{ $lifts[$index] ?? 'N/A' }}</strong></div>
+                    <div class="mb-2"><strong>Distance: {{ $distances[$index] ?? 'N/A' }}</strong></div>
+                </div>
+            @endforeach
 
-            </div>
         </div>
+
 
 
         <hr>
         <div class="row">
             <h3>To</h3>
-            {{-- @foreach (json_decode($data?->tab5?->full_address_to ?? '[]') as $index => $fullAddressTo)
+
+
+            @php
+                // Function to ensure we're decoding a JSON string properly
+function safeJsonDecode($value)
+{
+    return is_string($value) ? json_decode($value, true) : (array) $value;
+}
+
+// Decode the JSON attributes once for efficiency
+$fullAddresses = safeJsonDecode($data?->tab5?->full_address_to ?? '[]');
+$sizes = safeJsonDecode($data?->tab5?->size ?? '[]');
+$floors = safeJsonDecode($data?->tab5?->floor_to ?? '[]');
+$lifts = safeJsonDecode($data?->tab5?->lift_to ?? '[]');
+$distances = safeJsonDecode($data?->tab5?->distance_to ?? '[]');
+            @endphp
+
+            @foreach ($fullAddresses as $index => $fullAddressTo)
                 <div class="col-5">
                     <div><strong>Full Address: {{ $fullAddressTo }}</strong></div>
-                    <div>
-                        <strong>Size:
-                            {{ is_array($data?->tab5?->size) ? implode(', ', array_map('trim', $data->tab5->size)) : $data?->tab5?->size }}</strong>
-                    </div>
+                    <div><strong>Size:
+                            @if (isset($sizes[$index]))
+                                {{ is_array($sizes[$index]) ? implode(', ', $sizes[$index]) : $sizes[$index] }}
+                            @else
+                                N/A
+                            @endif
+                        </strong></div>
 
-                    <div><strong>Floor: {{ json_decode($data?->tab5?->floor_to)[$index] }}</strong></div>
-                    <div><strong>Lift: {{ json_decode($data?->tab5?->lift_to)[$index] }}</strong></div>
-                    <div class="mb-2"><strong>Distance:
-                            {{ json_decode($data?->tab5?->distance_to)[$index] }}</strong></div>
+                    <div><strong>Floor: {{ $floors[$index] ?? 'N/A' }}</strong></div>
+                    <div><strong>Lift: {{ $lifts[$index] ?? 'N/A' }}</strong></div>
+                    <div class="mb-2"><strong>Distance: {{ $distances[$index] ?? 'N/A' }}</strong></div>
                 </div>
             @endforeach --}}
         </div>
 
+
+
         <hr />
+
 
         {{-- <div class="row">
             <div class="row">
