@@ -14,7 +14,7 @@
                 @foreach ($data['all'] as $key => $item)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
-                    <td><a href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a></td>
+                    <td><a href="{{ route('bookings.show', $item?->id) }}">{{ $item?->job_no }}</a></td>
                     <td>
                         @for ($i = 1; $i <= 5; $i++)
                             @if ($i <= $item->star)

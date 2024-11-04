@@ -93,8 +93,8 @@ class Tab3Controller extends Controller
         try {
             $booking = Booking::where('id', $request->booking_id)->first();
             // $furnitire_sofa = FurnitureSofa::where('booking_id',  $request->booking_id)->first();
-            $furnitire_sofa =new FurnitureSofa();
-            $furnitire_sofa->booking_id=$request->booking_id;
+            $furnitire_sofa = new FurnitureSofa();
+            $furnitire_sofa->booking_id = $request->booking_id;
             $furnitire_sofa->single_seater_sofa = $request->singleseatersofa;
             $furnitire_sofa->twoseatersofa = $request->twoseatersofa;
             $furnitire_sofa->threeseatersofa = $request->threeseatersofa;
@@ -111,7 +111,7 @@ class Tab3Controller extends Controller
 
             // $furnitire_bed = FurnitureBed::where('booking_id', $request->booking_id)->first();
             $furnitire_bed = new FurnitureBed();
-            $furnitire_bed->booking_id=$request->booking_id;
+            $furnitire_bed->booking_id = $request->booking_id;
             $furnitire_bed->double_bed_dismantallable = $request->doublebed_d;
             $furnitire_bed->double_bed_non_dismantallable = $request->doublebed_n;
             $furnitire_bed->single_bed_dismantallable = $request->singlebed_d;
@@ -126,8 +126,8 @@ class Tab3Controller extends Controller
             $furnitire_bed->save();
 
             // $furnitire_materess = FurnitureMateress::where('booking_id', $request->booking_id)->first();
-            $furnitire_materess = new FurnitureMateress() ;
-            $furnitire_materess->booking_id=$request->booking_id;
+            $furnitire_materess = new FurnitureMateress();
+            $furnitire_materess->booking_id = $request->booking_id;
             $furnitire_materess->single_mattress_foldable = $request->singlemateress_f;
             $furnitire_materess->single_mattress_non_foldable = $request->singlemateress_n;
             $furnitire_materess->double_mattress_foldable = $request->doubleemateress_f;
@@ -136,7 +136,7 @@ class Tab3Controller extends Controller
 
             // $furnitire_almirah = FurnitureAlmirah::where('booking_id', $request->booking_id)->first();
             $furnitire_almirah = new FurnitureAlmirah();
-            $furnitire_almirah->booking_id=$request->booking_id;
+            $furnitire_almirah->booking_id = $request->booking_id;
             $furnitire_almirah->half_size_almirah = $request->halfsize_almirah;
             $furnitire_almirah->double_door_metal_almirah = $request->doubledoor_almirah_metal;
             $furnitire_almirah->double_door_wooden_almirah = $request->doubledoor_almirah_wooden;
@@ -156,7 +156,7 @@ class Tab3Controller extends Controller
 
             // $furnitire_chair = FurnitureChair::where('booking_id', $request->booking_id)->first();
             $furnitire_chair = new FurnitureChair();
-            $furnitire_chair->booking_id=$request->booking_id;
+            $furnitire_chair->booking_id = $request->booking_id;
             $furnitire_chair->plastic_chair = $request->plastic_chair;
             $furnitire_chair->dinning_table_chair = $request->dinning_chair;
             $furnitire_chair->office_chair = $request->office_chair;
@@ -172,7 +172,7 @@ class Tab3Controller extends Controller
 
             // $furnitire_table = FurnitureTable::where('booking_id', $request->booking_id)->first();
             $furnitire_table = new FurnitureTable();
-            $furnitire_table->booking_id=$request->booking_id;
+            $furnitire_table->booking_id = $request->booking_id;
             $furnitire_table->office_table = $request->office_table;
             $furnitire_table->study_table = $request->study_table;
             $furnitire_table->computer_table = $request->computer_table;
@@ -190,7 +190,7 @@ class Tab3Controller extends Controller
 
             // $furnitire_others = FurnitureOthers::where('booking_id', $request->booking_id)->first();
             $furnitire_others = new FurnitureOthers();
-            $furnitire_others->booking_id=$request->booking_id;
+            $furnitire_others->booking_id = $request->booking_id;
             $furnitire_others->wall_unit = $request->wall_unit;
             $furnitire_others->tv_unit = $request->tv_unit;
             $furnitire_others->small_bookshelf = $request->bookshelf_small;
@@ -212,7 +212,7 @@ class Tab3Controller extends Controller
 
             // $appliances_tv = AppliancesTV::where('booking_id', $request->booking_id)->first();
             $appliances_tv = new AppliancesTV();
-            $appliances_tv->booking_id=$request->booking_id;
+            $appliances_tv->booking_id = $request->booking_id;
             $appliances_tv->up_to_28 = $request->upto_28;
             $appliances_tv->from_29_to_43 = $request->from_29_43;
             $appliances_tv->from_49_to_55 = $request->from_49_55;
@@ -222,7 +222,7 @@ class Tab3Controller extends Controller
 
             // $appliances_fridge = AppliancesFridge::where('booking_id', $request->booking_id)->first();
             $appliances_fridge = new AppliancesFridge();
-            $appliances_fridge->booking_id=$request->booking_id;
+            $appliances_fridge->booking_id = $request->booking_id;
             $appliances_fridge->mini_fridge = $request->mini_fridge;
             $appliances_fridge->upto_80_ltrs = $request->small_80_liter;
             $appliances_fridge->medium_300_ltrs = $request->medium_300_liter;
@@ -232,7 +232,7 @@ class Tab3Controller extends Controller
 
             // $appliances_ac = AppliancesAC::where('booking_id', $request->booking_id)->first();
             $appliances_ac = new AppliancesAC();
-            $appliances_ac->booking_id=$request->booking_id;
+            $appliances_ac->booking_id = $request->booking_id;
             $appliances_ac->ac_split = $request->ac_split;
             $appliances_ac->ac_window = $request->ac_window;
             $appliances_ac->ac_tower = $request->ac_tower;
@@ -243,7 +243,7 @@ class Tab3Controller extends Controller
 
             // $appliances_computer = AppliancesComputer::where('booking_id', $request->booking_id)->first();
             $appliances_computer = new AppliancesComputer();
-            $appliances_computer->booking_id=$request->booking_id;
+            $appliances_computer->booking_id = $request->booking_id;
             $appliances_computer->computer = $request->computer;
             $appliances_computer->printer = $request->printer;
             $appliances_computer->scanner = $request->scanner;
@@ -251,7 +251,7 @@ class Tab3Controller extends Controller
 
             // $appliances_home_utility = AppliancesHomeUtility::where('booking_id', $request->booking_id)->first();
             $appliances_home_utility = new AppliancesHomeUtility();
-            $appliances_home_utility->booking_id=$request->booking_id;
+            $appliances_home_utility->booking_id = $request->booking_id;
             $appliances_home_utility->swing_machine = $request->swing_machine;
             $appliances_home_utility->vacuum_cleaner = $request->vaccum_cleaner;
             $appliances_home_utility->lamp = $request->lamp;
@@ -264,7 +264,7 @@ class Tab3Controller extends Controller
 
             // $bathroom_utility = BathroomUtility::where('booking_id', $request->booking_id)->first();
             $bathroom_utility = new BathroomUtility();
-            $bathroom_utility->booking_id=$request->booking_id;
+            $bathroom_utility->booking_id = $request->booking_id;
             $bathroom_utility->washing_machine = $request->washing_machine;
             $bathroom_utility->bucket = $request->bucket;
             $bathroom_utility->tub = $request->tub;
@@ -275,7 +275,7 @@ class Tab3Controller extends Controller
 
             // $kitchen_utility = KitchenUtility::where('booking_id', $request->booking_id)->first();
             $kitchen_utility = new KitchenUtility();
-            $kitchen_utility->booking_id=$request->booking_id;
+            $kitchen_utility->booking_id = $request->booking_id;
             $kitchen_utility->kitchen_trolley = $request->kitchen_trolly;
             $kitchen_utility->kitchen_wall_unit = $request->kitchen_wall_unit;
             $kitchen_utility->gas_stove = $request->gas_stove;
@@ -291,14 +291,14 @@ class Tab3Controller extends Controller
 
             // $cartoon = Cartoon::where('booking_id', $request->booking_id)->first();
             $cartoon = new Cartoon();
-            $cartoon->booking_id=$request->booking_id;
+            $cartoon->booking_id = $request->booking_id;
             $cartoon->self_packed_boxes = $request->self_packed_box;
             $cartoon->company_carton_boxes = $request->company_packed_box;
             $cartoon->save();
 
             // $gunny_bag = GunnyBag::where('booking_id', $request->booking_id)->first();
             $gunny_bag = new GunnyBag();
-            $gunny_bag->booking_id=$request->booking_id;
+            $gunny_bag->booking_id = $request->booking_id;
             $gunny_bag->self_packed_bags = $request->self_packed_bag;
             $gunny_bag->company_gunny_bags = $request->company_packed_bag;
             $gunny_bag->self_packed_jumbo_plastic_bags = $request->self_packed_jumboo_bag;
@@ -306,7 +306,7 @@ class Tab3Controller extends Controller
 
             // $suit_case = Suitcase::where('booking_id', $request->booking_id)->first();
             $suit_case = new Suitcase();
-            $suit_case->booking_id=$request->booking_id;
+            $suit_case->booking_id = $request->booking_id;
             $suit_case->small_suitcase_bags = $request->small_suitcase;
             $suit_case->medium_suitcase_bags = $request->medium_suitcase;
             $suit_case->large_suitcase_bags = $request->large_suitcase;
@@ -314,7 +314,7 @@ class Tab3Controller extends Controller
 
             // $trunk = Trunk::where('booking_id', $request->booking_id)->first();
             $trunk = new Trunk();
-            $trunk->booking_id=$request->booking_id;
+            $trunk->booking_id = $request->booking_id;
             $trunk->iron_wooden_trunk_small = $request->iron_wooden_trunk_small;
             $trunk->iron_wooden_trunk_medium = $request->iron_wooden_trunk_medium;
             $trunk->iron_wooden_trunk_big = $request->iron_wooden_trunk_big;
@@ -322,7 +322,7 @@ class Tab3Controller extends Controller
 
             // $vehicle = Vehicle::where('booking_id', $request->booking_id)->first();
             $vehicle = new Vehicle();
-            $vehicle->booking_id=$request->booking_id;
+            $vehicle->booking_id = $request->booking_id;
             $vehicle->cycle = $request->cycle;
             $vehicle->scooty = $request->scooty;
             $vehicle->bike = $request->bike;
@@ -331,7 +331,7 @@ class Tab3Controller extends Controller
 
             // $gym_equipment = GymEquipment::where('booking_id', $request->booking_id)->first();
             $gym_equipment = new GymEquipment();
-            $gym_equipment->booking_id=$request->booking_id;
+            $gym_equipment->booking_id = $request->booking_id;
             $gym_equipment->exercise_cycle = $request->exercise_cycle;
             $gym_equipment->treadmill = $request->treadmil;
             $gym_equipment->weights_dumbbells = $request->dumbbells;
@@ -339,7 +339,7 @@ class Tab3Controller extends Controller
 
             // $music_instrument = MusicIntrument::where('booking_id', $request->booking_id)->first();
             $music_instrument = new MusicIntrument();
-            $music_instrument->booking_id=$request->booking_id;
+            $music_instrument->booking_id = $request->booking_id;
             $music_instrument->piano = $request->piano;
             $music_instrument->guitar = $request->guitar;
             $music_instrument->veena = $request->veena;
@@ -348,16 +348,16 @@ class Tab3Controller extends Controller
             $music_instrument->save();
 
             // $plant = Plant::where('booking_id', $request->booking_id)->first();
-            $plant =new Plant();
-            $plant->booking_id=$request->booking_id;
+            $plant = new Plant();
+            $plant->booking_id = $request->booking_id;
             $plant->small_plants = $request->small_plants;
             $plant->medium_plants = $request->medium_plants;
             $plant->big_plants = $request->big_plants;
             $plant->save();
 
             // $invertor = Invertor::where('booking_id', $request->booking_id)->first();
-            $invertor =new Invertor();
-            $invertor->booking_id=$request->booking_id;
+            $invertor = new Invertor();
+            $invertor->booking_id = $request->booking_id;
             $invertor->invertor = $request->invertor;
             $invertor->save();
 
@@ -389,16 +389,72 @@ class Tab3Controller extends Controller
      * @param $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id,$company,$booking_id)
+    public function edit(Tab3Request $request, $company, $booking_id)
     {
-        $data = $this->_repo->show($id);
 
-        if ($data == null) {
+        // Get IDs from the request
+        $sofaId = $request->query('sofa_id');
+        $bedId = $request->query('bed_id');
+        $materessId = $request->query('materess_id');
+        $almirahId = $request->query('almirah_id');
+        $chairId = $request->query('chair_id');
+        $tableId = $request->query('table_id');
+        $othersId = $request->query('others_id');
+        $tvId = $request->query('tv_id');
+        $fridgeId = $request->query('fridge_id');
+        $acId = $request->query('ac_id');
+        $computerId = $request->query('computer_id');
+        $homeutilityId = $request->query('homeutility_id');
+        $bathroomutilityId = $request->query('bathroomutility_id');
+        $kitchenutilityId = $request->query('kitchenutility_id');
+        $cartoonId = $request->query('cartoon_id');
+        $gunnybagId = $request->query('gunnybag_id');
+        $suitcaseId = $request->query('suitcase_id');
+        $trunkId = $request->query('trunk_id');
+        $vehicleId = $request->query('vehicle_id');
+        $gymEquipmentId = $request->query('gym_equipment_id');
+        $musicalInstrumentId = $request->query('musical_instrument_id');
+        $plantId = $request->query('plant_id');
+        $invertorId = $request->query('invertor_id');
+
+        $data = new \stdClass();
+
+
+        $data->sofa = FurnitureSofa::find($sofaId);
+        $data->bed = FurnitureBed::find($bedId);
+        $data->materess = FurnitureMateress::find($materessId);
+        $data->almirah = FurnitureAlmirah::find($almirahId);
+        $data->chair = FurnitureChair::find($chairId);
+        $data->table = FurnitureTable::find($tableId);
+        $data->others = FurnitureOthers::find($othersId);
+        $data->tv = AppliancesTV::find($tvId);
+        $data->ac = AppliancesAC::find($acId);
+        $data->fridge = AppliancesFridge::find($fridgeId);
+        $data->computer = AppliancesComputer::find($computerId);
+        $data->homeutility = AppliancesHomeUtility::find($homeutilityId);
+        $data->bathroomutility = BathroomUtility::find($bathroomutilityId);
+        $data->kitchenutility = KitchenUtility::find($kitchenutilityId);
+        $data->cartoon = Cartoon::find($cartoonId);
+        $data->gunnybag = GunnyBag::find($gunnybagId);
+        $data->suitcase = Suitcase::find($suitcaseId);
+        $data->trunk = Trunk::find($trunkId);
+        $data->vehicle = Vehicle::find($vehicleId);
+        $data->gym_equipment = GymEquipment::find($gymEquipmentId);
+        $data->plant = Plant::find($plantId);
+        $data->musical_instrument = MusicIntrument::find($musicalInstrumentId);
+        $data->invertor = Invertor::find($invertorId);
+//   dump($data->carton);
+
+        if (!$data->sofa || !$data->bed || !$data->materess || !$data->almirah || !$data->chair || !$data->table || !$data->others) {
             abort(404);
         }
 
-        return view($this->_directory . '.edit', compact('data', 'booking_id'));
+        // Return view with the combined data object
+        return view('auth.pages.bookings.new_bookings.edit_booking.tab3', compact('data', 'company', 'booking_id'));
     }
+
+
+
 
     /**
      * Update the specified resource in storage.
@@ -408,16 +464,17 @@ class Tab3Controller extends Controller
      */
     public function update(Tab3Request $request, $id,)
     {
+        return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
+
         try {
             $this->_repo->update($id, Tab3Dto::fromRequest($request->validated()));
             return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
-
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage(); // Get the exception message
-                return redirect()->route($this->_route . '.index')->with('error', $message);
+                return redirect()->route('tab3s.edit')->with('error', $message);
             } else {
-                return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+                return redirect()->route('tab3s.edit')->with('error', 'Something went wrong..');
             }
         }
     }

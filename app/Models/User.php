@@ -67,3 +67,4 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->company->id;
     }
 }
+

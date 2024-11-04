@@ -30,10 +30,10 @@
                             {{ session('error') }}
                         </div>
                     @endif
-                    <img src="{{ $company->logo() }}" alt="site logo" class="img-thumbnail" srcset=""
+                    {{-- <img src="{{ $company->logo() }}" alt="site logo" class="img-thumbnail" srcset=""
                         style="max-height: 110px;">
                     <h4 class="mt-3" style="color: #ed1c24;">{{ $company->name }}</h4>
-                    <p class="mt-2">{{ $company->tag_line }}</p>
+                    <p class="mt-2">{{ $company->tag_line }}</p> --}}
                 </div>
 
                 {{ $slot }}

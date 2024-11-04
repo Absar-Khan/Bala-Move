@@ -40,6 +40,7 @@ return new class extends Migration
 
             $table->string('status')->default(BookingStatus::NEW);
             $table->string('stage')->default(1);
+            $table->boolean('email_sent')->default(false);
 
             $table->timestamps();
         });

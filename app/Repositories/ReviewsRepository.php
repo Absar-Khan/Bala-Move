@@ -5,8 +5,10 @@ namespace App\Repositories;
 use App\Constants\Constants;
 use App\Dto\ReviewsDto;
 use App\Helper\BaseQuery;
+use App\Helper\BookingStatus;
 use App\Helper\FileUpload;
 use App\Models\Reviews;
+use Illuminate\Support\Facades\Auth;
 
 class ReviewsRepository
 {
@@ -30,7 +32,21 @@ class ReviewsRepository
      */
     public function index()
     {
-        return $this->get_all($this->_model);
+        $user = Auth::user();
+
+        if ($user && $user->hasRole(Constants::COMPANY)) {
+            $bookings = $user->company->booking()
+                ->where('status', BookingStatus::COMPLETED->value)
+                ->with('review')
+                ->get();
+                return $bookings;
+
+        } elseif ($user && $user->hasRole(Constants::SUPERADMIN)) {
+            return $this->get_all($this->_model);
+        }
+
+        return null;
+
     }
 
     /**

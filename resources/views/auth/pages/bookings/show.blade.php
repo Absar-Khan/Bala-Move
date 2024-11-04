@@ -65,6 +65,7 @@
         <hr />
 
         <div class="row">
+
             <h3>From</h3>
 
             @php
@@ -93,6 +94,7 @@
                     <div class="mb-2"><strong>Distance: {{ $distances[$index] ?? 'N/A' }}</strong></div>
                 </div>
             @endforeach
+
         </div>
 
 
@@ -100,6 +102,7 @@
         <hr>
         <div class="row">
             <h3>To</h3>
+
 
             @php
                 // Function to ensure we're decoding a JSON string properly
@@ -131,7 +134,7 @@ $distances = safeJsonDecode($data?->tab5?->distance_to ?? '[]');
                     <div><strong>Lift: {{ $lifts[$index] ?? 'N/A' }}</strong></div>
                     <div class="mb-2"><strong>Distance: {{ $distances[$index] ?? 'N/A' }}</strong></div>
                 </div>
-            @endforeach
+            @endforeach --}}
         </div>
 
 

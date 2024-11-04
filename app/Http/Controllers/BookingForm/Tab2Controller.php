@@ -58,7 +58,7 @@ class Tab2Controller extends Controller
         // dd($company_id);
         $company = Company::whereId($company_id)->first();
         $data = $this->_repo->show($id);
-
+    //    dump($data);
         if ($data == null) {
             abort(404);
         }
