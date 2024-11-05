@@ -12,23 +12,22 @@
             </thead>
             <tbody>
                 @foreach ($data['all'] as $key => $item)
-                @foreach ($item?->review as $review)
-                <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td><a href="{{ route('bookings.show', $item?->id) }}">{{ $item?->job_no }}</a></td>
-                    <td>
-                        @for ($i = 1; $i <= 5; $i++)
-                            @if ($i <= $review->star)
-                            <i class="bi bi-star-fill" style="color: gold;"></i>
-                            @else
-                                <i class="bi bi-star text-muted"></i>
-                            @endif
-                        @endfor
-                    </td>
-                    <td>{{ $review->message }}</td>
-                </tr>
-                @endforeach
-
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td>
+                            <a href="{{ route('bookings.show', $item?->booking_id) }}">{{ $item?->booking->job_no }}</a>
+                        </td>
+                        <td>
+                            @for ($i = 1; $i <= 5; $i++)
+                                @if ($i <= $item->star)
+                                    <i class="bi bi-star-fill" style="color: gold;"></i>
+                                @else
+                                    <i class="bi bi-star text-muted"></i>
+                                @endif
+                            @endfor
+                        </td>
+                        <td>{{ $item->message }}</td>
+                    </tr>
                 @endforeach
             </tbody>
         </x-auth.datatable>

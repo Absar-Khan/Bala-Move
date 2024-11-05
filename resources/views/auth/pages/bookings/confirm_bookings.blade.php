@@ -5,17 +5,16 @@
                 <x-auth.datatable>
                     <thead>
                         <tr>
-                            <th>Date</th>
-                            <th>Total Bookings</th>
-                           
+                            <th class="text-center">Date</th>
+                            <th class="text-center">Total Bookings</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($data['all'] as $key => $item)
-                            <tr onclick="window.location='{{ route('bookings.confirm_date', $item['date']) }}'" style="cursor: pointer;">
-                                <td>{{ $item['date'] }}</td>
-                                <td>{{ $item['count'] }}</td>
-                                
+                            <tr onclick="window.location='{{ route('bookings.confirm_date', $item['date']) }}'"
+                                style="cursor: pointer;">
+                                <td class="text-center">{{ $item['date'] }}</td>
+                                <td class="text-center">{{ $item['count'] }}</td>
                             </tr>
                         @endforeach
                     </tbody>

@@ -58,18 +58,21 @@ Route::group(
             Route::delete('delete/{employee}', 'delete')->name('destroy')->middleware('can:delete_employee');
         });
 
-        Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)->group(function () {
-            Route::get('confirm/bookings', 'confirm_bookings')->name('confirm')->middleware('can:all_bookings');
+        Route::controller(BookingController::class)->as('bookings.')->group(function () {
+            Route::get('onsite-bookings', 'onsite_bookings')->name('onsite')->middleware('can:all_bookings');
             Route::get('confirm/{date}/bookings', 'confirm_bookings_date')->name('confirm_date')->middleware('can:all_bookings');
-            Route::get('onsite', 'onsite_bookings')->name('onsite')->middleware('can:all_bookings');
-            Route::get('detail/{booking_id}', 'show')->name('show')->middleware('can:view_booking');
+            Route::get('confirm-bookings', 'confirm_bookings')->name('confirm')->middleware('can:all_bookings');
 
-            Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
-            Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');
-            Route::post('change/status/booking', 'change_status')->name('change_status');
+            Route::prefix('bookings')->group(function () {
+                Route::get('detail/{booking_id}', 'show')->name('show')->middleware('can:view_booking');
 
-            Route::middleware(['booking_status'])->group(function () {
-                Route::get('{booking}', 'index')->name('index')->middleware('can:all_bookings');
+                Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
+                Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');
+                Route::post('change/status/booking', 'change_status')->name('change_status');
+
+                Route::middleware(['booking_status'])->group(function () {
+                    Route::get('{booking}', 'index')->name('index')->middleware('can:all_bookings');
+                });
             });
         });
 

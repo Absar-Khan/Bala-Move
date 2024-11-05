@@ -5,8 +5,11 @@
 <select name="status_change" id="status_change" class="">
     <option value="" selected disabled>Booking status</option>
     @foreach (BookingStatus::cases() as $bookingstatus)
-        <option value="{{ $bookingstatus->value }}" {{ $status == $bookingstatus->value ? 'selected disabled' : '' }}>
-            {{ $bookingstatus->name }}
-        </option>
+        @if ($bookingstatus->name !== BookingStatus::ALL->name)
+            <option value="{{ $bookingstatus->value }}"
+                {{ $status == $bookingstatus->value ? 'selected disabled' : '' }}>
+                {{ $bookingstatus->name }}
+            </option>
+        @endif
     @endforeach
 </select>
