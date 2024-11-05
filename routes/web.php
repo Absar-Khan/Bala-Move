@@ -59,8 +59,6 @@ Route::prefix('tab3s')->as('tab3s.')->controller(Tab3Controller::class)->group(f
     Route::post('store', 'store')->name('store');
     Route::get('edit/{company_id}/{booking_id}', 'edit')->name('edit');
     Route::post('update/{company_id}', 'update')->name('update');
-
-
 });
 
 Route::prefix('tab4s')->as('tab4s.')->controller(Tab4Controller::class)->group(function () {
