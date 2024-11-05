@@ -1040,6 +1040,39 @@
                     </a>
                 </x-slot>
 
+                <style>
+                    /* General styling for the stops wrapper */
+                    #stops-wrapper {
+                        max-width: 800px;
+                        margin: auto;
+                    }
+
+                    /* Card styling for each stop section */
+                    .stop-section {
+                        background-color: #f8f9fa; /* Light grey background */
+                        border: 1px solid #e0e0e0;
+                        border-radius: 8px;
+                        padding: 20px;
+                        margin-bottom: 15px;
+                        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+                    }
+
+                    /* Adjusting the label and value display */
+                    .stop-section .fw-bold {
+                        color: #555; /* Darker text color for labels */
+                    }
+
+                    .stop-section p {
+                        font-size: 1rem;
+                        margin: 0; /* Removing extra margin from paragraphs */
+                    }
+
+                    /* Align elements nicely in rows */
+                    .custom-inline-form .col-md-6 {
+                        padding: 5px 15px;
+                    }
+                </style>
+
                 <div id="stops-wrapper">
                     @foreach (json_decode($data->tab4->full_address_from) as $index => $fullAddress)
                         <div class="stop-section">
@@ -1047,62 +1080,44 @@
 
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="fw-bold" for="moving_date">{{ __('Full Address') }}</label>
-                                        <p>{{ $fullAddress }}</p> <!-- Displaying the full address -->
+                                        <label class="fw-bold">{{ __('Full Address') }}</label>
+                                        <p>{{ $fullAddress }}</p>
                                     </div>
                                 </div>
 
-                                <!-- Size Dropdown -->
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="fw-bold" for="size">{{ __('Size') }}</label>
-                                        <p>
-                                            {{ json_decode($data->tab4->size)[$index] ?? __('Select Size') }}
-                                            <!-- Displaying size -->
-                                        </p>
+                                        <label class="fw-bold">{{ __('Size') }}</label>
+                                        <p>{{ json_decode($data->tab4->size)[$index] ?? __('Select Size') }}</p>
                                     </div>
                                 </div>
 
-                                <!-- Floor Dropdown -->
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="fw-bold" for="floor">{{ __('Floor') }}</label>
-                                        <p>
-                                            {{ json_decode($data->tab4->floor_from)[$index] ?? __('N/A') }}
-                                            <!-- Displaying floor -->
-                                        </p>
+                                        <label class="fw-bold">{{ __('Floor') }}</label>
+                                        <p>{{ json_decode($data->tab4->floor_from)[$index] ?? __('N/A') }}</p>
                                     </div>
                                 </div>
 
-                                <!-- Lift Available Dropdown -->
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="fw-bold" for="lift">{{ __('Lift Available') }}</label>
-                                        <p>
-                                            {{ json_decode($data->tab4->lift_from)[$index] ?? __('N/A') }}
-                                            <!-- Displaying lift option -->
-                                        </p>
+                                        <label class="fw-bold">{{ __('Lift Available') }}</label>
+                                        <p>{{ json_decode($data->tab4->lift_from)[$index] ?? __('N/A') }}</p>
                                     </div>
                                 </div>
 
-                                <!-- Distance from Vehicle to Stairs Dropdown -->
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="fw-bold"
-                                            for="distance">{{ __('Distance from vehicle to stairs') }}</label>
-                                        <p>
-                                            {{ json_decode($data->tab4->distance_from)[$index] ?? __('N/A') }}
-                                            <!-- Displaying distance -->
-                                        </p>
+                                        <label class="fw-bold">{{ __('Distance from vehicle to stairs') }}</label>
+                                        <p>{{ json_decode($data->tab4->distance_from)[$index] ?? __('N/A') }}</p>
                                     </div>
                                 </div>
 
                             </div>
                         </div>
-                        <br>
-                        <br>
                     @endforeach
                 </div>
+
 
             </x-auth.card>
         </div>
@@ -1265,35 +1280,78 @@
                         <i class="align-middle me-1 fas fa-plus"></i> Edit
                     </a>
                 </x-slot>
+                <style>
+                    /* Container for additional services */
+                    #additional-services-wrapper {
+                        max-width: 800px;
+                        margin: auto;
+                    }
+
+                    /* Style each individual service as a card */
+                    .additional-service {
+                        background-color: #f8f9fa; /* Light grey background */
+                        border: 1px solid #e0e0e0;
+                        border-radius: 8px;
+                        padding: 15px;
+                        margin-bottom: 20px; /* Space between cards */
+                        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+                    }
+
+                    /* Label text styling */
+                    .additional-service .fw-bold {
+                        color: #b22222; /* Dark red color */
+                        font-weight: 600;
+                    }
+
+                    /* Styling for the data content */
+                    .additional-service p {
+                        font-size: 1rem;
+                        margin: 0; /* Remove default margin for tighter spacing */
+                    }
+
+                    /* Optional padding for row alignment */
+                    .additional-service .col {
+                        padding: 8px 15px;
+                    }
+                </style>
+
                 <div id="additional-services-wrapper">
-                    @foreach ($data->tab7['services'] ?? [] as $index => $service)
-                        <div class="row mb-3 additional-service">
-                            <div class="col">
-                                <label class="fw-bold" style="color: red;">{{ __('Service') }}</label>
-                                <p>{{ __('Remove and fitting of basic furniture') }}
-                                    <!-- Replace this with logic to display the selected service name, if needed -->
-                                </p>
+                    @if (!empty($data->tab7['services']))
+
+
+                        @foreach ($data->tab7['services'] as $index => $service)
+                            <div class="row mb-3 additional-service">
+                                <!-- Service Name -->
+                                <div class="col-md-3">
+                                    <label class="fw-bold">{{ __('Service') }}</label>
+                                    <p>{{ $service }}</p>
+                                </div>
+
+                                <!-- Amount -->
+                                <div class="col-md-3">
+                                    <label class="fw-bold">{{ __('Amount') }}</label>
+                                    <p>{{ $data->tab7->amounts[$index] ?? __('N/A') }}</p>
+                                </div>
+
+                                <!-- Quantity -->
+                                <div class="col-md-3">
+                                    <label class="fw-bold">{{ __('Quantity') }}</label>
+                                    <p>{{ $data->tab7->quantities[$index] ?? __('N/A') }}</p>
+                                </div>
+
+                                <!-- Note -->
+                                <div class="col-md-3">
+                                    <label class="fw-bold">{{ __('Note') }}</label>
+                                    <p>{{ $data->tab7->notes[$index] ?? __('N/A') }}</p>
+                                </div>
                             </div>
-                            <div class="col">
-                                <label class="fw-bold" style="color: red;">{{ __('Amount') }}</label>
-                                <p>{{ $data->tab7->amounts[$index] ?? __('N/A') }}</p> <!-- Displaying the amount -->
-                            </div>
-                            <div class="col">
-                                <label class="fw-bold" style="color: red;">{{ __('Quantity') }}</label>
-                                <p>{{ $data->tab7->quantities[$index] ?? __('N/A') }}</p>
-                                <!-- Displaying the quantity -->
-                            </div>
-                            <div class="col">
-                                <label class="fw-bold" style="color: red;">{{ __('Note') }}</label>
-                                <p>{{ $data->tab7->notes[$index] ?? __('N/A') }}</p> <!-- Displaying the note -->
-                            </div>
-                            <div class="col-auto pt-3">
-                                <!-- Remove the button or keep it as needed -->
-                                <!-- <button type="button" class="btn btn-success add-service-btn">+</button> -->
-                            </div>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    @else
+                        <p>{{ __('No additional services available.') }}</p> <!-- Message when no services are available -->
+                    @endif
                 </div>
+
+</div>
 
 
 
@@ -1313,15 +1371,28 @@
                         <i class="align-middle me-1 fas fa-plus"></i> Edit
                     </a>
                 </x-slot>
-                <div class="mb-3">
-                    <label class="fw-bold" style="color: black;">{{ __('Note for Customer') }}</label>
+                <style>
+                     .notes {
+                        background-color: #f8f9fa; /* Light grey background */
+                        border: 1px solid #e0e0e0;
+                        border-radius: 8px;
+                        padding: 15px;
+                        margin-bottom: 20px; /* Space between cards */
+                        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+                    }
+
+                </style>
+               <div class="row notes">
+                <div class="col-5 ">
+                    <label class="fw-bold" style=" color: #b22222;">{{ __('Note for Customer') }}</label>
                     <p>{{ $data->tab8->note_for_customer ?? __('N/A') }}</p> <!-- Displaying the note for customer -->
                 </div>
 
-                <div class="mb-3">
-                    <label class="fw-bold" style="color: black;">{{ __('Note for Company') }}</label>
+                <div class="col-5 ">
+                    <label class="fw-bold" style=" color: #b22222;">{{ __('Note for Company') }}</label>
                     <p>{{ $data->tab8->note_for_company ?? __('N/A') }}</p> <!-- Displaying the note for company -->
                 </div>
+               </div>
 
 
 
@@ -1345,15 +1416,15 @@
                 <div id="additional-services-wrapper">
                     <div class="row mb-3 additional-service">
                         <div class="col">
-                            <label class="fw-bold" style="color: red;">{{ __('Amount') }}</label>
+                            <label class="fw-bold" style=" color: #b22222;">{{ __('Amount') }}</label>
                             <p>{{ $data->tab9->amount ?? __('N/A') }}</p> <!-- Displaying the amount -->
                         </div>
                         <div class="col">
-                            <label class="fw-bold" style="color: red;">{{ __('Premium') }}</label>
+                            <label class="fw-bold" style=" color: #b22222;">{{ __('Premium') }}</label>
                             <p>{{ $data->tab9->premium ?? __('N/A') }}</p> <!-- Displaying the premium -->
                         </div>
                         <div class="col">
-                            <label class="fw-bold" style="color: red;">{{ __('Type') }}</label>
+                            <label class="fw-bold" style=" color: #b22222;">{{ __('Type') }}</label>
                             <p>{{ $data->tab9->type ?? __('N/A') }}</p> <!-- Displaying the type -->
                         </div>
                     </div>
@@ -1377,90 +1448,99 @@
                         <i class="align-middle me-1 fas fa-plus"></i> Edit
                     </a>
                 </x-slot>
-                <div class="mb-3">
-                    <?php
-    // Define the options for the radio buttons
-    $options = [
-        'save' => __('Save'),
-        'quote' => __('Quote'),
-    ];
-
-    // Loop through the options and render only the checked one
-    foreach ($options as $value => $label):
-        $isChecked = $data->tab10->save_or_quote === $value;
-    ?>
-                    <?php if ($isChecked): ?>
-                    <div class="form-check">
-                        <input type="radio" id="<?= $value ?>_option" name="save_or_quote"
-                            value="<?= $value ?>" class="form-check-input" checked disabled>
-                        <label for="<?= $value ?>_option" class="form-check-label"><?= $label ?></label>
-                    </div>
-                    <?php endif; ?>
-                    <?php endforeach; ?>
-                </div>
-
                 <style>
-                    /* Custom CSS to change the color of the checked radio button */
+                    /* Wrapper to contain the radio button and quote form */
+                    #quote-wrapper {
+                        max-width: 800px;
+                        margin: 20px auto;
+                        padding: 15px;
+                    }
+
+                    /* Style for checked radio button */
                     .form-check-input:checked {
                         background-color: blue;
-                        /* Color for the checked state */
                         border-color: blue;
-                        /* Border color for the checked state */
                     }
 
-                    /* Optional: Change the radio button's color on hover, if desired */
-                    .form-check-input:hover {
-                        cursor: not-allowed;
-                        /* Indicate that it's disabled */
-                    }
-
-                    /* Custom style for labels */
+                    /* Label style */
                     .label-bold-black {
                         font-weight: bold;
                         color: black;
-                        /* Set text color to black */
+                    }
+
+                    /* Table heading style */
+                    .quote-heading {
+                        font-size: 1.25rem;
+                        font-weight: bold;
+                        color: red;
+                        margin-top: 20px;
+                        margin-bottom: 15px;
+                    }
+
+                    /* Align column headers and data in the center */
+                    .quote-row, .quote-header {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        padding: 10px 0;
+                    }
+
+                    .quote-header {
+                        font-weight: bold;
+                        border-bottom: 2px solid #ddd;
+                        margin-bottom: 8px;
+                    }
+
+                    /* Style for the quote data cells */
+                    .quote-cell {
+                        flex: 1;
+                        text-align: center;
                     }
                 </style>
 
-                <div id="quote_form"
-                    style="display: {{ $data->tab10->save_or_quote === 'quote' ? 'block' : 'none' }};">
-                    <div class="row mb-3">
-                        <div class="col text-center">
-                            <label class="label-bold-black">{{ __('SR#') }}</label>
-                        </div>
-                        <div class="col text-center">
-                            <label class="label-bold-black">{{ __('Particular') }}</label>
-                        </div>
-                        <div class="col text-center">
-                            <label class="label-bold-black">{{ __('Unit') }}</label>
-                        </div>
-                        <div class="col text-center">
-                            <label class="label-bold-black">{{ __('Amount') }}</label>
-                        </div>
+                <div id="quote-wrapper">
+                    <!-- Radio Button Selection -->
+                    <div class="mb-3">
+                        <label class="quote-heading">{{ __('Selection') }}</label>
+                        <?php
+                        // Define the options for the radio buttons
+                        $options = ['save' => __('Save'), 'quote' => __('Quote')];
+                        foreach ($options as $value => $label):
+                            $isChecked = $data->tab10->save_or_quote === $value;
+                        ?>
+                        <?php if ($isChecked): ?>
+                            <div class="form-check">
+                                <input type="radio" id="<?= $value ?>_option" name="save_or_quote" value="<?= $value ?>"
+                                       class="form-check-input" checked disabled>
+                                <label for="<?= $value ?>_option" class="form-check-label label-bold-black"><?= $label ?></label>
+                            </div>
+                        <?php endif; ?>
+                        <?php endforeach; ?>
                     </div>
 
-                    @foreach ($data->tab10->particulars as $index => $particular)
-                        <div class="row mb-3">
-                            <div class="col text-center">
-                                <p class="form-control" style="border: none; background: transparent;">
-                                    {{ $index + 1 }}</p>
-                            </div>
-                            <div class="col text-center">
-                                <p class="form-control" style="border: none; background: transparent;">
-                                    {{ $particular }}</p>
-                            </div>
-                            <div class="col text-center">
-                                <p class="form-control" style="border: none; background: transparent;">
-                                    {{ $data->tab10->units[$index] ?? '' }}</p>
-                            </div>
-                            <div class="col text-center">
-                                <p class="form-control" style="border: none; background: transparent;">
-                                    {{ $data->tab10->amounts[$index] ?? '' }}</p>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
+                    <!-- Quote Form -->
+                    <div id="quote_form" style="display: {{ $data->tab10->save_or_quote === 'quote' ? 'block' : 'none' }};">
+                        <div class="quote-heading">{{ __('Quote Details') }}</div>
 
+                        <!-- Table Header -->
+                        <div class="quote-header">
+                            <div class="quote-cell">{{ __('SR#') }}</div>
+                            <div class="quote-cell">{{ __('Particular') }}</div>
+                            <div class="quote-cell">{{ __('Unit') }}</div>
+                            <div class="quote-cell">{{ __('Amount') }}</div>
+                        </div>
+
+                        <!-- Table Content -->
+                        @foreach ($data->tab10->particulars as $index => $particular)
+                            <div class="quote-row">
+                                <div class="quote-cell">{{ $index + 1 }}</div>
+                                <div class="quote-cell">{{ $particular }}</div>
+                                <div class="quote-cell">{{ $data->tab10->units[$index] ?? '' }}</div>
+                                <div class="quote-cell">{{ $data->tab10->amounts[$index] ?? '' }}</div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
 
 
             </x-auth.card>
