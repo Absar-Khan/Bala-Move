@@ -14,6 +14,7 @@ use App\Models\Booking;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use App\Helper\InvalidStageException;
 use App\Models\Reminder;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class BookingRepository
@@ -71,27 +72,51 @@ class BookingRepository
 
         return $data;
     }
-
     public function getBookingsCountByDate()
     {
-        $startDate = now()->subDays(6)->startOfDay();
-        $endDate = now()->endOfDay();
-
-        return $this->_model
-            ->whereBetween('created_at', [$startDate, $endDate])
-            ->where('status', BookingStatus::CONFIRM->value)
-            ->select(DB::raw('DATE(created_at) as booking_date'))
-            ->selectRaw('COUNT(*) as booking_count')
-            ->groupBy('booking_date')
-            ->orderBy('booking_date', 'asc')
-            ->get()
-            ->map(function ($item) {
-                return [
-                    'date' => $item->booking_date,
-                    'count' => $item->booking_count,
-                ];
-            });
+        $bookingsCount = [];
+    
+        for ($i = -1; $i <= 5; $i++) {
+            $date = Carbon::today()->addDays($i);
+            $formattedDate = $date->format('Y-m-d');
+    
+           
+            $count = $this->_model
+                ->where('status', BookingStatus::CONFIRM->value)
+                ->whereHas('tab2', function($query) use ($formattedDate){
+                    $query->where('moving_date', $formattedDate);
+                })
+                ->count();
+    
+            
+            $bookingsCount[] = [
+                'date' => $date->toDateString(),
+                'count' => $count
+            ];
+        }
+    
+        return $bookingsCount;
     }
+    // public function getBookingsCountByDate()
+    // {
+    //     $startDate = now()->subDays(6)->startOfDay();
+    //     $endDate = now()->endOfDay();
+
+    //     return $this->_model
+    //         ->whereBetween('created_at', [$startDate, $endDate])
+    //         ->where('status', BookingStatus::CONFIRM->value)
+    //         ->select(DB::raw('DATE(created_at) as booking_date'))
+    //         ->selectRaw('COUNT(*) as booking_count')
+    //         ->groupBy('booking_date')
+    //         ->orderBy('booking_date', 'asc')
+    //         ->get()
+    //         ->map(function ($item) {
+    //             return [
+    //                 'date' => $item->booking_date,
+    //                 'count' => $item->booking_count,
+    //             ];
+    //         });
+    // }
 
     public function getConfirmedBookingByDate($date)
     {
