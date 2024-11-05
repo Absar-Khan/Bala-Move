@@ -13,8 +13,8 @@
                 <div class="accordion border border-1 rounded-2" id="confirm">
                     <div class="bg-light p-2 rounded-2" for="factivate" data-bs-toggle="collapse"
                         data-bs-target="#confirmAcording" aria-expanded="true" aria-controls="confirmAcording">
-                        <h5 class="card-title" style="margin-bottom: 0px !important;"><i
-                                class="align-middle me-2 fas fa-fw fa-check"></i> Confirm</h5>
+                        <h5 class="card-title text-center" style="margin-bottom: 0px !important; background-color: #ed1c24; color: #ffffff; padding: 10px; border-radius: 5px;"><i
+                            class="align-middle me-2 fas fa-fw fa-check"></i> Confirm</h5>
                     </div>
 
                     <div id="confirmAcording" class="collapse p-2 show" aria-labelledby="headingOne"
@@ -49,7 +49,7 @@
                 <div class="accordion border border-1 rounded-2 mt-3" id="onsite">
                     <div class="bg-light p-2 rounded-2" for="factivate" data-bs-toggle="collapse"
                         data-bs-target="#onsiteAcording" aria-expanded="true" aria-controls="onsiteAcording">
-                        <h5 class="card-title" style="margin-bottom: 0px !important;"><i
+                        <h5 class="card-title text-center" style="margin-bottom: 0px !important; background-color: #ed1c24; color: #ffffff; padding: 10px; border-radius: 5px;"><i
                                 class="align-middle me-2 fas fa-fw fa-sitemap"></i> Onsite</h5>
                     </div>
 
@@ -87,7 +87,7 @@
                 <div class="accordion border border-1 rounded-2 mt-3" id="reminder">
                     <div class="bg-light p-2 rounded-2" for="factivate" data-bs-toggle="collapse"
                         data-bs-target="#reminderAcording" aria-expanded="true" aria-controls="reminderAcording">
-                        <h5 class="card-title" style="margin-bottom: 0px !important;"><i
+                        <h5 class="card-title text-center" style="margin-bottom: 0px !important; background-color: #ed1c24; color: #ffffff; padding: 10px; border-radius: 5px;"><i
                                 class="align-middle me-2 fas fa-fw fa-bell"></i> Reminder</h5>
                     </div>
 

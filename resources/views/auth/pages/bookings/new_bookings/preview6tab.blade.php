@@ -346,10 +346,7 @@
                 @if ($isSofa)
                     <h6>Sofa</h6>
                 @endif
-
             </div>
-
-
             <div class="row">
                 @foreach ([
             'single_seater_sofa' => 'Single Seater Sofa',
@@ -435,7 +432,6 @@
                 </div>
             @endforeach
             @php
-
                 $mattresses = [
                     'single_mattress_foldable' => 'Single Mattress (Foldable)',
                     'single_mattress_non_foldable' => 'Single Mattress (Non-Foldable)',
@@ -757,12 +753,6 @@
                 </div>
             @endif
             </div>
-
-
-
-
-
-
             @php
                 // Define the items for each category
                 $cartoonItems = [
@@ -1039,7 +1029,6 @@
                         <i class="align-middle me-1 fas fa-plus"></i> Edit
                     </a>
                 </x-slot>
-
                 <style>
                     /* General styling for the stops wrapper */
                     #stops-wrapper {
@@ -1302,7 +1291,6 @@
                         color: #b22222; /* Dark red color */
                         font-weight: 600;
                     }
-
                     /* Styling for the data content */
                     .additional-service p {
                         font-size: 1rem;
@@ -1393,11 +1381,13 @@
                     <p>{{ $data->tab8->note_for_company ?? __('N/A') }}</p> <!-- Displaying the note for company -->
                 </div>
                </div>
-
-
-
+                            </div>
+                        </div>
+                        <br>
+                        <br>
+                    @endforeach
+                </div>
             </x-auth.card>
-
             {{-- ====================================== Tab 9 ================================= --}}
         </div>
         <div class="mt-3">
@@ -1541,8 +1531,6 @@
                         @endforeach
                     </div>
                 </div>
-
-
             </x-auth.card>
             @endif
         </div>
