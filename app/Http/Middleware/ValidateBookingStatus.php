@@ -19,7 +19,7 @@ class ValidateBookingStatus
         $status = $request->route('booking');
 
         // Check if the status is valid and not 'CONFIRM' or 'ONSITE'
-        if (!BookingStatus::tryFrom($status) || in_array($status, [BookingStatus::CONFIRM->value, BookingStatus::ONSITE->value])) {
+        if (!BookingStatus::tryFrom($status)) {
             abort(404);
         }
 
