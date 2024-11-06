@@ -55,15 +55,15 @@
             </li>
 
             @if (auth()->user()->can('all_bookings') || auth()->user()->can('add_booking'))
-                <li class="sidebar-item {{ request()->route()->getName() == 'bookings.confirm' ? 'active' : '' }}">
+                <li
+                    class="sidebar-item {{ request()->route()->getName() == 'bookings.confirm' ? 'active' : '' }} {{ request()->route()->getName() == 'bookings.confirm_date' ? 'active' : '' }}">
                     <a class="sidebar-link" href="{{ route('bookings.confirm') }}">
                         <i class="align-middle me-2 fas fa-fw fa-check"></i> <span class="align-middle">Confirm</span>
                     </a>
                 </li>
 
-                <li
-                    class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'bookings.') && request()->route()->getName() !== 'bookings.confirm' && request()->route()->getName() !== 'bookings.onsite' ? 'active' : '' }}">
-                    <a class="sidebar-link" href="{{ route('bookings.index', BookingStatus::NEW) }}">
+                <li class="sidebar-item {{ request()->route()->getName() == 'bookings.index' ? 'active' : '' }}">
+                    <a class="sidebar-link" href="{{ route('bookings.index', BookingStatus::ALL) }}">
                         <i class="align-middle me-2 fas fa-fw fa-bullhorn"></i> <span
                             class="align-middle">Enquiry</span>
                     </a>
@@ -85,8 +85,9 @@
                     </a>
                 </li>
 
-                <li class="sidebar-item">
-                    <a class="sidebar-link" href="{{route('reviews.index')}}">
+                <li
+                    class="sidebar-item {{ Str::startsWith(request()->route()->getName(), 'reviews.') == 'reminder' ? 'active' : '' }}">
+                    <a class="sidebar-link" href="{{ route('reviews.index') }}">
                         <i class="align-middle me-2 fas fa-fw fa-street-view"></i> <span
                             class="align-middle">Reviews</span>
                     </a>

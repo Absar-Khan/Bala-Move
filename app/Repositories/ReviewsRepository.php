@@ -32,21 +32,21 @@ class ReviewsRepository
      */
     public function index()
     {
-        $user = Auth::user();
+        return $this->get_all($this->_model);
 
-        if ($user && $user->hasRole(Constants::COMPANY)) {
-            $bookings = $user->company->booking()
-                ->where('status', BookingStatus::COMPLETED->value)
-                ->with('review')
-                ->get();
-                return $bookings;
+        // $user = Auth::user();
 
-        } elseif ($user && $user->hasRole(Constants::SUPERADMIN)) {
-            return $this->get_all($this->_model);
-        }
+        // if ($user && $user->hasRole(Constants::COMPANY)) {
+        //     $bookings = $user->company->booking()
+        //         ->where('status', BookingStatus::COMPLETED->value)
+        //         ->with('review')
+        //         ->get();
+        //     return $bookings;
+        // } elseif ($user && $user->hasRole(Constants::SUPERADMIN)) {
+        //     return $this->get_all($this->_model);
+        // }
 
-        return null;
-
+        // return null;
     }
 
     /**
@@ -55,13 +55,7 @@ class ReviewsRepository
     public function store(ReviewsDto $data)
     {
         $dataArray = $data->toArray();
-
-
-        $dataResult = $this->add($this->_model, $dataArray);
-
-
-
-        return true;
+        return $this->add($this->_model, $dataArray);
     }
 
     /**

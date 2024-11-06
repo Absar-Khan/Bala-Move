@@ -8,5 +8,5 @@ Contact us for discounts, price negotiation, or any inquiries.
 Thank you for your time and support.
 
 Best regards,<br>
-{{ config('app.name') }}
+{{ $booking?->company?->name }}
 @endcomponent

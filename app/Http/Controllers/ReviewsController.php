@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Dto\ReviewsDto;
-use App\Models\Booking;
 use App\Repositories\ReviewsRepository;
 use App\Http\Requests\ReviewsRequest;
 use App\Http\Controllers\Controller;
@@ -46,7 +45,7 @@ class ReviewsController extends Controller
     public function create($company_id)
     {
         $company = Company::whereId($company_id)->first();
-        return view($this->_directory . '.create',compact('company'));
+        return view($this->_directory . '.create', compact('company'));
     }
 
     /**
@@ -55,12 +54,11 @@ class ReviewsController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    // public function store(ReviewsRequest $request)
     public function store(ReviewsRequest $request)
     {
         try {
             $this->_repo->store(ReviewsDto::fromRequest($request->validated()));
-            return redirect()->route( 'welcome')->with('success', 'Successfully created.');
+            return redirect()->route('welcome')->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
             return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
         }
