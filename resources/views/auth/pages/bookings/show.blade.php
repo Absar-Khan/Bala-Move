@@ -93,17 +93,17 @@
             @endif
 
             @if (
-                $data->bed->double_bed_dismantallable > 0 ||
-                    $data->bed->double_bed_non_dismantallable > 0 ||
-                    $data->bed->single_bed_dismantallable > 0 ||
-                    $data->bed->single_bed_non_dismantallable > 0 ||
-                    $data->bed->bunk_bed > 0 ||
-                    $data->bed->folding_cot > 0 ||
-                    $data->bed->diwan > 0 ||
-                    $data->bed->hospital_bed > 0 ||
-                    $data->bed->diwan_cum_bed > 0 ||
-                    $data->bed->baby_bed > 0 ||
-                    $data->bed->cradle > 0)
+                $data?->bed?->double_bed_dismantallable > 0 ||
+                    $data?->bed?->double_bed_non_dismantallable > 0 ||
+                    $data?->bed?->single_bed_dismantallable > 0 ||
+                    $data?->bed?->single_bed_non_dismantallable > 0 ||
+                    $data?->bed?->bunk_bed > 0 ||
+                    $data?->bed?->folding_cot > 0 ||
+                    $data?->bed?->diwan > 0 ||
+                    $data?->bed?->hospital_bed > 0 ||
+                    $data?->bed?->diwan_cum_bed > 0 ||
+                    $data?->bed?->baby_bed > 0 ||
+                    $data?->bed?->cradle > 0)
                 @php
                     $isBed = true;
                     $hasFurniture = true; // Mark that there is furniture
@@ -111,19 +111,19 @@
             @endif
 
             @if (
-                $data->table->office_table > 0 ||
-                    $data->table->study_table > 0 ||
-                    $data->table->computer_table > 0 ||
-                    $data->table->center_table > 0 ||
-                    $data->table->teapoy_table > 0 ||
-                    $data->table->dinning_table > 0 ||
-                    $data->table->bed_side_table > 0 ||
-                    $data->table->side_table > 0 ||
-                    $data->table->corner_table > 0 ||
-                    $data->table->folding_table_small > 0 ||
-                    $data->table->folding_table_big > 0 ||
-                    $data->table->console_table > 0 ||
-                    $data->table->plastic_table > 0)
+                $data?->table?->office_table > 0 ||
+                    $data?->table?->study_table > 0 ||
+                    $data?->table?->computer_table > 0 ||
+                    $data?->table?->center_table > 0 ||
+                    $data?->table?->teapoy_table > 0 ||
+                    $data?->table?->dinning_table > 0 ||
+                    $data?->table?->bed_side_table > 0 ||
+                    $data?->table?->side_table > 0 ||
+                    $data?->table?->corner_table > 0 ||
+                    $data?->table?->folding_table_small > 0 ||
+                    $data?->table?->folding_table_big > 0 ||
+                    $data?->table?->console_table > 0 ||
+                    $data?->table?->plastic_table > 0)
                 @php
                     $isTable = true;
                     $hasFurniture = true; // Mark that there is furniture
@@ -131,17 +131,17 @@
             @endif
 
             @if (
-                $data->chair->plastic_chair > 0 ||
-                    $data->chair->dinning_table_chair > 0 ||
-                    $data->chair->office_chair > 0 ||
-                    $data->chair->computer_chair > 0 ||
-                    $data->chair->rocking_chair > 0 ||
-                    $data->chair->bean_bag > 0 ||
-                    $data->chair->puffy > 0 ||
-                    $data->chair->folding_chair > 0 ||
-                    $data->chair->bench > 0 ||
-                    $data->chair->wooden_chair > 0 ||
-                    $data->chair->cane_chair > 0)
+                $data?->chair?->plastic_chair > 0 ||
+                    $data?->chair?->dinning_table_chair > 0 ||
+                    $data?->chair?->office_chair > 0 ||
+                    $data?->chair?->computer_chair > 0 ||
+                    $data?->chair?->rocking_chair > 0 ||
+                    $data?->chair?->bean_bag > 0 ||
+                    $data?->chair?->puffy > 0 ||
+                    $data?->chair?->folding_chair > 0 ||
+                    $data?->chair?->bench > 0 ||
+                    $data?->chair?->wooden_chair > 0 ||
+                    $data?->chair?->cane_chair > 0)
                 @php
                     $isChair = true;
                     $hasFurniture = true; // Mark that there is furniture
@@ -149,23 +149,23 @@
             @endif
 
             @if (
-                $data->others->wall_unit > 0 ||
-                    $data->others->tv_unit > 0 ||
-                    $data->others->small_bookshelf > 0 ||
-                    $data->others->big_bookshelf > 0 ||
-                    $data->others->crockery_unit > 0 ||
-                    $data->others->glass_showcase > 0 ||
-                    $data->others->showcase > 0 ||
-                    $data->others->marble_mandir_big > 0 ||
-                    $data->others->marble_mandir_medium > 0 ||
-                    $data->others->wooden_mandir > 0 ||
-                    $data->others->dressing_table > 0 ||
-                    $data->others->shoe_rack > 0 ||
-                    $data->others->bar_unit > 0 ||
-                    $data->others->mirror > 0 ||
-                    $data->others->corner_stand > 0 ||
-                    $data->others->bar_trolley > 0 ||
-                    $data->others->file_rack > 0)
+                $data?->others?->wall_unit > 0 ||
+                    $data?->others?->tv_unit > 0 ||
+                    $data?->others?->small_bookshelf > 0 ||
+                    $data?->others?->big_bookshelf > 0 ||
+                    $data?->others?->crockery_unit > 0 ||
+                    $data?->others?->glass_showcase > 0 ||
+                    $data?->others?->showcase > 0 ||
+                    $data?->others?->marble_mandir_big > 0 ||
+                    $data?->others?->marble_mandir_medium > 0 ||
+                    $data?->others?->wooden_mandir > 0 ||
+                    $data?->others?->dressing_table > 0 ||
+                    $data?->others?->shoe_rack > 0 ||
+                    $data?->others?->bar_unit > 0 ||
+                    $data?->others?->mirror > 0 ||
+                    $data?->others?->corner_stand > 0 ||
+                    $data?->others?->bar_trolley > 0 ||
+                    $data?->others?->file_rack > 0)
                 @php
                     $isOthers = true;
                     $hasFurniture = true; // Mark that there is furniture
@@ -224,12 +224,12 @@
         'baby_bed' => 'Baby Bed',
         'cradle' => 'Cradle',
     ] as $key => $label)
-                @if ($data->bed[$key] > 0)
-                    <div class="col-md-3">
-                        <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->bed[$key] }}</strong>
-                    </div>
-                @endif
+                @if (is_array($data?->bed) && array_key_exists($key, $data->bed) && $data->bed[$key] > 0)
+                <div class="col-md-3">
+                    <div class="text-muted">{{ $label }}</div>
+                    <strong>{{ $data->bed[$key] }}</strong>
+                </div>
+            @endif
             @endforeach
         </div>
 
@@ -257,7 +257,7 @@
         @foreach (array_chunk($almirahTypes, 3) as $chunk)
             <div class="row">
                 @foreach ($chunk as $key => $label)
-                    @if ($data->almirah[$key] > 0)
+                    @if (is_array($data?->almirah) && array_key_exists($key, $data->almirah) && $data->almirah[$key] > 0)
                         <div
                             class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
                             <div class="text-muted">{{ $label }}</div>
@@ -279,7 +279,7 @@
 
         <div class="row">
             @foreach ($mattresses as $key => $label)
-                @if ($data->materess[$key] > 0)
+                @if (is_array($data?->materess) && array_key_exists($key, $data->materess) && $data->materess[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
                         <strong>{{ $data->materess[$key] }}</strong>
@@ -308,7 +308,7 @@
         @endphp
         <div class="row">
             @foreach ($chairTypes as $key => $label)
-                @if ($data->chair[$key] > 0)
+                @if (is_array($data?->chair) && array_key_exists($key, $data->chair) && $data->chair[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
                         <strong>{{ $data->chair[$key] }}</strong>
@@ -340,7 +340,7 @@
         <!-- Tables Section -->
         <div class="row">
             @foreach ($tableTypes as $key => $label)
-                @if ($data->table[$key] > 0)
+                @if (is_array($data?->table) && array_key_exists($key, $data->table) && $data->table[$key] > 0)
                     <div
                         class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
                         <div class="text-muted">{{ $label }}</div>
@@ -350,7 +350,7 @@
             @endforeach
         </div>
         <div class="row">
-            @if ($data->table['plastic_table'] > 0)
+            @if (is_array($data?->table) && array_key_exists('plastic_table', $data->table) && $data->table['plastic_table'] > 0)
                 <div class="col-md-3">
                     <div class="text-muted">Plastic Table</div>
                     <strong>{{ $data->table['plastic_table'] }}</strong>
@@ -385,7 +385,7 @@
 
         <div class="row">
             @foreach ($otherTypes as $key => $label)
-                @if ($data->others[$key] > 0)
+                @if (is_array($data?->others) && array_key_exists($key, $data->others) && $data->others[$key] > 0)
                     <div
                         class="col-md-3 {{ $loop->index % 3 === 1 ? 'text-center' : ($loop->index % 3 === 2 ? 'text-md-end' : '') }}">
                         <div class="text-muted">{{ $label }}</div>
@@ -450,9 +450,6 @@
         @if ($showAppliances)
             <h3 style="color: red">Appliances</h3>
         @endif
-
-
-
 
 
 
