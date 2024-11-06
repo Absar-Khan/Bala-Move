@@ -7,6 +7,7 @@ use App\Dto\BookingDto;
 use App\Dto\BookingForm\Tab2Dto;
 use App\Dto\OnsiteDto;
 use App\Dto\ReminderDto;
+use App\Events\BookingConfirmedEvent;
 use App\Helper\BaseQuery;
 use App\Helper\BookingStatus;
 use App\Helper\FileUpload;
@@ -184,7 +185,9 @@ class BookingRepository
 
         $booking->status = $statusChange;
         $booking->update();
-
+        if ($statusChange === BookingStatus::CONFIRM->value) {
+            event(new BookingConfirmedEvent($booking));
+        }
         return true;
     }
 

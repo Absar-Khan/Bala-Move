@@ -20,7 +20,7 @@ class CompanyBasedReviews implements Scope
         if ($user) {
             if ($user && $user->hasRole(Constants::COMPANY)) {
                 $bookingIdArr = $user->company->booking
-                    ->where('status', BookingStatus::CONFIRM->value)->pluck('id');
+                    ->where('status', BookingStatus::COMPLETED->value)->pluck('id');
 
                 $builder->whereIn('booking_id', $bookingIdArr);
             }
