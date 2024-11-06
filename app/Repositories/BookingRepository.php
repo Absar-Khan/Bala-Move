@@ -8,6 +8,7 @@ use App\Dto\BookingForm\Tab2Dto;
 use App\Dto\OnsiteDto;
 use App\Dto\ReminderDto;
 use App\Events\BookingConfirmedEvent;
+use App\Events\MovingDateUpdated;
 use App\Helper\BaseQuery;
 use App\Helper\BookingStatus;
 use App\Helper\FileUpload;
@@ -175,7 +176,7 @@ class BookingRepository
             $requiredStage['booking_id'] = $booking->id;
             $requiredStage['company_id'] = $booking->company_id;
 
-            if ($booking->stage != $requiredStage['tab'] && $booking->stage!=10) {
+            if ($booking->stage != $requiredStage['tab'] && $booking->stage != 10) {
                 throw new InvalidStageException(
                     "Cannot change status to {$statusChange} unless stage is {$requiredStage['tab']}",
                     $requiredStage
@@ -192,14 +193,14 @@ class BookingRepository
     }
 
     public function change_date($data)
-{
-
-    $booking = $this->show($data['booking_id']);
-    if (isset($data['moving_date'])) {
-        $booking->tab2->moving_date = $data['moving_date'];
-        $booking->tab2->save();
+    {
+        $booking = $this->show($data['booking_id']);
+        if (isset($data['moving_date'])) {
+            $booking->tab2->moving_date = $data['moving_date'];
+            $booking->tab2->save();
+            event(new MovingDateUpdated($booking));
+        }
     }
-}
     /**
      * Remove the specified resource from storage.
      */
