@@ -199,7 +199,6 @@ class BookingController extends Controller
         $data->amounts = json_decode($data->amounts, true);
         $data->quantities = json_decode($data->quantities, true);
         $data->notes = json_decode($data->notes, true);
-
         return view($this->_preview . '.preview6tab', compact('data', 'company'));
     }
 
