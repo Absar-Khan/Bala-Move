@@ -7,6 +7,7 @@ use App\Dto\BookingDto;
 use App\Dto\BookingForm\Tab2Dto;
 use App\Dto\OnsiteDto;
 use App\Dto\ReminderDto;
+use App\Events\BookingCanceledEvent;
 use App\Events\BookingConfirmedEvent;
 use App\Events\MovingDateUpdated;
 use App\Helper\BaseQuery;
@@ -183,13 +184,18 @@ class BookingRepository
                 );
             }
         }
-
         $booking->status = $statusChange;
         $booking->update();
+        if ($booking->status === BookingStatus::LOST->value || $booking->status === BookingStatus::BOGUS->value) {
+            event(new BookingCanceledEvent($booking));
+        }
+        if ($booking->status === BookingStatus::COMPLETED->value) {
+            $booking->completed_at  = now();
+            $booking->update();
+        }
         if ($statusChange === BookingStatus::CONFIRM->value) {
             event(new BookingConfirmedEvent($booking));
         }
-        return true;
     }
 
     public function change_date($data)
