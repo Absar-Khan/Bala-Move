@@ -63,8 +63,15 @@ Route::group(
             Route::get('confirm/{date}/bookings', 'confirm_bookings_date')->name('confirm_date')->middleware('can:all_bookings');
             Route::get('confirm-bookings', 'confirm_bookings')->name('confirm')->middleware('can:all_bookings');
 
+
+            Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
+            Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');
+            Route::post('change/status/booking', 'change_status')->name('change_status');
+            Route::post('change/moving-date', 'change_date')->name('change_date');
+
             Route::prefix('bookings')->group(function () {
                 Route::get('detail/{booking_id}', 'show')->name('show')->middleware('can:view_booking');
+
 
                 Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
                 Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');

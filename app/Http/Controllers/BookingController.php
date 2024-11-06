@@ -11,6 +11,7 @@ use App\Http\Requests\BookingRequest;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ChangeBookingStatusRequest;
 use App\Http\Requests\OnsiteCreateRequest;
+use App\Http\Requests\Tab2Request;
 use App\Models\Company;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -120,6 +121,23 @@ class BookingController extends Controller
                 return redirect()->route("create_booking", $requiredStage)->with('error', $message);
             } else {
                 return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
+            }
+        }
+    }
+    public function change_date(Tab2Request $request)
+    {
+        try {
+            $this->_repo->change_date($request->validated());
+            return redirect()->back()->with('success', 'Date updated successfully');
+        } catch (\Throwable $th) {
+            if ($th instanceof NotFoundHttpException) {
+                $message = $th->getMessage();
+                return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', $message);
+            } elseif ($th instanceof InvalidStageException) {
+                $requiredStage = $th->getRequiredStage();
+                return redirect()->route("create_booking", $requiredStage)->with('error', $th->getMessage());
+            } else {
+                return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong.');
             }
         }
     }

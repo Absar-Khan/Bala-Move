@@ -188,6 +188,15 @@ class BookingRepository
         return true;
     }
 
+    public function change_date($data)
+{
+
+    $booking = $this->show($data['booking_id']);
+    if (isset($data['moving_date'])) {
+        $booking->tab2->moving_date = $data['moving_date'];
+        $booking->tab2->save();
+    }
+}
     /**
      * Remove the specified resource from storage.
      */
