@@ -3,6 +3,12 @@
         <div class="col-md-12 col-xl-12">
             <x-auth.card card-header="Confirm bookings" header-button="">
                 <x-auth.datatable>
+                    @if (request()->date == \Carbon\Carbon::today()->format('Y-m-d'))
+                        <h1>Today's Date: <strong>{{ \Carbon\Carbon::today()->toFormattedDateString() }}</strong></h1>
+                    @else
+                        <h1>Date Selected:
+                            <strong>{{ \Carbon\Carbon::parse(request()->date)->toFormattedDateString() }}</strong></h1>
+                    @endif
                     <thead>
                         <tr>
                             <th>SR#</th>
@@ -35,8 +41,8 @@
 
                             <!-- Change Status Modal -->
                             <div class="modal fade" id="modal-{{ $item->id }}" data-bs-backdrop="static"
-                                data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalLabel-{{ $item->id }}"
-                                aria-hidden="true">
+                                data-bs-keyboard="false" tabindex="-1"
+                                aria-labelledby="modalLabel-{{ $item->id }}" aria-hidden="true">
                                 <div class="modal-dialog">
                                     <div class="modal-content">
                                         <x-auth.form form-action="{{ route('bookings.change_status') }}"
