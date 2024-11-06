@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Events\BookingCompleted;
 use App\Helper\BookingStatus;
 use App\Models\Booking;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 
 class SendDelayedBookingSuccessEmails extends Command
@@ -16,6 +17,7 @@ class SendDelayedBookingSuccessEmails extends Command
     {
         $completedBookings = Booking::where('status', BookingStatus::COMPLETED->value)
             ->where('email_sent', false)
+            ->where('completed_at', '<', Carbon::now()->subDay())
             ->get();
 
         if ($completedBookings->isEmpty()) {
@@ -31,3 +33,4 @@ class SendDelayedBookingSuccessEmails extends Command
         $this->info('Delayed booking success emails have been sent successfully.');
     }
 }
+
