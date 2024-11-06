@@ -10,5 +10,5 @@ Leave a Review
 Thank you for your time and support.
 
 Best regards,
-{{ config('app.name') }}
+{{ $booking?->company?->name }}
 @endcomponent
