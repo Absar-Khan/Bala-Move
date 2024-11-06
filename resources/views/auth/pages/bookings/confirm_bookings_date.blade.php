@@ -7,7 +7,8 @@
                         <h1>Today's Date: <strong>{{ \Carbon\Carbon::today()->toFormattedDateString() }}</strong></h1>
                     @else
                         <h1>Date Selected:
-                            <strong>{{ \Carbon\Carbon::parse(request()->date)->toFormattedDateString() }}</strong></h1>
+                            <strong>{{ \Carbon\Carbon::parse(request()->date)->toFormattedDateString() }}</strong>
+                        </h1>
                     @endif
                     <thead>
                         <tr>
@@ -15,8 +16,8 @@
                             <th>Job Id</th>
                             <th>From</th>
                             <th>To</th>
-                            <th>Status</th>
-                            <th>Action</th>
+                            <th>Detail</th>
+                            <th>Job Complete?</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -26,23 +27,18 @@
                                 <td><a href="{{ route('bookings.show', $item->id) }}">{{ $item->job_no }}</a></td>
                                 <td>{{ $item->from }}</td>
                                 <td>{{ $item->to }}</td>
-                                <td>
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                                        data-bs-target="#modal-{{ $item->id }}">
-                                        {{ $item->status }}
-                                    </button>
-                                </td>
                                 <td style="display: flex; justify-content: space-between; align-items: center;">
                                     <a href="{{ route('bookings.show', $item->id) }}" class="btn btn-info btn-sm"> <i
                                             class="fa fa-eye"></i>
                                     </a>
                                 </td>
+                                <td></td>
                             </tr>
 
                             <!-- Change Status Modal -->
                             <div class="modal fade" id="modal-{{ $item->id }}" data-bs-backdrop="static"
-                                data-bs-keyboard="false" tabindex="-1"
-                                aria-labelledby="modalLabel-{{ $item->id }}" aria-hidden="true">
+                                data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalLabel-{{ $item->id }}"
+                                aria-hidden="true">
                                 <div class="modal-dialog">
                                     <div class="modal-content">
                                         <x-auth.form form-action="{{ route('bookings.change_status') }}"
