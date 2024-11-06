@@ -9,8 +9,8 @@ use Illuminate\Console\Command;
 
 class SendBookingCancellationEmails extends Command
 {
-    // protected $signature = 'booking:send-cancellation-emails';
-    // protected $description = 'Send cancellation emails for cancelled bookings';
+    protected $signature = 'booking:send-cancellation-emails';
+    protected $description = 'Send cancellation emails for cancelled bookings';
 
     // public function handle()
     // {
