@@ -165,7 +165,7 @@ class BookingRepository
             BookingStatus::SAVED->value => 6,
             BookingStatus::QUOTED->value => 7,
             BookingStatus::CONFIRM->value => 8,
-            BookingStatus::COMPLETED->value => 11,
+            BookingStatus::COMPLETED->value => 10,
         ];
 
         $statusChange = $data['status_change'];
@@ -175,7 +175,7 @@ class BookingRepository
             $requiredStage['booking_id'] = $booking->id;
             $requiredStage['company_id'] = $booking->company_id;
 
-            if ($booking->stage != $requiredStage['tab']) {
+            if ($booking->stage != $requiredStage['tab'] && $booking->stage!=10) {
                 throw new InvalidStageException(
                     "Cannot change status to {$statusChange} unless stage is {$requiredStage['tab']}",
                     $requiredStage
