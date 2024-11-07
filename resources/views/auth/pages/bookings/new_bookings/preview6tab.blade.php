@@ -145,19 +145,19 @@
                             'label' => 'Selected date is flexible',
                             'checked' => (is_array(old('service_type')) && in_array('House', old('service_type'))) ||
                                         (isset($booking) && in_array('House', explode(',', $data->service_type))) ||
-                                        ($data->tab2->flexible_date ?? 0)
+                                        ($data?->tab2?->flexible_date ?? 0)
                         ],
                         'Office' => [
                             'label' => 'One day advance packing',
                             'checked' => (is_array(old('service_type')) && in_array('Office', old('service_type'))) ||
                                         (isset($booking) && in_array('Office', explode(',', $data->service_type))) ||
-                                        ($data->tab2->one_day_advance ?? 0)
+                                        ($data?->tab2?->one_day_advance ?? 0)
                         ],
                         'Car' => [
                             'label' => 'Shifting in 2 days',
                             'checked' => (is_array(old('service_type')) && in_array('Car', old('service_type'))) ||
                                         (isset($booking) && in_array('Car', explode(',', $data->service_type))) ||
-                                        ($data->tab2->shift_in_2_days ?? 0)
+                                        ($data?->tab2?->shift_in_2_days ?? 0)
                         ],
                     ];
 
@@ -192,29 +192,29 @@
 
                 <x-slot:header-custom>
                     <a href="{{ route('tab3s.edit', [
-                        'sofa_id' => $data->sofa->id ?? null,
-                        'bed_id' => $data->bed->id ?? null,
-                        'materess_id' => $data->materess->id ?? null,
-                        'almirah_id' => $data->almirah->id ?? null,
-                        'chair_id' => $data->chair->id ?? null,
-                        'table_id' => $data->table->id ?? null,
-                        'others_id' => $data->others->id ?? null,
-                        'tv_id' => $data->tv->id ?? null,
-                        'fridge_id' => $data->fridge->id ?? null,
-                        'ac_id' => $data->ac->id ?? null,
-                        'computer_id' => $data->computer->id ?? null,
-                        'homeutility_id' => $data->homeutility->id ?? null,
-                        'bathroomutility_id' => $data->bathroomutility->id ?? null,
-                        'kitchenutility_id' => $data->kithchenutility->id ?? null,
-                        'cartoon_id' => $data->cartoon->id ?? null,
-                        'gunnybag_id' => $data->gunnybag->id ?? null,
-                        'suitcase_id' => $data->suitcase->id ?? null,
-                        'trunk_id' => $data->trunk->id ?? null,
-                        'vehicle_id' => $data->vehicle->id ?? null,
-                        'gym_equipment_id' => $data->gym_equipment->id ?? null,
-                        'musical_instrument_id' => $data->musical_instrument->id ?? null,
-                        'plant_id' => $data->plant->id ?? null,
-                        'invertor_id' => $data->invertor->id ?? null,
+                        'sofa_id' => $data?->sofa?->id ?? null,
+                        'bed_id' => $data?->bed?->id ?? null,
+                        'materess_id' => $data?->materess?->id ?? null,
+                        'almirah_id' => $data?->almirah?->id ?? null,
+                        'chair_id' => $data?->chair?->id ?? null,
+                        'table_id' => $data?->table?->id ?? null,
+                        'others_id' => $data?->others?->id ?? null,
+                        'tv_id' => $data?->tv?->id ?? null,
+                        'fridge_id' => $data?->fridge?->id ?? null,
+                        'ac_id' => $data?->ac?->id ?? null,
+                        'computer_id' => $data?->computer?->id ?? null,
+                        'homeutility_id' => $data?->homeutility?->id ?? null,
+                        'bathroomutility_id' => $data?->bathroomutility?->id ?? null,
+                        'kitchenutility_id' => $data?->kithchenutility?->id ?? null,
+                        'cartoon_id' => $data?->cartoon?->id ?? null,
+                        'gunnybag_id' => $data?->gunnybag?->id ?? null,
+                        'suitcase_id' => $data?->suitcase?->id ?? null,
+                        'trunk_id' => $data?->trunk?->id ?? null,
+                        'vehicle_id' => $data?->vehicle?->id ?? null,
+                        'gym_equipment_id' => $data?->gym_equipment?->id ?? null,
+                        'musical_instrument_id' => $data?->musical_instrument?->id ?? null,
+                        'plant_id' => $data?->plant?->id ?? null,
+                        'invertor_id' => $data?->invertor?->id ?? null,
                         'company_id' => request()->company_id,
                         'booking_id' => request()->booking_id,
                     ]) }}"
@@ -231,502 +231,506 @@
 
 
                 @php
-                $hasFurniture = false;
-                $hasFurniture = false;
-                $isSofa = false;
-                $isBed = false;
-                $isTable = false;
-                $isChair = false;
-                $isOthers = false;
-            @endphp
+                    $hasFurniture = false;
+                    $hasFurniture = false;
+                    $isSofa = false;
+                    $isBed = false;
+                    $isTable = false;
+                    $isChair = false;
+                    $isOthers = false;
+                @endphp
 
-            <div>
-                @if (
-                    $data->sofa->single_seater_sofa > 0 ||
-                        $data->sofa->twoseatersofa > 0 ||
-                        $data->sofa->threeseatersofa > 0 ||
-                        $data->sofa->fourseatersofa > 0 ||
-                        $data->sofa->fiveseatersofa > 0 ||
-                        $data->sofa->sixseatersofa > 0 ||
-                        $data->sofa->reclinersofa > 0 ||
-                        $data->sofa->sofa_cum_bed > 0 ||
-                        $data->sofa->l_shape_sofa > 0 ||
-                        $data->sofa->puffy > 0 ||
-                        $data->sofa->settee > 0)
-                    @php
-                        $isSofa = true;
-                        $hasFurniture = true; // Mark that there is furniture
-                    @endphp
-                @endif
-
-                @if (
-                    $data->bed->double_bed_dismantallable > 0 ||
-                        $data->bed->double_bed_non_dismantallable > 0 ||
-                        $data->bed->single_bed_dismantallable > 0 ||
-                        $data->bed->single_bed_non_dismantallable > 0 ||
-                        $data->bed->bunk_bed > 0 ||
-                        $data->bed->folding_cot > 0 ||
-                        $data->bed->diwan > 0 ||
-                        $data->bed->hospital_bed > 0 ||
-                        $data->bed->diwan_cum_bed > 0 ||
-                        $data->bed->baby_bed > 0 ||
-                        $data->bed->cradle > 0)
-                    @php
-                        $isBed = true;
-                        $hasFurniture = true; // Mark that there is furniture
-                    @endphp
-                @endif
-
-                @if (
-                    $data->table->office_table > 0 ||
-                        $data->table->study_table > 0 ||
-                        $data->table->computer_table > 0 ||
-                        $data->table->center_table > 0 ||
-                        $data->table->teapoy_table > 0 ||
-                        $data->table->dinning_table > 0 ||
-                        $data->table->bed_side_table > 0 ||
-                        $data->table->side_table > 0 ||
-                        $data->table->corner_table > 0 ||
-                        $data->table->folding_table_small > 0 ||
-                        $data->table->folding_table_big > 0 ||
-                        $data->table->console_table > 0 ||
-                        $data->table->plastic_table > 0)
-                    @php
-                        $isTable = true;
-                        $hasFurniture = true; // Mark that there is furniture
-                    @endphp
-                @endif
-
-                @if (
-                    $data->chair->plastic_chair > 0 ||
-                        $data->chair->dinning_table_chair > 0 ||
-                        $data->chair->office_chair > 0 ||
-                        $data->chair->computer_chair > 0 ||
-                        $data->chair->rocking_chair > 0 ||
-                        $data->chair->bean_bag > 0 ||
-                        $data->chair->puffy > 0 ||
-                        $data->chair->folding_chair > 0 ||
-                        $data->chair->bench > 0 ||
-                        $data->chair->wooden_chair > 0 ||
-                        $data->chair->cane_chair > 0)
-                    @php
-                        $isChair = true;
-                        $hasFurniture = true; // Mark that there is furniture
-                    @endphp
-                @endif
-
-                @if (
-                    $data->others->wall_unit > 0 ||
-                        $data->others->tv_unit > 0 ||
-                        $data->others->small_bookshelf > 0 ||
-                        $data->others->big_bookshelf > 0 ||
-                        $data->others->crockery_unit > 0 ||
-                        $data->others->glass_showcase > 0 ||
-                        $data->others->showcase > 0 ||
-                        $data->others->marble_mandir_big > 0 ||
-                        $data->others->marble_mandir_medium > 0 ||
-                        $data->others->wooden_mandir > 0 ||
-                        $data->others->dressing_table > 0 ||
-                        $data->others->shoe_rack > 0 ||
-                        $data->others->bar_unit > 0 ||
-                        $data->others->mirror > 0 ||
-                        $data->others->corner_stand > 0 ||
-                        $data->others->bar_trolley > 0 ||
-                        $data->others->file_rack > 0)
-                    @php
-                        $isOthers = true;
-                        $hasFurniture = true; // Mark that there is furniture
-                    @endphp
-                @endif
-
-                @if ($hasFurniture)
-                    <h6 style="color: red; margin-top: 10px;   margin-bottom:10px;">Furniture</h6>
-                @endif
-
-                @if ($isSofa)
-                    <h6>Sofa</h6>
-                @endif
-            </div>
-            <div class="row">
-                @foreach ([
-            'single_seater_sofa' => 'Single Seater Sofa',
-            'twoseatersofa' => 'Two Seater Sofa',
-            'threeseatersofa' => 'Three Seater Sofa',
-            'fourseatersofa' => 'Four Seater Sofa',
-            'fiveseatersofa' => 'Five Seater Sofa',
-            'sixseatersofa' => 'Six Seater Sofa',
-            'reclinersofa' => 'Recliner Sofa',
-            'sofa_cum_bed' => 'Sofa Cum Bed',
-            'l_shape_sofa' => 'L Shape Sofa',
-            'puffy' => 'Puffy',
-            'settee' => 'Settee',
-        ] as $key => $label)
-                    @if ($data->sofa[$key] > 0)
-                        <div class="col-md-3">
-                            <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->sofa[$key] }}</strong>
-                        </div>
+                <div>
+                    @if (
+                        $data->sofa->single_seater_sofa > 0 ||
+                            $data->sofa->twoseatersofa > 0 ||
+                            $data->sofa->threeseatersofa > 0 ||
+                            $data->sofa->fourseatersofa > 0 ||
+                            $data->sofa->fiveseatersofa > 0 ||
+                            $data->sofa->sixseatersofa > 0 ||
+                            $data->sofa->reclinersofa > 0 ||
+                            $data->sofa->sofa_cum_bed > 0 ||
+                            $data->sofa->l_shape_sofa > 0 ||
+                            $data->sofa->puffy > 0 ||
+                            $data->sofa->settee > 0)
+                        @php
+                            $isSofa = true;
+                            $hasFurniture = true; // Mark that there is furniture
+                        @endphp
                     @endif
-                @endforeach
-            </div>
 
-
-            @if ($isBed)
-                <h6>Bed</h6>
-            @endif
-            <div class="row">
-                @foreach ([
-            'double_bed_dismantallable' => 'Double Bed (Dismantlable)',
-            'double_bed_non_dismantallable' => 'Double Bed (Non-Dismantlable)',
-            'single_bed_dismantallable' => 'Single Bed (Dismantlable)',
-            'single_bed_non_dismantallable' => 'Single Bed (Non-Dismantlable)',
-            'bunk_bed' => 'Bunk Bed',
-            'folding_cot' => 'Folding Cot',
-            'diwan' => 'Diwan',
-            'hospital_bed' => 'Hospital Bed',
-            'diwan_cum_bed' => 'Diwan Cum Bed',
-            'baby_bed' => 'Baby Bed',
-            'cradle' => 'Cradle',
-        ] as $key => $label)
-                    @if ($data->bed[$key] > 0)
-                        <div class="col-md-3">
-                            <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->bed[$key] }}</strong>
-                        </div>
+                    @if (
+                        $data->bed->double_bed_dismantallable > 0 ||
+                            $data->bed->double_bed_non_dismantallable > 0 ||
+                            $data->bed->single_bed_dismantallable > 0 ||
+                            $data->bed->single_bed_non_dismantallable > 0 ||
+                            $data->bed->bunk_bed > 0 ||
+                            $data->bed->folding_cot > 0 ||
+                            $data->bed->diwan > 0 ||
+                            $data->bed->hospital_bed > 0 ||
+                            $data->bed->diwan_cum_bed > 0 ||
+                            $data->bed->baby_bed > 0 ||
+                            $data->bed->cradle > 0)
+                        @php
+                            $isBed = true;
+                            $hasFurniture = true; // Mark that there is furniture
+                        @endphp
                     @endif
-                @endforeach
-            </div>
 
+                    @if (
+                        $data->table->office_table > 0 ||
+                            $data->table->study_table > 0 ||
+                            $data->table->computer_table > 0 ||
+                            $data->table->center_table > 0 ||
+                            $data->table->teapoy_table > 0 ||
+                            $data->table->dinning_table > 0 ||
+                            $data->table->bed_side_table > 0 ||
+                            $data->table->side_table > 0 ||
+                            $data->table->corner_table > 0 ||
+                            $data->table->folding_table_small > 0 ||
+                            $data->table->folding_table_big > 0 ||
+                            $data->table->console_table > 0 ||
+                            $data->table->plastic_table > 0)
+                        @php
+                            $isTable = true;
+                            $hasFurniture = true; // Mark that there is furniture
+                        @endphp
+                    @endif
 
-            @php
-                $almirahTypes = [
-                    'half_size_almirah' => 'Half Size Almirah',
-                    'double_door_metal_almirah' => 'Double Door Metal Almirah',
-                    'double_door_wooden_almirah' => 'Double Door Wooden Almirah',
-                    'double_door_plastic_almirah' => 'Double Door Plastic Almirah',
-                    'sliding_door_almirah' => 'Sliding Door Almirah',
-                    'triple_door_metal_almirah' => 'Triple Door Metal Almirah',
-                    'triple_door_wooden_almirah' => 'Triple Door Wooden Almirah',
-                    'four_door_metal_almirah' => 'Four Door Metal Almirah',
-                    'four_door_wooden_almirah' => 'Four Door Wooden Almirah',
-                    'five_door_metal_almirah' => 'Five Door Metal Almirah',
-                    'five_door_wooden_almirah' => 'Five Door Wooden Almirah',
-                    'small_chest_of_drawer' => 'Small Chest of Drawer',
-                    'medium_chest_of_drawer' => 'Medium Chest of Drawer',
-                    'cloth_wardrobe' => 'Cloth Wardrobe',
-                    'sliding_door_wardrobe' => 'Sliding Door Wardrobe',
-                ];
-            @endphp
+                    @if (
+                        $data->chair->plastic_chair > 0 ||
+                            $data->chair->dinning_table_chair > 0 ||
+                            $data->chair->office_chair > 0 ||
+                            $data->chair->computer_chair > 0 ||
+                            $data->chair->rocking_chair > 0 ||
+                            $data->chair->bean_bag > 0 ||
+                            $data->chair->puffy > 0 ||
+                            $data->chair->folding_chair > 0 ||
+                            $data->chair->bench > 0 ||
+                            $data->chair->wooden_chair > 0 ||
+                            $data->chair->cane_chair > 0)
+                        @php
+                            $isChair = true;
+                            $hasFurniture = true; // Mark that there is furniture
+                        @endphp
+                    @endif
 
-            @foreach (array_chunk($almirahTypes, 3) as $chunk)
+                    @if (
+                        $data->others->wall_unit > 0 ||
+                            $data->others->tv_unit > 0 ||
+                            $data->others->small_bookshelf > 0 ||
+                            $data->others->big_bookshelf > 0 ||
+                            $data->others->crockery_unit > 0 ||
+                            $data->others->glass_showcase > 0 ||
+                            $data->others->showcase > 0 ||
+                            $data->others->marble_mandir_big > 0 ||
+                            $data->others->marble_mandir_medium > 0 ||
+                            $data->others->wooden_mandir > 0 ||
+                            $data->others->dressing_table > 0 ||
+                            $data->others->shoe_rack > 0 ||
+                            $data->others->bar_unit > 0 ||
+                            $data->others->mirror > 0 ||
+                            $data->others->corner_stand > 0 ||
+                            $data->others->bar_trolley > 0 ||
+                            $data->others->file_rack > 0)
+                        @php
+                            $isOthers = true;
+                            $hasFurniture = true; // Mark that there is furniture
+                        @endphp
+                    @endif
+
+                    @if ($hasFurniture)
+                        <h6 style="color: red; margin-top: 10px;   margin-bottom:10px;">Furniture</h6>
+                    @endif
+
+                    @if ($isSofa)
+                        <h6>Sofa</h6>
+                    @endif
+                </div>
                 <div class="row">
-                    @foreach ($chunk as $key => $label)
-                        @if ($data->almirah[$key] > 0)
-                            <div
-                                class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
+                    @foreach ([
+        'single_seater_sofa' => 'Single Seater Sofa',
+        'twoseatersofa' => 'Two Seater Sofa',
+        'threeseatersofa' => 'Three Seater Sofa',
+        'fourseatersofa' => 'Four Seater Sofa',
+        'fiveseatersofa' => 'Five Seater Sofa',
+        'sixseatersofa' => 'Six Seater Sofa',
+        'reclinersofa' => 'Recliner Sofa',
+        'sofa_cum_bed' => 'Sofa Cum Bed',
+        'l_shape_sofa' => 'L Shape Sofa',
+        'puffy' => 'Puffy',
+        'settee' => 'Settee',
+    ] as $key => $label)
+                        @if ($data->sofa[$key] > 0)
+                            <div class="col-md-3">
                                 <div class="text-muted">{{ $label }}</div>
-                                <strong>{{ $data->almirah[$key] }}</strong>
+                                <strong>{{ $data->sofa[$key] }}</strong>
                             </div>
                         @endif
                     @endforeach
                 </div>
-            @endforeach
-            @php
-                $mattresses = [
-                    'single_mattress_foldable' => 'Single Mattress (Foldable)',
-                    'single_mattress_non_foldable' => 'Single Mattress (Non-Foldable)',
-                    'double_mattress_foldable' => 'Double Mattress (Foldable)',
-                    'double_mattress_non_foldable' => 'Double Mattress (Non-Foldable)',
-                ];
-            @endphp
 
-            <div class="row">
-                @foreach ($mattresses as $key => $label)
-                    @if ($data->materess[$key] > 0)
+
+                @if ($isBed)
+                    <h6>Bed</h6>
+                @endif
+                <div class="row">
+                    @foreach ([
+        'double_bed_dismantallable' => 'Double Bed (Dismantlable)',
+        'double_bed_non_dismantallable' => 'Double Bed (Non-Dismantlable)',
+        'single_bed_dismantallable' => 'Single Bed (Dismantlable)',
+        'single_bed_non_dismantallable' => 'Single Bed (Non-Dismantlable)',
+        'bunk_bed' => 'Bunk Bed',
+        'folding_cot' => 'Folding Cot',
+        'diwan' => 'Diwan',
+        'hospital_bed' => 'Hospital Bed',
+        'diwan_cum_bed' => 'Diwan Cum Bed',
+        'baby_bed' => 'Baby Bed',
+        'cradle' => 'Cradle',
+    ] as $key => $label)
+                        @if ($data->bed[$key] > 0)
+                            <div class="col-md-3">
+                                <div class="text-muted">{{ $label }}</div>
+                                <strong>{{ $data->bed[$key] }}</strong>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+
+
+                @php
+                    $almirahTypes = [
+                        'half_size_almirah' => 'Half Size Almirah',
+                        'double_door_metal_almirah' => 'Double Door Metal Almirah',
+                        'double_door_wooden_almirah' => 'Double Door Wooden Almirah',
+                        'double_door_plastic_almirah' => 'Double Door Plastic Almirah',
+                        'sliding_door_almirah' => 'Sliding Door Almirah',
+                        'triple_door_metal_almirah' => 'Triple Door Metal Almirah',
+                        'triple_door_wooden_almirah' => 'Triple Door Wooden Almirah',
+                        'four_door_metal_almirah' => 'Four Door Metal Almirah',
+                        'four_door_wooden_almirah' => 'Four Door Wooden Almirah',
+                        'five_door_metal_almirah' => 'Five Door Metal Almirah',
+                        'five_door_wooden_almirah' => 'Five Door Wooden Almirah',
+                        'small_chest_of_drawer' => 'Small Chest of Drawer',
+                        'medium_chest_of_drawer' => 'Medium Chest of Drawer',
+                        'cloth_wardrobe' => 'Cloth Wardrobe',
+                        'sliding_door_wardrobe' => 'Sliding Door Wardrobe',
+                    ];
+                @endphp
+
+                @foreach (array_chunk($almirahTypes, 3) as $chunk)
+                    <div class="row">
+                        @foreach ($chunk as $key => $label)
+                            @if ($data->almirah[$key] > 0)
+                                <div
+                                    class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
+                                    <div class="text-muted">{{ $label }}</div>
+                                    <strong>{{ $data->almirah[$key] }}</strong>
+                                </div>
+                            @endif
+                        @endforeach
+                    </div>
+                @endforeach
+                @php
+                    $mattresses = [
+                        'single_mattress_foldable' => 'Single Mattress (Foldable)',
+                        'single_mattress_non_foldable' => 'Single Mattress (Non-Foldable)',
+                        'double_mattress_foldable' => 'Double Mattress (Foldable)',
+                        'double_mattress_non_foldable' => 'Double Mattress (Non-Foldable)',
+                    ];
+                @endphp
+
+                <div class="row">
+                    @foreach ($mattresses as $key => $label)
+                        @if ($data->materess[$key] > 0)
+                            <div class="col-md-3">
+                                <div class="text-muted">{{ $label }}</div>
+                                <strong>{{ $data->materess[$key] }}</strong>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+
+                @if ($isChair)
+                    <h6>Chair</h6>
+                @endif
+                @php
+                    $chairTypes = [
+                        'plastic_chair' => 'Plastic Chair',
+                        'dinning_table_chair' => 'Dining Table Chair',
+                        'office_chair' => 'Office Chair',
+                        'computer_chair' => 'Computer Chair',
+                        'rocking_chair' => 'Rocking Chair',
+                        'bean_bag' => 'Bean Bag',
+                        'puffy' => 'Puffy',
+                        'folding_chair' => 'Folding Chair',
+                        'bench' => 'Bench',
+                        'wooden_chair' => 'Wooden Chair',
+                        'cane_chair' => 'Cane Chair',
+                    ];
+                @endphp
+                <div class="row">
+                    @foreach ($chairTypes as $key => $label)
+                        @if ($data->chair[$key] > 0)
+                            <div class="col-md-3">
+                                <div class="text-muted">{{ $label }}</div>
+                                <strong>{{ $data->chair[$key] }}</strong>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+                @if ($isTable)
+                    <h6>Table</h6>
+                @endif
+
+
+                @php
+                    $tableTypes = [
+                        'office_table' => 'Office Table',
+                        'study_table' => 'Study Table',
+                        'computer_table' => 'Computer Table',
+                        'center_table' => 'Center Table',
+                        'teapoy_table' => 'Teapoy Table',
+                        'dinning_table' => 'Dining Table',
+                        'bed_side_table' => 'Bed Side Table',
+                        'side_table' => 'Side Table',
+                        'corner_table' => 'Corner Table',
+                        'folding_table_small' => 'Folding Table (Small)',
+                        'folding_table_big' => 'Folding Table (Big)',
+                        'console_table' => 'Console Table',
+                    ];
+                @endphp
+                <!-- Tables Section -->
+                <div class="row">
+                    @foreach ($tableTypes as $key => $label)
+                        @if ($data->table[$key] > 0)
+                            <div
+                                class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
+                                <div class="text-muted">{{ $label }}</div>
+                                <strong>{{ $data->table[$key] }}</strong>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+                <div class="row">
+                    @if ($data->table['plastic_table'] > 0)
                         <div class="col-md-3">
-                            <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->materess[$key] }}</strong>
+                            <div class="text-muted">Plastic Table</div>
+                            <strong>{{ $data->table['plastic_table'] }}</strong>
                         </div>
                     @endif
-                @endforeach
-            </div>
-
-            @if ($isChair)
-                <h6>Chair</h6>
-            @endif
-            @php
-                $chairTypes = [
-                    'plastic_chair' => 'Plastic Chair',
-                    'dinning_table_chair' => 'Dining Table Chair',
-                    'office_chair' => 'Office Chair',
-                    'computer_chair' => 'Computer Chair',
-                    'rocking_chair' => 'Rocking Chair',
-                    'bean_bag' => 'Bean Bag',
-                    'puffy' => 'Puffy',
-                    'folding_chair' => 'Folding Chair',
-                    'bench' => 'Bench',
-                    'wooden_chair' => 'Wooden Chair',
-                    'cane_chair' => 'Cane Chair',
-                ];
-            @endphp
-            <div class="row">
-                @foreach ($chairTypes as $key => $label)
-                    @if ($data->chair[$key] > 0)
-                        <div class="col-md-3">
-                            <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->chair[$key] }}</strong>
-                        </div>
-                    @endif
-                @endforeach
-            </div>
-            @if ($isTable)
-                <h6>Table</h6>
-            @endif
-
-
-            @php
-                $tableTypes = [
-                    'office_table' => 'Office Table',
-                    'study_table' => 'Study Table',
-                    'computer_table' => 'Computer Table',
-                    'center_table' => 'Center Table',
-                    'teapoy_table' => 'Teapoy Table',
-                    'dinning_table' => 'Dining Table',
-                    'bed_side_table' => 'Bed Side Table',
-                    'side_table' => 'Side Table',
-                    'corner_table' => 'Corner Table',
-                    'folding_table_small' => 'Folding Table (Small)',
-                    'folding_table_big' => 'Folding Table (Big)',
-                    'console_table' => 'Console Table',
-                ];
-            @endphp
-            <!-- Tables Section -->
-            <div class="row">
-                @foreach ($tableTypes as $key => $label)
-                    @if ($data->table[$key] > 0)
-                        <div
-                            class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
-                            <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->table[$key] }}</strong>
-                        </div>
-                    @endif
-                @endforeach
-            </div>
-            <div class="row">
-                @if ($data->table['plastic_table'] > 0)
-                    <div class="col-md-3">
-                        <div class="text-muted">Plastic Table</div>
-                        <strong>{{ $data->table['plastic_table'] }}</strong>
-                    </div>
+                </div>
+                @if ($isOthers)
+                    <h6>Others</h6>
                 @endif
-            </div>
-            @if ($isOthers)
-                <h6>Others</h6>
-            @endif
-            @php
-                // Define other types and labels
-                $otherTypes = [
-                    'wall_unit' => 'Wall Unit',
-                    'tv_unit' => 'TV Unit',
-                    'small_bookshelf' => 'Small Bookshelf',
-                    'big_bookshelf' => 'Big Bookshelf',
-                    'crockery_unit' => 'Crockery Unit',
-                    'glass_showcase' => 'Glass Showcase',
-                    'showcase' => 'Showcase',
-                    'marble_mandir_big' => 'Marble Mandir (Big)',
-                    'marble_mandir_medium' => 'Marble Mandir (Medium)',
-                    'wooden_mandir' => 'Wooden Mandir',
-                    'dressing_table' => 'Dressing Table',
-                    'shoe_rack' => 'Shoe Rack',
-                    'bar_unit' => 'Bar Unit',
-                    'mirror' => 'Mirror',
-                    'corner_stand' => 'Corner Stand',
-                    'bar_trolley' => 'Bar Trolley',
-                    'file_rack' => 'File Rack',
-                ];
-            @endphp
+                @php
+                    // Define other types and labels
+                    $otherTypes = [
+                        'wall_unit' => 'Wall Unit',
+                        'tv_unit' => 'TV Unit',
+                        'small_bookshelf' => 'Small Bookshelf',
+                        'big_bookshelf' => 'Big Bookshelf',
+                        'crockery_unit' => 'Crockery Unit',
+                        'glass_showcase' => 'Glass Showcase',
+                        'showcase' => 'Showcase',
+                        'marble_mandir_big' => 'Marble Mandir (Big)',
+                        'marble_mandir_medium' => 'Marble Mandir (Medium)',
+                        'wooden_mandir' => 'Wooden Mandir',
+                        'dressing_table' => 'Dressing Table',
+                        'shoe_rack' => 'Shoe Rack',
+                        'bar_unit' => 'Bar Unit',
+                        'mirror' => 'Mirror',
+                        'corner_stand' => 'Corner Stand',
+                        'bar_trolley' => 'Bar Trolley',
+                        'file_rack' => 'File Rack',
+                    ];
+                @endphp
 
-            <div class="row">
-                @foreach ($otherTypes as $key => $label)
-                    @if ($data->others[$key] > 0)
-                        <div
-                            class="col-md-3 {{ $loop->index % 3 === 1 ? 'text-center' : ($loop->index % 3 === 2 ? 'text-md-end' : '') }}">
-                            <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->others[$key] }}</strong>
-                        </div>
-                    @endif
-                @endforeach
-            </div>
-            @php
-            // Define your appliance types
-            $tvTypes = [
-                'up_to_28' => 'Up to 28',
-                'from_29_to_43' => 'From 29 to 43',
-                'from_49_to_55' => 'From 49 to 55',
-                'above_55' => 'Above 55',
-                'home_theater' => 'Home Theater',
-            ];
+                <div class="row">
+                    @foreach ($otherTypes as $key => $label)
+                        @if ($data->others[$key] > 0)
+                            <div
+                                class="col-md-3 {{ $loop->index % 3 === 1 ? 'text-center' : ($loop->index % 3 === 2 ? 'text-md-end' : '') }}">
+                                <div class="text-muted">{{ $label }}</div>
+                                <strong>{{ $data->others[$key] }}</strong>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+                @php
+                    // Define your appliance types
+                    $tvTypes = [
+                        'up_to_28' => 'Up to 28',
+                        'from_29_to_43' => 'From 29 to 43',
+                        'from_49_to_55' => 'From 49 to 55',
+                        'above_55' => 'Above 55',
+                        'home_theater' => 'Home Theater',
+                    ];
 
-            $fridgeTypes = [
-                'mini_fridge' => 'Mini Fridge',
-                'upto_80_ltrs' => 'Up to 80 Ltrs',
-                'medium_300_ltrs' => 'Medium 300 Ltrs',
-                'upto_400_ltrs' => 'Up to 400 Ltrs',
-                'above_450' => 'Above 450',
-            ];
+                    $fridgeTypes = [
+                        'mini_fridge' => 'Mini Fridge',
+                        'upto_80_ltrs' => 'Up to 80 Ltrs',
+                        'medium_300_ltrs' => 'Medium 300 Ltrs',
+                        'upto_400_ltrs' => 'Up to 400 Ltrs',
+                        'above_450' => 'Above 450',
+                    ];
 
-            $acTypes = [
-                'ac_split' => 'AC Split',
-                'ac_window' => 'AC Window',
-                'ac_tower' => 'AC Tower',
-                'cooler' => 'Cooler',
-                'ceiling_fan' => 'Ceiling Fan',
-                'table_fan' => 'Table Fan',
-            ];
+                    $acTypes = [
+                        'ac_split' => 'AC Split',
+                        'ac_window' => 'AC Window',
+                        'ac_tower' => 'AC Tower',
+                        'cooler' => 'Cooler',
+                        'ceiling_fan' => 'Ceiling Fan',
+                        'table_fan' => 'Table Fan',
+                    ];
 
-            $computerTypes = [
-                'computer' => 'Computer',
-                'printer' => 'Printer',
-                'scanner' => 'Scanner',
-            ];
+                    $computerTypes = [
+                        'computer' => 'Computer',
+                        'printer' => 'Printer',
+                        'scanner' => 'Scanner',
+                    ];
 
-            // Check if any appliances have values greater than zero
-            $appliances = [
-                'TV' => $tvTypes,
-                'Fridge' => $fridgeTypes,
-                'AC' => $acTypes,
-                'Computer' => $computerTypes,
-            ];
+                    // Check if any appliances have values greater than zero
+                    $appliances = [
+                        'TV' => $tvTypes,
+                        'Fridge' => $fridgeTypes,
+                        'AC' => $acTypes,
+                        'Computer' => $computerTypes,
+                    ];
 
-            $showAppliances = false;
+                    $showAppliances = false;
 
-            foreach ($appliances as $category => $types) {
-                foreach ($types as $key => $label) {
-                    if ($data->$category[str_replace(' ', '_', strtolower($label))] > 0) {
-                        $showAppliances = true;
-                        break 2;
+                    foreach ($appliances as $category => $types) {
+                        foreach ($types as $key => $label) {
+                            if ($data->$category[str_replace(' ', '_', strtolower($label))] > 0) {
+                                $showAppliances = true;
+                                break 2;
+                            }
+                        }
                     }
-                }
-            }
-        @endphp
+                @endphp
 
-        @if ($showAppliances)
-            <h6 style="color: red; margin-top: 10px; margin-bottom: 10px;">Appliances</h6>
-        @endif
-
-        <div class="row">
-            @if (array_sum(array_map(fn($key) => $data->tv[$key] ?? 0, array_keys($tvTypes))) > 0)
-                <div style="font-weight: bold; margin-top: 10px;">TV</div>
-            @endif
-
-            @foreach ($tvTypes as $key => $label)
-                @if ($data->tv[$key] > 0)
-                    <div class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
-                        <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->tv[$key] }}</strong>
-                    </div>
+                @if ($showAppliances)
+                    <h6 style="color: red; margin-top: 10px; margin-bottom: 10px;">Appliances</h6>
                 @endif
-            @endforeach
-        </div>
 
-        <div class="row">
-            @if (array_sum(array_map(fn($key) => $data->fridge[$key] ?? 0, array_keys($fridgeTypes))) > 0)
-                <h6>Fridge</h6>
-            @endif
+                <div class="row">
+                    @if (array_sum(array_map(fn($key) => $data->tv[$key] ?? 0, array_keys($tvTypes))) > 0)
+                        <div style="font-weight: bold; margin-top: 10px;">TV</div>
+                    @endif
 
-            @foreach ($fridgeTypes as $key => $label)
-                @if ($data->fridge[$key] > 0)
-                    <div class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
-                        <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->fridge[$key] }}</strong>
-                    </div>
-                @endif
-            @endforeach
-        </div>
+                    @foreach ($tvTypes as $key => $label)
+                        @if ($data->tv[$key] > 0)
+                            <div
+                                class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
+                                <div class="text-muted">{{ $label }}</div>
+                                <strong>{{ $data->tv[$key] }}</strong>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
 
-        <div class="row">
-            @if (array_sum(array_map(fn($key) => $data->ac[$key] ?? 0, array_keys($acTypes))) > 0)
-                <h6>AC</h6>
-            @endif
+                <div class="row">
+                    @if (array_sum(array_map(fn($key) => $data->fridge[$key] ?? 0, array_keys($fridgeTypes))) > 0)
+                        <h6>Fridge</h6>
+                    @endif
 
-            @foreach ($acTypes as $key => $label)
-                @if ($data->ac[$key] > 0)
-                    <div class="col-md-3 {{ in_array($key, ['ac_window', 'table_fan']) ? 'text-center' : ($key === 'ac_tower' ? 'text-md-end' : '') }}">
-                        <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->ac[$key] }}</strong>
-                    </div>
-                @endif
-            @endforeach
-        </div>
+                    @foreach ($fridgeTypes as $key => $label)
+                        @if ($data->fridge[$key] > 0)
+                            <div
+                                class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
+                                <div class="text-muted">{{ $label }}</div>
+                                <strong>{{ $data->fridge[$key] }}</strong>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
 
-        <div class="row">
-            @if (array_sum(array_map(fn($key) => $data->computer[$key] ?? 0, array_keys($computerTypes))) > 0)
-               <h6>Computer</h6>
-            @endif
+                <div class="row">
+                    @if (array_sum(array_map(fn($key) => $data->ac[$key] ?? 0, array_keys($acTypes))) > 0)
+                        <h6>AC</h6>
+                    @endif
 
-            @foreach ($computerTypes as $key => $label)
-                @if ($data->computer[$key] > 0)
-                    <div class="col-md-3 {{ $key === 'printer' ? 'text-center' : ($key === 'scanner' ? 'text-md-end' : '') }}">
-                        <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->computer[$key] }}</strong>
-                    </div>
-                @endif
-            @endforeach
-        </div>
-        @php
+                    @foreach ($acTypes as $key => $label)
+                        @if ($data->ac[$key] > 0)
+                            <div
+                                class="col-md-3 {{ in_array($key, ['ac_window', 'table_fan']) ? 'text-center' : ($key === 'ac_tower' ? 'text-md-end' : '') }}">
+                                <div class="text-muted">{{ $label }}</div>
+                                <strong>{{ $data->ac[$key] }}</strong>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
 
-                // Define kitchen utility types
-                // $kitchenUtilityTypes = [
-                //     'kitchen_trolley' => 'Kitchen Trolley',
-                //     'kitchen_wall_unit' => 'Kitchen Wall Unit',
-                //     'gas_stove' => 'Gas Stove',
-                //     'kitchen_rack' => 'Kitchen Rack',
-                //     'cooking_range' => 'Cooking Range',
-                //     'gas_cylinder' => 'Gas Cylinder',
-                //     'microwave_otg' => 'Microwave/OTG',
-                //     'water_purifier' => 'Water Purifier',
-                //     'dishwasher' => 'Dishwasher',
-                //     'exhaust_fan' => 'Exhaust Fan',
-                //     'chimney' => 'Chimney',
-                // ];
+                <div class="row">
+                    @if (array_sum(array_map(fn($key) => $data->computer[$key] ?? 0, array_keys($computerTypes))) > 0)
+                        <h6>Computer</h6>
+                    @endif
 
-                // Define bathroom utility types
-                $bathroomUtilities = [
-                    'washing_machine' => 'Washing Machine',
-                    'bucket' => 'Bucket',
-                    'tub' => 'Tub',
-                    'geyser' => 'Geyser',
-                    'bathtub' => 'Bathtub',
-                    'water_drum' => 'Water Drum',
-                ];
+                    @foreach ($computerTypes as $key => $label)
+                        @if ($data->computer[$key] > 0)
+                            <div
+                                class="col-md-3 {{ $key === 'printer' ? 'text-center' : ($key === 'scanner' ? 'text-md-end' : '') }}">
+                                <div class="text-muted">{{ $label }}</div>
+                                <strong>{{ $data->computer[$key] }}</strong>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+                @php
 
-                // Check if any kitchen utilities have values greater than zero
-                // $showKitchenUtilities = false;
-                // foreach ($kitchenUtilityTypes as $key => $label) {
-                //     if ($data->kitchenutility[$key] > 0) {
-                //         $showKitchenUtilities = true;
-                //         break; // Exit loop if at least one utility is greater than zero
-                //     }
-                // }
+                    // Define kitchen utility types
+                    // $kitchenUtilityTypes = [
+                    //     'kitchen_trolley' => 'Kitchen Trolley',
+                    //     'kitchen_wall_unit' => 'Kitchen Wall Unit',
+                    //     'gas_stove' => 'Gas Stove',
+                    //     'kitchen_rack' => 'Kitchen Rack',
+                    //     'cooking_range' => 'Cooking Range',
+                    //     'gas_cylinder' => 'Gas Cylinder',
+                    //     'microwave_otg' => 'Microwave/OTG',
+                    //     'water_purifier' => 'Water Purifier',
+                    //     'dishwasher' => 'Dishwasher',
+                    //     'exhaust_fan' => 'Exhaust Fan',
+                    //     'chimney' => 'Chimney',
+                    // ];
 
-                // Check if any bathroom utilities have values greater than zero
-                $showBathroomUtilities = false;
-                foreach ($bathroomUtilities as $key => $label) {
-                    if ($data->bathroomutility[$key] > 0) {
-                        $showBathroomUtilities = true;
-                        break; // Exit loop if at least one utility is greater than zero
+                    // Define bathroom utility types
+                    $bathroomUtilities = [
+                        'washing_machine' => 'Washing Machine',
+                        'bucket' => 'Bucket',
+                        'tub' => 'Tub',
+                        'geyser' => 'Geyser',
+                        'bathtub' => 'Bathtub',
+                        'water_drum' => 'Water Drum',
+                    ];
+
+                    // Check if any kitchen utilities have values greater than zero
+                    // $showKitchenUtilities = false;
+                    // foreach ($kitchenUtilityTypes as $key => $label) {
+                    //     if ($data->kitchenutility[$key] > 0) {
+                    //         $showKitchenUtilities = true;
+                    //         break; // Exit loop if at least one utility is greater than zero
+                    //     }
+                    // }
+
+                    // Check if any bathroom utilities have values greater than zero
+                    $showBathroomUtilities = false;
+                    foreach ($bathroomUtilities as $key => $label) {
+                        if ($data->bathroomutility[$key] > 0) {
+                            $showBathroomUtilities = true;
+                            break; // Exit loop if at least one utility is greater than zero
+                        }
                     }
-                }
 
-                // Show combined header if any utility is present
-                $showCombinedHeader = $showBathroomUtilities;
-            @endphp
+                    // Show combined header if any utility is present
+                    $showCombinedHeader = $showBathroomUtilities;
+                @endphp
 
-            @if ($showCombinedHeader)
-                <h6 style="color: red; margin-top: 10px;   margin-bottom:10px;">Kitchen/Bathroom</h6>
-            @endif
+                @if ($showCombinedHeader)
+                    <h6 style="color: red; margin-top: 10px;   margin-bottom:10px;">Kitchen/Bathroom</h6>
+                @endif
 
-            {{-- <div class="row">
+                {{-- <div class="row">
             @if ($showKitchenUtilities)
                 <h6>Kitchen Utilities</h6>
                 @foreach ($kitchenUtilityTypes as $key => $label)
@@ -739,144 +743,144 @@
                 @endforeach
             @endif --}}
 
-            @if ($showBathroomUtilities)
-                <h6>Bathroom Utilities</h6>
-                <div class="row">
-                    @foreach ($bathroomUtilities as $key => $label)
-                        @if ($data->bathroomutility[$key] > 0)
-                            <div class="col-md-3">
-                                <div class="text-muted">{{ $label }}</div>
-                                <strong>{{ $data->bathroomutility[$key] }}</strong>
-                            </div>
-                        @endif
-                    @endforeach
-                </div>
+                @if ($showBathroomUtilities)
+                    <h6>Bathroom Utilities</h6>
+                    <div class="row">
+                        @foreach ($bathroomUtilities as $key => $label)
+                            @if ($data->bathroomutility[$key] > 0)
+                                <div class="col-md-3">
+                                    <div class="text-muted">{{ $label }}</div>
+                                    <strong>{{ $data->bathroomutility[$key] }}</strong>
+                                </div>
+                            @endif
+                        @endforeach
+                    </div>
+                @endif
+        </div>
+        @php
+            // Define the items for each category
+            $cartoonItems = [
+                'self_packed_boxes' => 'Self Packed Boxes',
+                'company_carton_boxes' => 'Company Carton Boxes',
+            ];
+
+            $gunnyBagItems = [
+                'self_packed_bags' => 'Self Packed Bags',
+                'company_gunny_bags' => 'Company Gunny Bags',
+                'self_packed_jumbo_plastic_bags' => 'Self Packed Jumbo Plastic Bags',
+            ];
+
+            $suitcaseBagItems = [
+                'small_suitcase_bags' => 'Small Suitcase Bags',
+                'medium_suitcase_bags' => 'Medium Suitcase Bags',
+                'large_suitcase_bags' => 'Large Suitcase Bags',
+            ];
+
+            $trunkItems = [
+                'iron_wooden_trunk_small' => 'Iron Wooden Trunk Small',
+                'iron_wooden_trunk_medium' => 'Iron Wooden Trunk Medium',
+                'iron_wooden_trunk_big' => 'Iron Wooden Trunk Big',
+            ];
+
+            // Initialize flags for each category
+            $showCartonItems = false;
+            $showGunnyBagItems = false;
+            $showSuitcaseBagItems = false;
+            $showTrunkItems = false;
+
+            // Check if any carton items have values greater than zero
+            foreach ($cartoonItems as $key => $label) {
+                if ($data->cartoon[$key] > 0) {
+                    $showCartonItems = true;
+                    break;
+                }
+            }
+
+            // Check if any gunny bag items have values greater than zero
+            foreach ($gunnyBagItems as $key => $label) {
+                if ($data->gunnybag[$key] > 0) {
+                    $showGunnyBagItems = true;
+                    break;
+                }
+            }
+
+            // Check if any suitcase bag items have values greater than zero
+            foreach ($suitcaseBagItems as $key => $label) {
+                if ($data->suitcase[$key] > 0) {
+                    $showSuitcaseBagItems = true;
+                    break;
+                }
+            }
+
+            // Check if any trunk items have values greater than zero
+            foreach ($trunkItems as $key => $label) {
+                if ($data->trunk[$key] > 0) {
+                    $showTrunkItems = true;
+                    break;
+                }
+            }
+
+            // Determine if any items should be shown
+            $showBoxesBagsHeader = $showCartonItems || $showGunnyBagItems || $showSuitcaseBagItems || $showTrunkItems;
+        @endphp
+
+        @if ($showBoxesBagsHeader)
+            <h6 style="color: red; margin-top: 10px;   margin-bottom:10px;">Boxes/Bags</h6>
+        @endif
+
+        <div class="row">
+            @if ($showCartonItems)
+                <h6>Carton Items</h6>
+                @foreach ($cartoonItems as $key => $label)
+                    @if ($data->cartoon[$key] > 0)
+                        <div class="col-md-3">
+                            <div class="text-muted">{{ $label }}</div>
+                            <strong>{{ $data->cartoon[$key] }}</strong>
+                        </div>
+                    @endif
+                @endforeach
             @endif
-            </div>
-            @php
-                // Define the items for each category
-                $cartoonItems = [
-                    'self_packed_boxes' => 'Self Packed Boxes',
-                    'company_carton_boxes' => 'Company Carton Boxes',
-                ];
 
-                $gunnyBagItems = [
-                    'self_packed_bags' => 'Self Packed Bags',
-                    'company_gunny_bags' => 'Company Gunny Bags',
-                    'self_packed_jumbo_plastic_bags' => 'Self Packed Jumbo Plastic Bags',
-                ];
-
-                $suitcaseBagItems = [
-                    'small_suitcase_bags' => 'Small Suitcase Bags',
-                    'medium_suitcase_bags' => 'Medium Suitcase Bags',
-                    'large_suitcase_bags' => 'Large Suitcase Bags',
-                ];
-
-                $trunkItems = [
-                    'iron_wooden_trunk_small' => 'Iron Wooden Trunk Small',
-                    'iron_wooden_trunk_medium' => 'Iron Wooden Trunk Medium',
-                    'iron_wooden_trunk_big' => 'Iron Wooden Trunk Big',
-                ];
-
-                // Initialize flags for each category
-                $showCartonItems = false;
-                $showGunnyBagItems = false;
-                $showSuitcaseBagItems = false;
-                $showTrunkItems = false;
-
-                // Check if any carton items have values greater than zero
-                foreach ($cartoonItems as $key => $label) {
-                    if ($data->cartoon[$key] > 0) {
-                        $showCartonItems = true;
-                        break;
-                    }
-                }
-
-                // Check if any gunny bag items have values greater than zero
-                foreach ($gunnyBagItems as $key => $label) {
-                    if ($data->gunnybag[$key] > 0) {
-                        $showGunnyBagItems = true;
-                        break;
-                    }
-                }
-
-                // Check if any suitcase bag items have values greater than zero
-                foreach ($suitcaseBagItems as $key => $label) {
-                    if ($data->suitcase[$key] > 0) {
-                        $showSuitcaseBagItems = true;
-                        break;
-                    }
-                }
-
-                // Check if any trunk items have values greater than zero
-                foreach ($trunkItems as $key => $label) {
-                    if ($data->trunk[$key] > 0) {
-                        $showTrunkItems = true;
-                        break;
-                    }
-                }
-
-                // Determine if any items should be shown
-                $showBoxesBagsHeader = $showCartonItems || $showGunnyBagItems || $showSuitcaseBagItems || $showTrunkItems;
-            @endphp
-
-            @if ($showBoxesBagsHeader)
-                <h6 style="color: red; margin-top: 10px;   margin-bottom:10px;">Boxes/Bags</h6>
+            @if ($showGunnyBagItems)
+                <h6>Gunny Bag Items</h6>
+                @foreach ($gunnyBagItems as $key => $label)
+                    @if ($data->gunnybag[$key] > 0)
+                        <div class="col-md-3">
+                            <div class="text-muted">{{ $label }}</div>
+                            <strong>{{ $data->gunnybag[$key] }}</strong>
+                        </div>
+                    @endif
+                @endforeach
             @endif
 
-            <div class="row">
-                @if ($showCartonItems)
-                    <h6>Carton Items</h6>
-                    @foreach ($cartoonItems as $key => $label)
-                        @if ($data->cartoon[$key] > 0)
-                            <div class="col-md-3">
-                                <div class="text-muted">{{ $label }}</div>
-                                <strong>{{ $data->cartoon[$key] }}</strong>
-                            </div>
-                        @endif
-                    @endforeach
-                @endif
+            @if ($showSuitcaseBagItems)
+                <h6>Suitcase Bag Items</h6>
+                @foreach ($suitcaseBagItems as $key => $label)
+                    @if ($data->suitcase[$key] > 0)
+                        <div class="col-md-3">
+                            <div class="text-muted">{{ $label }}</div>
+                            <strong>{{ $data->suitcase[$key] }}</strong>
+                        </div>
+                    @endif
+                @endforeach
+            @endif
 
-                @if ($showGunnyBagItems)
-                    <h6>Gunny Bag Items</h6>
-                    @foreach ($gunnyBagItems as $key => $label)
-                        @if ($data->gunnybag[$key] > 0)
-                            <div class="col-md-3">
-                                <div class="text-muted">{{ $label }}</div>
-                                <strong>{{ $data->gunnybag[$key] }}</strong>
-                            </div>
-                        @endif
-                    @endforeach
-                @endif
-
-                @if ($showSuitcaseBagItems)
-                    <h6>Suitcase Bag Items</h6>
-                    @foreach ($suitcaseBagItems as $key => $label)
-                        @if ($data->suitcase[$key] > 0)
-                            <div class="col-md-3">
-                                <div class="text-muted">{{ $label }}</div>
-                                <strong>{{ $data->suitcase[$key] }}</strong>
-                            </div>
-                        @endif
-                    @endforeach
-                @endif
-
-                @if ($showTrunkItems)
-                    <h6>Trunk Items</h6>
-                    @foreach ($trunkItems as $key => $label)
-                        @if ($data->trunk[$key] > 0)
-                            <div class="col-md-3">
-                                <div class="text-muted">{{ $label }}</div>
-                                <strong>{{ $data->trunk[$key] }}</strong>
-                            </div>
-                        @endif
-                    @endforeach
-                @endif
-            </div>
+            @if ($showTrunkItems)
+                <h6>Trunk Items</h6>
+                @foreach ($trunkItems as $key => $label)
+                    @if ($data->trunk[$key] > 0)
+                        <div class="col-md-3">
+                            <div class="text-muted">{{ $label }}</div>
+                            <strong>{{ $data->trunk[$key] }}</strong>
+                        </div>
+                    @endif
+                @endforeach
+            @endif
+        </div>
 
 
 
-            @php
+        @php
             // Define the vehicle items
             $vehicleItems = [
                 'cycle' => 'Cycle',
@@ -1006,12 +1010,12 @@
         </div>
 
 
-            @if (!empty($data->inverters['invertor']) && $data->inverters['invertor'] > 0)
-                <div class="col-md-3">
-                    <div class="text-muted">Invertor</div>
-                    <strong>{{ $data->inverters['invertor'] }}</strong>
-                </div>
-            @endif
+        @if (!empty($data->inverters['invertor']) && $data->inverters['invertor'] > 0)
+            <div class="col-md-3">
+                <div class="text-muted">Invertor</div>
+                <strong>{{ $data->inverters['invertor'] }}</strong>
+            </div>
+        @endif
 
         </x-auth.card>
 
@@ -1021,7 +1025,7 @@
         <div class="mt-3">
             <x-auth.card card-header="From">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab4s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab4s.edit', ['id' => $data->tab4->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1038,7 +1042,8 @@
 
                     /* Card styling for each stop section */
                     .stop-section {
-                        background-color: #f8f9fa; /* Light grey background */
+                        background-color: #f8f9fa;
+                        /* Light grey background */
                         border: 1px solid #e0e0e0;
                         border-radius: 8px;
                         padding: 20px;
@@ -1048,12 +1053,14 @@
 
                     /* Adjusting the label and value display */
                     .stop-section .fw-bold {
-                        color: #555; /* Darker text color for labels */
+                        color: #555;
+                        /* Darker text color for labels */
                     }
 
                     .stop-section p {
                         font-size: 1rem;
-                        margin: 0; /* Removing extra margin from paragraphs */
+                        margin: 0;
+                        /* Removing extra margin from paragraphs */
                     }
 
                     /* Align elements nicely in rows */
@@ -1077,28 +1084,28 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Size') }}</label>
-                                        <p>{{ json_decode($data->tab4->size)[$index] ?? __('Select Size') }}</p>
+                                        <p>{{ json_decode($data?->tab4?->size)[$index] ?? __('Select Size') }}</p>
                                     </div>
                                 </div>
 
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Floor') }}</label>
-                                        <p>{{ json_decode($data->tab4->floor_from)[$index] ?? __('N/A') }}</p>
+                                        <p>{{ json_decode($data?->tab4?->floor_from)[$index] ?? __('N/A') }}</p>
                                     </div>
                                 </div>
 
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Lift Available') }}</label>
-                                        <p>{{ json_decode($data->tab4->lift_from)[$index] ?? __('N/A') }}</p>
+                                        <p>{{ json_decode($data?->tab4?->lift_from)[$index] ?? __('N/A') }}</p>
                                     </div>
                                 </div>
 
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Distance from vehicle to stairs') }}</label>
-                                        <p>{{ json_decode($data->tab4->distance_from)[$index] ?? __('N/A') }}</p>
+                                        <p>{{ json_decode($data?->tab4?->distance_from)[$index] ?? __('N/A') }}</p>
                                     </div>
                                 </div>
 
@@ -1123,7 +1130,7 @@
 
             <x-auth.card card-header="To">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab5s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab5s.edit', ['id' => $data?->tab5?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1148,7 +1155,7 @@
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Size') }}</label> <!-- Bold label -->
                                         <p>
-                                            {{ json_decode($data->tab5->size)[$index] ?? __('N/A') }}
+                                            {{ json_decode($data?->tab5?->size)[$index] ?? __('N/A') }}
                                             <!-- Displaying size -->
                                         </p>
                                     </div>
@@ -1159,7 +1166,7 @@
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Floor') }}</label> <!-- Bold label -->
                                         <p>
-                                            {{ json_decode($data->tab5->floor_to)[$index] ?? __('N/A') }}
+                                            {{ json_decode($data?->tab5?->floor_to)[$index] ?? __('N/A') }}
                                             <!-- Displaying floor -->
                                         </p>
                                     </div>
@@ -1171,7 +1178,7 @@
                                         <label class="fw-bold">{{ __('Lift Available') }}</label>
                                         <!-- Bold label -->
                                         <p>
-                                            {{ json_decode($data->tab5->lift_to)[$index] ?? __('N/A') }}
+                                            {{ json_decode($data?->tab5?->lift_to)[$index] ?? __('N/A') }}
                                             <!-- Displaying lift option -->
                                         </p>
                                     </div>
@@ -1183,7 +1190,7 @@
                                         <label class="fw-bold">{{ __('Distance from vehicle to stairs') }}</label>
                                         <!-- Bold label -->
                                         <p>
-                                            {{ json_decode($data->tab5->distance_to)[$index] ?? __('N/A') }}
+                                            {{ json_decode($data?->tab5?->distance_to)[$index] ?? __('N/A') }}
                                             <!-- Displaying distance -->
                                         </p>
                                     </div>
@@ -1206,7 +1213,7 @@
         <div class="mt-3">
             <x-auth.card card-header="Additional Details">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab6s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab6s.edit', ['id' => $data?->tab6?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1261,7 +1268,7 @@
 
             <x-auth.card card-header="Additional Services">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab7s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab7s.edit', ['id' => $data?->tab7?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1278,23 +1285,28 @@
 
                     /* Style each individual service as a card */
                     .additional-service {
-                        background-color: #f8f9fa; /* Light grey background */
+                        background-color: #f8f9fa;
+                        /* Light grey background */
                         border: 1px solid #e0e0e0;
                         border-radius: 8px;
                         padding: 15px;
-                        margin-bottom: 20px; /* Space between cards */
+                        margin-bottom: 20px;
+                        /* Space between cards */
                         box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
                     }
 
                     /* Label text styling */
                     .additional-service .fw-bold {
-                        color: #b22222; /* Dark red color */
+                        color: #b22222;
+                        /* Dark red color */
                         font-weight: 600;
                     }
+
                     /* Styling for the data content */
                     .additional-service p {
                         font-size: 1rem;
-                        margin: 0; /* Remove default margin for tighter spacing */
+                        margin: 0;
+                        /* Remove default margin for tighter spacing */
                     }
 
                     /* Optional padding for row alignment */
@@ -1318,40 +1330,41 @@
                                 <!-- Amount -->
                                 <div class="col-md-3">
                                     <label class="fw-bold">{{ __('Amount') }}</label>
-                                    <p>{{ $data->tab7->amounts[$index] ?? __('N/A') }}</p>
+                                    <p>{{ $data?->tab7?->amounts[$index] ?? __('N/A') }}</p>
                                 </div>
 
                                 <!-- Quantity -->
                                 <div class="col-md-3">
                                     <label class="fw-bold">{{ __('Quantity') }}</label>
-                                    <p>{{ $data->tab7->quantities[$index] ?? __('N/A') }}</p>
+                                    <p>{{ $data?->tab7?->quantities[$index] ?? __('N/A') }}</p>
                                 </div>
 
                                 <!-- Note -->
                                 <div class="col-md-3">
                                     <label class="fw-bold">{{ __('Note') }}</label>
-                                    <p>{{ $data->tab7->notes[$index] ?? __('N/A') }}</p>
+                                    <p>{{ $data?->tab7?->notes[$index] ?? __('N/A') }}</p>
                                 </div>
                             </div>
                         @endforeach
                     @else
-                        <p>{{ __('No additional services available.') }}</p> <!-- Message when no services are available -->
+                        <p>{{ __('No additional services available.') }}</p>
+                        <!-- Message when no services are available -->
                     @endif
                 </div>
 
-</div>
+        </div>
 
 
 
-            </x-auth.card>
+        </x-auth.card>
 
-            {{-- ====================================== Tab 8 ================================= --}}
+        {{-- ====================================== Tab 8 ================================= --}}
         </div>
         <div class="mt-3">
 
             <x-auth.card card-header="Note">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab8s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab8s.edit', ['id' => $data?->tab8?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1360,41 +1373,41 @@
                     </a>
                 </x-slot>
                 <style>
-                     .notes {
-                        background-color: #f8f9fa; /* Light grey background */
+                    .notes {
+                        background-color: #f8f9fa;
+                        /* Light grey background */
                         border: 1px solid #e0e0e0;
                         border-radius: 8px;
                         padding: 15px;
-                        margin-bottom: 20px; /* Space between cards */
+                        margin-bottom: 20px;
+                        /* Space between cards */
                         box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
                     }
-
                 </style>
-               <div class="row notes">
-                <div class="col-5 ">
-                    <label class="fw-bold" style=" color: #b22222;">{{ __('Note for Customer') }}</label>
-                    <p>{{ $data->tab8->note_for_customer ?? __('N/A') }}</p> <!-- Displaying the note for customer -->
-                </div>
+                <div class="row notes">
+                    <div class="col-5 ">
+                        <label class="fw-bold" style=" color: #b22222;">{{ __('Note for Customer') }}</label>
+                        <p>{{ $data?->tab8?->note_for_customer ?? __('N/A') }}</p>
+                        <!-- Displaying the note for customer -->
+                    </div>
 
-                <div class="col-5 ">
-                    <label class="fw-bold" style=" color: #b22222;">{{ __('Note for Company') }}</label>
-                    <p>{{ $data->tab8->note_for_company ?? __('N/A') }}</p> <!-- Displaying the note for company -->
+                    <div class="col-5 ">
+                        <label class="fw-bold" style=" color: #b22222c0;">{{ __('Note for Company') }}</label>
+                        <p>{{ $data?->tab8?->note_for_company ?? __('N/A') }}</p>
+                        <!-- Displaying the note for company -->
+                    </div>
                 </div>
-               </div>
-                            </div>
-                        </div>
-                        <br>
-                        <br>
-                    {{-- @endforeach --}}
-                </div>
-            </x-auth.card>
-            {{-- ====================================== Tab 9 ================================= --}}
+        </div>
+        </div>
+        <br>
+        <br>
+        {{-- @endforeach --}}
         </div>
         <div class="mt-3">
 
             <x-auth.card card-header="Insurance Details">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab9s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab9s.edit', ['id' => $data?->tab9?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1407,30 +1420,28 @@
                     <div class="row mb-3 additional-service">
                         <div class="col">
                             <label class="fw-bold" style=" color: #b22222;">{{ __('Amount') }}</label>
-                            <p>{{ $data->tab9->amount ?? __('N/A') }}</p> <!-- Displaying the amount -->
+                            <p>{{ $data?->tab9?->amount ?? __('N/A') }}</p> <!-- Displaying the amount -->
                         </div>
                         <div class="col">
                             <label class="fw-bold" style=" color: #b22222;">{{ __('Premium') }}</label>
-                            <p>{{ $data->tab9->premium ?? __('N/A') }}</p> <!-- Displaying the premium -->
+                            <p>{{ $data?->tab9?->premium ?? __('N/A') }}</p> <!-- Displaying the premium -->
                         </div>
                         <div class="col">
                             <label class="fw-bold" style=" color: #b22222;">{{ __('Type') }}</label>
-                            <p>{{ $data->tab9->type ?? __('N/A') }}</p> <!-- Displaying the type -->
+                            <p>{{ $data?->tab9?->type ?? __('N/A') }}</p> <!-- Displaying the type -->
                         </div>
                     </div>
                 </div>
 
             </x-auth.card>
 
-            {{-- ====================================== Tab 10 ================================= --}}
-            {{-- ====================================== Tab 10 ================================= --}}
         </div>
         <div class="mt-3">
 
 
             <x-auth.card card-header="Shifting Date">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab10s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab10s.edit', ['id' => $data?->tab10?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1468,7 +1479,8 @@
                     }
 
                     /* Align column headers and data in the center */
-                    .quote-row, .quote-header {
+                    .quote-row,
+                    .quote-header {
                         display: flex;
                         justify-content: space-between;
                         align-items: center;
@@ -1493,23 +1505,25 @@
                     <div class="mb-3">
                         <label class="quote-heading">{{ __('Selection') }}</label>
                         <?php
-                        // Define the options for the radio buttons
-                        $options = ['save' => __('Save'), 'quote' => __('Quote')];
-                        foreach ($options as $value => $label):
-                            $isChecked = $data->tab10->save_or_quote === $value;
-                        ?>
+                                // Define the options for the radio buttons
+                                $options = ['save' => __('Save'), 'quote' => __('Quote')];
+                                foreach ($options as $value => $label):
+                                    $isChecked = $data->tab10->save_or_quote === $value;
+                                ?>
                         <?php if ($isChecked): ?>
-                            <div class="form-check">
-                                <input type="radio" id="<?= $value ?>_option" name="save_or_quote" value="<?= $value ?>"
-                                       class="form-check-input" checked disabled>
-                                <label for="<?= $value ?>_option" class="form-check-label label-bold-black"><?= $label ?></label>
-                            </div>
+                        <div class="form-check">
+                            <input type="radio" id="<?= $value ?>_option" name="save_or_quote"
+                                value="<?= $value ?>" class="form-check-input" checked disabled>
+                            <label for="<?= $value ?>_option"
+                                class="form-check-label label-bold-black"><?= $label ?></label>
+                        </div>
                         <?php endif; ?>
                         <?php endforeach; ?>
                     </div>
 
                     <!-- Quote Form -->
-                    <div id="quote_form" style="display: {{ $data->tab10->save_or_quote === 'quote' ? 'block' : 'none' }};">
+                    <div id="quote_form"
+                        style="display: {{ $data->tab10->save_or_quote === 'quote' ? 'block' : 'none' }};">
                         <div class="quote-heading">{{ __('Quote Details') }}</div>
 
                         <!-- Table Header -->
@@ -1525,8 +1539,8 @@
                             <div class="quote-row">
                                 <div class="quote-cell">{{ $index + 1 }}</div>
                                 <div class="quote-cell">{{ $particular }}</div>
-                                <div class="quote-cell">{{ $data->tab10->units[$index] ?? '' }}</div>
-                                <div class="quote-cell">{{ $data->tab10->amounts[$index] ?? '' }}</div>
+                                <div class="quote-cell">{{ $data?->tab10?->units[$index] ?? '' }}</div>
+                                <div class="quote-cell">{{ $data?->tab10?->amounts[$index] ?? '' }}</div>
                             </div>
                         @endforeach
                     </div>
@@ -1537,4 +1551,9 @@
         <x-auth.input-button btn-class="mb-3 mt-3 btn-primary w-100" btn-type="submit"
             btn-value="{{ __('Submit') }}" />
     </x-auth.form>
+    </x-auth.card>
+    </div>
+
+
+
 </x-new-bookings>
