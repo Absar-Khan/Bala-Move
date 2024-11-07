@@ -946,7 +946,7 @@
 
                                 </div>
                             </div>
-                            <hr />
+                            
                         </div>
                     @else
                         <div class="text-muted">No particulars available.</div>
