@@ -1,11 +1,11 @@
-<x-new-bookings page-title="Tab 1" :company="$company">
+<x-new-bookings page-title="Tab 1">
 
     @dump($data)
-    <x-auth.form form-action="{{ route('tab3s.update',['company_id'=> request()->company_id]) }}" enctype="">
+    <x-auth.form form-action="{{ route('tab3s.update', ['company_id' => request()->company_id]) }}" enctype="">
         @method('POST')
         @csrf
 
-<x-auth.card card-header="Inventory">
+        <x-auth.card card-header="Inventory">
 
 
             <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
@@ -13,7 +13,7 @@
 
 
 
-                {{-- <div class="col-md-6 text-right">
+            {{-- <div class="col-md-6 text-right">
                     <input type="text" id="item-search" class="form-control d-inline w-75"
                         placeholder="Search items here....">
                     <a id="search-link" href="#" class="btn btn-primary btn-sm ml-2">Search</a>
@@ -92,13 +92,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_singleseatersofa" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_singleseatersofa">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="singleseatersofa" min="0" name="singleseatersofa"
                                                     value="{{ old('singleseatersofa') ?? ($data->sofa->single_seater_sofa ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_singleseatersofa" >+</button></div>
+                                                    type="button" id="plusBtn_singleseatersofa">+</button></div>
                                         </div>
 
                                     </div>
@@ -110,13 +110,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_2seatersofa" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_2seatersofa">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="2seatersofa" min="0" name="twoseatersofa"
-                                                    value="{{ old('twoseatersofa') ?? ($data->sofa->twoseatersofa ?? '0') }}" >
+                                                    value="{{ old('twoseatersofa') ?? ($data->sofa->twoseatersofa ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_2seatersofa" >+</button></div>
+                                                    type="button" id="plusBtn_2seatersofa">+</button></div>
                                         </div>
 
                                     </div>
@@ -128,13 +128,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_3seatersofa"  >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_3seatersofa">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="3seatersofa" min="0" name="threeseatersofa"
                                                     value="{{ old('threeseatersofa') ?? ($data->sofa->threeseatersofa ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_3seatersofa" >+</button></div>
+                                                    type="button" id="plusBtn_3seatersofa">+</button></div>
                                         </div>
 
                                     </div>
@@ -146,13 +146,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_4seatersofa" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_4seatersofa">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="4seatersofa" min="0" name="fourseatersofa"
                                                     value="{{ old('fourseatersofa') ?? ($data->sofa->fourseatersofa ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_4seatersofa" >+</button></div>
+                                                    type="button" id="plusBtn_4seatersofa">+</button></div>
                                         </div>
 
                                     </div>
@@ -164,13 +164,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_5seatersofa" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_5seatersofa">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="5seatersofa" min="0" name="fiveseatersofa"
                                                     value="{{ old('fiveseatersofa') ?? ($data->sofa->fiveseatersofa ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_5seatersofa" >+</button></div>
+                                                    type="button" id="plusBtn_5seatersofa">+</button></div>
                                         </div>
 
                                     </div>
@@ -182,13 +182,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_6seatersofa" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_6seatersofa">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="6seatersofa" min="0" name="sixseatersofa"
                                                     value="{{ old('sixseatersofa') ?? ($data->sofa->sixseatersofa ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_6seatersofa" >+</button></div>
+                                                    type="button" id="plusBtn_6seatersofa">+</button></div>
                                         </div>
 
                                     </div>
@@ -200,13 +200,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_reclinesofa" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_reclinesofa">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="reclinesofa" min="0" name="reclinesofa"
                                                     value="{{ old('reclinesofa') ?? ($data->sofa->reclinersofa ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_reclinesofa" >+</button></div>
+                                                    type="button" id="plusBtn_reclinesofa">+</button></div>
                                         </div>
 
                                     </div>
@@ -218,13 +218,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_sofacumbed" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_sofacumbed">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="sofacumbed" min="0" name="sofacumbed"
                                                     value="{{ old('sofacumbed') ?? ($data->sofa->sofa_cum_bed ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_sofacumbed" >+</button></div>
+                                                    type="button" id="plusBtn_sofacumbed">+</button></div>
                                         </div>
 
                                     </div>
@@ -236,13 +236,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_lshapesofa" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_lshapesofa">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="lshapesofa" min="0" name="lshapesofa"
                                                     value="{{ old('lshapesofa') ?? ($data->sofa->l_shape_sofa ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_lshapesofa" >+</button></div>
+                                                    type="button" id="plusBtn_lshapesofa">+</button></div>
                                         </div>
 
                                     </div>
@@ -254,13 +254,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_puffy" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_puffy">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="puffy" min="0" name="puffy"
                                                     value="{{ old('puffy') ?? ($data->sofa->puffy ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_puffy" >+</button></div>
+                                                    type="button" id="plusBtn_puffy">+</button></div>
                                         </div>
 
                                     </div>
@@ -272,13 +272,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_settee" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_settee">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="settee" min="0" name="settee"
                                                     value="{{ old('settee') ?? ($data->sofa->settee ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_settee" >+</button></div>
+                                                    type="button" id="plusBtn_settee">+</button></div>
                                         </div>
 
                                     </div>
@@ -295,13 +295,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_doublebed_d" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_doublebed_d">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="doublebed_d" min="0" name="doublebed_d"
                                                     value="{{ old('doublebed_d') ?? ($data->bed->double_bed_dismantallable ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_doublebed_d" >+</button></div>
+                                                    type="button" id="plusBtn_doublebed_d">+</button></div>
                                         </div>
 
                                     </div>
@@ -313,13 +313,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_doublebed_n" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_doublebed_n">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="doublebed_n"min="0" name="doublebed_n"
                                                     value="{{ old('doublebed_n') ?? ($data->bed->double_bed_non_dismantallable ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_doublebed_n" >+</button></div>
+                                                    type="button" id="plusBtn_doublebed_n">+</button></div>
                                         </div>
 
                                     </div>
@@ -331,13 +331,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_singlebed_d" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_singlebed_d">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="singlebed_d" min="0" name="singlebed_d"
                                                     value="{{ old('singlebed_d') ?? ($data->bed->single_bed_dismantallable ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_singlebed_d" >+</button></div>
+                                                    type="button" id="plusBtn_singlebed_d">+</button></div>
                                         </div>
 
                                     </div>
@@ -349,13 +349,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_singlebed_n" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_singlebed_n">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="singlebed_n" min="0" name="singlebed_n"
                                                     value="{{ old('singlebed_n') ?? ($data->bed->single_bed_non_dismantallable ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_singlebed_n" >+</button></div>
+                                                    type="button" id="plusBtn_singlebed_n">+</button></div>
                                         </div>
 
                                     </div>
@@ -367,13 +367,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_bunkbed" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_bunkbed">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="bunkbed" min="0" name="bunkbed"
                                                     value="{{ old('bunkbed') ?? ($data->bed->bunk_bed ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_bunkbed" >+</button></div>
+                                                    type="button" id="plusBtn_bunkbed">+</button></div>
                                         </div>
 
                                     </div>
@@ -385,13 +385,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_foldingcot" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_foldingcot">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="foldingcot" min="0" name="foldingcot"
                                                     value="{{ old('foldingcot') ?? ($data->bed->folding_cot ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_foldingcot" >+</button></div>
+                                                    type="button" id="plusBtn_foldingcot">+</button></div>
                                         </div>
 
                                     </div>
@@ -404,12 +404,12 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_diwan" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_diwan">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="diwan" min="0" name="diwan"
                                                     value="{{ old('diwan') ?? ($data->bed->diwan ?? '0') }}"></div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_diwan" >+</button></div>
+                                                    type="button" id="plusBtn_diwan">+</button></div>
                                         </div>
 
                                     </div>
@@ -422,13 +422,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_hospitalbed" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_hospitalbed">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="hospitalbed" min="0" name="hospitalbed"
                                                     value="{{ old('hospitalbed') ?? ($data->bed->hospital_bed ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_hospitalbed" >+</button></div>
+                                                    type="button" id="plusBtn_hospitalbed">+</button></div>
                                         </div>
 
                                     </div>
@@ -440,13 +440,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_deewancumbed" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_deewancumbed">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="deewancumbed" min="0" name="deewancumbed"
                                                     value="{{ old('deewancumbed') ?? ($data->bed->diwan_cum_bed ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_deewancumbed" >+</button></div>
+                                                    type="button" id="plusBtn_deewancumbed">+</button></div>
                                         </div>
 
                                     </div>
@@ -458,13 +458,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_babybed" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_babybed">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="babybed" min="0" name="babybed"
                                                     value="{{ old('babybed') ?? ($data->bed->baby_bed ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_babybed" >+</button></div>
+                                                    type="button" id="plusBtn_babybed">+</button></div>
                                         </div>
 
                                     </div>
@@ -476,13 +476,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_cradle " >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_cradle ">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="cradle" min="0" name="cradle"
                                                     value="{{ old('cradle') ?? ($data->bed->cradle ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_cradle" >+</button></div>
+                                                    type="button" id="plusBtn_cradle">+</button></div>
                                         </div>
 
                                     </div>
@@ -498,13 +498,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_singlemateress_f" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_singlemateress_f">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="singlemateress_f" min="0" name="singlemateress_f"
                                                     value="{{ old('singlemateress_f') ?? ($data->materess->single_mattress_foldable ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_singlemateress_f" >+</button></div>
+                                                    type="button" id="plusBtn_singlemateress_f">+</button></div>
                                         </div>
 
                                     </div>
@@ -517,13 +517,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_singlemateress_n" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_singlemateress_n">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="singlemateress_n" min="0" name="singlemateress_n"
                                                     value="{{ old('singlemateress_n') ?? ($data->materess->single_mattress_non_foldable ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_singlemateress_n" >+</button></div>
+                                                    type="button" id="plusBtn_singlemateress_n">+</button></div>
                                         </div>
 
                                     </div>
@@ -536,13 +536,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_doubleemateress_f" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_doubleemateress_f">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="doubleemateress_f" min="0" name="doubleemateress_f"
                                                     value="{{ old('doubleemateress_f') ?? ($data->materess->double_mattress_foldable ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_doubleemateress_f" >+</button></div>
+                                                    type="button" id="plusBtn_doubleemateress_f">+</button></div>
                                         </div>
 
                                     </div>
@@ -555,13 +555,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_doubleemateress_n" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_doubleemateress_n">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="doubleemateress_n" min="0" name="doubleemateress_n"
                                                     value="{{ old('doubleemateress_n') ?? ($data->materess->double_mattress_non_foldable ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_doubleemateress_n" >+</button></div>
+                                                    type="button" id="plusBtn_doubleemateress_n">+</button></div>
                                         </div>
 
                                     </div>
@@ -577,13 +577,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_halfsize_almirah" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_halfsize_almirah">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="halfsize_almirah" min="0" name="halfsize_almirah"
                                                     value="{{ old('halfsize_almirah') ?? ($data->almirah->half_size_almirah ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_halfsize_almirah" >+</button></div>
+                                                    type="button" id="plusBtn_halfsize_almirah">+</button></div>
                                         </div>
 
                                     </div>
@@ -597,8 +597,8 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_doubledoor_almirah_metal" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_doubledoor_almirah_metal">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="doubledoor_almirah_metal" min="0"
                                                     name="doubledoor_almirah_metal"
                                                     value="{{ old('doubledoor_almirah_metal') ?? ($data->almirah->double_door_metal_almirah ?? '0') }}">
@@ -619,8 +619,8 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_doubledoor_almirah_wooden" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_doubledoor_almirah_wooden">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="doubledoor_almirah_wooden" min="0"
                                                     name="doubledoor_almirah_wooden"
                                                     value="{{ old('doubledoor_almirah_wooden') ?? ($data->almirah->double_door_wooden_almirah ?? '0') }}">
@@ -641,8 +641,8 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_doubledoor_almirah_plastic" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_doubledoor_almirah_plastic">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="doubledoor_almirah_plastic" min="0"
                                                     name="doubledoor_almirah_plastic"
                                                     value="{{ old('doubledoor_almirah_plastic') ?? ($data->almirah->double_door_plastic_almirah ?? '0') }}">
@@ -663,14 +663,14 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_slidingdoor_almirah" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_slidingdoor_almirah">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="slidingdoor_almirah" min="0"
                                                     name="slidingdoor_almirah"
                                                     value="{{ old('slidingdoor_almirah') ?? ($data->almirah->sliding_door_almirah ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_slidingdoor_almirah" >+</button></div>
+                                                    type="button" id="plusBtn_slidingdoor_almirah">+</button></div>
                                         </div>
 
                                     </div>
@@ -683,8 +683,8 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_tripledoor_almirah_metal" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_tripledoor_almirah_metal">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="tripledoor_almirah_metal" min="0"
                                                     name="tripledoor_almirah_metal"
                                                     value="{{ old('tripledoor_almirah_metal') ?? ($data->almirah->triple_door_metal_almirah ?? '0') }}">
@@ -704,8 +704,8 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_tripledoor_almirah_wooden" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_tripledoor_almirah_wooden">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="tripledoor_almirah_wooden" min="0"
                                                     name="tripledoor_almirah_wooden"
                                                     value="{{ old('tripledoor_almirah_wooden') ?? ($data->almirah->triple_door_wooden_almirah ?? '0') }}">
@@ -725,8 +725,8 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_fourdoor_almirah_metal" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_fourdoor_almirah_metal">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="fourdoor_almirah_metal" min="0"
                                                     name="fourdoor_almirah_metal"
                                                     value="{{ old('fourdoor_almirah_metal') ?? ($data->almirah->four_door_metal_almirah ?? '0') }}">
@@ -746,8 +746,8 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_fourdoor_almirah_wooden" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_fourdoor_almirah_wooden">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="fourdoor_almirah_wooden" min="0"
                                                     name="fourdoor_almirah_wooden"
                                                     value="{{ old('fourdoor_almirah_wooden') ?? ($data->almirah->four_door_wooden_almirah ?? '0') }}">
@@ -767,8 +767,8 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_fivedoor_almirah_metal" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_fivedoor_almirah_metal">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="fivedoor_almirah_metal" min="0"
                                                     name="fivedoor_almirah_metal"
                                                     value="{{ old('fivedoor_almirah_metal') ?? ($data->almirah->five_door_metal_almirah ?? '0') }}">
@@ -788,8 +788,8 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_fivedoor_almirah_wooden" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_fivedoor_almirah_wooden">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="fivedoor_almirah_wooden" min="0"
                                                     name="fivedoor_almirah_wooden"
                                                     value="{{ old('fivedoor_almirah_wooden') ?? ($data->almirah->five_door_wooden_almirah ?? '0') }}">
@@ -809,13 +809,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
-                                                    id="minusBtn_drawerchest_small" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    id="minusBtn_drawerchest_small">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="drawerchest_small" min="0" name="drawerchest_small"
                                                     value="{{ old('drawerchest_small') ?? ($data->almirah->small_chest_of_drawer ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_drawerchest_small" >+</button></div>
+                                                    type="button" id="plusBtn_drawerchest_small">+</button></div>
                                         </div>
 
                                     </div>
@@ -827,15 +827,14 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_drawerchest_medium" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
-                                                    id="drawerchest_medium" min="0"
-                                                    name="drawerchest_medium"
+                                            <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
+                                                    id="minusBtn_drawerchest_medium">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
+                                                    id="drawerchest_medium" min="0" name="drawerchest_medium"
                                                     value="{{ old('drawerchest_medium') ?? ($data->almirah->medium_chest_of_drawer ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_drawerchest_medium" >+</button></div>
+                                                    type="button" id="plusBtn_drawerchest_medium">+</button></div>
                                         </div>
 
                                     </div>
@@ -847,14 +846,14 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_cloth_wardrobe" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
+                                                    id="minusBtn_cloth_wardrobe">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="cloth_wardrobe" min="0" name="cloth_wardrobe"
                                                     value="{{ old('cloth_wardrobe') ?? ($data->almirah->cloth_wardrobe ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_cloth_wardrobe" >+</button></div>
+                                                    type="button" id="plusBtn_cloth_wardrobe">+</button></div>
                                         </div>
 
                                     </div>
@@ -866,14 +865,14 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_sliding_wardrobe" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
+                                                    id="minusBtn_sliding_wardrobe">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="sliding_wardrobe" min="0" name="sliding_wardrobe"
                                                     value="{{ old('sliding_wardrobe') ?? ($data->almirah->sliding_door_wardrobe ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_sliding_wardrobe" >+</button></div>
+                                                    type="button" id="plusBtn_sliding_wardrobe">+</button></div>
                                         </div>
 
                                     </div>
@@ -888,14 +887,14 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_plastic_chair" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
+                                                    id="minusBtn_plastic_chair">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="plastic_chair" min="0" name="plastic_chair"
                                                     value="{{ old('plastic_chair') ?? ($data->chair->plastic_chair ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_plastic_chair" >+</button></div>
+                                                    type="button" id="plusBtn_plastic_chair">+</button></div>
                                         </div>
 
                                     </div>
@@ -907,14 +906,14 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_dinning_chair" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
+                                                    id="minusBtn_dinning_chair">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="dinning_chair" min="0" name="dinning_chair"
                                                     value="{{ old('dinning_chair') ?? ($data->chair->dinning_table_chair ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_dinning_chair" >+</button></div>
+                                                    type="button" id="plusBtn_dinning_chair">+</button></div>
                                         </div>
 
                                     </div>
@@ -926,14 +925,14 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_office_chair" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
+                                                    id="minusBtn_office_chair">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="office_chair" min="0" name="office_chair"
                                                     value="{{ old('office_chair') ?? ($data->chair->office_chair ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_office_chair" >+</button></div>
+                                                    type="button" id="plusBtn_office_chair">+</button></div>
                                         </div>
 
                                     </div>
@@ -945,14 +944,14 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_computer_chair" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
+                                                    id="minusBtn_computer_chair">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="computer_chair" min="0" name="computer_chair"
                                                     value="{{ old('computer_chair') ?? ($data->chair->computer_chair ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_computer_chair" >+</button></div>
+                                                    type="button" id="plusBtn_computer_chair">+</button></div>
                                         </div>
 
                                     </div>
@@ -964,14 +963,14 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_rocking_chair" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
+                                                    id="minusBtn_rocking_chair">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="rocking_chair" min="0" name="rocking_chair"
                                                     value="{{ old('rocking_chair') ?? ($data->chair->rocking_chair ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_rocking_chair" >+</button></div>
+                                                    type="button" id="plusBtn_rocking_chair">+</button></div>
                                         </div>
 
                                     </div>
@@ -983,14 +982,14 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_bean_bag" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-3"><button class="btn btn-info btn-sm" type="button"
+                                                    id="minusBtn_bean_bag">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="bean_bag" min="0" name="bean_bag"
                                                     value="{{ old('bean_bag') ?? ($data->chair->bean_bag ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_bean_bag" >+</button></div>
+                                                    type="button" id="plusBtn_bean_bag">+</button></div>
                                         </div>
 
                                     </div>
@@ -1003,13 +1002,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_puffy_chair" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_puffy_chair">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="puffy_chair" min="0" name="puffy_chair"
                                                     value="{{ old('puffy_chair') ?? ($data->chair->puffy ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_puffy_chair" >+</button></div>
+                                                    type="button" id="plusBtn_puffy_chair">+</button></div>
                                         </div>
 
                                     </div>
@@ -1022,13 +1021,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_folding_chair" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_folding_chair">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="folding_chair" min="0" name="folding_chair"
                                                     value="{{ old('folding_chair') ?? ($data->chair->folding_chair ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_folding_chair" >+</button></div>
+                                                    type="button" id="plusBtn_folding_chair">+</button></div>
                                         </div>
 
                                     </div>
@@ -1041,13 +1040,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_bench" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_bench">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="bench" min="0" name="bench"
                                                     value="{{ old('bench') ?? ($data->chair->bench ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_bench" >+</button></div>
+                                                    type="button" id="plusBtn_bench">+</button></div>
                                         </div>
 
                                     </div>
@@ -1060,13 +1059,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_wooden_chair" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_wooden_chair">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="wooden_chair" min="0" name="wooden_chair"
                                                     value="{{ old('wooden_chair') ?? ($data->chair->wooden_chair ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_wooden_chair" >+</button></div>
+                                                    type="button" id="plusBtn_wooden_chair">+</button></div>
                                         </div>
 
                                     </div>
@@ -1079,13 +1078,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_cane_chair" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_cane_chair">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="cane_chair" min="0" name="cane_chair"
                                                     value="{{ old('cane_chair') ?? ($data->chair->cane_chair ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_cane_chair" >+</button></div>
+                                                    type="button" id="plusBtn_cane_chair">+</button></div>
                                         </div>
 
                                     </div>
@@ -1101,13 +1100,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_office_table" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_office_table">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="office_table" min="0" name="office_table"
                                                     value="{{ old('office_table') ?? ($data->table->office_table ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_office_table" >+</button></div>
+                                                    type="button" id="plusBtn_office_table">+</button></div>
                                         </div>
 
                                     </div>
@@ -1120,13 +1119,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_study_table" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_study_table">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="study_table" min="0" name="study_table"
                                                     value="{{ old('study_table') ?? ($data->table->study_table ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_study_table" >+</button></div>
+                                                    type="button" id="plusBtn_study_table">+</button></div>
                                         </div>
 
                                     </div>
@@ -1139,13 +1138,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_computer_table" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_computer_table">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="computer_table" min="0" name="computer_table"
                                                     value="{{ old('computer_table') ?? ($data->table->computer_table ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_computer_table" >+</button></div>
+                                                    type="button" id="plusBtn_computer_table">+</button></div>
                                         </div>
 
                                     </div>
@@ -1158,13 +1157,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_center_table" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_center_table">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="center_table" min="0" name="center_table"
                                                     value="{{ old('center_table') ?? ($data->table->center_table ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_center_table" >+</button></div>
+                                                    type="button" id="plusBtn_center_table">+</button></div>
                                         </div>
 
                                     </div>
@@ -1177,13 +1176,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_teapoy_table" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_teapoy_table">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="teapoy_table" min="0" name="teapoy_table"
                                                     value="{{ old('teapoy_table') ?? ($data->table->teapoy_table ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_teapoy_table" >+</button></div>
+                                                    type="button" id="plusBtn_teapoy_table">+</button></div>
                                         </div>
 
                                     </div>
@@ -1196,13 +1195,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_dinning_table" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_dinning_table">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="dinning_table" min="0" name="dinning_table"
                                                     value="{{ old('dinning_table') ?? ($data->table->dinning_table ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_dinning_table" >+</button></div>
+                                                    type="button" id="plusBtn_dinning_table">+</button></div>
                                         </div>
 
                                     </div>
@@ -1215,13 +1214,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_bedside_table" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_bedside_table">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="bedside_table" min="0" name="bedside_table"
                                                     value="{{ old('bedside_table') ?? ($data->table->bed_side_table ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_bedside_table" >+</button></div>
+                                                    type="button" id="plusBtn_bedside_table">+</button></div>
                                         </div>
 
                                     </div>
@@ -1234,13 +1233,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_side_table" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_side_table">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="side_table" min="0" name="side_table"
                                                     value="{{ old('side_table') ?? ($data->table->side_table ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_side_table" >+</button></div>
+                                                    type="button" id="plusBtn_side_table">+</button></div>
                                         </div>
 
                                     </div>
@@ -1253,13 +1252,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_corner_table" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_corner_table">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="corner_table" min="0" name="corner_table"
                                                     value="{{ old('corner_table') ?? ($data->table->corner_table ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_corner_table" >+</button></div>
+                                                    type="button" id="plusBtn_corner_table">+</button></div>
                                         </div>
 
                                     </div>
@@ -1274,13 +1273,13 @@
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
                                                     type="button" id="minusBtn_folding_table_small">-</button>
                                             </div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="folding_table_small" min="0"
                                                     name="folding_table_small"
                                                     value="{{ old('folding_table_small') ?? ($data->table->folding_table_small ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_folding_table_small" >+</button></div>
+                                                    type="button" id="plusBtn_folding_table_small">+</button></div>
                                         </div>
 
                                     </div>
@@ -1293,13 +1292,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_folding_table_big" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_folding_table_big">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="folding_table_big" min="0" name="folding_table_big"
                                                     value="{{ old('folding_table_big') ?? ($data->table->folding_table_big ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_folding_table_big" >+</button></div>
+                                                    type="button" id="plusBtn_folding_table_big">+</button></div>
                                         </div>
 
                                     </div>
@@ -1312,13 +1311,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_console_table" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_console_table">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="console_table" min="0" name="console_table"
                                                     value="{{ old('console_table') ?? ($data->table->console_table ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_console_table" >+</button></div>
+                                                    type="button" id="plusBtn_console_table">+</button></div>
                                         </div>
 
                                     </div>
@@ -1331,13 +1330,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_plastic_table" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_plastic_table">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="plastic_table" min="0" name="plastic_table"
                                                     value="{{ old('plastic_table') ?? ($data->table->plastic_table ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_plastic_table" >+</button></div>
+                                                    type="button" id="plusBtn_plastic_table">+</button></div>
                                         </div>
 
                                     </div>
@@ -1353,13 +1352,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_wall_unit" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_wall_unit">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="wall_unit" min="0" name="wall_unit"
                                                     value="{{ old('wall_unit') ?? ($data->others->wall_unit ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_wall_unit" >+</button></div>
+                                                    type="button" id="plusBtn_wall_unit">+</button></div>
                                         </div>
 
                                     </div>
@@ -1372,13 +1371,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_tv_unit" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_tv_unit">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="tv_unit" min="0" name="tv_unit"
                                                     value="{{ old('tv_unit') ?? ($data->others->tv_unit ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_tv_unit" >+</button></div>
+                                                    type="button" id="plusBtn_tv_unit">+</button></div>
                                         </div>
 
                                     </div>
@@ -1391,13 +1390,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_bookshelf_small" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_bookshelf_small">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="bookshelf_small" min="0" name="bookshelf_small"
                                                     value="{{ old('bookshelf_small') ?? ($data->others->small_bookshelf ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_bookshelf_small" >+</button></div>
+                                                    type="button" id="plusBtn_bookshelf_small">+</button></div>
                                         </div>
 
                                     </div>
@@ -1410,13 +1409,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_bookshelf_big" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_bookshelf_big">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="bookshelf_big" min="0" name="bookshelf_big"
                                                     value="{{ old('bookshelf_big') ?? ($data->others->big_bookshelf ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_bookshelf_big" >+</button></div>
+                                                    type="button" id="plusBtn_bookshelf_big">+</button></div>
                                         </div>
 
                                     </div>
@@ -1429,13 +1428,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_crockery_unit" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_crockery_unit">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="crockery_unit" min="0" name="crockery_unit"
                                                     value="{{ old('crockery_unit') ?? ($data->others->crockery_unit ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_crockery_unit" >+</button></div>
+                                                    type="button" id="plusBtn_crockery_unit">+</button></div>
                                         </div>
 
                                     </div>
@@ -1450,7 +1449,7 @@
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
                                                     type="button" id="minusBtn_crockery_glass_showcase">-</button>
                                             </div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="crockery_glass_showcase" min="0"
                                                     name="crockery_glass_showcase"
                                                     value="{{ old('crockery_glass_showcase') ?? ($data->others->glass_showcase ?? '0') }}">
@@ -1470,13 +1469,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_showcase" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_showcase">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="showcase" min="0" name="showcase"
                                                     value="{{ old('showcase') ?? ($data->others->showcase ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_showcase" >+</button></div>
+                                                    type="button" id="plusBtn_showcase">+</button></div>
                                         </div>
 
                                     </div>
@@ -1489,13 +1488,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_marble_mandir_big" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_marble_mandir_big">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="marble_mandir_big" min="0" name="marble_mandir_big"
                                                     value="{{ old('marble_mandir_big') ?? ($data->others->marble_mandir_big ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_marble_mandir_big" >+</button></div>
+                                                    type="button" id="plusBtn_marble_mandir_big">+</button></div>
                                         </div>
 
                                     </div>
@@ -1510,7 +1509,7 @@
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
                                                     type="button" id="minusBtn_marble_mandir_medium">-</button>
                                             </div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="marble_mandir_medium" min="0"
                                                     name="marble_mandir_medium"
                                                     value="{{ old('marble_mandir_medium') ?? ($data->others->marble_mandir_medium ?? '0') }}">
@@ -1530,13 +1529,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_wooden_mandir" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_wooden_mandir">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="wooden_mandir" min="0" name="wooden_mandir"
                                                     value="{{ old('wooden_mandir') ?? ($data->others->wooden_mandir ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_wooden_mandir" >+</button></div>
+                                                    type="button" id="plusBtn_wooden_mandir">+</button></div>
                                         </div>
 
                                     </div>
@@ -1549,13 +1548,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_dressing_table" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_dressing_table">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="dressing_table" min="0" name="dressing_table"
                                                     value="{{ old('dressing_table') ?? ($data->others->dressing_table ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_dressing_table" >+</button></div>
+                                                    type="button" id="plusBtn_dressing_table">+</button></div>
                                         </div>
 
                                     </div>
@@ -1568,13 +1567,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_shoe_rack" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_shoe_rack">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="shoe_rack" min="0" name="shoe_rack"
                                                     value="{{ old('shoe_rack') ?? ($data->others->shoe_rack ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_shoe_rack" >+</button></div>
+                                                    type="button" id="plusBtn_shoe_rack">+</button></div>
                                         </div>
 
                                     </div>
@@ -1587,13 +1586,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_bar_unit" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_bar_unit">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="bar_unit" min="0" name="bar_unit"
                                                     value="{{ old('bar_unit') ?? ($data->others->bar_unit ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_bar_unit" >+</button></div>
+                                                    type="button" id="plusBtn_bar_unit">+</button></div>
                                         </div>
 
                                     </div>
@@ -1606,13 +1605,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_mirror" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_mirror">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="mirror" min="0" name="mirror"
                                                     value="{{ old('mirror') ?? ($data->others->mirror ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_mirror" >+</button></div>
+                                                    type="button" id="plusBtn_mirror">+</button></div>
                                         </div>
 
                                     </div>
@@ -1625,13 +1624,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_corner_stand" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_corner_stand">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="corner_stand" min="0" name="corner_stand"
                                                     value="{{ old('corner_stand') ?? ($data->others->corner_stand ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_corner_stand" >+</button></div>
+                                                    type="button" id="plusBtn_corner_stand">+</button></div>
                                         </div>
 
                                     </div>
@@ -1644,13 +1643,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_bar_trolley" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_bar_trolley">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="bar_trolley" min="0" name="bar_trolley"
                                                     value="{{ old('bar_trolley') ?? ($data->others->bar_trolley ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_bar_trolley" >+</button></div>
+                                                    type="button" id="plusBtn_bar_trolley">+</button></div>
                                         </div>
 
                                     </div>
@@ -1663,13 +1662,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_file_rack" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_file_rack">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="file_rack" min="0" name="file_rack"
                                                     value="{{ old('file_rack') ?? ($data->others->file_rack ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_file_rack" >+</button></div>
+                                                    type="button" id="plusBtn_file_rack">+</button></div>
                                         </div>
 
                                     </div>
@@ -1710,13 +1709,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_upto_28" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_upto_28">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="upto_28" min="0" name="upto_28"
                                                     value="{{ old('upto_28') ?? ($data->tv->up_to_28 ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_upto_28" >+</button></div>
+                                                    type="button" id="plusBtn_upto_28">+</button></div>
                                         </div>
 
                                     </div>
@@ -1729,13 +1728,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_29_43" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_29_43">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="29_43" min="0" name="from_29_43"
                                                     value="{{ old('from_29_43') ?? ($data->tv->from_29_to_43 ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_29_43" >+</button></div>
+                                                    type="button" id="plusBtn_29_43">+</button></div>
                                         </div>
 
                                     </div>
@@ -1748,13 +1747,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_49_55" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_49_55">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="49_55" min="0" name="from_49_55"
                                                     value="{{ old('from_49_55') ?? ($data->tv->from_49_to_55 ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_49_55" >+</button></div>
+                                                    type="button" id="plusBtn_49_55">+</button></div>
                                         </div>
 
                                     </div>
@@ -1767,13 +1766,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_above_55" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_above_55">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="above_55" min="0" name="above_55"
                                                     value="{{ old('above_55') ?? ($data->tv->above_55 ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_above_55" >+</button></div>
+                                                    type="button" id="plusBtn_above_55">+</button></div>
                                         </div>
 
                                     </div>
@@ -1786,13 +1785,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_home_theater" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_home_theater">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="home_theater" min="0" name="home_theater"
                                                     value="{{ old('home_theater') ?? ($data->tv->home_theater ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_home_theater" >+</button></div>
+                                                    type="button" id="plusBtn_home_theater">+</button></div>
                                         </div>
 
                                     </div>
@@ -1808,13 +1807,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_mini_fridge" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_mini_fridge">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="mini_fridge" min="0" name="mini_fridge"
                                                     value="{{ old('mini_fridge') ?? ($data->fridge->mini_fridge ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_mini_fridge" >+</button></div>
+                                                    type="button" id="plusBtn_mini_fridge">+</button></div>
                                         </div>
 
                                     </div>
@@ -1827,13 +1826,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_small_80_liter" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_small_80_liter">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="small_80_liter" min="0" name="small_80_liter"
                                                     value="{{ old('small_80_liter') ?? ($data->fridge->upto_80_ltrs ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_small_80_liter" >+</button></div>
+                                                    type="button" id="plusBtn_small_80_liter">+</button></div>
                                         </div>
 
                                     </div>
@@ -1846,13 +1845,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_medium_300_liter" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_medium_300_liter">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="medium_300_liter" min="0" name="medium_300_liter"
                                                     value="{{ old('medium_300_liter') ?? ($data->fridge->medium_300_ltrs ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_medium_300_liter" >+</button></div>
+                                                    type="button" id="plusBtn_medium_300_liter">+</button></div>
                                         </div>
 
                                     </div>
@@ -1865,13 +1864,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_large_400_liter" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_large_400_liter">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="large_400_liter" min="0" name="large_400_liter"
                                                     value="{{ old('large_400_liter') ?? ($data->fridge->upto_400_ltrs ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_large_400_liter" >+</button></div>
+                                                    type="button" id="plusBtn_large_400_liter">+</button></div>
                                         </div>
 
                                     </div>
@@ -1884,13 +1883,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_large_450_liter" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_large_450_liter">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="large_450_liter" min="0" name="large_450_liter"
                                                     value="{{ old('large_450_liter') ?? ($data->fridge->above_450 ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_large_450_liter" >+</button></div>
+                                                    type="button" id="plusBtn_large_450_liter">+</button></div>
                                         </div>
 
                                     </div>
@@ -1906,13 +1905,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_ac_split" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_ac_split">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="ac_split" min="0" name="ac_split"
                                                     value="{{ old('ac_split') ?? ($data->ac->ac_split ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_ac_split" >+</button></div>
+                                                    type="button" id="plusBtn_ac_split">+</button></div>
                                         </div>
 
                                     </div>
@@ -1925,13 +1924,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_ac_window" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_ac_window">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="ac_window" min="0" name="ac_window"
                                                     value="{{ old('ac_window') ?? ($data->ac->ac_window ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_ac_window" >+</button></div>
+                                                    type="button" id="plusBtn_ac_window">+</button></div>
                                         </div>
 
                                     </div>
@@ -1944,13 +1943,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_ac_tower" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_ac_tower">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="ac_tower" min="0" name="ac_tower"
                                                     value="{{ old('ac_tower') ?? ($data->ac->ac_tower ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_ac_tower" >+</button></div>
+                                                    type="button" id="plusBtn_ac_tower">+</button></div>
                                         </div>
 
                                     </div>
@@ -1963,13 +1962,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_cooler" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_cooler">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="cooler" min="0" name="cooler"
                                                     value="{{ old('cooler') ?? ($data->ac->cooler ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_cooler" >+</button></div>
+                                                    type="button" id="plusBtn_cooler">+</button></div>
                                         </div>
 
                                     </div>
@@ -1982,13 +1981,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_ceiling_fan" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_ceiling_fan">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="ceiling_fan" min="0" name="ceiling_fan"
                                                     value="{{ old('ceiling_fan') ?? ($data->ac->ceiling_fan ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_ceiling_fan" >+</button></div>
+                                                    type="button" id="plusBtn_ceiling_fan">+</button></div>
                                         </div>
 
                                     </div>
@@ -2001,13 +2000,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_table_fan" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_table_fan">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="table_fan" min="0" name="table_fan"
                                                     value="{{ old('table_fan') ?? ($data->ac->table_fan ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_table_fan" >+</button></div>
+                                                    type="button" id="plusBtn_table_fan">+</button></div>
                                         </div>
 
                                     </div>
@@ -2023,13 +2022,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_computer" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_computer">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="computer" min="0" name="computer"
                                                     value="{{ old('computer') ?? ($data->computer->computer ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_computer" >+</button></div>
+                                                    type="button" id="plusBtn_computer">+</button></div>
                                         </div>
 
                                     </div>
@@ -2042,13 +2041,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_printer" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_printer">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="printer" min="0" name="printer"
                                                     value="{{ old('printer') ?? ($data->computer->printer ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_printer" >+</button></div>
+                                                    type="button" id="plusBtn_printer">+</button></div>
                                         </div>
 
                                     </div>
@@ -2061,13 +2060,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_scanner" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_scanner">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="scanner" min="0" name="scanner"
                                                     value="{{ old('scanner') ?? ($data->computer->scanner ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_scanner" >+</button></div>
+                                                    type="button" id="plusBtn_scanner">+</button></div>
                                         </div>
 
                                     </div>
@@ -2083,13 +2082,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_swing_machine" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_swing_machine">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="swing_machine" min="0" name="swing_machine"
                                                     value="{{ old('swing_machine') ?? ($data->homeutility->swing_machine ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_swing_machine" >+</button></div>
+                                                    type="button" id="plusBtn_swing_machine">+</button></div>
                                         </div>
 
                                     </div>
@@ -2102,13 +2101,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_vaccum_cleaner" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_vaccum_cleaner">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="vaccum_cleaner" min="0" name="vaccum_cleaner"
                                                     value="{{ old('vaccum_cleaner') ?? ($data->homeutility->vacuum_cleaner ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_vaccum_cleaner" >+</button></div>
+                                                    type="button" id="plusBtn_vaccum_cleaner">+</button></div>
                                         </div>
 
                                     </div>
@@ -2121,13 +2120,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_lamp" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_lamp">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="lamp" min="0" name="lamp"
                                                     value="{{ old('lamp') ?? ($data->homeutility->lamp ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_lamp" >+</button></div>
+                                                    type="button" id="plusBtn_lamp">+</button></div>
                                         </div>
 
                                     </div>
@@ -2140,13 +2139,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_iron_board" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_iron_board">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="iron_board" min="0" name="iron_board"
                                                     value="{{ old('iron_board') ?? ($data->homeutility->iron_board ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_iron_board" >+</button></div>
+                                                    type="button" id="plusBtn_iron_board">+</button></div>
                                         </div>
 
                                     </div>
@@ -2159,13 +2158,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_dish_antenna" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_dish_antenna">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="dish_antenna" min="0" name="dish_antenna"
                                                     value="{{ old('dish_antenna') ?? ($data->homeutility->dish_antenna ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_dish_antenna" >+</button></div>
+                                                    type="button" id="plusBtn_dish_antenna">+</button></div>
                                         </div>
 
                                     </div>
@@ -2178,13 +2177,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_decorative_items" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_decorative_items">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="decorative_items" min="0" name="decorative_items"
                                                     value="{{ old('decorative_items') ?? ($data->homeutility->decorative_items ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_decorative_items" >+</button></div>
+                                                    type="button" id="plusBtn_decorative_items">+</button></div>
                                         </div>
 
                                     </div>
@@ -2197,13 +2196,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_mirror_big" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_mirror_big">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="mirror_big" min="0" name="mirror_big"
                                                     value="{{ old('mirror_big') ?? ($data->homeutility->mirror_big ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_mirror_big" >+</button></div>
+                                                    type="button" id="plusBtn_mirror_big">+</button></div>
                                         </div>
 
                                     </div>
@@ -2216,13 +2215,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_ladder" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_ladder">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="ladder" min="0" name="ladder"
                                                     value="{{ old('ladder') ?? ($data->homeutility->ladder ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_ladder" >+</button></div>
+                                                    type="button" id="plusBtn_ladder">+</button></div>
                                         </div>
 
                                     </div>
@@ -2253,13 +2252,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_washing_machine" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_washing_machine">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="washing_machine" min="0" name="washing_machine"
                                                     value="{{ old('washing_machine') ?? ($data->bathroomutility->washing_machine ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_washing_machine" >+</button></div>
+                                                    type="button" id="plusBtn_washing_machine">+</button></div>
                                         </div>
 
                                     </div>
@@ -2272,13 +2271,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_bucket" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_bucket">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="bucket" min="0" name="bucket"
                                                     value="{{ old('bucket') ?? ($data->bathroomutility->bucket ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_bucket" >+</button></div>
+                                                    type="button" id="plusBtn_bucket">+</button></div>
                                         </div>
 
                                     </div>
@@ -2291,13 +2290,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_tub" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_tub">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="tub" min="0" name="tub"
                                                     value="{{ old('tub') ?? ($data->bathroomutility->tub ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_tub" >+</button></div>
+                                                    type="button" id="plusBtn_tub">+</button></div>
                                         </div>
 
                                     </div>
@@ -2310,13 +2309,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_geyser" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_geyser">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="geyser" min="0" name="geyser"
                                                     value="{{ old('geyser') ?? ($data->bathroomutility->geyser ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_geyser" >+</button></div>
+                                                    type="button" id="plusBtn_geyser">+</button></div>
                                         </div>
 
                                     </div>
@@ -2329,13 +2328,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_bathtub" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_bathtub">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="bathtub" min="0" name="bathtub"
                                                     value="{{ old('bathtub') ?? ($data->bathroomutility->bathtub ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_bathtub" >+</button></div>
+                                                    type="button" id="plusBtn_bathtub">+</button></div>
                                         </div>
 
                                     </div>
@@ -2348,13 +2347,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_water_drum" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_water_drum">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="water_drum" min="0" name="water_drum"
                                                     value="{{ old('water_drum') ?? ($data->bathroomutility->water_drum ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_water_drum" >+</button></div>
+                                                    type="button" id="plusBtn_water_drum">+</button></div>
                                         </div>
 
                                     </div>
@@ -2370,13 +2369,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_kitchen_trolly" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_kitchen_trolly">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="kitchen_trolly" min="0" name="kitchen_trolly"
                                                     value="{{ old('kitchen_trolly') ?? ($data->kitchenutility->kitchen_trolley ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_kitchen_trolly" >+</button></div>
+                                                    type="button" id="plusBtn_kitchen_trolly">+</button></div>
                                         </div>
 
                                     </div>
@@ -2389,13 +2388,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_kitchen_wall_unit" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_kitchen_wall_unit">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="kitchen_wall_unit" min="0" name="kitchen_wall_unit"
                                                     value="{{ old('kitchen_wall_unit') ?? ($data->kitchenutility->kitchen_wall_unit ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_kitchen_wall_unit" >+</button></div>
+                                                    type="button" id="plusBtn_kitchen_wall_unit">+</button></div>
                                         </div>
 
                                     </div>
@@ -2408,13 +2407,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_gas_stove" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_gas_stove">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="gas_stove" min="0" name="gas_stove"
                                                     value="{{ old('gas_stove') ?? ($data->kitchenutility->gas_stove ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_gas_stove" >+</button></div>
+                                                    type="button" id="plusBtn_gas_stove">+</button></div>
                                         </div>
 
                                     </div>
@@ -2427,13 +2426,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_kitchen_rack" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_kitchen_rack">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="kitchen_rack" min="0" name="kitchen_rack"
                                                     value="{{ old('kitchen_rack') ?? ($data->kitchenutility->kitchen_rack ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_kitchen_rack" >+</button></div>
+                                                    type="button" id="plusBtn_kitchen_rack">+</button></div>
                                         </div>
 
                                     </div>
@@ -2446,13 +2445,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_cooking_range" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_cooking_range">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="cooking_range" min="0" name="cooking_range"
                                                     value="{{ old('cooking_range') ?? ($data->kitchenutility->cooking_range ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_cooking_range" >+</button></div>
+                                                    type="button" id="plusBtn_cooking_range">+</button></div>
                                         </div>
 
                                     </div>
@@ -2465,13 +2464,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_gas_cylinder" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_gas_cylinder">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="gas_cylinder" min="0" name="gas_cylinder"
                                                     value="{{ old('gas_cylinder') ?? ($data->kitchenutility->gas_cylinder ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_gas_cylinder" >+</button></div>
+                                                    type="button" id="plusBtn_gas_cylinder">+</button></div>
                                         </div>
 
                                     </div>
@@ -2485,13 +2484,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_microwave" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_microwave">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="microwave" min="0" name="microwave"
                                                     value="{{ old('microwave') ?? ($data->kitchenutility->microwave_otg ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_microwave" >+</button></div>
+                                                    type="button" id="plusBtn_microwave">+</button></div>
                                         </div>
 
                                     </div>
@@ -2505,13 +2504,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_water_purifier" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_water_purifier">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="water_purifier" min="0" name="water_purifier"
                                                     value="{{ old('water_purifier') ?? ($data->kitchenutility->water_purifier ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_water_purifier" >+</button></div>
+                                                    type="button" id="plusBtn_water_purifier">+</button></div>
                                         </div>
 
                                     </div>
@@ -2524,13 +2523,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_dish_washer" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_dish_washer">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="dish_washer" min="0" name="dish_washer"
                                                     value="{{ old('dish_washer') ?? ($data->kitchenutility->dishwasher ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_dish_washer" >+</button></div>
+                                                    type="button" id="plusBtn_dish_washer">+</button></div>
                                         </div>
 
                                     </div>
@@ -2543,13 +2542,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_exhaust_fan" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_exhaust_fan">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="exhaust_fan" min="0" name="exhaust_fan"
                                                     value="{{ old('exhaust_fan') ?? ($data->kitchenutility->exhaust_fan ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_exhaust_fan" >+</button></div>
+                                                    type="button" id="plusBtn_exhaust_fan">+</button></div>
                                         </div>
 
                                     </div>
@@ -2562,13 +2561,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_chimney" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_chimney">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="chimney" min="0" name="chimney"
                                                     value="{{ old('chimney') ?? ($data->kitchenutility->chimney ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_chimney" >+</button></div>
+                                                    type="button" id="plusBtn_chimney">+</button></div>
                                         </div>
 
                                     </div>
@@ -2599,13 +2598,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_self_packed_box" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_self_packed_box">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="self_packed_box" min="0" name="self_packed_box"
                                                     value="{{ old('self_packed_box') ?? ($data->cartoon->self_packed_boxes ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_self_packed_box" >+</button></div>
+                                                    type="button" id="plusBtn_self_packed_box">+</button></div>
                                         </div>
 
                                     </div>
@@ -2618,14 +2617,14 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_company_packed_box" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_company_packed_box">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="company_packed_box" min="0"
                                                     name="company_packed_box"
                                                     value="{{ old('company_packed_box') ?? ($data->cartoon->company_carton_boxes ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_company_packed_box" >+</button></div>
+                                                    type="button" id="plusBtn_company_packed_box">+</button></div>
                                         </div>
 
                                     </div>
@@ -2640,13 +2639,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_self_packed_bag" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_self_packed_bag">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="self_packed_bag" min="0" name="self_packed_bag"
                                                     value="{{ old('self_packed_bag') ?? ($data->gunnybag->self_packed_bags ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_self_packed_bag" >+</button></div>
+                                                    type="button" id="plusBtn_self_packed_bag">+</button></div>
                                         </div>
 
                                     </div>
@@ -2659,14 +2658,14 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_company_packed_bag" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_company_packed_bag">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="company_packed_bag" min="0"
                                                     name="company_packed_bag"
                                                     value="{{ old('company_packed_bag') ?? ($data->gunnybag->company_gunny_bags ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_company_packed_bag" >+</button></div>
+                                                    type="button" id="plusBtn_company_packed_bag">+</button></div>
                                         </div>
 
                                     </div>
@@ -2681,7 +2680,7 @@
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
                                                     type="button" id="minusBtn_self_packed_jumboo_bag">-</button>
                                             </div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="self_packed_jumboo_bag" min="0"
                                                     name="self_packed_jumboo_bag"
                                                     value="{{ old('self_packed_jumboo_bag') ?? ($data->gunnybag->self_packed_jumbo_plastic_bags ?? '0') }}">
@@ -2703,13 +2702,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_small_suitcase" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_small_suitcase">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="small_suitcase" min="0" name="small_suitcase"
                                                     value="{{ old('small_suitcase') ?? ($data->suitcase->small_suitcase_bags ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_small_suitcase" >+</button></div>
+                                                    type="button" id="plusBtn_small_suitcase">+</button></div>
                                         </div>
 
                                     </div>
@@ -2722,13 +2721,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_medium_suitcase" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_medium_suitcase">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="medium_suitcase" min="0" name="medium_suitcase"
                                                     value="{{ old('medium_suitcase') ?? ($data->suitcase->medium_suitcase_bags ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_medium_suitcase" >+</button></div>
+                                                    type="button" id="plusBtn_medium_suitcase">+</button></div>
                                         </div>
 
                                     </div>
@@ -2741,13 +2740,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_large_suitcase" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_large_suitcase">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="large_suitcase" min="0" name="large_suitcase"
                                                     value="{{ old('large_suitcase') ?? ($data->suitcase->large_suitcase_bags ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_large_suitcase" >+</button></div>
+                                                    type="button" id="plusBtn_large_suitcase">+</button></div>
                                         </div>
 
                                     </div>
@@ -2764,7 +2763,7 @@
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
                                                     type="button" id="minusBtn_iron_wooden_trunk_small">-</button>
                                             </div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="iron_wooden_trunk_small" min="0"
                                                     name="iron_wooden_trunk_small"
                                                     value="{{ old('iron_wooden_trunk_small') ?? ($data->trunk->iron_wooden_trunk_small ?? '0') }}">
@@ -2786,7 +2785,7 @@
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
                                                     type="button" id="minusBtn_iron_wooden_trunk_medium">-</button>
                                             </div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="iron_wooden_trunk_medium" min="0"
                                                     name="iron_wooden_trunk_medium"
                                                     value="{{ old('iron_wooden_trunk_medium') ?? ($data->trunk->iron_wooden_trunk_medium ?? '0') }}">
@@ -2808,7 +2807,7 @@
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
                                                     type="button" id="minusBtn_iron_wooden_trunk_big">-</button>
                                             </div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="iron_wooden_trunk_big" min="0"
                                                     name="iron_wooden_trunk_big"
                                                     value="{{ old('iron_wooden_trunk_big') ?? ($data->trunk->iron_wooden_trunk_big ?? '0') }}">
@@ -2854,13 +2853,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_cycle" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_cycle">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="cycle" min="0" name="cycle"
                                                     value="{{ old('cycle') ?? ($data->vehicle->cycle ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_cycle" >+</button></div>
+                                                    type="button" id="plusBtn_cycle">+</button></div>
                                         </div>
 
                                     </div>
@@ -2873,13 +2872,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_scooty" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_scooty">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="scooty" min="0" name="scooty"
                                                     value="{{ old('scooty') ?? ($data->vehicle->scooty ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_scooty" >+</button></div>
+                                                    type="button" id="plusBtn_scooty">+</button></div>
                                         </div>
 
                                     </div>
@@ -2892,13 +2891,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_bike" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_bike">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="bike" min="0" name="bike"
                                                     value="{{ old('bike') ?? ($data->vehicle->bike ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_bike" >+</button></div>
+                                                    type="button" id="plusBtn_bike">+</button></div>
                                         </div>
 
                                     </div>
@@ -2911,13 +2910,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_car" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_car">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="car" min="0" name="car"
                                                     value="{{ old('car') ?? ($data->vehicle->car ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_car" >+</button></div>
+                                                    type="button" id="plusBtn_car">+</button></div>
                                         </div>
 
                                     </div>
@@ -2932,13 +2931,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_exercise_cycle" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_exercise_cycle">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="exercise_cycle" min="0" name="exercise_cycle"
                                                     value="{{ old('exercise_cycle') ?? ($data->gym_equipment->exercise_cycle ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_exercise_cycle" >+</button></div>
+                                                    type="button" id="plusBtn_exercise_cycle">+</button></div>
                                         </div>
 
                                     </div>
@@ -2951,13 +2950,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_treadmil" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_treadmil">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="treadmil" min="0" name="treadmil"
                                                     value="{{ old('treadmil') ?? ($data->gym_equipment->treadmill ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_treadmil" >+</button></div>
+                                                    type="button" id="plusBtn_treadmil">+</button></div>
                                         </div>
 
                                     </div>
@@ -2970,13 +2969,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_dumbbells" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_dumbbells">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="dumbbells" min="0" name="dumbbells"
                                                     value="{{ old('dumbbells') ?? ($data->gym_equipment->weights_dumbbells ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_dumbbells" >+</button></div>
+                                                    type="button" id="plusBtn_dumbbells">+</button></div>
                                         </div>
 
                                     </div>
@@ -2991,13 +2990,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_piano" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_piano">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="piano" min="0" name="piano"
                                                     value="{{ old('piano') ?? ($data->musical_instrument->piano ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_piano" >+</button></div>
+                                                    type="button" id="plusBtn_piano">+</button></div>
                                         </div>
 
                                     </div>
@@ -3010,13 +3009,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_guitar" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_guitar">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="guitar" min="0" name="guitar"
                                                     value="{{ old('guitar') ?? ($data->musical_instrument->guitar ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_guitar" >+</button></div>
+                                                    type="button" id="plusBtn_guitar">+</button></div>
                                         </div>
 
                                     </div>
@@ -3029,13 +3028,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_veena" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_veena">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="veena" min="0" name="veena"
                                                     value="{{ old('veena') ?? ($data->musical_instrument->veena ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_veena" >+</button></div>
+                                                    type="button" id="plusBtn_veena">+</button></div>
                                         </div>
 
                                     </div>
@@ -3048,13 +3047,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_tabla" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_tabla">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="tabla" min="0" name="tabla"
                                                     value="{{ old('tabla') ?? ($data->musical_instrument->tabla ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_tabla" >+</button></div>
+                                                    type="button" id="plusBtn_tabla">+</button></div>
                                         </div>
 
                                     </div>
@@ -3067,13 +3066,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_drums" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_drums">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="drums" min="0" name="drums"
                                                     value="{{ old('drums') ?? ($data->musical_instrument->drums ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_drums" >+</button></div>
+                                                    type="button" id="plusBtn_drums">+</button></div>
                                         </div>
 
                                     </div>
@@ -3088,13 +3087,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_small_plants" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_small_plants">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="small_plants" min="0" name="small_plants"
                                                     value="{{ old('small_plants') ?? ($data->plant->small_plants ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_small_plants" >+</button></div>
+                                                    type="button" id="plusBtn_small_plants">+</button></div>
                                         </div>
 
                                     </div>
@@ -3107,13 +3106,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_medium_plants" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_medium_plants">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="medium_plants" min="0" name="medium_plants"
                                                     value="{{ old('medium_plants') ?? ($data->plant->medium_plants ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_medium_plants" >+</button></div>
+                                                    type="button" id="plusBtn_medium_plants">+</button></div>
                                         </div>
 
                                     </div>
@@ -3126,13 +3125,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_big_plants" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_big_plants">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="big_plants" min="0" name="big_plants"
                                                     value="{{ old('big_plants') ?? ($data->plant->big_plants ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_big_plants" >+</button></div>
+                                                    type="button" id="plusBtn_big_plants">+</button></div>
                                         </div>
 
                                     </div>
@@ -3147,13 +3146,13 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-3"><button class="btn btn-info btn-sm"
-                                                    type="button" id="minusBtn_invertor" >-</button></div>
-                                            <div class="col-md-6"><input type="number"  class="form-control"
+                                                    type="button" id="minusBtn_invertor">-</button></div>
+                                            <div class="col-md-6"><input type="number" class="form-control"
                                                     id="invertor" min="0" name="invertor"
                                                     value="{{ old('invertor') ?? ($data->invertor->invertor ?? '0') }}">
                                             </div>
                                             <div class="col-md-3"><button class="btn btn-success btn-sm"
-                                                    type="button" id="plusBtn_invertor" >+</button></div>
+                                                    type="button" id="plusBtn_invertor">+</button></div>
                                         </div>
 
                                     </div>
@@ -3169,9 +3168,10 @@
 
 
 
-        <x-auth.input-button btn-class=" mt-3mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Update') }}" />
+            <x-auth.input-button btn-class=" mt-3mb-3 btn-primary" btn-type="submit"
+                btn-value="{{ __('Update') }}" />
 
-    </x-auth.card>
+        </x-auth.card>
 
 
 
@@ -3180,287 +3180,285 @@
 </x-new-bookings>
 
 
-        <script>
-            const inputField = document.getElementById('item-search');
-            const searchLink = document.getElementById('search-link');
+<script>
+    const inputField = document.getElementById('item-search');
+    const searchLink = document.getElementById('search-link');
 
 
-            const tabMapping = {
-                //FURNITURE KEYWORDS
-                'sofa': {
-                    mainTab: 'furniture-tab',
-                    subTab: 'sofa-subtab'
-                },
-                'bed': {
-                    mainTab: 'furniture-tab',
-                    subTab: 'bed-subtab'
-                },
-                'matress': {
-                    mainTab: 'furniture-tab',
-                    subTab: 'matress-subtab'
-                },
-                'almirah': {
-                    mainTab: 'furniture-tab',
-                    subTab: 'almirah-subtab'
-                },
-                'wardrobe': {
-                    mainTab: 'furniture-tab',
-                    subTab: 'almirah-subtab'
-                },
-                'chair': {
-                    mainTab: 'furniture-tab',
-                    subTab: 'chair-subtab'
-                },
-                'table': {
-                    mainTab: 'furniture-tab',
-                    subTab: 'table-subtab'
-                },
-                'wall unit': {
-                    mainTab: 'furniture-tab',
-                    subTab: 'other-subtab'
-                },
+    const tabMapping = {
+        //FURNITURE KEYWORDS
+        'sofa': {
+            mainTab: 'furniture-tab',
+            subTab: 'sofa-subtab'
+        },
+        'bed': {
+            mainTab: 'furniture-tab',
+            subTab: 'bed-subtab'
+        },
+        'matress': {
+            mainTab: 'furniture-tab',
+            subTab: 'matress-subtab'
+        },
+        'almirah': {
+            mainTab: 'furniture-tab',
+            subTab: 'almirah-subtab'
+        },
+        'wardrobe': {
+            mainTab: 'furniture-tab',
+            subTab: 'almirah-subtab'
+        },
+        'chair': {
+            mainTab: 'furniture-tab',
+            subTab: 'chair-subtab'
+        },
+        'table': {
+            mainTab: 'furniture-tab',
+            subTab: 'table-subtab'
+        },
+        'wall unit': {
+            mainTab: 'furniture-tab',
+            subTab: 'other-subtab'
+        },
 
-                //TABS KEYWORDS
-                'appliances': {
-                    mainTab: 'appliances-tab',
-                    subTab: 'tv-subtab'
-                },
-                'kitchen': {
-                    mainTab: 'kitchen-tab',
-                    subTab: 'kitchen-subtab'
-                },
-                'bathroom': {
-                    mainTab: 'kitchen-tab',
-                    subTab: 'bathroom-subtab'
-                },
-                'boxes': {
-                    mainTab: 'boxes-tab',
-                    subTab: 'carton-subtab'
-                },
-                'bags': {
-                    mainTab: 'boxes-tab',
-                    subTab: 'bags-subtab'
-                },
-                'vehicle': {
-                    mainTab: 'vehicle-tab',
-                    subTab: 'vehicle-subtab'
-                },
-                //APPLIANCES KEYWORDS
-                'tv': {
-                    mainTab: 'appliances-tab',
-                    subTab: 'tv-subtab'
-                },
-                'fridge': {
-                    mainTab: 'appliances-tab',
-                    subTab: 'fridge-subtab'
-                },
-                'AC': {
-                    mainTab: 'appliances-tab',
-                    subTab: 'ac-subtab'
-                },
-                'cooler': {
-                    mainTab: 'appliances-tab',
-                    subTab: 'ac-subtab'
-                },
-                'fan': {
-                    mainTab: 'appliances-tab',
-                    subTab: 'ac-subtab'
-                },
-                'computer': {
-                    mainTab: 'appliances-tab',
-                    subTab: 'computer-subtab'
-                },
-                'printer': {
-                    mainTab: 'appliances-tab',
-                    subTab: 'computer-subtab'
-                },
-                'home': {
-                    mainTab: 'appliances-tab',
-                    subTab: 'home-subtab'
-                },
-                //  BOXES KEYWORDS
-                'carton': {
-                    mainTab: 'boxes-tab',
-                    subTab: 'carton-subtab'
-                },
-                'gunny': {
-                    mainTab: 'boxes-tab',
-                    subTab: 'gbags-subtab'
-                },
-                'gunny bags': {
-                    mainTab: 'boxes-tab',
-                    subTab: 'gbags-subtab'
-                },
-                'bags': {
-                    mainTab: 'boxes-tab',
-                    subTab: 'bags-subtab'
-                },
-                'trunk': {
-                    mainTab: 'boxes-tab',
-                    subTab: 'trunk-subtab'
-                },
-                //VEHICLE KEYWORDS
-                'gym': {
-                    mainTab: 'vehicle-tab',
-                    subTab: 'gym-subtab'
-                },
-                'gym equipments': {
-                    mainTab: 'vehicle-tab',
-                    subTab: 'gym-subtab'
-                },
-                'gym equipment': {
-                    mainTab: 'vehicle-tab',
-                    subTab: 'gym-subtab'
-                },
-                'instrument': {
-                    mainTab: 'vehicle-tab',
-                    subTab: 'instrument-subtab'
-                },
-                'instruments': {
-                    mainTab: 'vehicle-tab',
-                    subTab: 'instrument-subtab'
-                },
-                'plant': {
-                    mainTab: 'vehicle-tab',
-                    subTab: 'plant-subtab'
-                },
-                'plants': {
-                    mainTab: 'vehicle-tab',
-                    subTab: 'plant-subtab'
-                },
-                'inventory': {
-                    mainTab: 'vehicle-tab',
-                    subTab: 'inventory-subtab'
-                },
-                'battery': {
-                    mainTab: 'vehicle-tab',
-                    subTab: 'inventory-subtab'
-                },
+        //TABS KEYWORDS
+        'appliances': {
+            mainTab: 'appliances-tab',
+            subTab: 'tv-subtab'
+        },
+        'kitchen': {
+            mainTab: 'kitchen-tab',
+            subTab: 'kitchen-subtab'
+        },
+        'bathroom': {
+            mainTab: 'kitchen-tab',
+            subTab: 'bathroom-subtab'
+        },
+        'boxes': {
+            mainTab: 'boxes-tab',
+            subTab: 'carton-subtab'
+        },
+        'bags': {
+            mainTab: 'boxes-tab',
+            subTab: 'bags-subtab'
+        },
+        'vehicle': {
+            mainTab: 'vehicle-tab',
+            subTab: 'vehicle-subtab'
+        },
+        //APPLIANCES KEYWORDS
+        'tv': {
+            mainTab: 'appliances-tab',
+            subTab: 'tv-subtab'
+        },
+        'fridge': {
+            mainTab: 'appliances-tab',
+            subTab: 'fridge-subtab'
+        },
+        'AC': {
+            mainTab: 'appliances-tab',
+            subTab: 'ac-subtab'
+        },
+        'cooler': {
+            mainTab: 'appliances-tab',
+            subTab: 'ac-subtab'
+        },
+        'fan': {
+            mainTab: 'appliances-tab',
+            subTab: 'ac-subtab'
+        },
+        'computer': {
+            mainTab: 'appliances-tab',
+            subTab: 'computer-subtab'
+        },
+        'printer': {
+            mainTab: 'appliances-tab',
+            subTab: 'computer-subtab'
+        },
+        'home': {
+            mainTab: 'appliances-tab',
+            subTab: 'home-subtab'
+        },
+        //  BOXES KEYWORDS
+        'carton': {
+            mainTab: 'boxes-tab',
+            subTab: 'carton-subtab'
+        },
+        'gunny': {
+            mainTab: 'boxes-tab',
+            subTab: 'gbags-subtab'
+        },
+        'gunny bags': {
+            mainTab: 'boxes-tab',
+            subTab: 'gbags-subtab'
+        },
+        'bags': {
+            mainTab: 'boxes-tab',
+            subTab: 'bags-subtab'
+        },
+        'trunk': {
+            mainTab: 'boxes-tab',
+            subTab: 'trunk-subtab'
+        },
+        //VEHICLE KEYWORDS
+        'gym': {
+            mainTab: 'vehicle-tab',
+            subTab: 'gym-subtab'
+        },
+        'gym equipments': {
+            mainTab: 'vehicle-tab',
+            subTab: 'gym-subtab'
+        },
+        'gym equipment': {
+            mainTab: 'vehicle-tab',
+            subTab: 'gym-subtab'
+        },
+        'instrument': {
+            mainTab: 'vehicle-tab',
+            subTab: 'instrument-subtab'
+        },
+        'instruments': {
+            mainTab: 'vehicle-tab',
+            subTab: 'instrument-subtab'
+        },
+        'plant': {
+            mainTab: 'vehicle-tab',
+            subTab: 'plant-subtab'
+        },
+        'plants': {
+            mainTab: 'vehicle-tab',
+            subTab: 'plant-subtab'
+        },
+        'inventory': {
+            mainTab: 'vehicle-tab',
+            subTab: 'inventory-subtab'
+        },
+        'battery': {
+            mainTab: 'vehicle-tab',
+            subTab: 'inventory-subtab'
+        },
 
-            };
+    };
 
-            function activateTabs(mainTabId, subTabId) {
+    function activateTabs(mainTabId, subTabId) {
 
-                if (mainTabId) {
-                    const mainTabElement = new bootstrap.Tab(document.getElementById(mainTabId));
-                    mainTabElement.show();
-                }
+        if (mainTabId) {
+            const mainTabElement = new bootstrap.Tab(document.getElementById(mainTabId));
+            mainTabElement.show();
+        }
 
-                if (subTabId) {
-                    const subTabElement = new bootstrap.Tab(document.getElementById(subTabId));
-                    subTabElement.show();
-                }
-            }
-
-
-            function activateTabBasedOnSearch(searchTerm) {
-                const term = searchTerm.toLowerCase().trim();
+        if (subTabId) {
+            const subTabElement = new bootstrap.Tab(document.getElementById(subTabId));
+            subTabElement.show();
+        }
+    }
 
 
-                if (tabMapping.hasOwnProperty(term)) {
-                    const tabs = tabMapping[term];
+    function activateTabBasedOnSearch(searchTerm) {
+        const term = searchTerm.toLowerCase().trim();
 
 
-                    const mainTabElement = new bootstrap.Tab(document.getElementById(tabs.mainTab));
-                    mainTabElement.show();
+        if (tabMapping.hasOwnProperty(term)) {
+            const tabs = tabMapping[term];
 
 
-                    const subTabElement = new bootstrap.Tab(document.getElementById(tabs.subTab));
-                    subTabElement.show();
-                } else {
-                    console.log('No matching tab found for the search term.');
-                }
-            }
+            const mainTabElement = new bootstrap.Tab(document.getElementById(tabs.mainTab));
+            mainTabElement.show();
 
 
-            function updateSearchLink() {
-                const inputValue = inputField.value.trim();
-                const searchURL = "{{ route('booking_search', ['search' => '__placeholder__']) }}";
-                const updatedURL = searchURL.replace('__placeholder__', encodeURIComponent(inputValue));
-
-                searchLink.setAttribute('href', updatedURL);
-
-
-                activateTabBasedOnSearch(inputValue);
-            }
+            const subTabElement = new bootstrap.Tab(document.getElementById(tabs.subTab));
+            subTabElement.show();
+        } else {
+            console.log('No matching tab found for the search term.');
+        }
+    }
 
 
-            searchLink.addEventListener('click', function(event) {
-                event.preventDefault();
-                updateSearchLink();
+    function updateSearchLink() {
+        const inputValue = inputField.value.trim();
+        const searchURL = "{{ route('booking_search', ['search' => '__placeholder__']) }}";
+        const updatedURL = searchURL.replace('__placeholder__', encodeURIComponent(inputValue));
 
-            });
-        </script>
-        <script>
-            function highlightAndShowInTab(searchTerm) {
-                const term = searchTerm.toLowerCase().trim();
-
-                const allTabs = document.querySelectorAll('.tab-pane');
-                let matchFound = false;
+        searchLink.setAttribute('href', updatedURL);
 
 
-                allTabs.forEach(tab => {
-                    const itemsInTab = tab.querySelectorAll('.row');
-
-                    let subTabMatchFound = false;
+        activateTabBasedOnSearch(inputValue);
+    }
 
 
-                    itemsInTab.forEach(item => {
-                        const bTag = item.querySelector('b');
-                        if (bTag) {
-                            const itemText = bTag.textContent.toLowerCase();
+    searchLink.addEventListener('click', function(event) {
+        event.preventDefault();
+        updateSearchLink();
 
-                            if (itemText.includes(term)) {
+    });
+</script>
+<script>
+    function highlightAndShowInTab(searchTerm) {
+        const term = searchTerm.toLowerCase().trim();
 
-                                bTag.style.backgroundColor = 'white';
-                                bTag.style.color = 'black';
-                                item.style.display = 'flex';
-                                subTabMatchFound = true;
-                                matchFound = true;
-                            } else {
-                                item.style.display = 'none';
-                            }
-                        }
-                    });
+        const allTabs = document.querySelectorAll('.tab-pane');
+        let matchFound = false;
 
-                    if (subTabMatchFound) {
-                        tab.classList.add('active', 'show');
+
+        allTabs.forEach(tab => {
+            const itemsInTab = tab.querySelectorAll('.row');
+
+            let subTabMatchFound = false;
+
+
+            itemsInTab.forEach(item => {
+                const bTag = item.querySelector('b');
+                if (bTag) {
+                    const itemText = bTag.textContent.toLowerCase();
+
+                    if (itemText.includes(term)) {
+
+                        bTag.style.backgroundColor = 'white';
+                        bTag.style.color = 'black';
+                        item.style.display = 'flex';
+                        subTabMatchFound = true;
+                        matchFound = true;
                     } else {
-                        tab.classList.remove('active', 'show');
+                        item.style.display = 'none';
                     }
-                });
-
-                // if (!matchFound) {
-                //     alert('Item not found'); // Optionally alert the user if no match is found
-                // }
-            }
-
-
-            function searchAndShowAll() {
-                const searchInput = document.getElementById('item-search'); // Get the search input element
-                const searchTerm = searchInput.value; // Get the search term
-
-                highlightAndShowInTab(searchTerm);
-            }
-
-
-            document.getElementById('search-link').addEventListener('click', function(event) {
-                event.preventDefault(); // Prevent the default link behavior
-                searchAndShowAll();
+                }
             });
-        </script>
+
+            if (subTabMatchFound) {
+                tab.classList.add('active', 'show');
+            } else {
+                tab.classList.remove('active', 'show');
+            }
+        });
+
+        // if (!matchFound) {
+        //     alert('Item not found'); // Optionally alert the user if no match is found
+        // }
+    }
 
 
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
+    function searchAndShowAll() {
+        const searchInput = document.getElementById('item-search'); // Get the search input element
+        const searchTerm = searchInput.value; // Get the search term
 
-                var furnitureTab = new bootstrap.Tab(document.querySelector('a[href="#tab-1"]'));
-                furnitureTab.show();
-
-
-                var sofaSubTab = new bootstrap.Tab(document.querySelector('a[href="#subtab-1"]'));
-                sofaSubTab.show();
-            });
-        </script>
+        highlightAndShowInTab(searchTerm);
+    }
 
 
+    document.getElementById('search-link').addEventListener('click', function(event) {
+        event.preventDefault(); // Prevent the default link behavior
+        searchAndShowAll();
+    });
+</script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        var furnitureTab = new bootstrap.Tab(document.querySelector('a[href="#tab-1"]'));
+        furnitureTab.show();
+
+
+        var sofaSubTab = new bootstrap.Tab(document.querySelector('a[href="#subtab-1"]'));
+        sofaSubTab.show();
+    });
+</script>

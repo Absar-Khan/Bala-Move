@@ -1,5 +1,4 @@
-<x-new-bookings page-title="Tab 3" :company="$company">
-
+<x-new-bookings page-title="Tab 3">
 
     <x-auth.form form-action="{{ route('tab3s.store') }}" enctype="">
         <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
@@ -11,13 +10,11 @@
             </div>
 
             <div class="col-md-6 text-right">
-                <input type="text" id="item-search" class="form-control d-inline w-75" placeholder="Search items here....">
+                <input type="text" id="item-search" class="form-control d-inline w-75"
+                    placeholder="Search items here....">
                 <a id="search-link" href="#" class="btn btn-primary btn-sm ml-2">Search</a>
             </div>
         </div>
-
-
-
 
         <div class="col-md-12 pt-4">
             <ul id="myTab" class="nav nav-tabs" role="tablist">
@@ -45,6 +42,7 @@
                         data-bs-target=".etab-p5, .etabi-img5" data-bs-toggle="tab"
                         style="color: #FA4216;font-weight: 800;">Other/Vehicle</a></li>
             </ul>
+
             <div class="tab-content">
                 <div id="furniture-content"
                     class="tab-pane fade @if (session()->has('subtab') && session('subtab') >= 1 && session('subtab') <= 7) active show @endif etab-p1">
@@ -68,8 +66,9 @@
                                 class="nav-link @if (session()->has('subtab') && session('subtab') == 6) active show @endif" href="#subtab-6"
                                 data-bs-target=".esubtab-p6, .etabi-img6" data-bs-toggle="tab">Table</a></li>
                         <li class="nav-item"><a id="other-subtab"
-                                class="nav-link @if (session()->has('subtab') && session('subtab') == 7) active show @endif" href="#subtab-7"
-                                data-bs-target=".esubtab-p7, .etabi-img6" data-bs-toggle="tab">Others</a></li>
+                                class="nav-link @if (session()->has('subtab') && session('subtab') == 7) active show @endif"
+                                href="#subtab-7" data-bs-target=".esubtab-p7, .etabi-img6"
+                                data-bs-toggle="tab">Others</a></li>
                     </ul>
                     <div class="tab-content">
                         <div id="sofa-content"
@@ -962,8 +961,8 @@
                                                 id="bean_bag" min="0" name="bean_bag"
                                                 value="{{ old('bean_bag') ?? ($booking->chair->bean_bag ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_bean_bag">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_bean_bag">+</button></div>
                                     </div>
 
                                 </div>
@@ -981,8 +980,8 @@
                                                 id="puffy_chair" min="0" name="puffy_chair"
                                                 value="{{ old('puffy_chair') ?? ($booking->chair->puffy ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_puffy_chair">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_puffy_chair">+</button></div>
                                     </div>
 
                                 </div>
@@ -1000,8 +999,8 @@
                                                 id="folding_chair" min="0" name="folding_chair"
                                                 value="{{ old('folding_chair') ?? ($booking->chair->folding_chair ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_folding_chair">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_folding_chair">+</button></div>
                                     </div>
 
                                 </div>
@@ -1018,8 +1017,8 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="bench" min="0" name="bench"
                                                 value="{{ old('bench') ?? ($booking->chair->bench ?? '0') }}"></div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_bench">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_bench">+</button></div>
                                     </div>
 
                                 </div>
@@ -1037,8 +1036,8 @@
                                                 id="wooden_chair" min="0" name="wooden_chair"
                                                 value="{{ old('wooden_chair') ?? ($booking->chair->wooden_chair ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_wooden_chair">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_wooden_chair">+</button></div>
                                     </div>
 
                                 </div>
@@ -1056,8 +1055,8 @@
                                                 id="cane_chair" min="0" name="cane_chair"
                                                 value="{{ old('cane_chair') ?? ($booking->chair->cane_chair ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_cane_chair">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_cane_chair">+</button></div>
                                     </div>
 
                                 </div>
@@ -1077,8 +1076,8 @@
                                                 id="office_table" min="0" name="office_table"
                                                 value="{{ old('office_table') ?? ($booking->table->office_table ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_office_table">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_office_table">+</button></div>
                                     </div>
 
                                 </div>
@@ -1096,8 +1095,8 @@
                                                 id="study_table" min="0" name="study_table"
                                                 value="{{ old('study_table') ?? ($booking->table->study_table ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_study_table">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_study_table">+</button></div>
                                     </div>
 
                                 </div>
@@ -1115,8 +1114,8 @@
                                                 id="computer_table" min="0" name="computer_table"
                                                 value="{{ old('computer_table') ?? ($booking->table->computer_table ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_computer_table">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_computer_table">+</button></div>
                                     </div>
 
                                 </div>
@@ -1134,8 +1133,8 @@
                                                 id="center_table" min="0" name="center_table"
                                                 value="{{ old('center_table') ?? ($booking->table->center_table ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_center_table">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_center_table">+</button></div>
                                     </div>
 
                                 </div>
@@ -1153,8 +1152,8 @@
                                                 id="teapoy_table" min="0" name="teapoy_table"
                                                 value="{{ old('teapoy_table') ?? ($booking->table->teapoy_table ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_teapoy_table">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_teapoy_table">+</button></div>
                                     </div>
 
                                 </div>
@@ -1172,8 +1171,8 @@
                                                 id="dinning_table" min="0" name="dinning_table"
                                                 value="{{ old('dinning_table') ?? ($booking->table->dinning_table ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_dinning_table">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_dinning_table">+</button></div>
                                     </div>
 
                                 </div>
@@ -1191,8 +1190,8 @@
                                                 id="bedside_table" min="0" name="bedside_table"
                                                 value="{{ old('bedside_table') ?? ($booking->table->bed_side_table ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_bedside_table">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_bedside_table">+</button></div>
                                     </div>
 
                                 </div>
@@ -1210,8 +1209,8 @@
                                                 id="side_table" min="0" name="side_table"
                                                 value="{{ old('side_table') ?? ($booking->table->side_table ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_side_table">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_side_table">+</button></div>
                                     </div>
 
                                 </div>
@@ -1229,8 +1228,8 @@
                                                 id="corner_table" min="0" name="corner_table"
                                                 value="{{ old('corner_table') ?? ($booking->table->corner_table ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_corner_table">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_corner_table">+</button></div>
                                     </div>
 
                                 </div>
@@ -1248,8 +1247,8 @@
                                                 id="folding_table_small" min="0" name="folding_table_small"
                                                 value="{{ old('folding_table_small') ?? ($booking->table->folding_table_small ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_folding_table_small">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_folding_table_small">+</button></div>
                                     </div>
 
                                 </div>
@@ -1267,8 +1266,8 @@
                                                 id="folding_table_big" min="0" name="folding_table_big"
                                                 value="{{ old('folding_table_big') ?? ($booking->table->folding_table_big ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_folding_table_big">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_folding_table_big">+</button></div>
                                     </div>
 
                                 </div>
@@ -1286,8 +1285,8 @@
                                                 id="console_table" min="0" name="console_table"
                                                 value="{{ old('console_table') ?? ($booking->table->console_table ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_console_table">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_console_table">+</button></div>
                                     </div>
 
                                 </div>
@@ -1305,8 +1304,8 @@
                                                 id="plastic_table" min="0" name="plastic_table"
                                                 value="{{ old('plastic_table') ?? ($booking->table->plastic_table ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_plastic_table">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_plastic_table">+</button></div>
                                     </div>
 
                                 </div>
@@ -1327,8 +1326,8 @@
                                                 id="wall_unit" min="0" name="wall_unit"
                                                 value="{{ old('wall_unit') ?? ($booking->others->wall_unit ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_wall_unit">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_wall_unit">+</button></div>
                                     </div>
 
                                 </div>
@@ -1346,8 +1345,8 @@
                                                 id="tv_unit" min="0" name="tv_unit"
                                                 value="{{ old('tv_unit') ?? ($booking->others->tv_unit ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_tv_unit">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_tv_unit">+</button></div>
                                     </div>
 
                                 </div>
@@ -1365,8 +1364,8 @@
                                                 id="bookshelf_small" min="0" name="bookshelf_small"
                                                 value="{{ old('bookshelf_small') ?? ($booking->others->small_bookshelf ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_bookshelf_small">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_bookshelf_small">+</button></div>
                                     </div>
 
                                 </div>
@@ -1384,8 +1383,8 @@
                                                 id="bookshelf_big" min="0" name="bookshelf_big"
                                                 value="{{ old('bookshelf_big') ?? ($booking->others->big_bookshelf ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_bookshelf_big">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_bookshelf_big">+</button></div>
                                     </div>
 
                                 </div>
@@ -1403,8 +1402,8 @@
                                                 id="crockery_unit" min="0" name="crockery_unit"
                                                 value="{{ old('crockery_unit') ?? ($booking->others->crockery_unit ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_crockery_unit">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_crockery_unit">+</button></div>
                                     </div>
 
                                 </div>
@@ -1423,8 +1422,8 @@
                                                 name="crockery_glass_showcase"
                                                 value="{{ old('crockery_glass_showcase') ?? ($booking->others->glass_showcase ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_crockery_glass_showcase">+</button>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_crockery_glass_showcase">+</button>
                                         </div>
                                     </div>
 
@@ -1443,8 +1442,8 @@
                                                 id="showcase" min="0" name="showcase"
                                                 value="{{ old('showcase') ?? ($booking->others->showcase ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_showcase">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_showcase">+</button></div>
                                     </div>
 
                                 </div>
@@ -1462,8 +1461,8 @@
                                                 id="marble_mandir_big" min="0" name="marble_mandir_big"
                                                 value="{{ old('marble_mandir_big') ?? ($booking->others->marble_mandir_big ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_marble_mandir_big">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_marble_mandir_big">+</button></div>
                                     </div>
 
                                 </div>
@@ -1482,8 +1481,8 @@
                                                 name="marble_mandir_medium"
                                                 value="{{ old('marble_mandir_medium') ?? ($booking->others->marble_mandir_medium ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_marble_mandir_medium">+</button>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_marble_mandir_medium">+</button>
                                         </div>
                                     </div>
 
@@ -1502,8 +1501,8 @@
                                                 id="wooden_mandir" min="0" name="wooden_mandir"
                                                 value="{{ old('wooden_mandir') ?? ($booking->others->wooden_mandir ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_wooden_mandir">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_wooden_mandir">+</button></div>
                                     </div>
 
                                 </div>
@@ -1521,8 +1520,8 @@
                                                 id="dressing_table" min="0" name="dressing_table"
                                                 value="{{ old('dressing_table') ?? ($booking->others->dressing_table ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_dressing_table">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_dressing_table">+</button></div>
                                     </div>
 
                                 </div>
@@ -1540,8 +1539,8 @@
                                                 id="shoe_rack" min="0" name="shoe_rack"
                                                 value="{{ old('shoe_rack') ?? ($booking->others->shoe_rack ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_shoe_rack">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_shoe_rack">+</button></div>
                                     </div>
 
                                 </div>
@@ -1559,8 +1558,8 @@
                                                 id="bar_unit" min="0" name="bar_unit"
                                                 value="{{ old('bar_unit') ?? ($booking->others->bar_unit ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_bar_unit">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_bar_unit">+</button></div>
                                     </div>
 
                                 </div>
@@ -1578,8 +1577,8 @@
                                                 id="mirror" min="0" name="mirror"
                                                 value="{{ old('mirror') ?? ($booking->others->mirror ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_mirror">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_mirror">+</button></div>
                                     </div>
 
                                 </div>
@@ -1597,8 +1596,8 @@
                                                 id="corner_stand" min="0" name="corner_stand"
                                                 value="{{ old('corner_stand') ?? ($booking->others->corner_stand ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_corner_stand">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_corner_stand">+</button></div>
                                     </div>
 
                                 </div>
@@ -1616,8 +1615,8 @@
                                                 id="bar_trolley" min="0" name="bar_trolley"
                                                 value="{{ old('bar_trolley') ?? ($booking->others->bar_trolley ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_bar_trolley">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_bar_trolley">+</button></div>
                                     </div>
 
                                 </div>
@@ -1635,8 +1634,8 @@
                                                 id="file_rack" min="0" name="file_rack"
                                                 value="{{ old('file_rack') ?? ($booking->others->file_rack ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_file_rack">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_file_rack">+</button></div>
                                     </div>
 
                                 </div>
@@ -1681,8 +1680,8 @@
                                                 id="upto_28" min="0" name="upto_28"
                                                 value="{{ old('upto_28') ?? ($booking->tv->up_to_28 ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_upto_28">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_upto_28">+</button></div>
                                     </div>
 
                                 </div>
@@ -1700,8 +1699,8 @@
                                                 id="29_43" min="0" name="from_29_43"
                                                 value="{{ old('from_29_43') ?? ($booking->tv->from_29_to_43 ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_29_43">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_29_43">+</button></div>
                                     </div>
 
                                 </div>
@@ -1719,8 +1718,8 @@
                                                 id="49_55" min="0" name="from_49_55"
                                                 value="{{ old('from_49_55') ?? ($booking->tv->from_49_to_55 ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_49_55">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_49_55">+</button></div>
                                     </div>
 
                                 </div>
@@ -1738,8 +1737,8 @@
                                                 id="above_55" min="0" name="above_55"
                                                 value="{{ old('above_55') ?? ($booking->tv->above_55 ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_above_55">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_above_55">+</button></div>
                                     </div>
 
                                 </div>
@@ -1757,8 +1756,8 @@
                                                 id="home_theater" min="0" name="home_theater"
                                                 value="{{ old('home_theater') ?? ($booking->tv->home_theater ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_home_theater">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_home_theater">+</button></div>
                                     </div>
 
                                 </div>
@@ -1779,8 +1778,8 @@
                                                 id="mini_fridge" min="0" name="mini_fridge"
                                                 value="{{ old('mini_fridge') ?? ($booking->fridge->mini_fridge ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_mini_fridge">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_mini_fridge">+</button></div>
                                     </div>
 
                                 </div>
@@ -1798,8 +1797,8 @@
                                                 id="small_80_liter" min="0" name="small_80_liter"
                                                 value="{{ old('small_80_liter') ?? ($booking->fridge->upto_80_ltrs ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_small_80_liter">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_small_80_liter">+</button></div>
                                     </div>
 
                                 </div>
@@ -1817,8 +1816,8 @@
                                                 id="medium_300_liter" min="0" name="medium_300_liter"
                                                 value="{{ old('medium_300_liter') ?? ($booking->fridge->medium_300_ltrs ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_medium_300_liter">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_medium_300_liter">+</button></div>
                                     </div>
 
                                 </div>
@@ -1836,8 +1835,8 @@
                                                 id="large_400_liter" min="0" name="large_400_liter"
                                                 value="{{ old('large_400_liter') ?? ($booking->fridge->upto_400_ltrs ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_large_400_liter">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_large_400_liter">+</button></div>
                                     </div>
 
                                 </div>
@@ -1855,8 +1854,8 @@
                                                 id="large_450_liter" min="0" name="large_450_liter"
                                                 value="{{ old('large_450_liter') ?? ($booking->fridge->above_450 ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_large_450_liter">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_large_450_liter">+</button></div>
                                     </div>
 
                                 </div>
@@ -1877,8 +1876,8 @@
                                                 id="ac_split" min="0" name="ac_split"
                                                 value="{{ old('ac_split') ?? ($booking->ac->ac_split ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_ac_split">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_ac_split">+</button></div>
                                     </div>
 
                                 </div>
@@ -1896,8 +1895,8 @@
                                                 id="ac_window" min="0" name="ac_window"
                                                 value="{{ old('ac_window') ?? ($booking->ac->ac_window ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_ac_window">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_ac_window">+</button></div>
                                     </div>
 
                                 </div>
@@ -1915,8 +1914,8 @@
                                                 id="ac_tower" min="0" name="ac_tower"
                                                 value="{{ old('ac_tower') ?? ($booking->ac->ac_tower ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_ac_tower">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_ac_tower">+</button></div>
                                     </div>
 
                                 </div>
@@ -1933,8 +1932,8 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="cooler" min="0" name="cooler"
                                                 value="{{ old('cooler') ?? ($booking->ac->cooler ?? '0') }}"></div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_cooler">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_cooler">+</button></div>
                                     </div>
 
                                 </div>
@@ -1952,8 +1951,8 @@
                                                 id="ceiling_fan" min="0" name="ceiling_fan"
                                                 value="{{ old('ceiling_fan') ?? ($booking->ac->ceiling_fan ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_ceiling_fan">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_ceiling_fan">+</button></div>
                                     </div>
 
                                 </div>
@@ -1971,8 +1970,8 @@
                                                 id="table_fan" min="0" name="table_fan"
                                                 value="{{ old('table_fan') ?? ($booking->ac->table_fan ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_table_fan">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_table_fan">+</button></div>
                                     </div>
 
                                 </div>
@@ -1993,8 +1992,8 @@
                                                 id="computer" min="0" name="computer"
                                                 value="{{ old('computer') ?? ($booking->computer->computer ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_computer">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_computer">+</button></div>
                                     </div>
 
                                 </div>
@@ -2012,8 +2011,8 @@
                                                 id="printer" min="0" name="printer"
                                                 value="{{ old('printer') ?? ($booking->computer->printer ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_printer">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_printer">+</button></div>
                                     </div>
 
                                 </div>
@@ -2031,8 +2030,8 @@
                                                 id="scanner" min="0" name="scanner"
                                                 value="{{ old('scanner') ?? ($booking->computer->scanner ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_scanner">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_scanner">+</button></div>
                                     </div>
 
                                 </div>
@@ -2052,8 +2051,8 @@
                                                 id="swing_machine" min="0" name="swing_machine"
                                                 value="{{ old('swing_machine') ?? ($booking->homeutility->swing_machine ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_swing_machine">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_swing_machine">+</button></div>
                                     </div>
 
                                 </div>
@@ -2071,8 +2070,8 @@
                                                 id="vaccum_cleaner" min="0" name="vaccum_cleaner"
                                                 value="{{ old('vaccum_cleaner') ?? ($booking->homeutility->vacuum_cleaner ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_vaccum_cleaner">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_vaccum_cleaner">+</button></div>
                                     </div>
 
                                 </div>
@@ -2090,8 +2089,8 @@
                                                 id="lamp" min="0" name="lamp"
                                                 value="{{ old('lamp') ?? ($booking->homeutility->lamp ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_lamp">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_lamp">+</button></div>
                                     </div>
 
                                 </div>
@@ -2109,8 +2108,8 @@
                                                 id="iron_board" min="0" name="iron_board"
                                                 value="{{ old('iron_board') ?? ($booking->homeutility->iron_board ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_iron_board">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_iron_board">+</button></div>
                                     </div>
 
                                 </div>
@@ -2128,8 +2127,8 @@
                                                 id="dish_antenna" min="0" name="dish_antenna"
                                                 value="{{ old('dish_antenna') ?? ($booking->homeutility->dish_antenna ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_dish_antenna">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_dish_antenna">+</button></div>
                                     </div>
 
                                 </div>
@@ -2147,8 +2146,8 @@
                                                 id="decorative_items" min="0" name="decorative_items"
                                                 value="{{ old('decorative_items') ?? ($booking->homeutility->decorative_items ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_decorative_items">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_decorative_items">+</button></div>
                                     </div>
 
                                 </div>
@@ -2166,8 +2165,8 @@
                                                 id="mirror_big" min="0" name="mirror_big"
                                                 value="{{ old('mirror_big') ?? ($booking->homeutility->mirror_big ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_mirror_big">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_mirror_big">+</button></div>
                                     </div>
 
                                 </div>
@@ -2185,8 +2184,8 @@
                                                 id="ladder" min="0" name="ladder"
                                                 value="{{ old('ladder') ?? ($booking->homeutility->ladder ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_ladder">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_ladder">+</button></div>
                                     </div>
 
                                 </div>
@@ -2222,8 +2221,8 @@
                                                 id="washing_machine" min="0" name="washing_machine"
                                                 value="{{ old('washing_machine') ?? ($booking->bathroomutility->washing_machine ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_washing_machine">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_washing_machine">+</button></div>
                                     </div>
 
                                 </div>
@@ -2241,8 +2240,8 @@
                                                 id="bucket" min="0" name="bucket"
                                                 value="{{ old('bucket') ?? ($booking->bathroomutility->bucket ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_bucket">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_bucket">+</button></div>
                                     </div>
 
                                 </div>
@@ -2260,8 +2259,8 @@
                                                 id="tub" min="0" name="tub"
                                                 value="{{ old('tub') ?? ($booking->bathroomutility->tub ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_tub">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_tub">+</button></div>
                                     </div>
 
                                 </div>
@@ -2279,8 +2278,8 @@
                                                 id="geyser" min="0" name="geyser"
                                                 value="{{ old('geyser') ?? ($booking->bathroomutility->geyser ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_geyser">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_geyser">+</button></div>
                                     </div>
 
                                 </div>
@@ -2298,8 +2297,8 @@
                                                 id="bathtub" min="0" name="bathtub"
                                                 value="{{ old('bathtub') ?? ($booking->bathroomutility->bathtub ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_bathtub">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_bathtub">+</button></div>
                                     </div>
 
                                 </div>
@@ -2317,8 +2316,8 @@
                                                 id="water_drum" min="0" name="water_drum"
                                                 value="{{ old('water_drum') ?? ($booking->bathroomutility->water_drum ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_water_drum">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_water_drum">+</button></div>
                                     </div>
 
                                 </div>
@@ -2339,8 +2338,8 @@
                                                 id="kitchen_trolly" min="0" name="kitchen_trolly"
                                                 value="{{ old('kitchen_trolly') ?? ($booking->kithchenutility->kitchen_trolley ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_kitchen_trolly">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_kitchen_trolly">+</button></div>
                                     </div>
 
                                 </div>
@@ -2358,8 +2357,8 @@
                                                 id="kitchen_wall_unit" min="0" name="kitchen_wall_unit"
                                                 value="{{ old('kitchen_wall_unit') ?? ($booking->kithchenutility->kitchen_wall_unit ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_kitchen_wall_unit">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_kitchen_wall_unit">+</button></div>
                                     </div>
 
                                 </div>
@@ -2377,8 +2376,8 @@
                                                 id="gas_stove" min="0" name="gas_stove"
                                                 value="{{ old('gas_stove') ?? ($booking->kithchenutility->gas_stove ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_gas_stove">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_gas_stove">+</button></div>
                                     </div>
 
                                 </div>
@@ -2396,8 +2395,8 @@
                                                 id="kitchen_rack" min="0" name="kitchen_rack"
                                                 value="{{ old('kitchen_rack') ?? ($booking->kithchenutility->kitchen_rack ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_kitchen_rack">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_kitchen_rack">+</button></div>
                                     </div>
 
                                 </div>
@@ -2415,8 +2414,8 @@
                                                 id="cooking_range" min="0" name="cooking_range"
                                                 value="{{ old('cooking_range') ?? ($booking->kithchenutility->cooking_range ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_cooking_range">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_cooking_range">+</button></div>
                                     </div>
 
                                 </div>
@@ -2434,8 +2433,8 @@
                                                 id="gas_cylinder" min="0" name="gas_cylinder"
                                                 value="{{ old('gas_cylinder') ?? ($booking->kithchenutility->gas_cylinder ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_gas_cylinder">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_gas_cylinder">+</button></div>
                                     </div>
 
                                 </div>
@@ -2454,8 +2453,8 @@
                                                 id="microwave" min="0" name="microwave"
                                                 value="{{ old('microwave') ?? ($booking->kithchenutility->microwave_otg ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_microwave">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_microwave">+</button></div>
                                     </div>
 
                                 </div>
@@ -2474,8 +2473,8 @@
                                                 id="water_purifier" min="0" name="water_purifier"
                                                 value="{{ old('water_purifier') ?? ($booking->kithchenutility->water_purifier ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_water_purifier">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_water_purifier">+</button></div>
                                     </div>
 
                                 </div>
@@ -2493,8 +2492,8 @@
                                                 id="dish_washer" min="0" name="dish_washer"
                                                 value="{{ old('dish_washer') ?? ($booking->kithchenutility->dishwasher ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_dish_washer">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_dish_washer">+</button></div>
                                     </div>
 
                                 </div>
@@ -2512,8 +2511,8 @@
                                                 id="exhaust_fan" min="0" name="exhaust_fan"
                                                 value="{{ old('exhaust_fan') ?? ($booking->kithchenutility->exhaust_fan ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_exhaust_fan">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_exhaust_fan">+</button></div>
                                     </div>
 
                                 </div>
@@ -2531,8 +2530,8 @@
                                                 id="chimney" min="0" name="chimney"
                                                 value="{{ old('chimney') ?? ($booking->kithchenutility->chimney ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_chimney">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_chimney">+</button></div>
                                     </div>
 
                                 </div>
@@ -2568,8 +2567,8 @@
                                                 id="self_packed_box" min="0" name="self_packed_box"
                                                 value="{{ old('self_packed_box') ?? ($booking->cartoon->self_packed_boxes ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_self_packed_box">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_self_packed_box">+</button></div>
                                     </div>
 
                                 </div>
@@ -2587,8 +2586,8 @@
                                                 id="company_packed_box" min="0" name="company_packed_box"
                                                 value="{{ old('company_packed_box') ?? ($booking->cartoon->company_carton_boxes ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_company_packed_box">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_company_packed_box">+</button></div>
                                     </div>
 
                                 </div>
@@ -2608,8 +2607,8 @@
                                                 id="self_packed_bag" min="0" name="self_packed_bag"
                                                 value="{{ old('self_packed_bag') ?? ($booking->gunnybag->self_packed_bags ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_self_packed_bag">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_self_packed_bag">+</button></div>
                                     </div>
 
                                 </div>
@@ -2627,8 +2626,8 @@
                                                 id="company_packed_bag" min="0" name="company_packed_bag"
                                                 value="{{ old('company_packed_bag') ?? ($booking->gunnybag->company_gunny_bags ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_company_packed_bag">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_company_packed_bag">+</button></div>
                                     </div>
 
                                 </div>
@@ -2647,8 +2646,8 @@
                                                 name="self_packed_jumboo_bag"
                                                 value="{{ old('self_packed_jumboo_bag') ?? ($booking->gunnybag->self_packed_jumbo_plastic_bags ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_self_packed_jumboo_bag">+</button>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_self_packed_jumboo_bag">+</button>
                                         </div>
                                     </div>
 
@@ -2669,8 +2668,8 @@
                                                 id="small_suitcase" min="0" name="small_suitcase"
                                                 value="{{ old('small_suitcase') ?? ($booking->suitcase->small_suitcase_bags ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_small_suitcase">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_small_suitcase">+</button></div>
                                     </div>
 
                                 </div>
@@ -2688,8 +2687,8 @@
                                                 id="medium_suitcase" min="0" name="medium_suitcase"
                                                 value="{{ old('medium_suitcase') ?? ($booking->suitcase->medium_suitcase_bags ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_medium_suitcase">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_medium_suitcase">+</button></div>
                                     </div>
 
                                 </div>
@@ -2707,8 +2706,8 @@
                                                 id="large_suitcase" min="0" name="large_suitcase"
                                                 value="{{ old('large_suitcase') ?? ($booking->suitcase->large_suitcase_bags ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_large_suitcase">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_large_suitcase">+</button></div>
                                     </div>
 
                                 </div>
@@ -2729,8 +2728,8 @@
                                                 name="iron_wooden_trunk_small"
                                                 value="{{ old('iron_wooden_trunk_small') ?? ($booking->trunk->iron_wooden_trunk_small ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_iron_wooden_trunk_small">+</button>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_iron_wooden_trunk_small">+</button>
                                         </div>
                                     </div>
 
@@ -2750,8 +2749,8 @@
                                                 name="iron_wooden_trunk_medium"
                                                 value="{{ old('iron_wooden_trunk_medium') ?? ($booking->trunk->iron_wooden_trunk_medium ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_iron_wooden_trunk_medium">+</button>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_iron_wooden_trunk_medium">+</button>
                                         </div>
                                     </div>
 
@@ -2771,8 +2770,8 @@
                                                 name="iron_wooden_trunk_big"
                                                 value="{{ old('iron_wooden_trunk_big') ?? ($booking->trunk->iron_wooden_trunk_big ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_iron_wooden_trunk_big">+</button>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_iron_wooden_trunk_big">+</button>
                                         </div>
                                     </div>
 
@@ -2816,8 +2815,8 @@
                                                 id="cycle" min="0" name="cycle"
                                                 value="{{ old('cycle') ?? ($booking->vehicle->cycle ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_cycle">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_cycle">+</button></div>
                                     </div>
 
                                 </div>
@@ -2835,8 +2834,8 @@
                                                 id="scooty" min="0" name="scooty"
                                                 value="{{ old('scooty') ?? ($booking->vehicle->scooty ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_scooty">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_scooty">+</button></div>
                                     </div>
 
                                 </div>
@@ -2854,8 +2853,8 @@
                                                 id="bike" min="0" name="bike"
                                                 value="{{ old('bike') ?? ($booking->vehicle->bike ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_bike">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_bike">+</button></div>
                                     </div>
 
                                 </div>
@@ -2872,8 +2871,8 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="car" min="0" name="car"
                                                 value="{{ old('car') ?? ($booking->vehicle->car ?? '0') }}"></div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_car">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_car">+</button></div>
                                     </div>
 
                                 </div>
@@ -2893,8 +2892,8 @@
                                                 id="exercise_cycle" min="0" name="exercise_cycle"
                                                 value="{{ old('exercise_cycle') ?? ($booking->gym_equipment->exercise_cycle ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_exercise_cycle">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_exercise_cycle">+</button></div>
                                     </div>
 
                                 </div>
@@ -2912,8 +2911,8 @@
                                                 id="treadmil" min="0" name="treadmil"
                                                 value="{{ old('treadmil') ?? ($booking->gym_equipment->treadmill ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_treadmil">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_treadmil">+</button></div>
                                     </div>
 
                                 </div>
@@ -2931,8 +2930,8 @@
                                                 id="dumbbells" min="0" name="dumbbells"
                                                 value="{{ old('dumbbells') ?? ($booking->gym_equipment->weights_dumbbells ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_dumbbells">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_dumbbells">+</button></div>
                                     </div>
 
                                 </div>
@@ -2952,8 +2951,8 @@
                                                 id="piano" min="0" name="piano"
                                                 value="{{ old('piano') ?? ($booking->musical_instrument->piano ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_piano">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_piano">+</button></div>
                                     </div>
 
                                 </div>
@@ -2971,8 +2970,8 @@
                                                 id="guitar" min="0" name="guitar"
                                                 value="{{ old('guitar') ?? ($booking->musical_instrument->guitar ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_guitar">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_guitar">+</button></div>
                                     </div>
 
                                 </div>
@@ -2990,8 +2989,8 @@
                                                 id="veena" min="0" name="veena"
                                                 value="{{ old('veena') ?? ($booking->musical_instrument->veena ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_veena">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_veena">+</button></div>
                                     </div>
 
                                 </div>
@@ -3009,8 +3008,8 @@
                                                 id="tabla" min="0" name="tabla"
                                                 value="{{ old('tabla') ?? ($booking->musical_instrument->tabla ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_tabla">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_tabla">+</button></div>
                                     </div>
 
                                 </div>
@@ -3028,8 +3027,8 @@
                                                 id="drums" min="0" name="drums"
                                                 value="{{ old('drums') ?? ($booking->musical_instrument->drums ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_drums">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_drums">+</button></div>
                                     </div>
 
                                 </div>
@@ -3049,8 +3048,8 @@
                                                 id="small_plants" min="0" name="small_plants"
                                                 value="{{ old('small_plants') ?? ($booking->plant->small_plants ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_small_plants">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_small_plants">+</button></div>
                                     </div>
 
                                 </div>
@@ -3068,8 +3067,8 @@
                                                 id="medium_plants" min="0" name="medium_plants"
                                                 value="{{ old('medium_plants') ?? ($booking->plant->medium_plants ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_medium_plants">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_medium_plants">+</button></div>
                                     </div>
 
                                 </div>
@@ -3087,8 +3086,8 @@
                                                 id="big_plants" min="0" name="big_plants"
                                                 value="{{ old('big_plants') ?? ($booking->plant->big_plants ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_big_plants">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_big_plants">+</button></div>
                                     </div>
 
                                 </div>
@@ -3108,8 +3107,8 @@
                                                 id="invertor" min="0" name="invertor"
                                                 value="{{ old('invertor') ?? ($booking->invertor->invertor ?? '0') }}">
                                         </div>
-                                        <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
-                                                id="plusBtn_invertor">+</button></div>
+                                        <div class="col-md-3"><button class="btn btn-success btn-sm"
+                                                type="button" id="plusBtn_invertor">+</button></div>
                                     </div>
 
                                 </div>
@@ -3141,62 +3140,170 @@
 
         const tabMapping = {
             //FURNITURE KEYWORDS
-            'sofa': { mainTab: 'furniture-tab', subTab: 'sofa-subtab' },
-            'bed': { mainTab: 'furniture-tab', subTab: 'bed-subtab' },
-            'matress': { mainTab: 'furniture-tab', subTab: 'matress-subtab' },
-            'almirah': { mainTab: 'furniture-tab', subTab: 'almirah-subtab' },
-            'wardrobe': { mainTab: 'furniture-tab', subTab: 'almirah-subtab' },
-            'chair': { mainTab: 'furniture-tab', subTab: 'chair-subtab' },
-            'table': { mainTab: 'furniture-tab', subTab: 'table-subtab' },
-            'wall unit': { mainTab: 'furniture-tab', subTab: 'other-subtab' },
+            'sofa': {
+                mainTab: 'furniture-tab',
+                subTab: 'sofa-subtab'
+            },
+            'bed': {
+                mainTab: 'furniture-tab',
+                subTab: 'bed-subtab'
+            },
+            'matress': {
+                mainTab: 'furniture-tab',
+                subTab: 'matress-subtab'
+            },
+            'almirah': {
+                mainTab: 'furniture-tab',
+                subTab: 'almirah-subtab'
+            },
+            'wardrobe': {
+                mainTab: 'furniture-tab',
+                subTab: 'almirah-subtab'
+            },
+            'chair': {
+                mainTab: 'furniture-tab',
+                subTab: 'chair-subtab'
+            },
+            'table': {
+                mainTab: 'furniture-tab',
+                subTab: 'table-subtab'
+            },
+            'wall unit': {
+                mainTab: 'furniture-tab',
+                subTab: 'other-subtab'
+            },
 
             //TABS KEYWORDS
-            'appliances': { mainTab: 'appliances-tab' , subTab: 'tv-subtab' },
-            'kitchen': { mainTab: 'kitchen-tab' , subTab: 'kitchen-subtab' },
-            'bathroom': { mainTab: 'kitchen-tab' , subTab: 'bathroom-subtab' },
-            'boxes': { mainTab: 'boxes-tab' , subTab: 'carton-subtab' },
-            'bags': { mainTab: 'boxes-tab' , subTab: 'bags-subtab' },
-            'vehicle': { mainTab: 'vehicle-tab' ,  subTab: 'vehicle-subtab' },
+            'appliances': {
+                mainTab: 'appliances-tab',
+                subTab: 'tv-subtab'
+            },
+            'kitchen': {
+                mainTab: 'kitchen-tab',
+                subTab: 'kitchen-subtab'
+            },
+            'bathroom': {
+                mainTab: 'kitchen-tab',
+                subTab: 'bathroom-subtab'
+            },
+            'boxes': {
+                mainTab: 'boxes-tab',
+                subTab: 'carton-subtab'
+            },
+            'bags': {
+                mainTab: 'boxes-tab',
+                subTab: 'bags-subtab'
+            },
+            'vehicle': {
+                mainTab: 'vehicle-tab',
+                subTab: 'vehicle-subtab'
+            },
             //APPLIANCES KEYWORDS
-            'tv': { mainTab: 'appliances-tab' , subTab: 'tv-subtab' },
-            'fridge': { mainTab:'appliances-tab' , subTab: 'fridge-subtab' },
-            'AC': { mainTab: 'appliances-tab' , subTab: 'ac-subtab' },
-            'cooler': { mainTab: 'appliances-tab' , subTab: 'ac-subtab' },
-            'fan': { mainTab: 'appliances-tab' , subTab: 'ac-subtab' },
-            'computer': { mainTab:'appliances-tab' , subTab: 'computer-subtab' },
-            'printer': { mainTab:'appliances-tab' , subTab: 'computer-subtab' },
-            'home': { mainTab:'appliances-tab' , subTab: 'home-subtab' },
+            'tv': {
+                mainTab: 'appliances-tab',
+                subTab: 'tv-subtab'
+            },
+            'fridge': {
+                mainTab: 'appliances-tab',
+                subTab: 'fridge-subtab'
+            },
+            'AC': {
+                mainTab: 'appliances-tab',
+                subTab: 'ac-subtab'
+            },
+            'cooler': {
+                mainTab: 'appliances-tab',
+                subTab: 'ac-subtab'
+            },
+            'fan': {
+                mainTab: 'appliances-tab',
+                subTab: 'ac-subtab'
+            },
+            'computer': {
+                mainTab: 'appliances-tab',
+                subTab: 'computer-subtab'
+            },
+            'printer': {
+                mainTab: 'appliances-tab',
+                subTab: 'computer-subtab'
+            },
+            'home': {
+                mainTab: 'appliances-tab',
+                subTab: 'home-subtab'
+            },
             //  BOXES KEYWORDS
-            'carton': { mainTab: 'boxes-tab' , subTab: 'carton-subtab' },
-            'gunny': { mainTab: 'boxes-tab' , subTab: 'gbags-subtab' },
-            'gunny bags': { mainTab:  'boxes-tab' , subTab: 'gbags-subtab' },
-            'bags': { mainTab:  'boxes-tab' , subTab: 'bags-subtab' },
-            'trunk': { mainTab: 'boxes-tab' , subTab: 'trunk-subtab' },
+            'carton': {
+                mainTab: 'boxes-tab',
+                subTab: 'carton-subtab'
+            },
+            'gunny': {
+                mainTab: 'boxes-tab',
+                subTab: 'gbags-subtab'
+            },
+            'gunny bags': {
+                mainTab: 'boxes-tab',
+                subTab: 'gbags-subtab'
+            },
+            'bags': {
+                mainTab: 'boxes-tab',
+                subTab: 'bags-subtab'
+            },
+            'trunk': {
+                mainTab: 'boxes-tab',
+                subTab: 'trunk-subtab'
+            },
             //VEHICLE KEYWORDS
-            'gym': { mainTab: 'vehicle-tab' , subTab: 'gym-subtab' },
-            'gym equipments': { mainTab: 'vehicle-tab' , subTab: 'gym-subtab' },
-            'gym equipment': { mainTab: 'vehicle-tab' , subTab: 'gym-subtab' },
-            'instrument': { mainTab: 'vehicle-tab' , subTab: 'instrument-subtab' },
-            'instruments': { mainTab: 'vehicle-tab' , subTab: 'instrument-subtab' },
-            'plant': { mainTab: 'vehicle-tab' , subTab: 'plant-subtab' },
-            'plants': { mainTab: 'vehicle-tab' , subTab: 'plant-subtab' },
-            'inventory': { mainTab: 'vehicle-tab' , subTab: 'inventory-subtab' },
-            'battery': { mainTab: 'vehicle-tab' , subTab: 'inventory-subtab' },
+            'gym': {
+                mainTab: 'vehicle-tab',
+                subTab: 'gym-subtab'
+            },
+            'gym equipments': {
+                mainTab: 'vehicle-tab',
+                subTab: 'gym-subtab'
+            },
+            'gym equipment': {
+                mainTab: 'vehicle-tab',
+                subTab: 'gym-subtab'
+            },
+            'instrument': {
+                mainTab: 'vehicle-tab',
+                subTab: 'instrument-subtab'
+            },
+            'instruments': {
+                mainTab: 'vehicle-tab',
+                subTab: 'instrument-subtab'
+            },
+            'plant': {
+                mainTab: 'vehicle-tab',
+                subTab: 'plant-subtab'
+            },
+            'plants': {
+                mainTab: 'vehicle-tab',
+                subTab: 'plant-subtab'
+            },
+            'inventory': {
+                mainTab: 'vehicle-tab',
+                subTab: 'inventory-subtab'
+            },
+            'battery': {
+                mainTab: 'vehicle-tab',
+                subTab: 'inventory-subtab'
+            },
 
         };
 
         function activateTabs(mainTabId, subTabId) {
 
-        if (mainTabId) {
-            const mainTabElement = new bootstrap.Tab(document.getElementById(mainTabId));
-            mainTabElement.show();
-        }
+            if (mainTabId) {
+                const mainTabElement = new bootstrap.Tab(document.getElementById(mainTabId));
+                mainTabElement.show();
+            }
 
-        if (subTabId) {
-            const subTabElement = new bootstrap.Tab(document.getElementById(subTabId));
-            subTabElement.show();
+            if (subTabId) {
+                const subTabElement = new bootstrap.Tab(document.getElementById(subTabId));
+                subTabElement.show();
+            }
         }
-    }
 
 
         function activateTabBasedOnSearch(searchTerm) {
@@ -3231,79 +3338,74 @@
         }
 
 
-     searchLink.addEventListener('click', function (event) {
-        event.preventDefault();
-        updateSearchLink();
+        searchLink.addEventListener('click', function(event) {
+            event.preventDefault();
+            updateSearchLink();
 
-    });
-
-
-
+        });
     </script>
-<script>
+    <script>
+        function highlightAndShowInTab(searchTerm) {
+            const term = searchTerm.toLowerCase().trim();
 
-    function highlightAndShowInTab(searchTerm) {
-        const term = searchTerm.toLowerCase().trim();
-
-        const allTabs = document.querySelectorAll('.tab-pane');
-        let matchFound = false;
-
-
-        allTabs.forEach(tab => {
-            const itemsInTab = tab.querySelectorAll('.row');
-
-            let subTabMatchFound = false;
+            const allTabs = document.querySelectorAll('.tab-pane');
+            let matchFound = false;
 
 
-            itemsInTab.forEach(item => {
-                const bTag = item.querySelector('b');
-                if (bTag) {
-                    const itemText = bTag.textContent.toLowerCase();
+            allTabs.forEach(tab => {
+                const itemsInTab = tab.querySelectorAll('.row');
 
-                    if (itemText.includes(term)) {
+                let subTabMatchFound = false;
 
-                        bTag.style.backgroundColor = 'white';
-                        bTag.style.color = 'black';
-                        item.style.display = 'flex';
-                        subTabMatchFound = true;
-                        matchFound = true;
-                    } else {
-                        item.style.display = 'none';
+
+                itemsInTab.forEach(item => {
+                    const bTag = item.querySelector('b');
+                    if (bTag) {
+                        const itemText = bTag.textContent.toLowerCase();
+
+                        if (itemText.includes(term)) {
+
+                            bTag.style.backgroundColor = 'white';
+                            bTag.style.color = 'black';
+                            item.style.display = 'flex';
+                            subTabMatchFound = true;
+                            matchFound = true;
+                        } else {
+                            item.style.display = 'none';
+                        }
                     }
+                });
+
+                if (subTabMatchFound) {
+                    tab.classList.add('active', 'show');
+                } else {
+                    tab.classList.remove('active', 'show');
                 }
             });
 
-            if (subTabMatchFound) {
-                tab.classList.add('active', 'show');
-            } else {
-                tab.classList.remove('active', 'show');
-            }
+            // if (!matchFound) {
+            //     alert('Item not found'); // Optionally alert the user if no match is found
+            // }
+        }
+
+
+        function searchAndShowAll() {
+            const searchInput = document.getElementById('item-search'); // Get the search input element
+            const searchTerm = searchInput.value; // Get the search term
+
+            highlightAndShowInTab(searchTerm);
+        }
+
+
+        document.getElementById('search-link').addEventListener('click', function(event) {
+            event.preventDefault(); // Prevent the default link behavior
+            searchAndShowAll();
         });
-
-        // if (!matchFound) {
-        //     alert('Item not found'); // Optionally alert the user if no match is found
-        // }
-    }
-
-
-    function searchAndShowAll() {
-        const searchInput = document.getElementById('item-search'); // Get the search input element
-        const searchTerm = searchInput.value; // Get the search term
-
-        highlightAndShowInTab(searchTerm);
-    }
-
-
-    document.getElementById('search-link').addEventListener('click', function(event) {
-        event.preventDefault(); // Prevent the default link behavior
-        searchAndShowAll();
-    });
-</script>
+    </script>
 
 
     <script>
-
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
 
             var furnitureTab = new bootstrap.Tab(document.querySelector('a[href="#tab-1"]'));
             furnitureTab.show();

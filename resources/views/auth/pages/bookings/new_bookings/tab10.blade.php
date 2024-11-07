@@ -1,63 +1,63 @@
-<x-new-bookings page-title="Tab 10" :company="$company">
+<x-new-bookings page-title="Tab 10
 
     <x-auth.form form-action="{{ route('tab10s.store') }}" enctype="">
 
-        <h3 style="color: red;">{{ __('Save or Quote') }}</h3>
-        <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
-        <input type="hidden" name="company_id" value="{{ request()->company_id }}">
-        <div class="mb-3">
-            <input type="radio" id="save_option" name="save_or_quote" value="save">
-            <label for="save_option">{{ __('Save') }}</label>
+    <h3 style="color: red;">{{ __('Save or Quote') }}</h3>
+    <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
+    <input type="hidden" name="company_id" value="{{ request()->company_id }}">
+    <div class="mb-3">
+        <input type="radio" id="save_option" name="save_or_quote" value="save">
+        <label for="save_option">{{ __('Save') }}</label>
 
-            <input type="radio" id="quote_option" name="save_or_quote" value="quote">
-            <label for="quote_option">{{ __('Quote') }}</label>
+        <input type="radio" id="quote_option" name="save_or_quote" value="quote">
+        <label for="quote_option">{{ __('Quote') }}</label>
+    </div>
+
+    <div id="quote_form" style="display: block;">
+        <h4 style="color: red;">{{ __('Quote') }}</h4>
+        <div class="row mb-3">
+            <div class="col">
+                <label>{{ __('SR#') }}</label>
+            </div>
+            <div class="col">
+                <label>{{ __('Particular') }}</label>
+            </div>
+            <div class="col">
+                <label>{{ __('Unit') }}</label>
+            </div>
+            <div class="col">
+                <label>{{ __('Amount') }}</label>
+            </div>
         </div>
 
-        <div id="quote_form" style="display: block;">
-            <h4 style="color: red;">{{ __('Quote') }}</h4>
+        @for ($i = 1; $i <= 9; $i++)
             <div class="row mb-3">
                 <div class="col">
-                    <label>{{ __('SR#') }}</label>
+                    <input type="text" class="form-control" value="{{ $i }}" readonly>
                 </div>
                 <div class="col">
-                    <label>{{ __('Particular') }}</label>
+                    <input type="text" class="form-control" name="particulars[]" placeholder="Particular">
                 </div>
                 <div class="col">
-                    <label>{{ __('Unit') }}</label>
+                    <input type="text" class="form-control" name="units[]" placeholder="Unit">
                 </div>
                 <div class="col">
-                    <label>{{ __('Amount') }}</label>
+                    <input type="number" class="form-control" name="amounts[]" placeholder="Amount">
                 </div>
             </div>
+        @endfor
+    </div>
 
-            @for ($i = 1; $i <= 9; $i++)
-                <div class="row mb-3">
-                    <div class="col">
-                        <input type="text" class="form-control" value="{{ $i }}" readonly>
-                    </div>
-                    <div class="col">
-                        <input type="text" class="form-control" name="particulars[]" placeholder="Particular">
-                    </div>
-                    <div class="col">
-                        <input type="text" class="form-control" name="units[]" placeholder="Unit">
-                    </div>
-                    <div class="col">
-                        <input type="number" class="form-control" name="amounts[]" placeholder="Amount">
-                    </div>
-                </div>
-            @endfor
-        </div>
+    <div class="d-flex justify-content-end">
+        <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '9']) }}"
+            class="mb-3 mx-2 btn btn-secondary">
+            {{ __('Previous') }}
+        </a>
 
-        <div class="d-flex justify-content-end">
-            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '9']) }}"
-                class="mb-3 mx-2 btn btn-secondary">
-                {{ __('Previous') }}
-            </a>
+        <x-auth.input-button btn-class="mb-3 btn-primary" id="dynamic_button" btn-type="submit"
+            btn-value="{{ __('OK') }}" />
 
-            <x-auth.input-button btn-class="mb-3 btn-primary" id="dynamic_button" btn-type="submit"
-                btn-value="{{ __('OK') }}" />
-
-        </div>
+    </div>
 
     </x-auth.form>
 </x-new-bookings>

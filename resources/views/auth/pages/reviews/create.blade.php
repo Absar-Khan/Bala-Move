@@ -1,6 +1,7 @@
-<x-new-bookings page-title="Rreviews" :company="$company">
+<x-new-bookings page-title="Rreviews">
     <!DOCTYPE html>
     <html lang="en">
+
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,22 +13,23 @@
                 cursor: pointer;
                 color: gray;
             }
+
             .star-rating .star.checked {
                 color: gold;
             }
         </style>
     </head>
     @php
-    $booking_id = App\Models\Booking::first()?->id;
-@endphp
+        $booking_id = App\Models\Booking::first()?->id;
+    @endphp
 
     <body>
         <div class="container mt-5">
             <x-auth.form form-action="{{ route('reviews.store') }}" enctype="true">
                 @if (auth()->check())
-                <input type="hidden" value="{{ auth()->user()->id }}" name="user_id">
-               @endif
-                <input type="hidden" name="booking_id" value="{{$booking_id}}">
+                    <input type="hidden" value="{{ auth()->user()->id }}" name="user_id">
+                @endif
+                <input type="hidden" name="booking_id" value="{{ $booking_id }}">
                 <div class="mb-3">
                     <label for="rating" class="form-label">Rate Us</label>
                     <div id="starRating" class="star-rating">
@@ -42,7 +44,8 @@
 
                 <div class="mb-3">
                     <label for="comment" class="form-label">Your Comments</label>
-                    <input type="text" class="form-control" id="comment" name="message" placeholder="Enter your comments">
+                    <input type="text" class="form-control" id="comment" name="message"
+                        placeholder="Enter your comments">
                 </div>
 
                 <button type="submit" class="btn btn-primary">Submit</button>
@@ -62,6 +65,7 @@
             });
         </script>
     </body>
+
     </html>
 
 </x-new-bookings>

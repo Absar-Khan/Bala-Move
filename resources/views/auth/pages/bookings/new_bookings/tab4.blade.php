@@ -5,7 +5,7 @@
     }
 </style>
 
-<x-new-bookings page-title="Tab 4" :company="$company">
+<x-new-bookings page-title="Tab 4">
     <x-auth.form form-action="{{ route('tab4s.store') }}" enctype="" id="main-form">
 
         <h3 style="color: red;">{{ __('From') }}</h3>

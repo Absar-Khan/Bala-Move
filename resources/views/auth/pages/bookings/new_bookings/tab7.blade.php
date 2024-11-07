@@ -1,6 +1,6 @@
-<x-new-bookings page-title="Tab 7" :company="$company">
+<x-new-bookings page-title="Tab 7">
 
-   <x-auth.form form-action="{{ route('tab7s.store') }}" enctype="">
+    <x-auth.form form-action="{{ route('tab7s.store') }}" enctype="">
 
         <h3 style="color: red;">{{ __('Additional Services') }}</h3>
 
@@ -13,7 +13,8 @@
                     <label class="fw-bold" style="color: red;">{{ __('Service') }}</label>
                     <select name="services[]" class="form-control">
                         <option value="">{{ __('Select Service') }}</option>
-                        <option value="furniture_removal_fitting">{{ __('Remove and fitting of basic furniture') }}</option>
+                        <option value="furniture_removal_fitting">{{ __('Remove and fitting of basic furniture') }}
+                        </option>
                         <option value="ac_remove_only">{{ __('AC remove only') }}</option>
                         <option value="ac_fitting_only">{{ __('AC fitting only') }}</option>
                         <option value="ac_remove_fitting">{{ __('AC remove and fitting') }}</option>
