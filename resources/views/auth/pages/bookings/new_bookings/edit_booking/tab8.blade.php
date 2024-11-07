@@ -1,6 +1,5 @@
-<x-new-bookings page-title="Tab 1">
-    <x-auth.form form-action="{{ route('tab8s.update', ['id' => $data->id, 'company_id' => request()->company_id]) }}"
-        enctype="">
+<x-new-bookings page-title="Tab 8" :company="$company">
+    <x-auth.form form-action="{{ route('tab8s.update', ['id' => $data->id , 'company_id'=> request()->company_id]) }}" enctype="">
         @method('POST')
         @csrf
         <x-auth.card card-header="Note">

@@ -1,4 +1,4 @@
-<x-new-bookings page-title="Tab 1">
+<x-new-bookings page-title="Tab 3" :company="$company">
 
     @dump($data)
     <x-auth.form form-action="{{ route('tab3s.update', ['company_id' => request()->company_id]) }}" enctype="">

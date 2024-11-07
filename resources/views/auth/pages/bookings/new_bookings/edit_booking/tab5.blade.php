@@ -1,4 +1,5 @@
-<x-new-bookings page-title="Tab 1">
+<x-new-bookings page-title="Tab 5" :company="$company">
+
     <x-auth.form form-action="{{ route('tab6s.update', ['id' => $data->id, 'company_id' => request()->company_id]) }}"
         enctype="">
         @method('POST')
@@ -118,7 +119,7 @@
                     <input type="hidden" value="{{ request()->company_id }}" name="company_id">
                     <input type="hidden" value="{{ request()->booking_id }}" name="booking_id">
 
-                    <x-auth.input-button btn-class=" mt-3mb-3 btn-primary" btn-type="submit"
+                    <x-auth.input-button btn-class=" mt-3 mb-3 btn-primary" btn-type="submit"
                         btn-value="{{ __('Update') }}" />
                 </x-auth.card>
             </x-auth.form>
