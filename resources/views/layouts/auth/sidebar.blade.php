@@ -100,7 +100,7 @@
                     </a>
                     <ul id="users" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
                         <li class="sidebar-item">
-                            <a class="sidebar-link" href="#">Bills</a>
+                            <a class="sidebar-link" href="{{route('bills.index')}}">Bills</a>
                         </li>
                         <li class="sidebar-item">
                             <a class="sidebar-link" href="#">Bilty</a>
