@@ -1,4 +1,4 @@
-<x-new-bookings page-title="Tab 1" :company="$company">
+<x-new-bookings page-title="Tab 1">
 
     <x-auth.form form-action="{{ route('bookings.store', ['company_id' => request()->company_id]) }}" enctype="">
         <h3 style="color: red;">{{ __('Basic Details') }}</h3>

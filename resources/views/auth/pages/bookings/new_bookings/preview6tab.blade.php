@@ -17,11 +17,11 @@
         /* Darker blue on hover */
     }
 </style>
-</style>
 @php
     use App\Constants\Constants;
 @endphp
-<x-new-bookings page-title="Preview" :company="$company">
+<x-new-bookings page-title="Preview">
+
     <x-auth.form form-action="{{ route('booking.success') }}" enctype="">
 
         <h6 style="color: red;" class="mb-4 text-center">{{ __('Kindly Review Your Booking Details') }}</h6>
@@ -483,6 +483,68 @@
                     <h6>Table</h6>
                 @endif
 
+                <div class="row">
+                    @foreach ($mattresses as $key => $label)
+                        @if ($data->materess[$key] > 0)
+                            <div class="col-md-3">
+                                <div class="text-muted">{{ $label }}</div>
+                                <strong>{{ $data->materess[$key] }}</strong>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+
+                @if ($isChair)
+                    <h6>Chair</h6>
+                @endif
+                @php
+                    $chairTypes = [
+                        'plastic_chair' => 'Plastic Chair',
+                        'dinning_table_chair' => 'Dining Table Chair',
+                        'office_chair' => 'Office Chair',
+                        'computer_chair' => 'Computer Chair',
+                        'rocking_chair' => 'Rocking Chair',
+                        'bean_bag' => 'Bean Bag',
+                        'puffy' => 'Puffy',
+                        'folding_chair' => 'Folding Chair',
+                        'bench' => 'Bench',
+                        'wooden_chair' => 'Wooden Chair',
+                        'cane_chair' => 'Cane Chair',
+                    ];
+                @endphp
+                <div class="row">
+                    @foreach ($chairTypes as $key => $label)
+                        @if ($data->chair[$key] > 0)
+                            <div class="col-md-3">
+                                <div class="text-muted">{{ $label }}</div>
+                                <strong>{{ $data->chair[$key] }}</strong>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+                @if ($isTable)
+                    <h6>Table</h6>
+                @endif
+
+
+                @php
+                    $tableTypes = [
+                        'office_table' => 'Office Table',
+                        'study_table' => 'Study Table',
+                        'computer_table' => 'Computer Table',
+                        'center_table' => 'Center Table',
+                        'teapoy_table' => 'Teapoy Table',
+                        'dinning_table' => 'Dining Table',
+                        'bed_side_table' => 'Bed Side Table',
+                        'side_table' => 'Side Table',
+                        'corner_table' => 'Corner Table',
+                        'folding_table_small' => 'Folding Table (Small)',
+                        'folding_table_big' => 'Folding Table (Big)',
+                        'console_table' => 'Console Table',
+                    ];
+                @endphp
+                <!-- Tables Section -->
+                <div class="row">
 
                 @php
                     $tableTypes = [
@@ -588,6 +650,14 @@
                         'computer' => 'Computer',
                         'printer' => 'Printer',
                         'scanner' => 'Scanner',
+                    ];
+
+                    // Check if any appliances have values greater than zero
+                    $appliances = [
+                        'TV' => $tvTypes,
+                        'Fridge' => $fridgeTypes,
+                        'AC' => $acTypes,
+                        'Computer' => $computerTypes,
                     ];
 
                     // Check if any appliances have values greater than zero
@@ -878,8 +948,6 @@
             @endif
         </div>
 
-
-
         @php
             // Define the vehicle items
             $vehicleItems = [
@@ -1118,13 +1186,6 @@
             </x-auth.card>
         </div>
 
-
-
-
-
-
-
-
         {{-- ====================================== Tab 5 ================================= --}}
         <div class="mt-3">
 
@@ -1260,11 +1321,6 @@
             </x-auth.card>
 
             <br>
-            @if (auth()->check() &&
-                    auth()->user()->hasRole(Constants::COMPANY))
-                {{-- ====================================== Tab 7 ================================= --}}
-        </div>
-        <div class="mt-3">
 
             <x-auth.card card-header="Additional Services">
                 <x-slot:header-custom>
@@ -1314,18 +1370,99 @@
                         padding: 8px 15px;
                     }
                 </style>
+            {{-- ====================================== Tab 7 ================================= --}}
+        </div>
+        @if (auth()->check() &&
+                auth()->user()->hasRole(Constants::COMPANY))
+            <div class="mt-3">
 
-                <div id="additional-services-wrapper">
-                    @if (!empty($data->tab7['services']))
+                <x-auth.card card-header="Additional Services">
+                    <x-slot:header-custom>
+                        <a href="{{ route('tab7s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                            class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
+                            style="text-decoration: none; color: white;"
+                            onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
+                            onmouseout="this.style.backgroundColor='#dc3545'; this.style.color='white';">
+                            <i class="align-middle me-1 fas fa-plus"></i> Edit
+                        </a>
+                    </x-slot>
+                    <style>
+                        /* Container for additional services */
+                        #additional-services-wrapper {
+                            max-width: 800px;
+                            margin: auto;
+                        }
+
+                        /* Style each individual service as a card */
+                        .additional-service {
+                            background-color: #f8f9fa;
+                            /* Light grey background */
+                            border: 1px solid #e0e0e0;
+                            border-radius: 8px;
+                            padding: 15px;
+                            margin-bottom: 20px;
+                            /* Space between cards */
+                            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+                        }
+
+                        /* Label text styling */
+                        .additional-service .fw-bold {
+                            color: #b22222;
+                            /* Dark red color */
+                            font-weight: 600;
+                        }
+
+                        /* Styling for the data content */
+                        .additional-service p {
+                            font-size: 1rem;
+                            margin: 0;
+                            /* Remove default margin for tighter spacing */
+                        }
+
+                        /* Optional padding for row alignment */
+                        .additional-service .col {
+                            padding: 8px 15px;
+                        }
+                    </style>
+
+                    <div id="additional-services-wrapper">
+                        @if (!empty($data->tab7['services']))
 
 
-                        @foreach ($data->tab7['services'] as $index => $service)
-                            <div class="row mb-3 additional-service">
-                                <!-- Service Name -->
-                                <div class="col-md-3">
-                                    <label class="fw-bold">{{ __('Service') }}</label>
-                                    <p>{{ $service }}</p>
+                            @foreach ($data->tab7['services'] as $index => $service)
+                                <div class="row mb-3 additional-service">
+                                    <!-- Service Name -->
+                                    <div class="col-md-3">
+                                        <label class="fw-bold">{{ __('Service') }}</label>
+                                        <p>{{ $service }}</p>
+                                    </div>
+
+                                    <!-- Amount -->
+                                    <div class="col-md-3">
+                                        <label class="fw-bold">{{ __('Amount') }}</label>
+                                        <p>{{ $data->tab7->amounts[$index] ?? __('N/A') }}</p>
+                                    </div>
+
+                                    <!-- Quantity -->
+                                    <div class="col-md-3">
+                                        <label class="fw-bold">{{ __('Quantity') }}</label>
+                                        <p>{{ $data->tab7->quantities[$index] ?? __('N/A') }}</p>
+                                    </div>
+
+                                    <!-- Note -->
+                                    <div class="col-md-3">
+                                        <label class="fw-bold">{{ __('Note') }}</label>
+                                        <p>{{ $data->tab7->notes[$index] ?? __('N/A') }}</p>
+                                    </div>
                                 </div>
+                            @endforeach
+                        @else
+                            <p>{{ __('No additional services available.') }}</p>
+                            <!-- Message when no services are available -->
+                        @endif
+                    </div>
+                </x-auth.card>
+            </div>
 
                                 <!-- Amount -->
                                 <div class="col-md-3">
@@ -1438,6 +1575,78 @@
         </div>
         <div class="mt-3">
 
+            <div class="mt-3">
+
+                <x-auth.card card-header="Note">
+                    <x-slot:header-custom>
+                        <a href="{{ route('tab8s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                            class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
+                            style="text-decoration: none; color: white;"
+                            onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
+                            onmouseout="this.style.backgroundColor='#dc3545'; this.style.color='white';">
+                            <i class="align-middle me-1 fas fa-plus"></i> Edit
+                        </a>
+                    </x-slot>
+                    <style>
+                        .notes {
+                            background-color: #f8f9fa;
+                            /* Light grey background */
+                            border: 1px solid #e0e0e0;
+                            border-radius: 8px;
+                            padding: 15px;
+                            margin-bottom: 20px;
+                            /* Space between cards */
+                            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+                        }
+                    </style>
+                    <div class="row notes">
+                        <div class="col-5 ">
+                            <label class="fw-bold" style=" color: #b22222;">{{ __('Note for Customer') }}</label>
+                            <p>{{ $data->tab8->note_for_customer ?? __('N/A') }}</p>
+                            <!-- Displaying the note for customer -->
+                        </div>
+
+                        <div class="col-5 ">
+                            <label class="fw-bold" style=" color: #b22222;">{{ __('Note for Company') }}</label>
+                            <p>{{ $data->tab8->note_for_company ?? __('N/A') }}</p>
+                            <!-- Displaying the note for company -->
+                        </div>
+                    </div>
+                </x-auth.card>
+            </div>
+
+            <div class="mt-3">
+
+                <x-auth.card card-header="Insurance Details">
+                    <x-slot:header-custom>
+                        <a href="{{ route('tab9s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                            class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
+                            style="text-decoration: none; color: white;"
+                            onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
+                            onmouseout="this.style.backgroundColor='#dc3545'; this.style.color='white';">
+                            <i class="align-middle me-1 fas fa-plus"></i> Edit
+                        </a>
+                    </x-slot>
+
+                    <div id="additional-services-wrapper">
+                        <div class="row mb-3 additional-service">
+                            <div class="col">
+                                <label class="fw-bold" style=" color: #b22222;">{{ __('Amount') }}</label>
+                                <p>{{ $data->tab9->amount ?? __('N/A') }}</p> <!-- Displaying the amount -->
+                            </div>
+                            <div class="col">
+                                <label class="fw-bold" style=" color: #b22222;">{{ __('Premium') }}</label>
+                                <p>{{ $data->tab9->premium ?? __('N/A') }}</p> <!-- Displaying the premium -->
+                            </div>
+                            <div class="col">
+                                <label class="fw-bold" style=" color: #b22222;">{{ __('Type') }}</label>
+                                <p>{{ $data->tab9->type ?? __('N/A') }}</p> <!-- Displaying the type -->
+                            </div>
+                        </div>
+                    </div>
+
+                </x-auth.card>
+            </div>
 
             <x-auth.card card-header="Shifting Date">
                 <x-slot:header-custom>
@@ -1541,19 +1750,121 @@
                                 <div class="quote-cell">{{ $particular }}</div>
                                 <div class="quote-cell">{{ $data?->tab10?->units[$index] ?? '' }}</div>
                                 <div class="quote-cell">{{ $data?->tab10?->amounts[$index] ?? '' }}</div>
+
+            <div class="mt-3">
+                <x-auth.card card-header="Shifting Date">
+                    <x-slot:header-custom>
+                        <a href="{{ route('tab10s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                            class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
+                            style="text-decoration: none; color: white;"
+                            onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
+                            onmouseout="this.style.backgroundColor='#dc3545'; this.style.color='white';">
+                            <i class="align-middle me-1 fas fa-plus"></i> Edit
+                        </a>
+                    </x-slot>
+                    <style>
+                        /* Wrapper to contain the radio button and quote form */
+                        #quote-wrapper {
+                            max-width: 800px;
+                            margin: 20px auto;
+                            padding: 15px;
+                        }
+
+                        /* Style for checked radio button */
+                        .form-check-input:checked {
+                            background-color: blue;
+                            border-color: blue;
+                        }
+
+                        /* Label style */
+                        .label-bold-black {
+                            font-weight: bold;
+                            color: black;
+                        }
+
+                        /* Table heading style */
+                        .quote-heading {
+                            font-size: 1.25rem;
+                            font-weight: bold;
+                            color: red;
+                            margin-top: 20px;
+                            margin-bottom: 15px;
+                        }
+
+                        /* Align column headers and data in the center */
+                        .quote-row,
+                        .quote-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            padding: 10px 0;
+                        }
+
+                        .quote-header {
+                            font-weight: bold;
+                            border-bottom: 2px solid #ddd;
+                            margin-bottom: 8px;
+                        }
+
+                        /* Style for the quote data cells */
+                        .quote-cell {
+                            flex: 1;
+                            text-align: center;
+                        }
+                    </style>
+
+                    <div id="quote-wrapper">
+                        <!-- Radio Button Selection -->
+                        <div class="mb-3">
+                            <label class="quote-heading">{{ __('Selection') }}</label>
+                            <?php
+                        // Define the options for the radio buttons
+                        $options = ['save' => __('Save'), 'quote' => __('Quote')];
+                        foreach ($options as $value => $label):
+                            $isChecked = $data->tab10->save_or_quote === $value;
+                        ?>
+                            <?php if ($isChecked): ?>
+                            <div class="form-check">
+                                <input type="radio" id="<?= $value ?>_option" name="save_or_quote"
+                                    value="<?= $value ?>" class="form-check-input" checked disabled>
+                                <label for="<?= $value ?>_option"
+                                    class="form-check-label label-bold-black"><?= $label ?></label>
                             </div>
-                        @endforeach
+                            <?php endif; ?>
+                            <?php endforeach; ?>
+                        </div>
+
+                        <!-- Quote Form -->
+                        <div id="quote_form"
+                            style="display: {{ $data->tab10->save_or_quote === 'quote' ? 'block' : 'none' }};">
+                            <div class="quote-heading">{{ __('Quote Details') }}</div>
+
+                            <!-- Table Header -->
+                            <div class="quote-header">
+                                <div class="quote-cell">{{ __('SR#') }}</div>
+                                <div class="quote-cell">{{ __('Particular') }}</div>
+                                <div class="quote-cell">{{ __('Unit') }}</div>
+                                <div class="quote-cell">{{ __('Amount') }}</div>
+
+                            </div>
+
+                            <!-- Table Content -->
+                            @foreach ($data->tab10->particulars as $index => $particular)
+                                <div class="quote-row">
+                                    <div class="quote-cell">{{ $index + 1 }}</div>
+                                    <div class="quote-cell">{{ $particular }}</div>
+                                    <div class="quote-cell">{{ $data->tab10->units[$index] ?? '' }}</div>
+                                    <div class="quote-cell">{{ $data->tab10->amounts[$index] ?? '' }}</div>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
-                </div>
-            </x-auth.card>
-            @endif
-        </div>
+                </x-auth.card>
+            </div>
+        @endif
         <x-auth.input-button btn-class="mb-3 mt-3 btn-primary w-100" btn-type="submit"
             btn-value="{{ __('Submit') }}" />
     </x-auth.form>
     </x-auth.card>
     </div>
-
-
-
 </x-new-bookings>

@@ -197,10 +197,10 @@
         'puffy' => 'Puffy',
         'settee' => 'Settee',
     ] as $key => $label)
-                @if (is_array($data?->sofa) && array_key_exists($key, $data->sofa) && $data->sofa[$key] > 0)
+                @if (is_array($data?->sofa) && array_key_exists($key, $data?->sofa) && $data?->sofa[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->sofa[$key] }}</strong>
+                        <strong>{{ $data?->sofa[$key] }}</strong>
                     </div>
                 @endif
             @endforeach
@@ -224,10 +224,10 @@
         'baby_bed' => 'Baby Bed',
         'cradle' => 'Cradle',
     ] as $key => $label)
-                @if (is_array($data?->bed) && array_key_exists($key, $data->bed) && $data->bed[$key] > 0)
+                @if (is_array($data?->bed) && array_key_exists($key, $data?->bed) && $data?->bed[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->bed[$key] }}</strong>
+                        <strong>{{ $data?->bed[$key] }}</strong>
                     </div>
                 @endif
             @endforeach
@@ -257,11 +257,11 @@
         @foreach (array_chunk($almirahTypes, 3) as $chunk)
             <div class="row">
                 @foreach ($chunk as $key => $label)
-                    @if (is_array($data?->almirah) && array_key_exists($key, $data->almirah) && $data->almirah[$key] > 0)
+                    @if (is_array($data?->almirah) && array_key_exists($key, $data?->almirah) && $data?->almirah[$key] > 0)
                         <div
                             class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
                             <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->almirah[$key] }}</strong>
+                            <strong>{{ $data?->almirah[$key] }}</strong>
                         </div>
                     @endif
                 @endforeach
@@ -279,10 +279,10 @@
 
         <div class="row">
             @foreach ($mattresses as $key => $label)
-                @if (is_array($data?->materess) && array_key_exists($key, $data->materess) && $data->materess[$key] > 0)
+                @if (is_array($data?->materess) && array_key_exists($key, $data?->materess) && $data?->materess[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->materess[$key] }}</strong>
+                        <strong>{{ $data?->materess[$key] }}</strong>
                     </div>
                 @endif
             @endforeach
@@ -308,10 +308,10 @@
         @endphp
         <div class="row">
             @foreach ($chairTypes as $key => $label)
-                @if (is_array($data?->chair) && array_key_exists($key, $data->chair) && $data->chair[$key] > 0)
+                @if (is_array($data?->chair) && array_key_exists($key, $data?->chair) && $data?->chair[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->chair[$key] }}</strong>
+                        <strong>{{ $data?->chair[$key] }}</strong>
                     </div>
                 @endif
             @endforeach
@@ -340,20 +340,20 @@
         <!-- Tables Section -->
         <div class="row">
             @foreach ($tableTypes as $key => $label)
-                @if (is_array($data?->table) && array_key_exists($key, $data->table) && $data->table[$key] > 0)
+                @if (is_array($data?->table) && array_key_exists($key, $data?->table) && $data->table[$key] > 0)
                     <div
                         class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->table[$key] }}</strong>
+                        <strong>{{ $data?->table[$key] }}</strong>
                     </div>
                 @endif
             @endforeach
         </div>
         <div class="row">
-            @if (is_array($data?->table) && array_key_exists('plastic_table', $data->table) && $data->table['plastic_table'] > 0)
+            @if (is_array($data?->table) && array_key_exists('plastic_table', $data?->table) && $data?->table['plastic_table'] > 0)
                 <div class="col-md-3">
                     <div class="text-muted">Plastic Table</div>
-                    <strong>{{ $data->table['plastic_table'] }}</strong>
+                    <strong>{{ $data?->table['plastic_table'] }}</strong>
                 </div>
             @endif
         </div>
@@ -385,11 +385,11 @@
 
         <div class="row">
             @foreach ($otherTypes as $key => $label)
-                @if (is_array($data?->others) && array_key_exists($key, $data->others) && $data->others[$key] > 0)
+                @if (is_array($data?->others) && array_key_exists($key, $data?->others) && $data?->others[$key] > 0)
                     <div
                         class="col-md-3 {{ $loop->index % 3 === 1 ? 'text-center' : ($loop->index % 3 === 2 ? 'text-md-end' : '') }}">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->others[$key] }}</strong>
+                        <strong>{{ $data?->others[$key] }}</strong>
                     </div>
                 @endif
             @endforeach
@@ -455,7 +455,7 @@
                     <div
                         class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
                         <div class="text-muted">{{ $label ?? '' }}</div>
-                        <strong>{{ $data->tv[$key] ?? '' }}</strong>
+                        <strong>{{ $data?->tv[$key] ?? '' }}</strong>
                     </div>
                 @endforeach
             @endif
@@ -465,12 +465,12 @@
 
         <div class="row">
             @foreach ($fridgeTypes as $key => $label)
-                @if (isset($data->fridge[$key]))
-                    @if ($data->fridge[$key] > 0)
+                @if (isset($data?->fridge[$key]))
+                    @if ($data?->fridge[$key] > 0)
                         <div
                             class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
                             <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->fridge[$key] }}</strong>
+                            <strong>{{ $data?->fridge[$key] }}</strong>
                         </div>
                     @endif
                 @endif
@@ -480,12 +480,12 @@
 
         <div class="row">
             @foreach ($acTypes as $key => $label)
-               @if(isset($data->ac[$key]))
-                @if ($data->ac[$key] > 0)
+               @if(isset($data?->ac[$key]))
+                @if ($data?->ac[$key] > 0)
                     <div
                         class="col-md-3 {{ in_array($key, ['ac_window', 'table_fan']) ? 'text-center' : ($key === 'ac_tower' ? 'text-md-end' : '') }}">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->ac[$key] }}</strong>
+                        <strong>{{ $data?->ac[$key] }}</strong>
                     </div>
                 @endif
                 @endif
@@ -494,12 +494,12 @@
 
         <div class="row">
             @foreach ($computerTypes as $key => $label)
-             @if(isset($data->computer[$key]))
-                @if ($data->computer[$key] > 0)
+             @if(isset($data?->computer[$key]))
+                @if ($data?->computer[$key] > 0)
                     <div
                         class="col-md-3 {{ $key === 'printer' ? 'text-center' : ($key === 'scanner' ? 'text-md-end' : '') }}">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->computer[$key] }}</strong>
+                        <strong>{{ $data?->computer[$key] }}</strong>
                     </div>
                 @endif
                 @endif
@@ -533,18 +533,18 @@
         ];
 
         // Determine if any kitchen or bathroom utilities have values greater than zero
-        $showKitchenUtilities = collect($kitchenUtilityTypes)->some(fn($label, $key) => $data->kitchenutility[$key] ?? 0 > 0);
-        $showBathroomUtilities = collect($bathroomUtilities)->some(fn($label, $key) => $data->bathroomutility[$key] ?? 0 > 0);
+        $showKitchenUtilities = collect($kitchenUtilityTypes)->some(fn($label, $key) => $data?->kitchenutility[$key] ?? 0 > 0);
+        $showBathroomUtilities = collect($bathroomUtilities)->some(fn($label, $key) => $data?->bathroomutility[$key] ?? 0 > 0);
     @endphp
 
     <div class="row">
         @if ($showKitchenUtilities)
             <h4>Kitchen Utilities</h4>
             @foreach ($kitchenUtilityTypes as $key => $label)
-                @if(!empty($data->kitchenutility[$key]) && $data->kitchenutility[$key] > 0)
+                @if(!empty($data?->kitchenutility[$key]) && $data?->kitchenutility[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->kitchenutility[$key] }}</strong>
+                        <strong>{{ $data?->kitchenutility[$key] }}</strong>
                     </div>
                 @endif
             @endforeach
@@ -554,10 +554,10 @@
             <h4>Bathroom Utilities</h4>
             <div class="row">
                 @foreach ($bathroomUtilities as $key => $label)
-                    @if(!empty($data->bathroomutility[$key]) && $data->bathroomutility[$key] > 0)
+                    @if(!empty($data?->bathroomutility[$key]) && $data?->bathroomutility[$key] > 0)
                         <div class="col-md-3">
                             <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->bathroomutility[$key] }}</strong>
+                            <strong>{{ $data?->bathroomutility[$key] }}</strong>
                         </div>
                     @endif
                 @endforeach
@@ -599,7 +599,7 @@
 
             // Check if any carton items have values greater than zero
             foreach ($cartoonItems as $key => $label) {
-                if ($data->cartoon[$key] > 0) {
+                if ($data?->cartoon[$key] > 0) {
                     $showCartonItems = true;
                     break;
                 }
@@ -607,14 +607,14 @@
 
             // Check if any gunny bag items have values greater than zero
             foreach ($gunnyBagItems as $key => $label) {
-                if ($data->gunnybag[$key] > 0) {
+                if ($data?->gunnybag[$key] > 0) {
                     $showGunnyBagItems = true;
                     break;
                 }
             }
             // Check if any suitcase bag items have values greater than zero
             foreach ($suitcaseBagItems as $key => $label) {
-                if ($data->suitcase[$key] > 0) {
+                if ($data?->suitcase[$key] > 0) {
                     $showSuitcaseBagItems = true;
                     break;
                 }
@@ -622,7 +622,7 @@
 
             // Check if any trunk items have values greater than zero
             foreach ($trunkItems as $key => $label) {
-                if ($data->trunk[$key] > 0) {
+                if ($data?->trunk[$key] > 0) {
                     $showTrunkItems = true;
                     break;
                 }
@@ -640,10 +640,10 @@
             @if ($showCartonItems)
                 <h4>Carton Items</h4>
                 @foreach ($cartoonItems as $key => $label)
-                    @if ($data->cartoon[$key] > 0)
+                    @if ($data?->cartoon[$key] > 0)
                         <div class="col-md-3">
                             <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->cartoon[$key] }}</strong>
+                            <strong>{{ $data?->cartoon[$key] }}</strong>
                         </div>
                     @endif
                 @endforeach
@@ -652,10 +652,10 @@
             @if ($showGunnyBagItems)
                 <h4>Gunny Bag Items</h4>
                 @foreach ($gunnyBagItems as $key => $label)
-                    @if ($data->gunnybag[$key] > 0)
+                    @if ($data?->gunnybag[$key] > 0)
                         <div class="col-md-3">
                             <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->gunnybag[$key] }}</strong>
+                            <strong>{{ $data?->gunnybag[$key] }}</strong>
                         </div>
                     @endif
                 @endforeach
@@ -664,10 +664,10 @@
             @if ($showSuitcaseBagItems)
                 <h4>Suitcase Bag Items</h4>
                 @foreach ($suitcaseBagItems as $key => $label)
-                    @if ($data->suitcase[$key] > 0)
+                    @if ($data?->suitcase[$key] > 0)
                         <div class="col-md-3">
                             <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->suitcase[$key] }}</strong>
+                            <strong>{{ $data?->suitcase[$key] }}</strong>
                         </div>
                     @endif
                 @endforeach
@@ -676,10 +676,10 @@
             @if ($showTrunkItems)
                 <h4>Trunk Items</h4>
                 @foreach ($trunkItems as $key => $label)
-                    @if ($data->trunk[$key] > 0)
+                    @if ($data?->trunk[$key] > 0)
                         <div class="col-md-3">
                             <div class="text-muted">{{ $label }}</div>
-                            <strong>{{ $data->trunk[$key] }}</strong>
+                            <strong>{{ $data?->trunk[$key] }}</strong>
                         </div>
                     @endif
                 @endforeach
@@ -729,25 +729,25 @@
 
             // Check for items in each category
             foreach ($vehicleItems as $key => $label) {
-                if (!empty($data->vehicle[$key]) && $data->vehicle[$key] > 0) {
+                if (!empty($data?->vehicle[$key]) && $data?->vehicle[$key] > 0) {
                     $hasVehicles = true;
                 }
             }
 
             foreach ($exerciseItems as $key => $label) {
-                if (!empty($data->gym_equipment[$key]) && $data->gym_equipment[$key] > 0) {
+                if (!empty($data?->gym_equipment[$key]) && $data?->gym_equipment[$key] > 0) {
                     $hasExerciseItems = true;
                 }
             }
 
             foreach ($musicalItems as $key => $label) {
-                if (!empty($data->musical_instrument[$key]) && $data->musical_instrument[$key] > 0) {
+                if (!empty($data?->musical_instrument[$key]) && $data?->musical_instrument[$key] > 0) {
                     $hasMusicalItems = true;
                 }
             }
 
             foreach ($plantItems as $key => $label) {
-                if (!empty($data->plant[$key]) && $data->plant[$key] > 0) {
+                if (!empty($data?->plant[$key]) && $data?->plant[$key] > 0) {
                     $hasPlants = true;
                 }
             }
@@ -759,10 +759,10 @@
 
         <div class="row">
             @foreach ($vehicleItems as $key => $label)
-                @if (!empty($data->vehicle[$key]) && $data->vehicle[$key] > 0)
+                @if (!empty($data?->vehicle[$key]) && $data?->vehicle[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->vehicle[$key] }}</strong>
+                        <strong>{{ $data?->vehicle[$key] }}</strong>
                     </div>
                 @endif
             @endforeach
@@ -770,10 +770,10 @@
 
         <div class="row">
             @foreach ($exerciseItems as $key => $label)
-                @if (!empty($data->gym_equipment[$key]) && $data->gym_equipment[$key] > 0)
+                @if (!empty($data?->gym_equipment[$key]) && $data?->gym_equipment[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->gym_equipment[$key] }}</strong>
+                        <strong>{{ $data?->gym_equipment[$key] }}</strong>
                     </div>
                 @endif
             @endforeach
@@ -781,10 +781,10 @@
 
         <div class="row">
             @foreach ($musicalItems as $key => $label)
-                @if (!empty($data->musical_instrument[$key]) && $data->musical_instrument[$key] > 0)
+                @if (!empty($data?->musical_instrument[$key]) && $data?->musical_instrument[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->musical_instrument[$key] }}</strong>
+                        <strong>{{ $data?->musical_instrument[$key] }}</strong>
                     </div>
                 @endif
             @endforeach
@@ -792,20 +792,20 @@
 
         <div class="row">
             @foreach ($plantItems as $key => $label)
-                @if (!empty($data->plant[$key]) && $data->plant[$key] > 0)
+                @if (!empty($data?->plant[$key]) && $data?->plant[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->plant[$key] }}</strong>
+                        <strong>{{ $data?->plant[$key] }}</strong>
                     </div>
                 @endif
             @endforeach
         </div>
 
 
-        @if (!empty($data->inverters['invertor']) && $data->inverters['invertor'] > 0)
+        @if (!empty($data?->inverters['invertor']) && $data?->inverters['invertor'] > 0)
             <div class="col-md-3">
                 <div class="text-muted">Invertor</div>
-                <strong>{{ $data->inverters['invertor'] }}</strong>
+                <strong>{{ $data?->inverters['invertor'] }}</strong>
             </div>
         @endif
 
@@ -832,8 +832,8 @@
         <div class="row">
             <h3>Additional Services</h3>
             <div id="additional-services-wrapper">
-                @if (!empty($data->tab7['services']))
-                    @foreach ($data->tab7['services'] as $index => $service)
+                @if (!empty($data?->tab7['services']))
+                    @foreach ($data?->tab7['services'] as $index => $service)
                         <div class="row mb-2">
                             <div class="col-md-3">
                                 <div class="text-muted">Service Type</div>
@@ -844,19 +844,19 @@
                             <div class="col-md-3 text-center">
                                 <div class="text-muted">Amount</div>
                                 <strong>
-                                    {{ $data->tab7['amounts'][$index] ?? 'N/A' }}
+                                    {{ $data?->tab7['amounts'][$index] ?? 'N/A' }}
                                 </strong>
                             </div>
                             <div class="col-md-3 text-md-end">
                                 <div class="text-muted">Quantity</div>
                                 <strong>
-                                    {{ $data->tab7['quantities'][$index] ?? 'N/A' }}
+                                    {{ $data?->tab7['quantities'][$index] ?? 'N/A' }}
                                 </strong>
                             </div>
                             <div class="col-md-3 text-md-end">
                                 <div class="text-muted">Notes</div>
                                 <strong>
-                                    {{ $data->tab7['notes'][$index] ?? 'N/A' }}
+                                    {{ $data?->tab7['notes'][$index] ?? 'N/A' }}
                                 </strong>
                             </div>
                         </div>
