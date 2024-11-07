@@ -67,7 +67,7 @@ class Tab4Controller extends Controller
 
         } catch (\Throwable $th) {
 
-            dd($th);
+            // dd($th);
             return redirect()->back()->with('error', 'Something went wrong. Please try again.');
         }
     }
@@ -97,18 +97,19 @@ class Tab4Controller extends Controller
      */
     public function edit($id, $company_id, $booking_id)
     {
-
         $data = $this->_repo->show($id);
-
         $company = Company::whereId($company_id)->first();
+
+        // dd($id , $company_id , $booking_id , $data , $company);
+        
         // if ($data == null) {
         //     abort(404);
         // }
 
-        // return view($this->_directory . '.edit', compact('data'));
-        return view('auth.pages.bookings.new_bookings.edit_booking.tab4', compact('data', 'company','booking_id'));
-
+    
+        return view('auth.pages.bookings.new_bookings.edit_booking.tab4', compact('data', 'company', 'booking_id'));
     }
+    
 
     /**
      * Update the specified resource in storage.
