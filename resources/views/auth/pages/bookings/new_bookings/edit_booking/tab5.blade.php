@@ -1,104 +1,125 @@
-
-<x-new-bookings page-title="Tab 1" :company="$company">
-    <x-auth.form form-action="{{ route('tab6s.update', ['id' => $data->id , 'company_id'=> request()->company_id]) }}" enctype="">
+<x-new-bookings page-title="Tab 5" :company="$company">
+    <x-auth.form form-action="{{ route('tab6s.update', ['id' => $data->id, 'company_id' => request()->company_id]) }}"
+        enctype="">
         @method('POST')
         @csrf
-<x-new-bookings page-title="Tab 1" :company="$company">
+        <x-new-bookings page-title="Tab 1" :company="$company">
 
-    <x-auth.form form-action="{{ route('tab5s.update',['id' => $data->id , 'company_id'=> request()->company_id])  }}" enctype="">
-        @csrf
-        @method('POST')
+            <x-auth.form
+                form-action="{{ route('tab5s.update', ['id' => $data->id, 'company_id' => request()->company_id]) }}"
+                enctype="">
+                @csrf
+                @method('POST')
 
-        <x-auth.card card-header="To">
+                <x-auth.card card-header="To">
 
-            <div id="stops-wrapper">
-                @foreach (json_decode($data->full_address_to) as $index => $fullAddress)
-                <div class="stop-section">
-                    <div class="row custom-inline-form">
+                    <div id="stops-wrapper">
+                        @foreach (json_decode($data->full_address_to) as $index => $fullAddress)
+                            <div class="stop-section">
+                                <div class="row custom-inline-form">
 
 
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="full_address_to">{{ __('Full Address') }}</label>
-                                <input type="text" name="full_address_to[]" id="full_address_to_{{ $index }}" class="form-control"
-                                       value="{{ $fullAddress }}"
-                                       placeholder="{{ __('Full Address') }}" >
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="full_address_to">{{ __('Full Address') }}</label>
+                                            <input type="text" name="full_address_to[]"
+                                                id="full_address_to_{{ $index }}" class="form-control"
+                                                value="{{ $fullAddress }}" placeholder="{{ __('Full Address') }}">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="size">{{ __('Size') }}</label>
+
+                                            <select name="size[]" id="size" class="form-control">
+                                                <option value="" {{ !$data->size ? 'selected' : '' }}>
+                                                    {{ __('Select Size') }}
+                                                </option>
+                                                <option value="1BHK" {{ $data->size == '1BHK' ? 'selected' : '' }}>
+                                                    1BHK</option>
+                                                <option value="2BHK" {{ $data->size == '2BHK' ? 'selected' : '' }}>
+                                                    2BHK</option>
+                                                <option value="3BHK" {{ $data->size == '3BHK' ? 'selected' : '' }}>
+                                                    3BHK</option>
+                                                <option value="4BHK" {{ $data->size == '4BHK' ? 'selected' : '' }}>
+                                                    4BHK</option>
+                                                <option value="4BHK+" {{ $data->size == '4BHK+' ? 'selected' : '' }}>
+                                                    4BHK+</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+
+                                    <!-- Floor Dropdown -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="floor_to">{{ __('Floor') }}</label>
+                                            <select name="floor_to[]" id="floor_to_{{ $index }}"
+                                                class="form-control">
+                                                <option value=""
+                                                    {{ is_null(json_decode($data->floor_to)[$index]) ? 'selected' : '' }}>
+                                                    Floor</option>
+                                                @foreach (range(1, 50) as $floor)
+                                                    <option value="{{ $floor }}"
+                                                        {{ $floor == json_decode($data->floor_to)[$index] ? 'selected' : '' }}>
+                                                        {{ $floor }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Lift Available Dropdown -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="lift_to">{{ __('Lift Available') }}</label>
+                                            <select name="lift_to[]" id="lift_to_{{ $index }}"
+                                                class="form-control">
+                                                <option value=""
+                                                    {{ is_null(json_decode($data->lift_to)[$index]) ? 'selected' : '' }}>
+                                                    No Lift</option>
+                                                @foreach (['All Items', 'Only Small Items', 'All item except all furniture', 'All item except 1 to 5 items', 'All item except 5 to 10 items'] as $liftOption)
+                                                    <option value="{{ $liftOption }}"
+                                                        {{ json_decode($data->lift_to)[$index] === $liftOption ? 'selected' : '' }}>
+                                                        {{ $liftOption }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Distance from Vehicle to Stairs Dropdown -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label
+                                                for="distance_to">{{ __('Distance from vehicle to stairs') }}</label>
+                                            <select name="distance_to[]" id="distance_to_{{ $index }}"
+                                                class="form-control">
+                                                <option value=""
+                                                    {{ is_null(json_decode($data->distance_to)[$index]) ? 'selected' : '' }}>
+                                                    Very Close</option>
+                                                @foreach (['50MT', '100MT', '100MT+'] as $distanceOption)
+                                                    <option value="{{ $distanceOption }}"
+                                                        {{ json_decode($data->distance_to)[$index] === $distanceOption ? 'selected' : '' }}>
+                                                        {{ $distanceOption }}</option>
+                                                @endforeach
+
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="size">{{ __('Size') }}</label>
-
-                                <select name="size[]" id="size" class="form-control"  >
-                                    <option value=""  {{ !$data->size ? 'selected' : '' }}>
-                                        {{ __('Select Size') }}
-                                    </option>
-                                    <option value="1BHK" {{ $data->size == '1BHK' ? 'selected' : '' }}>1BHK</option>
-                                    <option value="2BHK" {{ $data->size == '2BHK' ? 'selected' : '' }}>2BHK</option>
-                                    <option value="3BHK" {{ $data->size == '3BHK' ? 'selected' : '' }}>3BHK</option>
-                                    <option value="4BHK" {{ $data->size == '4BHK' ? 'selected' : '' }}>4BHK</option>
-                                    <option value="4BHK+" {{ $data->size == '4BHK+' ? 'selected' : '' }}>4BHK+</option>
-                                </select>
-                            </div>
-                        </div>
-
-
-                        <!-- Floor Dropdown -->
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="floor_to">{{ __('Floor') }}</label>
-                                <select name="floor_to[]" id="floor_to_{{ $index }}" class="form-control" >
-                                    <option value=""  {{ is_null(json_decode($data->floor_to)[$index]) ? 'selected' : '' }}>Floor</option>
-                                    @foreach (range(1, 50) as $floor)
-                                        <option value="{{ $floor }}" {{ $floor == json_decode($data->floor_to)[$index] ? 'selected' : '' }}>
-                                            {{ $floor }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Lift Available Dropdown -->
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="lift_to">{{ __('Lift Available') }}</label>
-                                <select name="lift_to[]" id="lift_to_{{ $index }}" class="form-control" >
-                                    <option value=""  {{ is_null(json_decode($data->lift_to)[$index]) ? 'selected' : '' }}>No Lift</option>
-                                    @foreach (['All Items', 'Only Small Items', 'All item except all furniture', 'All item except 1 to 5 items', 'All item except 5 to 10 items'] as $liftOption)
-                                        <option value="{{ $liftOption }}" {{ json_decode($data->lift_to)[$index] === $liftOption ? 'selected' : '' }}>{{ $liftOption }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Distance from Vehicle to Stairs Dropdown -->
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="distance_to">{{ __('Distance from vehicle to stairs') }}</label>
-                                <select name="distance_to[]" id="distance_to_{{ $index }}" class="form-control" >
-                                    <option value=""  {{ is_null(json_decode($data->distance_to)[$index]) ? 'selected' : '' }}>Very Close</option>
-                                    @foreach (['50MT', '100MT', '100MT+'] as $distanceOption)
-                                        <option value="{{ $distanceOption }}" {{ json_decode($data->distance_to)[$index] === $distanceOption ? 'selected' : '' }}>{{ $distanceOption }}</option>
-
-                                        @endforeach
-
-                                </select>
-                            </div>
-                        </div>
+                            <br>
+                            <br>
+                        @endforeach
                     </div>
-                </div>
-                <br>
-                <br>
-            @endforeach
-            </div>
 
 
-        <input type="hidden" value="{{  request()->company_id }}" name="company_id">
-        <input type="hidden" value="{{  request()->booking_id }}" name="booking_id">
+                    <input type="hidden" value="{{ request()->company_id }}" name="company_id">
+                    <input type="hidden" value="{{ request()->booking_id }}" name="booking_id">
 
-        <x-auth.input-button btn-class=" mt-3mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Update') }}" />
-    </x-auth.card>
-        </x-auth.form>
-</x-new-bookings>
-
+                    <x-auth.input-button btn-class=" mt-3 mb-3 btn-primary" btn-type="submit"
+                        btn-value="{{ __('Update') }}" />
+                </x-auth.card>
+            </x-auth.form>
+        </x-new-bookings>
