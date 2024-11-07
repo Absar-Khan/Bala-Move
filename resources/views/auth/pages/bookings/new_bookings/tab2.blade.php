@@ -1,4 +1,4 @@
-<x-new-bookings page-title="Tab 2" :company="$company">
+<x-new-bookings page-title="Tab 2">
     @php
         $currentTab = 2;
         $nextTab = 3;

@@ -1,6 +1,7 @@
-<x-new-bookings page-title="Tab 10" :company="$company">
+<x-new-bookings page-title="Tab 10">
 
-    <x-auth.form form-action="{{ route('tab10s.update', ['id' => $data->id , 'company_id'=> request()->company_id]) }}" enctype="">
+    <x-auth.form form-action="{{ route('tab10s.update', ['id' => $data->id, 'company_id' => request()->company_id]) }}"
+        enctype="">
 
         <h3 style="color: red;">{{ __('Save or Quote') }}</h3>
         <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
@@ -31,24 +32,24 @@
             </div>
 
             @foreach ($data->particulars as $index => $particular)
-                    <div class="row mb-3">
-                        <div class="col">
-                            <input type="text" class="form-control" value="{{ $index + 1 }}" readonly>
-                        </div>
-                        <div class="col">
-                            <input type="text" class="form-control" name="particulars[]"
-                                placeholder="Particular" value="{{ $particular }}" >
-                        </div>
-                        <div class="col">
-                            <input type="text" class="form-control" name="units[]" placeholder="Unit"
-                                value="{{ $data->units[$index] ?? '' }}" >
-                        </div>
-                        <div class="col">
-                            <input type="text" class="form-control" name="amounts[]" placeholder="Amount"
-                                value="{{ $data->amounts[$index] ?? '' }}" >
-                        </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        <input type="text" class="form-control" value="{{ $index + 1 }}" readonly>
                     </div>
-                @endforeach
+                    <div class="col">
+                        <input type="text" class="form-control" name="particulars[]" placeholder="Particular"
+                            value="{{ $particular }}">
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" name="units[]" placeholder="Unit"
+                            value="{{ $data->units[$index] ?? '' }}">
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" name="amounts[]" placeholder="Amount"
+                            value="{{ $data->amounts[$index] ?? '' }}">
+                    </div>
+                </div>
+            @endforeach
 
         </div>
 

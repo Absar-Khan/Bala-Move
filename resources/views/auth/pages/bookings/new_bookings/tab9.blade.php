@@ -1,4 +1,4 @@
-<x-new-bookings page-title="Tab 9" :company="$company">
+<x-new-bookings page-title="Tab 9">
     <x-auth.form form-action="{{ route('tab9s.store') }}" enctype="">
 
         <h3 style="color: red;">{{ __('Insurance Details') }}</h3>
@@ -14,8 +14,9 @@
                         place="{{ __('Amount') }}" val="" extraclasses="mb-3" />
                 </div>
                 <div class="col">
-                    <label class="fw-bold" style="color: red;">{{ __('
-                                        Premium') }}</label>
+                    <label class="fw-bold"
+                        style="color: red;">{{ __('
+                                                                Premium') }}</label>
                     <x-auth.input-field type="number" name="premium" id="premium" required=""
                         place="{{ __('Premium') }}" val="" extraclasses="mb-3" />
                 </div>

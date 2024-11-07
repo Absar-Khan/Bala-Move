@@ -37,7 +37,6 @@ class AppServiceProvider extends ServiceProvider
             Blade::component('auth.pages.profile.layout', 'my-profile');
             Blade::component('auth.pages.settings.layout', 'settings');
             Blade::component('auth.pages.bookings.layout', 'bookings');
-            Blade::component('auth.pages.bookings.new_bookings.layout', 'new-bookings');
 
             Route::middleware('web', 'auth',)->prefix('/my-account')->group(base_path('routes/panel.php'));
 
