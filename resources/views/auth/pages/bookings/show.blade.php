@@ -75,17 +75,17 @@
 
         <div>
             @if (
-                $data->sofa->single_seater_sofa > 0 ||
-                    $data->sofa->twoseatersofa > 0 ||
-                    $data->sofa->threeseatersofa > 0 ||
-                    $data->sofa->fourseatersofa > 0 ||
-                    $data->sofa->fiveseatersofa > 0 ||
-                    $data->sofa->sixseatersofa > 0 ||
-                    $data->sofa->reclinersofa > 0 ||
-                    $data->sofa->sofa_cum_bed > 0 ||
-                    $data->sofa->l_shape_sofa > 0 ||
-                    $data->sofa->puffy > 0 ||
-                    $data->sofa->settee > 0)
+                $data?->sofa?->single_seater_sofa > 0 ||
+                    $data?->sofa?->twoseatersofa > 0 ||
+                    $data?->sofa?->threeseatersofa > 0 ||
+                    $data?->sofa?->fourseatersofa > 0 ||
+                    $data?->sofa?->fiveseatersofa > 0 ||
+                    $data?->sofa?->sixseatersofa > 0 ||
+                    $data?->sofa?->reclinersofa > 0 ||
+                    $data?->sofa?->sofa_cum_bed > 0 ||
+                    $data?->sofa?->l_shape_sofa > 0 ||
+                    $data?->sofa?->puffy > 0 ||
+                    $data?->sofa?->settee > 0)
                 @php
                     $isSofa = true;
                     $hasFurniture = true; // Mark that there is furniture
@@ -197,7 +197,7 @@
         'puffy' => 'Puffy',
         'settee' => 'Settee',
     ] as $key => $label)
-                @if ($data->sofa[$key] > 0)
+                @if (is_array($data?->sofa) && array_key_exists($key, $data->sofa) && $data->sofa[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
                         <strong>{{ $data->sofa[$key] }}</strong>
@@ -403,7 +403,6 @@
                 'above_55' => 'Above 55',
                 'home_theater' => 'Home Theater',
             ];
-
             $fridgeTypes = [
                 'mini_fridge' => 'Mini Fridge',
                 'upto_80_ltrs' => 'Up to 80 Ltrs',
@@ -434,47 +433,46 @@
                 'AC' => $acTypes,
                 'Computer' => $computerTypes,
             ];
-
-            $showAppliances = false;
-
-            foreach ($appliances as $category => $types) {
-                foreach ($types as $key => $label) {
-                    if ($data->$category[str_replace(' ', '_', strtolower($label))] > 0) {
-                        $showAppliances = true;
-                        break 2;
-                    }
-                }
-            }
+            // $showAppliances = false;
+            // foreach ($appliances as $category => $types) {
+            //     foreach ($types as $key => $label) {
+            //         if ($data->$category[str_replace(' ', '_', strtolower($label))] > 0) {
+            //             $showAppliances = true;
+            //             break 2;
+            //         }
+            //     }
+            // }
         @endphp
-
-        @if ($showAppliances)
+        {{-- @if ($showAppliances)
             <h3 style="color: red">Appliances</h3>
-        @endif
+        @endif --}}
 
 
 
         <div class="row">
-            @foreach ($tvTypes as $key => $label)
-                @if ($data->tv[$key] > 0)
+            @if(isset($tvTypes))
+                @foreach ($tvTypes as $key => $label)
                     <div
                         class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
-                        <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->tv[$key] }}</strong>
+                        <div class="text-muted">{{ $label ?? '' }}</div>
+                        <strong>{{ $data->tv[$key] ?? '' }}</strong>
                     </div>
-                @endif
-            @endforeach
+                @endforeach
+            @endif
         </div>
 
 
 
         <div class="row">
             @foreach ($fridgeTypes as $key => $label)
-                @if ($data->fridge[$key] > 0)
-                    <div
-                        class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
-                        <div class="text-muted">{{ $label }}</div>
-                        <strong>{{ $data->fridge[$key] }}</strong>
-                    </div>
+                @if (isset($data->fridge[$key]))
+                    @if ($data->fridge[$key] > 0)
+                        <div
+                            class="col-md-3 {{ $loop->index === 1 ? 'text-center' : ($loop->index === 2 ? 'text-md-end' : '') }}">
+                            <div class="text-muted">{{ $label }}</div>
+                            <strong>{{ $data->fridge[$key] }}</strong>
+                        </div>
+                    @endif
                 @endif
             @endforeach
         </div>
@@ -482,6 +480,7 @@
 
         <div class="row">
             @foreach ($acTypes as $key => $label)
+               @if(isset($data->ac[$key]))
                 @if ($data->ac[$key] > 0)
                     <div
                         class="col-md-3 {{ in_array($key, ['ac_window', 'table_fan']) ? 'text-center' : ($key === 'ac_tower' ? 'text-md-end' : '') }}">
@@ -489,11 +488,13 @@
                         <strong>{{ $data->ac[$key] }}</strong>
                     </div>
                 @endif
+                @endif
             @endforeach
         </div>
 
         <div class="row">
             @foreach ($computerTypes as $key => $label)
+             @if(isset($data->computer[$key]))
                 @if ($data->computer[$key] > 0)
                     <div
                         class="col-md-3 {{ $key === 'printer' ? 'text-center' : ($key === 'scanner' ? 'text-md-end' : '') }}">
@@ -501,79 +502,59 @@
                         <strong>{{ $data->computer[$key] }}</strong>
                     </div>
                 @endif
+                @endif
             @endforeach
         </div>
 
         @php
-            // Define kitchen utility types
-            // $kitchenUtilityTypes = [
-            //     'kitchen_trolley' => 'Kitchen Trolley',
-            //     'kitchen_wall_unit' => 'Kitchen Wall Unit',
-            //     'gas_stove' => 'Gas Stove',
-            //     'kitchen_rack' => 'Kitchen Rack',
-            //     'cooking_range' => 'Cooking Range',
-            //     'gas_cylinder' => 'Gas Cylinder',
-            //     'microwave_otg' => 'Microwave/OTG',
-            //     'water_purifier' => 'Water Purifier',
-            //     'dishwasher' => 'Dishwasher',
-            //     'exhaust_fan' => 'Exhaust Fan',
-            //     'chimney' => 'Chimney',
-            // ];
+        // Define kitchen utility types
+        $kitchenUtilityTypes = [
+            'kitchen_trolley' => 'Kitchen Trolley',
+            'kitchen_wall_unit' => 'Kitchen Wall Unit',
+            'gas_stove' => 'Gas Stove',
+            'kitchen_rack' => 'Kitchen Rack',
+            'cooking_range' => 'Cooking Range',
+            'gas_cylinder' => 'Gas Cylinder',
+            'microwave_otg' => 'Microwave/OTG',
+            'water_purifier' => 'Water Purifier',
+            'dishwasher' => 'Dishwasher',
+            'exhaust_fan' => 'Exhaust Fan',
+            'chimney' => 'Chimney',
+        ];
 
-            // Define bathroom utility types
-            $bathroomUtilities = [
-                'washing_machine' => 'Washing Machine',
-                'bucket' => 'Bucket',
-                'tub' => 'Tub',
-                'geyser' => 'Geyser',
-                'bathtub' => 'Bathtub',
-                'water_drum' => 'Water Drum',
-            ];
+        // Define bathroom utility types
+        $bathroomUtilities = [
+            'washing_machine' => 'Washing Machine',
+            'bucket' => 'Bucket',
+            'tub' => 'Tub',
+            'geyser' => 'Geyser',
+            'bathtub' => 'Bathtub',
+            'water_drum' => 'Water Drum',
+        ];
 
-            // Check if any kitchen utilities have values greater than zero
-            // $showKitchenUtilities = false;
-            // foreach ($kitchenUtilityTypes as $key => $label) {
-            //     if ($data->kitchenutility[$key] > 0) {
-            //         $showKitchenUtilities = true;
-            //         break; // Exit loop if at least one utility is greater than zero
-            //     }
-            // }
+        // Determine if any kitchen or bathroom utilities have values greater than zero
+        $showKitchenUtilities = collect($kitchenUtilityTypes)->some(fn($label, $key) => $data->kitchenutility[$key] ?? 0 > 0);
+        $showBathroomUtilities = collect($bathroomUtilities)->some(fn($label, $key) => $data->bathroomutility[$key] ?? 0 > 0);
+    @endphp
 
-            // Check if any bathroom utilities have values greater than zero
-            $showBathroomUtilities = false;
-            foreach ($bathroomUtilities as $key => $label) {
-                if ($data->bathroomutility[$key] > 0) {
-                    $showBathroomUtilities = true;
-                    break; // Exit loop if at least one utility is greater than zero
-                }
-            }
-
-            // Show combined header if any utility is present
-            $showCombinedHeader = $showBathroomUtilities;
-        @endphp
-
-        @if ($showCombinedHeader)
-            <h3 style="color: red">Kitchen/Bathroom</h3>
-        @endif
-
-        {{-- <div class="row">
+    <div class="row">
         @if ($showKitchenUtilities)
             <h4>Kitchen Utilities</h4>
             @foreach ($kitchenUtilityTypes as $key => $label)
-                @if ($data->kitchenutility[$key] > 0)
+                @if(!empty($data->kitchenutility[$key]) && $data->kitchenutility[$key] > 0)
                     <div class="col-md-3">
                         <div class="text-muted">{{ $label }}</div>
                         <strong>{{ $data->kitchenutility[$key] }}</strong>
                     </div>
                 @endif
             @endforeach
-        @endif --}}
+        @endif
 
         @if ($showBathroomUtilities)
             <h4>Bathroom Utilities</h4>
             <div class="row">
                 @foreach ($bathroomUtilities as $key => $label)
-                    @if ($data->bathroomutility[$key] > 0)
+                    @if(!empty($data->bathroomutility[$key]) && $data->bathroomutility[$key] > 0)
                         <div class="col-md-3">
                             <div class="text-muted">{{ $label }}</div>
                             <strong>{{ $data->bathroomutility[$key] }}</strong>
@@ -582,6 +563,9 @@
                 @endforeach
             </div>
         @endif
+    </div>
+
+
 
         @php
             // Define the items for each category
@@ -607,7 +591,6 @@
                 'iron_wooden_trunk_medium' => 'Iron Wooden Trunk Medium',
                 'iron_wooden_trunk_big' => 'Iron Wooden Trunk Big',
             ];
-
             // Initialize flags for each category
             $showCartonItems = false;
             $showGunnyBagItems = false;
@@ -629,7 +612,6 @@
                     break;
                 }
             }
-
             // Check if any suitcase bag items have values greater than zero
             foreach ($suitcaseBagItems as $key => $label) {
                 if ($data->suitcase[$key] > 0) {
