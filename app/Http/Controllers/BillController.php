@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Dto\BillDto;
+use App\Http\Requests\SignatureRequest;
 use App\Repositories\BillRepository;
 use App\Http\Requests\BillRequest;
 use App\Http\Controllers\Controller;
@@ -88,7 +89,6 @@ class BillController extends Controller
     public function edit($id)
     {
         $data = $this->_repo->show($id);
-
         if ($data == null) {
             abort(404);
         }
@@ -135,6 +135,18 @@ class BillController extends Controller
             } else {
                 return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
             }
+        }
+    }
+
+    public function Signature(SignatureRequest $request)
+    {
+        dd($request->all());
+        try {
+            $this->_repo->store(BillDto::fromRequest($request->validated()));
+            return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');
+        } catch (\Throwable $th) {
+            dd($th->getMessage());
+            return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
         }
     }
 }
