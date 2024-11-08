@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -15,5 +16,57 @@ class Bilty extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['name', 'status'];
+    protected $fillable = [
+        'booking_id',
+        'lr_number',
+        'lr_date',
+        'from_location',
+        'to_location',
+        'vehicle_number',
+        'mobile_number',
+        'risk_carrier',
+        'consignor_name',
+        'consignor_pincode',
+        'consignor_address',
+        'consignor_mobile',
+        'consignor_gst',
+        'consignee_name',
+        'consignee_pincode',
+        'consignee_address',
+        'consignee_city',
+        'consignee_mobile',
+        'consignee_gst',
+        'goods_description',
+        'actual_weight',
+        'charged_weight',
+        'weight_unit',
+        'private_marks',
+        'insurance_company',
+        'policy_number',
+        'policy_date',
+        'insurance_amount',
+        'halting_amount',
+        'halting_per_day',
+        'freight',
+        'to_pay',
+        'payable_at',
+        'packing',
+        'loading',
+        'unloading',
+        'other_charges',
+        'gst_payable',
+    ];
+
+    public function booking()
+    {
+        return $this->belongsTo(Booking::class, 'booking_id');
+    }
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            CreatedByScope::lrnumberCreatedBy($model);
+        });
+    }
 }

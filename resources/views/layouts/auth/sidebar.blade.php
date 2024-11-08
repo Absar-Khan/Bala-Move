@@ -103,7 +103,7 @@
                             <a class="sidebar-link" href="{{route('bills.index')}}">Bills</a>
                         </li>
                         <li class="sidebar-item">
-                            <a class="sidebar-link" href="#">Bilty</a>
+                            <a class="sidebar-link" href="{{route('bilties.index')}}">Bilty</a>
                         </li>
                         <li class="sidebar-item">
                             <a class="sidebar-link" href="#">Car Condition</a>

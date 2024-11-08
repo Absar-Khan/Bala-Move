@@ -26,6 +26,10 @@ class CreatedByScope
     {
         $model->receipt_number = 'REC-' . date('Ymd') . str_pad(rand(0, 99999), 5, '0', STR_PAD_LEFT);
     }
+    public static function lrnumberCreatedBy(Model $model)
+    {
+        $model->lr_number = 'LR-' . time();
+    }
 
     public static function setSlug(Model $model)
     {
