@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Scopes\CompanyBasedScope;
+use App\Scopes\CreatedByScope;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Bill extends Model
+{
+    use HasFactory, HasUuids;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            CreatedByScope::receiptnumberCreatedBy($model);
+        });
+    }
+    protected $fillable = ['booking_id', 'name','receipt_number','move_from','move_to','payment_type','payment_amount','blance',
+                           'total','shifting_date','payment_mode' ];
+}

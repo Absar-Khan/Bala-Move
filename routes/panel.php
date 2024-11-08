@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\BillController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EmployeeController;
@@ -85,6 +86,12 @@ Route::group(
 
         Route::prefix('reviews')->as('reviews.')->controller(ReviewsController::class)->group(function () {
             Route::get('', 'index')->name('index');
+        });
+
+        Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(function () {
+            Route::get('', 'index')->name('index');
+            Route::post('store', 'store')->name('store');
+            Route::get('create', 'create')->name('create');
         });
 
         Route::prefix('roles')->as('roles.')->controller(RoleController::class)->group(function () {

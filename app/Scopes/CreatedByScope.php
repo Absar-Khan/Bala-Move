@@ -22,6 +22,11 @@ class CreatedByScope
         $model->job_no = 'JOB-' . str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
     }
 
+    public static function receiptnumberCreatedBy(Model $model)
+    {
+        $model->receipt_number = 'REC-' . date('Ymd') . str_pad(rand(0, 99999), 5, '0', STR_PAD_LEFT);
+    }
+
     public static function setSlug(Model $model)
     {
         $model->slug = GenerateSlug::generate($model->name);
