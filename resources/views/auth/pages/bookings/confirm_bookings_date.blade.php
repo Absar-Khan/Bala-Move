@@ -1,15 +1,9 @@
-<x-layouts.auth page-title="Confirm bookings" sub-title="All confirm bookings acourding to date">
+<x-layouts.auth page-title="Confirm bookings for ( {{ request()->date }} )"
+    sub-title="All confirm bookings acourding to date">
     <div class="row">
         <div class="col-md-12 col-xl-12">
             <x-auth.card card-header="Confirm bookings" header-button="">
                 <x-auth.datatable>
-                    @if (request()->date == \Carbon\Carbon::today()->format('Y-m-d'))
-                        <h1>Today's Date: <strong>{{ \Carbon\Carbon::today()->toFormattedDateString() }}</strong></h1>
-                    @else
-                        <h1>Date Selected:
-                            <strong>{{ \Carbon\Carbon::parse(request()->date)->toFormattedDateString() }}</strong>
-                        </h1>
-                    @endif
                     <thead>
                         <tr>
                             <th>SR#</th>

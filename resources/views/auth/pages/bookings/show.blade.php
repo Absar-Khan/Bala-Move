@@ -6,7 +6,7 @@
     <x-auth.card card-header="{{ $data?->company->name }}">
 
         <x-slot:header-custom>
-            <x-booking-status :itemdata="$data" :bookingdata="$data" />
+            <x-booking-status :itemdata="$data" />
         </x-slot>
 
         <div class="row">

@@ -59,7 +59,7 @@
                                 <td>{{ $item->to }}</td>
                                 <td>{{ $item->tab2?->moving }}</td>
                                 <td>
-                                    <x-booking-status :itemdata="$item" :bookingdata="$data['all']" />
+                                    <x-booking-status :itemdata="$item" />
                                 </td>
                             </tr>
                         @endforeach
