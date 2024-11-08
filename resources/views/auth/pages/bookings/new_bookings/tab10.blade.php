@@ -1,4 +1,4 @@
-<x-new-bookings page-title="Tab 10
+<x-new-bookings page-title="Tab 10">
 
     <x-auth.form form-action="{{ route('tab10s.store') }}" enctype="">
 
@@ -55,7 +55,8 @@
         </a>
 
         <x-auth.input-button btn-class="mb-3 btn-primary" id="dynamic_button" btn-type="submit"
-            btn-value="{{ __('OK') }}" />
+            btn-value="{{ __('OK') }}" 
+        />
 
     </div>
 
