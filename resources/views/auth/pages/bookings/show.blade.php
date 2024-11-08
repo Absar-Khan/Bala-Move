@@ -5,16 +5,17 @@
 <x-layouts.auth page-title="Booking Details" sub-title="This is the booking details of Mr./Miss {{ $data?->name }}">
     <x-auth.card card-header="{{ $data?->company->name }}">
 
+        <x-slot:header-custom>
+            <x-booking-status :itemdata="$data" :bookingdata="$data" />
+        </x-slot>
+
         <div class="row">
-            <div class="col-md-3">
+            <div class="col-md-6">
                 <div class="text-muted">Job No.</div>
                 <strong>{{ $data?->job_no }}</strong>
             </div>
-            <div class="col-md-3 text-center">
-                <div class="text-muted">Current Status</div>
-                <strong>{{ $data?->status }}</strong>
-            </div>
-            <div class="col-md-3 text-md-end">
+
+            <div class="col-md-6 text-md-end">
                 <div class="text-muted">Request Date</div>
                 <strong>{{ $data?->created_date }}</strong>
             </div>

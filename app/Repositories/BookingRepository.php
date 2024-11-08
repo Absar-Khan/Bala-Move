@@ -184,18 +184,23 @@ class BookingRepository
                 );
             }
         }
+
         $booking->status = $statusChange;
-        $booking->update();
+
         if ($booking->status === BookingStatus::LOST->value || $booking->status === BookingStatus::BOGUS->value) {
             event(new BookingCanceledEvent($booking));
         }
+
         if ($booking->status === BookingStatus::COMPLETED->value) {
             $booking->completed_at  = now();
-            $booking->update();
         }
+
         if ($statusChange === BookingStatus::CONFIRM->value) {
             event(new BookingConfirmedEvent($booking));
         }
+
+        $booking->update();
+        $booking->tab2->update(['moving_date' => $data['moving_date']]);
     }
 
     public function change_date($data)
