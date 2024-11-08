@@ -21,14 +21,14 @@
                 </tr>
             </thead>
             <tbody>
-                {{-- @dd($data) --}}
                 @foreach ($data['all'] as $key => $item)
                     <tr>
-                        <td>{{ $item->lr_number }}</td>
-                        <td>{{ $item->lr_date }}</td>
-                        <td>{{ $item->from_location }}</td>
-                        <td>{{ $item->to_location }}</td>
-                        <td>{{ $item->vehicle_number }}</td>
+                        <td><span class="badge bg-warning text-dark">{{ $item?->lr_number }}</span></td>
+                        <td><span class="badge bg-primary">{{ $item?->lr_date }}</span></td>
+
+                        <td>{{ $item?->from_location }}</td>
+                        <td>{{ $item?->to_location }}</td>
+                        <td>{{ $item?->vehicle_number }}</td>
 
                         <td>
                             <a href="#">

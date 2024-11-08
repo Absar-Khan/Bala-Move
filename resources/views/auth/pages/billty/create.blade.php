@@ -49,8 +49,8 @@
                         <div class="tab-pane fade show active" id="bilty" role="tabpanel"
                             aria-labelledby="bilty-tab">
                             <div class="mb-3">
-                                <label for="lrNumber" class="form-label">
-                                    LR/Consignment No: <span></span>
+                                <label for="lrNumber"  class="form-label fs  fw-semibold">
+                                    LR/Consignment No: <span>{{ $lr_number }}</span>
                                 </label>
                             </div>
                             <div class="mb-3">
