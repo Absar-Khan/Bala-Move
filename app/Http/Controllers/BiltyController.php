@@ -44,7 +44,8 @@ class BiltyController extends Controller
      */
     public function create()
     {
-        return view($this->_directory . '.create');
+        $lr_number = 'LR-' . time();
+        return view($this->_directory . '.create', compact('lr_number'));
     }
 
     /**
@@ -153,7 +154,6 @@ class BiltyController extends Controller
             $this->_repo->store(BiltyDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
-            dd($th);
             return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
         }
     }
