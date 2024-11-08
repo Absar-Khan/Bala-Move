@@ -49,37 +49,33 @@
                         <div class="tab-pane fade show active" id="bilty" role="tabpanel"
                             aria-labelledby="bilty-tab">
                             <div class="mb-3">
-                                <label for="lrNumber"  class="form-label fs  fw-semibold">
-                                    LR/Consignment No: <span>{{ $lr_number }}</span>
+                                <label for="lrNumber" class="form-label fs  fw-semibold">
+                                    LR/Consignment No: <span class="badge bg-warning text-dark">{{ $lr_number }}</span>
                                 </label>
                             </div>
                             <div class="mb-3">
                                 <label for="lrDate" class="form-label">LR Date</label>
-                                <input type="date" class="form-control" id="lrDate" name="lr_date" >
+                                <input type="date" class="form-control" id="lrDate" name="lr_date">
                             </div>
                             <div class="mb-3">
                                 <label for="fromLocation" class="form-label">From</label>
-                                <input type="text" class="form-control" id="fromLocation" name="from_location"
-                                    >
+                                <input type="text" class="form-control" id="fromLocation" name="from_location">
                             </div>
                             <div class="mb-3">
                                 <label for="toLocation" class="form-label">To</label>
-                                <input type="text" class="form-control" id="toLocation" name="to_location"
-                                    >
+                                <input type="text" class="form-control" id="toLocation" name="to_location">
                             </div>
                             <div class="mb-3">
                                 <label for="vehicleNumber" class="form-label">Vehicle Number</label>
-                                <input type="text" class="form-control" id="vehicleNumber" name="vehicle_number"
-                                    >
+                                <input type="text" class="form-control" id="vehicleNumber" name="vehicle_number">
                             </div>
                             <div class="mb-3">
                                 <label for="mobileNumber" class="form-label">Mobile Number</label>
-                                <input type="text" class="form-control" id="mobile_number" name="mobile_number"
-                                    >
+                                <input type="text" class="form-control" id="mobile_number" name="mobile_number">
                             </div>
                             <div class="mb-3">
                                 <label for="riskCarrier" class="form-label">Risk</label>
-                                <select class="form-select" id="riskCarrier" name="risk_carrier" >
+                                <select class="form-select" id="riskCarrier" name="risk_carrier">
                                     <option value="carrier">Carrier</option>
                                     <option value="owner">Owner</option>
                                 </select>
@@ -90,16 +86,17 @@
                         <div class="tab-pane fade" id="consignor" role="tabpanel" aria-labelledby="consignor-tab">
                             <div class="mb-3">
                                 <label for="consignorName" class="form-label">Consignor Name</label>
-                                <select class="form-select" id="consignorName" name="consignor_name" >
-                                    {{-- @foreach ($employees as $employee)
+                                <select class="form-select" id="consignorName" name="consignor_name">
+
+                                    @foreach (auth()->user()?->company?->employee as $employee)
                                             <option value="{{ $employee->id }}">{{ $employee->name }}</option>
-                                        @endforeach --}}
+                                        @endforeach
                                 </select>
                             </div>
                             <div class="mb-3">
                                 <label for="consignorPincode" class="form-label">Consignor Pincode</label>
                                 <input type="text" class="form-control" id="consignorPincode"
-                                    name="consignor_pincode" >
+                                    name="consignor_pincode">
                             </div>
                             {{-- <div class="mb-3">
                                     <label for="consignorAddress" class="form-label">Consignor Address</label>
@@ -120,27 +117,25 @@
                         <div class="tab-pane fade" id="consignee" role="tabpanel" aria-labelledby="consignee-tab">
                             <div class="mb-3">
                                 <label for="consigneeName" class="form-label">Consignee Name</label>
-                                <input type="text" class="form-control" id="consigneeName" name="consignee_name"
-                                    >
+                                <input type="text" class="form-control" id="consigneeName" name="consignee_name">
                             </div>
                             <div class="mb-3">
                                 <label for="consigneePincode" class="form-label">Consignee Pincode</label>
                                 <input type="text" class="form-control" id="consigneePincode"
-                                    name="consignee_pincode" >
+                                    name="consignee_pincode">
                             </div>
                             <div class="mb-3">
                                 <label for="consigneeAddress" class="form-label">Consignee Address</label>
-                                <textarea class="form-control" id="consigneeAddress" name="consignee_address" ></textarea>
+                                <textarea class="form-control" id="consigneeAddress" name="consignee_address"></textarea>
                             </div>
                             <div class="mb-3">
                                 <label for="consigneeCity" class="form-label">City</label>
-                                <input type="text" class="form-control" id="consigneeCity" name="consignee_city"
-                                    >
+                                <input type="text" class="form-control" id="consigneeCity" name="consignee_city">
                             </div>
                             <div class="mb-3">
                                 <label for="consigneeMobile" class="form-label">Mobile Number</label>
                                 <input type="text" class="form-control" id="consigneeMobile"
-                                    name="consignee_mobile" >
+                                    name="consignee_mobile">
                             </div>
                             <div class="mb-3">
                                 <label for="consigneeGst" class="form-label">Consignee GST Number</label>
@@ -153,21 +148,19 @@
                             aria-labelledby="goods-details-tab">
                             <div class="mb-3">
                                 <label for="goodsDescription" class="form-label">No/Description</label>
-                                <textarea class="form-control" id="goodsDescription" name="goods_description" ></textarea>
+                                <textarea class="form-control" id="goodsDescription" name="goods_description"></textarea>
                             </div>
                             <div class="mb-3">
                                 <label for="actualWeight" class="form-label">Actual Weight (kg)</label>
-                                <input type="text" class="form-control" id="actualWeight" name="actual_weight"
-                                    >
+                                <input type="text" class="form-control" id="actualWeight" name="actual_weight">
                             </div>
                             <div class="mb-3">
                                 <label for="chargedWeight" class="form-label">Charged Weight (kg)</label>
-                                <input type="text" class="form-control" id="chargedWeight" name="charged_weight"
-                                    >
+                                <input type="text" class="form-control" id="chargedWeight" name="charged_weight">
                             </div>
                             <div class="mb-3">
                                 <label for="weightUnit" class="form-label">Weight (kg/m³/ltr/CBM/cft/ftl/None)</label>
-                                <select class="form-select" id="weightUnit" name="weight_unit" >
+                                <select class="form-select" id="weightUnit" name="weight_unit">
                                     <option value="kg">kg</option>
                                     <option value="m3">m³</option>
                                     <option value="ltr">ltr</option>
@@ -188,22 +181,20 @@
                             <div class="mb-3">
                                 <label for="insuranceCompany" class="form-label">Insurance Company</label>
                                 <input type="text" class="form-control" id="insuranceCompany"
-                                    name="insurance_company" >
+                                    name="insurance_company">
                             </div>
                             <div class="mb-3">
                                 <label for="policyNumber" class="form-label">Policy Number</label>
-                                <input type="text" class="form-control" id="policyNumber" name="policy_number"
-                                    >
+                                <input type="text" class="form-control" id="policyNumber" name="policy_number">
                             </div>
                             <div class="mb-3">
                                 <label for="policyDate" class="form-label">Policy Date</label>
-                                <input type="date" class="form-control" id="policyDate" name="policy_date"
-                                    >
+                                <input type="date" class="form-control" id="policyDate" name="policy_date">
                             </div>
                             <div class="mb-3">
                                 <label for="insuranceAmount" class="form-label">Insurance Amount</label>
                                 <input type="text" class="form-control" id="insuranceAmount"
-                                    name="insurance_amount" >
+                                    name="insurance_amount">
                             </div>
                         </div>
 
@@ -212,13 +203,12 @@
                             aria-labelledby="halting-charges-tab">
                             <div class="mb-3">
                                 <label for="haltingAmount" class="form-label">Halting Charges Amount</label>
-                                <input type="text" class="form-control" id="haltingAmount" name="halting_amount"
-                                    >
+                                <input type="text" class="form-control" id="haltingAmount" name="halting_amount">
                             </div>
                             <div class="mb-3">
                                 <label for="haltingPerDay" class="form-label">Halting Charges Per Day</label>
-                                <input type="text" class="form-control" id="haltingPerDay" name="halting_per_day"
-                                    >
+                                <input type="text" class="form-control" id="haltingPerDay"
+                                    name="halting_per_day">
                             </div>
                         </div>
 
@@ -226,33 +216,31 @@
                         <div class="tab-pane fade" id="payments" role="tabpanel" aria-labelledby="payments-tab">
                             <div class="mb-3">
                                 <label for="freight" class="form-label">Freight</label>
-                                <input type="text" class="form-control" id="freight" name="freight" >
+                                <input type="text" class="form-control" id="freight" name="freight">
                             </div>
                             <div class="mb-3">
                                 <label for="toPay" class="form-label">To Pay</label>
-                                <input type="text" class="form-control" id="toPay" name="to_pay" >
+                                <input type="text" class="form-control" id="toPay" name="to_pay">
                             </div>
                             <div class="mb-3">
                                 <label for="payableAt" class="form-label">To Be Paid At</label>
-                                <input type="text" class="form-control" id="payableAt" name="payable_at"
-                                    >
+                                <input type="text" class="form-control" id="payableAt" name="payable_at">
                             </div>
                             <div class="mb-3">
                                 <label for="packing" class="form-label">Packing</label>
-                                <input type="text" class="form-control" id="packing" name="packing" >
+                                <input type="text" class="form-control" id="packing" name="packing">
                             </div>
                             <div class="mb-3">
                                 <label for="loading" class="form-label">Loading</label>
-                                <input type="text" class="form-control" id="loading" name="loading" >
+                                <input type="text" class="form-control" id="loading" name="loading">
                             </div>
                             <div class="mb-3">
                                 <label for="unloading" class="form-label">Unloading</label>
-                                <input type="text" class="form-control" id="unloading" name="unloading" >
+                                <input type="text" class="form-control" id="unloading" name="unloading">
                             </div>
                             <div class="mb-3">
                                 <label for="otherCharges" class="form-label">Other Charges</label>
-                                <input type="text" class="form-control" id="otherCharges" name="other_charges"
-                                    >
+                                <input type="text" class="form-control" id="otherCharges" name="other_charges">
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">GST Payable By</label>
