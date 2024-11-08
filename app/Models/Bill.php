@@ -27,4 +27,9 @@ class Bill extends Model
     }
     protected $fillable = ['booking_id', 'name','receipt_number','move_from','move_to','payment_type','payment_amount','blance',
                            'total','shifting_date','payment_mode' ];
+
+    public function booking()
+    {
+        return $this->belongsTo(Booking::class,'booking_id');
+    }
 }

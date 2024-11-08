@@ -107,6 +107,12 @@ Route::prefix('reviews')->as('reviews.')->controller(ReviewsController::class)->
     Route::get('create/{company_id}', 'create')->name('create');
 });
 
+Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(function () {
+    Route::get('edit/{id}', 'edit')->name('edit');
+    Route::post('update/{id}', 'update')->name('update');
+    Route::get('destroy/{id}', 'destroy')->name('destroy');
+    Route::get('show/{id}', 'show')->name('show');
+});
 Route::post('/bookdemo', [DemoController::class, 'bookdemo'])->name('savedemorequest');
 Route::post('/contact', [ContactController::class, 'contact'])->name('savecontactrequest');
 
