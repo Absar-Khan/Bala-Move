@@ -38,16 +38,11 @@ class BiltyRepository
     public function store(BiltyDto $data)
     {
         $dataArray = $data->toArray();
-        $image = $dataArray['image'];
 
-        unset($dataArray['image']);
-
+// dd($dataArray);
         $dataResult = $this->add($this->_model, $dataArray);
 
-        if ($image != null) {
-            $imageUploaded = $this->uploadFile($image, $this->_imgPath);
-            $dataResult->images()->create($imageUploaded);
-        }
+
 
         return true;
     }
