@@ -64,7 +64,7 @@ Route::group(
             Route::get('onsite-bookings', 'onsite_bookings')->name('onsite')->middleware('can:all_bookings');
             Route::get('confirm/{date}/bookings', 'confirm_bookings_date')->name('confirm_date')->middleware('can:all_bookings');
             Route::get('confirm-bookings', 'confirm_bookings')->name('confirm')->middleware('can:all_bookings');
-
+            Route::post('change-confirm', 'change_confirm')->name('change_confirm')->middleware('can:all_bookings');
 
             Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
             Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');

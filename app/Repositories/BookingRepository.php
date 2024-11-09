@@ -203,6 +203,22 @@ class BookingRepository
         $booking->tab2->update(['moving_date' => $data['moving_date']]);
     }
 
+    public function change_confirm($data)
+    {
+        $booking = $this->show($data['booking_id']);
+
+        if ($booking == null) {
+            throw new NotFoundHttpException('Booking not found');
+        }
+
+        if ($booking->status === BookingStatus::CONFIRM->value) {
+            $booking->update(['status' => BookingStatus::COMPLETED->value]);
+            return true;
+        }
+
+        throw new NotFoundHttpException('Booking not found');
+    }
+
     public function change_date($data)
     {
         $booking = $this->show($data['booking_id']);
@@ -212,6 +228,7 @@ class BookingRepository
             event(new MovingDateUpdated($booking));
         }
     }
+
     /**
      * Remove the specified resource from storage.
      */
