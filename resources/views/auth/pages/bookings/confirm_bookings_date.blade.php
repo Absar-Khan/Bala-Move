@@ -26,7 +26,12 @@
                                             class="fa fa-eye"></i>
                                     </a>
                                 </td>
-                                <td></td>
+                                <td>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" role="switch"
+                                            id="flexSwitchCheckChecked" onchange="changeConfirm('{{ $item->id }}')">
+                                    </div>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -34,4 +39,35 @@
             </x-auth.card>
         </div>
     </div>
+
+    <script>
+        function changeConfirm(id) {
+            let route = "{{ route('bookings.change_confirm') }}"
+
+            $.ajax({
+                url: route,
+                type: 'POST',
+                data: {
+                    'booking_id': id,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    showToaster('success', 'success', 'Status changed');
+
+                    setTimeout(function() {
+                        location.reload();
+                    }, 1000);
+                },
+                error: function(xhr, status, error) {
+                    let errorMessage = "An error occurred";
+                    if (xhr.responseJSON && xhr.responseJSON.errors && xhr.responseJSON.errors.booking_id) {
+                        errorMessage = xhr.responseJSON.errors.booking_id[0];
+                    }
+
+                    showToaster('error', 'Error', errorMessage);
+                }
+            });
+        }
+    </script>
+
 </x-layouts.auth>

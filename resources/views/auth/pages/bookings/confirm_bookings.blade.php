@@ -12,7 +12,7 @@
                     <tbody>
                         @foreach ($data['all'] as $key => $item)
                             <tr onclick="window.location='{{ route('bookings.confirm_date', $item['date']) }}'"
-                                style="cursor: pointer;">
+                                style="cursor: pointer;" class="{{ $item['count'] > 0 ? 'fw-bold' : '' }}">
                                 <td class="text-center">{{ $item['date'] }}</td>
                                 <td class="text-center">{{ $item['count'] }}</td>
                             </tr>

@@ -33,7 +33,7 @@ class ChangeBookingStatusRequest extends FormRequest
                 'required',
                 Rule::in(BookingStatus::cases()),
             ],
-            'moving_date' => 'required|date|after_or_equal:today',
+            'moving_date' => 'required|date',
         ];
     }
 }

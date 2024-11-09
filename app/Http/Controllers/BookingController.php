@@ -10,6 +10,7 @@ use App\Repositories\BookingRepository;
 use App\Http\Requests\BookingRequest;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ChangeBookingStatusRequest;
+use App\Http\Requests\ConfirmBookingRequest;
 use App\Http\Requests\OnsiteCreateRequest;
 use App\Http\Requests\Tab2Request;
 use App\Models\Company;
@@ -124,6 +125,22 @@ class BookingController extends Controller
             }
         }
     }
+
+    public function change_confirm(ConfirmBookingRequest $request)
+    {
+        try {
+            $this->_repo->change_confirm($request->validated());
+            return response()->json('Updated', 200);
+        } catch (\Throwable $th) {
+            if ($th instanceof NotFoundHttpException) {
+                $message = $th->getMessage();
+                return response()->json($message, 400);
+            } else {
+                return response()->json('Something went wrong..', 400);
+            }
+        }
+    }
+
     public function change_date(Tab2Request $request)
     {
         try {
