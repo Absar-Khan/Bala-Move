@@ -98,15 +98,15 @@
                                 <input type="text" class="form-control" id="consignorPincode"
                                     name="consignor_pincode">
                             </div>
-                            {{-- <div class="mb-3">
+                            <div class="mb-3">
                                     <label for="consignorAddress" class="form-label">Consignor Address</label>
                                     <textarea class="form-control" id="consignorAddress" name="consignor_address" ></textarea>
-                                </div> --}}
-                            {{-- <div class="mb-3">
+                                </div>
+                            <div class="mb-3">
                                     <label for="consignorMobile" class="form-label">Mobile Number</label>
                                     <input type="text" class="form-control" id="consignorMobile"
                                         name="consignor_mobile" >
-                                </div> --}}
+                                </div>
                             <div class="mb-3">
                                 <label for="consignorGst" class="form-label">Consignor GST Number</label>
                                 <input type="text" class="form-control" id="consignorGst" name="consignor_gst">
@@ -152,11 +152,11 @@
                             </div>
                             <div class="mb-3">
                                 <label for="actualWeight" class="form-label">Actual Weight (kg)</label>
-                                <input type="text" class="form-control" id="actualWeight" name="actual_weight">
+                                <input type="number" class="form-control" id="actualWeight" name="actual_weight">
                             </div>
                             <div class="mb-3">
                                 <label for="chargedWeight" class="form-label">Charged Weight (kg)</label>
-                                <input type="text" class="form-control" id="chargedWeight" name="charged_weight">
+                                <input type="number" class="form-control" id="chargedWeight" name="charged_weight">
                             </div>
                             <div class="mb-3">
                                 <label for="weightUnit" class="form-label">Weight (kg/m³/ltr/CBM/cft/ftl/None)</label>
@@ -193,7 +193,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="insuranceAmount" class="form-label">Insurance Amount</label>
-                                <input type="text" class="form-control" id="insuranceAmount"
+                                <input type="number" class="form-control" id="insuranceAmount"
                                     name="insurance_amount">
                             </div>
                         </div>
@@ -203,7 +203,7 @@
                             aria-labelledby="halting-charges-tab">
                             <div class="mb-3">
                                 <label for="haltingAmount" class="form-label">Halting Charges Amount</label>
-                                <input type="text" class="form-control" id="haltingAmount" name="halting_amount">
+                                <input type="number" class="form-control" id="haltingAmount" name="halting_amount">
                             </div>
                             <div class="mb-3">
                                 <label for="haltingPerDay" class="form-label">Halting Charges Per Day</label>
@@ -216,11 +216,11 @@
                         <div class="tab-pane fade" id="payments" role="tabpanel" aria-labelledby="payments-tab">
                             <div class="mb-3">
                                 <label for="freight" class="form-label">Freight</label>
-                                <input type="text" class="form-control" id="freight" name="freight">
+                                <input type="number" class="form-control" id="freight" name="freight">
                             </div>
                             <div class="mb-3">
                                 <label for="toPay" class="form-label">To Pay</label>
-                                <input type="text" class="form-control" id="toPay" name="to_pay">
+                                <input type="number" class="form-control" id="toPay" name="to_pay">
                             </div>
                             <div class="mb-3">
                                 <label for="payableAt" class="form-label">To Be Paid At</label>
@@ -240,7 +240,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="otherCharges" class="form-label">Other Charges</label>
-                                <input type="text" class="form-control" id="otherCharges" name="other_charges">
+                                <input type="number" class="form-control" id="otherCharges" name="other_charges">
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">GST Payable By</label>
