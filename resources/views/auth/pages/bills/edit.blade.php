@@ -4,7 +4,7 @@
         <x-auth.form form-action="{{route('bills.update',$data->id)}}" enctype="true">
                 <div class="row mb-3">
                     <div class="col-md-6" >
-                        <x-auth.booking-list label="Job Number"  />
+                        <x-auth.booking-list label="Job Number" existing="{{$data->booking_id}}" />
                     </div>
                     <div class="col-md-6 mt-3">
                         <label for="name" class="form-label">Name</label>

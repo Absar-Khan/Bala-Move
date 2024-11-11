@@ -116,7 +116,7 @@
                           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                          <div class="d-flex flex-wrap justify-content-center" style="background-color: #e1a7e2; padding: 20px;">
+                          <div class="d-flex flex-wrap justify-content-center" style="background-color: #ffff; padding: 20px;">
                             <a href="{{route('bills.edit',$item->id)}}" class="btn btn-light m-2">
                                 <i class="fa fa-edit"></i>
                                 Edit</a>
@@ -129,7 +129,9 @@
                             <button type="button" class="btn btn-light m-2" data-bs-toggle="modal" data-bs-target="#signatureModal__{{$item->id}}">
                                 <i class="fa fa-signature"></i>
                                 CUSTOMER SIGN</button>
-                            <button class="btn btn-light m-2">SEND</button>
+                            <button class="btn btn-light m-2" data-bs-toggle="modal" data-bs-target="#receiptModal__{{$item->id}}">
+                                <i class=""></i>
+                                SEND</button>
                             <button class="btn btn-light m-2">NOTE</button>
                             <button class="btn btn-light m-2">REMINDER</button>
                             <button class="btn btn-light m-2">GENERATE BILL/BILTY</button>
@@ -159,7 +161,33 @@
                         </div>
                       </div>
                     </div>
-                  </div>
+                </div>
+
+                {{-- share receipt --}}
+                <div class="modal fade" id="receiptModal__{{$item->id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title" id="exampleModalLabel">Share Money Receipt</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <a href="#" class="btn btn-primary">
+                                <i class="fab fa-facebook"></i>
+                                FaceBook</a>
+                            <a href="#" class="btn btn-success">
+                                <i class="fab fa-whatsapp"></i>
+                                 Whatsapp</a>
+                            <a href="#" class="btn btn-info">
+                                <i class="fab fa-twitter"></i>
+                                 Twitter</a>
+                            <a href="#" class="btn btn-secondary">
+                                <i class="fas fa-envelope"></i>
+                                Email</a>
+                        </div>
+                      </div>
+                    </div>
+                </div>
                 @endforeach
             </tbody>
         </x-auth.datatable>
