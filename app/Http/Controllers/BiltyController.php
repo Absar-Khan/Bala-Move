@@ -11,6 +11,7 @@ use App\Http\Requests\SignatureRequest;
 use App\Models\Bilty;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class BiltyController extends Controller
 {
@@ -155,6 +156,27 @@ class BiltyController extends Controller
                 return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
             }
         }
+    }
+    public function downloadPdf($id)
+    {
+        $data = $this->_repo->show($id);
+
+        if (!$data) {
+            abort(404, 'Bill not found');
+        }
+
+        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
+        return $pdf->download('bill_' . $id . '.pdf');
+    }
+    public function viewPdf($id)
+    {
+        $data = $this->_repo->show($id);
+
+        if (!$data) {
+            abort(404, 'Bill not found');
+        }
+        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
+        return $pdf->stream('bill_' . $id . '.pdf');
     }
 
 }

@@ -59,7 +59,14 @@
                                             DELETE</a>
                                         <a href="{{ route('bilties.show', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
-                                            VIEW </a>
+                                            Details </a>
+                                             <a href="{{ route('bilties.viewPdf', $item->id) }}" class="btn btn-light m-2">
+                                            <i class="fa fa-eye"></i> View PDF
+                                        </a>
+                                        <a href="{{ route('bilties.downloadPdf', $item->id) }}"
+                                            class="btn btn-light m-2">
+                                            <i class="fa fa-download"></i> Download PDF
+                                        </a>
                                         <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
                                             data-bs-target="#signatureModal__{{ $item->id }}">
                                             <i class="fa fa-signature"></i>
