@@ -58,10 +58,7 @@ class Bilty extends Model
         'other_charges',
         'gst_payable',
     ];
-    public function files()
-    {
-        return $this->morphMany(File::class, 'fileable');
-    }
+
     public function booking()
     {
         return $this->belongsTo(Booking::class, 'booking_id');

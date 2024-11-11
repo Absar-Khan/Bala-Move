@@ -43,47 +43,55 @@
                     <th>Unloading</th>
                     <th>Other Charges</th>
                     <th>GST Payable</th>
+                    <th>Signature</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td><span class="badge bg-warning text-dark">{{ $data?->lr_number }}</span></td>
                     <td><span class="badge bg-primary">{{ $data?->lr_date }}</span></td>
-                    <td>{{ $data?->from_location }}</td>
-                    <td>{{ $data?->to_location }}</td>
-                    <td>{{ $data?->vehicle_number }}</td>
-                    <td>{{ $data?->mobile_number }}</td>
-                    <td>{{ $data?->risk_carrier }}</td>
-                    <td>{{ $data?->consignor_name }}</td>
-                    <td>{{ $data?->consignor_pincode }}</td>
-                    <td>{{ $data?->consignor_address }}</td>
-                    <td>{{ $data?->consignor_mobile }}</td>
-                    <td>{{ $data?->consignor_gst }}</td>
-                    <td>{{ $data?->consignee_name }}</td>
-                    <td>{{ $data?->consignee_pincode }}</td>
-                    <td>{{ $data?->consignee_address }}</td>
-                    <td>{{ $data?->consignee_city }}</td>
-                    <td>{{ $data?->consignee_mobile }}</td>
-                    <td>{{ $data?->consignee_gst }}</td>
-                    <td>{{ $data?->goods_description }}</td>
-                    <td>{{ $data?->actual_weight }}</td>
-                    <td>{{ $data?->charged_weight }}</td>
-                    <td>{{ $data?->weight_unit }}</td>
-                    <td>{{ $data?->private_marks }}</td>
-                    <td>{{ $data?->insurance_company }}</td>
-                    <td>{{ $data?->policy_number }}</td>
-                    <td>{{ $data?->policy_date }}</td>
-                    <td>{{ $data?->insurance_amount }}</td>
-                    <td>{{ $data?->halting_amount }}</td>
-                    <td>{{ $data?->halting_per_day }}</td>
-                    <td>{{ $data?->freight }}</td>
-                    <td>{{ $data?->to_pay }}</td>
-                    <td>{{ $data?->payable_at }}</td>
-                    <td>{{ $data?->packing }}</td>
-                    <td>{{ $data?->loading }}</td>
-                    <td>{{ $data?->unloading }}</td>
-                    <td>{{ $data?->other_charges }}</td>
-                    <td>{{ $data?->gst_payable }}</td>
+                    <td>{{ $data?->from_location ?? 'null' }}</td>
+                    <td>{{ $data?->to_location ?? 'null' }}</td>
+                    <td>{{ $data?->vehicle_number ?? 'null' }}</td>
+                    <td>{{ $data?->mobile_number ?? 'null' }}</td>
+                    <td>{{ $data?->risk_carrier ?? 'null' }}</td>
+                    <td>{{ $data?->consignor_name ?? 'null' }}</td>
+                    <td>{{ $data?->consignor_pincode ?? 'null' }}</td>
+                    <td>{{ $data?->consignor_address ?? 'null' }}</td>
+                    <td>{{ $data?->consignor_mobile ?? 'null' }}</td>
+                    <td>{{ $data?->consignor_gst ?? 'null' }}</td>
+                    <td>{{ $data?->consignee_name ?? 'null' }}</td>
+                    <td>{{ $data?->consignee_pincode ?? 'null' }}</td>
+                    <td>{{ $data?->consignee_address ?? 'null' }}</td>
+                    <td>{{ $data?->consignee_city ?? 'null' }}</td>
+                    <td>{{ $data?->consignee_mobile ?? 'null' }}</td>
+                    <td>{{ $data?->consignee_gst ?? 'null' }}</td>
+                    <td>{{ $data?->goods_description ?? 'null' }}</td>
+                    <td>{{ $data?->actual_weight ?? 'null' }}</td>
+                    <td>{{ $data?->charged_weight ?? 'null' }}</td>
+                    <td>{{ $data?->weight_unit ?? 'null' }}</td>
+                    <td>{{ $data?->private_marks ?? 'null' }}</td>
+                    <td>{{ $data?->insurance_company ?? 'null' }}</td>
+                    <td>{{ $data?->policy_number ?? 'null' }}</td>
+                    <td>{{ $data?->policy_date ?? 'null' }}</td>
+                    <td>{{ $data?->insurance_amount ?? 'null' }}</td>
+                    <td>{{ $data?->halting_amount ?? 'null' }}</td>
+                    <td>{{ $data?->halting_per_day ?? 'null' }}</td>
+                    <td>{{ $data?->freight ?? 'null' }}</td>
+                    <td>{{ $data?->to_pay ?? 'null' }}</td>
+                    <td>{{ $data?->payable_at ?? 'null' }}</td>
+                    <td>{{ $data?->packing ?? 'null' }}</td>
+                    <td>{{ $data?->loading ?? 'null' }}</td>
+                    <td>{{ $data?->unloading ?? 'null' }}</td>
+                    <td>{{ $data?->other_charges ?? 'null' }}</td>
+                    <td>{{ $data?->gst_payable ?? 'null' }}</td>
+                    <td>
+                        @if ($data && $data->file)
+                            <img src="{{ $data->fileUrl('thumbnail') }}" class="img-fluid">
+                        @else
+                            <img src="{{ asset('assets/img/signature/download.png') }}" class="img-fluid">
+                        @endif
+                    </td>
                 </tr>
             </tbody>
         </x-auth.datatable>
