@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Dto\BiltyDto;
+use App\Dto\SignatureDto;
 use App\Repositories\BiltyRepository;
 use App\Http\Requests\BiltyRequest;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\SignatureRequest;
 use App\Models\Bilty;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -139,4 +141,20 @@ class BiltyController extends Controller
             }
         }
     }
+    public function uploadSignature(SignatureRequest $request, $id)
+    {
+
+        try {
+            $this->_repo->uploadSignature($id, SignatureDto::fromRequest($request->validated()));
+            return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
+        } catch (\Throwable $th) {
+            if ($th instanceof NotFoundHttpException) {
+                $message = $th->getMessage(); // Get the exception message
+                return redirect()->route($this->_route . '.index')->with('error', $message);
+            } else {
+                return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+            }
+        }
+    }
+
 }

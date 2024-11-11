@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Helper\FileUpload;
 use App\Models\Scopes\CompanyBasedScope;
+use App\Relationships\FileRelationship;
 use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Bill extends Model
 {
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, FileUpload, FileRelationship;
 
     /**
      * The attributes that are mass assignable.

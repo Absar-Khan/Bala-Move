@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Helper\FileUpload;
+use App\Relationships\FileRelationship;
 use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Bilty extends Model
 {
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, FileUpload, FileRelationship;
 
     /**
      * The attributes that are mass assignable.
@@ -56,7 +58,10 @@ class Bilty extends Model
         'other_charges',
         'gst_payable',
     ];
-
+    public function files()
+    {
+        return $this->morphMany(File::class, 'fileable');
+    }
     public function booking()
     {
         return $this->belongsTo(Booking::class, 'booking_id');

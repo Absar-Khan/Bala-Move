@@ -93,6 +93,7 @@ Route::group(
             Route::get('', 'index')->name('index');
             Route::post('store', 'store')->name('store');
             Route::get('create', 'create')->name('create');
+            Route::post('{bilty}/upload-signature', 'uploadSignature')->name('uploadSignature');
         });
         Route::prefix('billty')->as('bilties.')->controller(BiltyController::class)->group(function () {
             Route::get('', 'index')->name('index');
@@ -102,6 +103,7 @@ Route::group(
             Route::post('update/{id}', 'update')->name('update');
             Route::get('destroy/{id}', 'destroy')->name('destroy');
             Route::get('show/{id}', 'show')->name('show');
+            Route::post('{bilty}/upload-signature', 'uploadSignature')->name('uploadSignature');
         });
 
         Route::prefix('roles')->as('roles.')->controller(RoleController::class)->group(function () {
