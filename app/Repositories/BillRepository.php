@@ -2,7 +2,9 @@
 
 namespace App\Repositories;
 
+use App\Constants\Constants;
 use App\Dto\BillDto;
+use App\Dto\SignatureDto;
 use App\Helper\BaseQuery;
 use App\Helper\FileUpload;
 use App\Models\Bill;
@@ -11,7 +13,7 @@ class BillRepository
 {
     use BaseQuery, FileUpload;
 
-    private $_imgPath = 'files/';
+    private $_imgPath = 'BillsSignature/Signature';
     private $_model = null;
 
     /**
@@ -78,5 +80,23 @@ class BillRepository
         }
 
         return $result;
+    }
+    public function uploadSignature($id, SignatureDto $data)
+    {
+        $dataResult = $this->checkRecord($id);
+        $dataArray = $data->toArray();
+
+        if (isset($dataArray['file'])) {
+
+            $existingImage = $dataResult->file()->first();
+
+            if ($existingImage) {
+                $this->deleteFile($existingImage->path);
+                $existingImage->delete();
+            }
+            $profileUpload = $this->uploadFile($dataArray['file'], $this->_imgPath);
+            $profileUpload['type'] = Constants::THUMBNAILTYPE;
+            $dataResult->file()->create($profileUpload);
+        }
     }
 }

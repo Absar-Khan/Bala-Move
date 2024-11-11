@@ -1,0 +1,141 @@
+<x-layouts.auth page-title="Car Condition" sub-title="Car Condition">
+    <x-auth.card>
+
+        <x-auth.form form-action="{{ route('carconditions.store') }}" enctype="true">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <x-auth.booking-list label="Job Number" />
+                </div>
+            </div>
+            <!-- Owner Details -->
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" name="name" value="{{ old('name') }}"
+                    required>
+            </div>
+            <div class="mb-3">
+                <label for="from" class="form-label">From</label>
+                <input type="text" class="form-control" id="from" name="from" value="{{ old('from') }}"
+                    required>
+            </div>
+            <div class="mb-3">
+                <label for="to" class="form-label">To</label>
+                <input type="text" class="form-control" id="to" name="to" value="{{ old('to') }}"
+                    required>
+            </div>
+            <div class="mb-3">
+                <label for="mobile" class="form-label">Mobile Number</label>
+                <input type="text" class="form-control" id="mobile" name="mobile_number"
+                    value="{{ old('mobile_number') }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email ID</label>
+                <input type="email" class="form-control" id="email" name="email_id" value="{{ old('email_id') }}"
+                    required>
+            </div>
+            <div class="mb-3">
+                <label for="date" class="form-label">Date</label>
+                <input type="date" class="form-control" id="date" name="date" value="{{ old('date') }}"
+                    required>
+            </div>
+
+            <!-- Vehicle Details -->
+            <h5 class="mt-4">Vehicle Details</h5>
+            <div class="mb-3">
+                <label for="vehicle_type" class="form-label">Vehicle Type</label>
+                <input type="text" class="form-control" id="vehicle_type" name="vehicle_type"
+                    value="{{ old('vehicle_type') }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="brand_name" class="form-label">Brand Name</label>
+                <input type="text" class="form-control" id="brand_name" name="brand_name"
+                    value="{{ old('brand_name') }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="vehicle_number" class="form-label">Vehicle Number</label>
+                <input type="text" class="form-control" id="vehicle_number" name="vehicle_number"
+                    value="{{ old('vehicle_number') }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="colour" class="form-label">Colour</label>
+                <input type="text" class="form-control" id="color" name="color" value="{{ old('color') }}"
+                    required>
+            </div>
+            <div class="mb-3">
+                <label for="kilometres" class="form-label">Kilometres</label>
+                <input type="number" class="form-control" id="kilometres" name="kilometres"
+                    value="{{ old('kilometres') }}" required>
+            </div>
+
+            <!-- Documents -->
+            <h5 class="mt-4">Documents</h5>
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="puc" name="puc" value="1"
+                    {{ old('puc') ? 'checked' : '' }}>
+                <label for="puc" class="form-check-label">PUC</label>
+            </div>
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="rc" name="rc" value="1"
+                    {{ old('rc') ? 'checked' : '' }}>
+                <label for="rc" class="form-check-label">RC</label>
+            </div>
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="insurance" name="insurance" value="1"
+                    {{ old('insurance') ? 'checked' : '' }}>
+                <label for="insurance" class="form-check-label">Insurance</label>
+            </div>
+
+
+            <!-- Accessories -->
+            <h5 class="mt-4">Accessories</h5>
+            @php
+                $accessories = [
+                    'Stepney',
+                    'Tool kit',
+                    'Jack',
+                    'Wheel cap',
+                    'Left rear view',
+                    'Right rear view',
+                    'Music player',
+                    'Parking sensor',
+                    'Car camera',
+                    'Lighter',
+                    'Speaker',
+                    'Car cover',
+                    'Mobile holder',
+                    'Floor mat',
+                    'Neck rest',
+                    'Cushion pillow',
+                    'Vacuum cleaner',
+                ];
+            @endphp
+
+            @foreach ($accessories as $accessory)
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input"
+                        id="{{ strtolower(str_replace(' ', '_', $accessory)) }}" name="accessories[]"
+                        value="{{ $accessory }}"
+                        {{ in_array($accessory, old('accessories', [])) ? 'checked' : '' }}>
+                    <label for="{{ strtolower(str_replace(' ', '_', $accessory)) }}"
+                        class="form-check-label">{{ $accessory }}</label>
+                </div>
+            @endforeach
+
+
+            <!-- Dents or Other Details -->
+            <div class="mb-3">
+                <label for="dent_details" class="form-label">Dent or Other Details</label>
+                <textarea class="form-control" id="dent_details" name="dent_details" rows="3">{{ old('dent_details') }}</textarea>
+            </div>
+
+            <!-- Owner's Notes -->
+            <div class="mb-3">
+                <label for="owner_notes" class="form-label">Owner's Notes</label>
+                <textarea class="form-control" id="owner_notes" name="owner_notes" rows="3">{{ old('owner_notes') }}</textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Create</button>
+            </div>
+        </x-auth.form>
+    </x-auth.card>
+</x-layouts.auth>

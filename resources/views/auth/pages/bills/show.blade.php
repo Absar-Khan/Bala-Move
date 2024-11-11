@@ -1,6 +1,7 @@
 <x-layouts.auth page-title="Money Receipt" sub-title="Money Receipt">
     <x-auth.card>
-        <p class="text-center mt-4">Phone: {{ auth()->user()->company->ph_no }} | Email: {{ auth()->user()->company->email }}</p>
+        <p class="text-center mt-4">Phone: {{ auth()->user()->company->ph_no }} | Email:
+            {{ auth()->user()->company->email }}</p>
 
         <x-auth.datatable>
             <thead>
@@ -14,19 +15,27 @@
                     <th>Paid_By</th>
                     <th>Phone_No</th>
                     <th>Total</th>
+                    <th>Signature</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>{{$data->receipt_number}}</td>
+                    <td>{{ $data->receipt_number }}</td>
                     <td>N/A</td>
                     <td>N/A</td>
-                    <td>{{$data->move_from}}</td>
-                    <td>{{$data->move_to}}</td>
-                    <td>{{$data->payment_type}}</td>
-                    <td>{{$data->payment_mode}}</td>
-                    <td>{{auth()->user()->company->ph_no}}</td>
-                    <td>{{$data->total}}</td>
+                    <td>{{ $data->move_from }}</td>
+                    <td>{{ $data->move_to }}</td>
+                    <td>{{ $data->payment_type }}</td>
+                    <td>{{ $data->payment_mode }}</td>
+                    <td>{{ auth()->user()->company->ph_no }}</td>
+                    <td>{{ $data->total }}</td>
+                    <td>
+                        @if ($data && $data->file)
+                            <img src="{{ $data->fileUrl('thumbnail') }}" class="img-fluid">
+                        @else
+                            <img src="{{ asset('assets/img/signature/download.png') }}" class="img-fluid">
+                        @endif
+                    </td>
                 </tr>
             </tbody>
         </x-auth.datatable>

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Helper\FileUpload;
+use App\Relationships\FileRelationship;
 use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Bilty extends Model
 {
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, FileUpload, FileRelationship;
 
     /**
      * The attributes that are mass assignable.
@@ -61,12 +63,28 @@ class Bilty extends Model
     {
         return $this->belongsTo(Booking::class, 'booking_id');
     }
+    // protected static function boot()
+    // {
+    //     parent::boot();
+
+    //     static::creating(function ($model) {
+    //         CreatedByScope::lrnumberCreatedBy($model);
+    //     });
+    // }
     protected static function boot()
     {
         parent::boot();
-
         static::creating(function ($model) {
+            if (!$model->lr_number) {
+                $model->lr_number = 'LR-' . strtoupper(uniqid());
+            }
+
             CreatedByScope::lrnumberCreatedBy($model);
+        });
+        static::updating(function ($model) {
+            if (!$model->lr_number) {
+                $model->lr_number = 'LR-' . strtoupper(uniqid());
+            }
         });
     }
 }

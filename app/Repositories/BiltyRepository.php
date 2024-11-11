@@ -2,16 +2,19 @@
 
 namespace App\Repositories;
 
+use App\Constants\Constants;
 use App\Dto\BiltyDto;
+use App\Dto\SignatureDto;
 use App\Helper\BaseQuery;
 use App\Helper\FileUpload;
 use App\Models\Bilty;
+use Illuminate\Support\Facades\Request;
 
 class BiltyRepository
 {
     use BaseQuery, FileUpload;
 
-    private $_imgPath = 'files/';
+    private $_imgPath = 'BiltySignature/Signature';
     private $_model = null;
 
     /**
@@ -38,8 +41,6 @@ class BiltyRepository
     public function store(BiltyDto $data)
     {
         $dataArray = $data->toArray();
-
-// dd($dataArray);
         $dataResult = $this->add($this->_model, $dataArray);
 
 
@@ -66,6 +67,8 @@ class BiltyRepository
         return $result->update($dataArray);
     }
 
+
+
     /**
      * Remove the specified resource from storage.
      */
@@ -84,5 +87,23 @@ class BiltyRepository
         }
 
         return $result;
+    }
+    public function uploadSignature($id, SignatureDto $data)
+    {
+        $dataResult = $this->checkRecord($id);
+        $dataArray = $data->toArray();
+
+        if (isset($dataArray['file'])) {
+
+            $existingImage = $dataResult->file()->first();
+
+            if ($existingImage) {
+                $this->deleteFile($existingImage->path);
+                $existingImage->delete();
+            }
+            $profileUpload = $this->uploadFile($dataArray['file'], $this->_imgPath);
+            $profileUpload['type'] = Constants::THUMBNAILTYPE;
+            $dataResult->file()->create($profileUpload);
+        }
     }
 }

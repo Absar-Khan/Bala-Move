@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Dto\BillDto;
+use App\Dto\SignatureDto;
 use App\Http\Requests\SignatureRequest;
 use App\Repositories\BillRepository;
 use App\Http\Requests\BillRequest;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class BillController extends Controller
 {
@@ -138,15 +140,42 @@ class BillController extends Controller
         }
     }
 
-    public function Signature(SignatureRequest $request)
+    public function uploadSignature(SignatureRequest $request, $id)
     {
-        dd($request->all());
+
         try {
-            $this->_repo->store(BillDto::fromRequest($request->validated()));
-            return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');
+            $this->_repo->uploadSignature($id, SignatureDto::fromRequest($request->validated()));
+            return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
         } catch (\Throwable $th) {
-            dd($th->getMessage());
-            return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+
+            if ($th instanceof NotFoundHttpException) {
+                $message = $th->getMessage();
+                return redirect()->route($this->_route . '.index')->with('error', $message);
+            } else {
+                return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+            }
         }
     }
+    public function downloadPdf($id)
+    {
+        $data = $this->_repo->show($id);
+
+        if (!$data) {
+            abort(404, 'Bill not found');
+        }
+
+        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
+        return $pdf->download('bill_' . $id . '.pdf');
+    }
+    public function viewPdf($id)
+    {
+        $data = $this->_repo->show($id);
+
+        if (!$data) {
+            abort(404, 'Bill not found');
+        }
+        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
+        return $pdf->stream('bill_' . $id . '.pdf');
+    }
+
 }

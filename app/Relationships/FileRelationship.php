@@ -19,7 +19,6 @@ trait FileRelationship
     public function fileUrl($type = 'profile'): string
     {
         $file = $this->file()->where('type', $type)->first();
-
         if ($file != null) {
             return $this->filePath($file->path);
         }
