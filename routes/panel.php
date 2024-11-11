@@ -98,6 +98,10 @@ Route::group(
             Route::get('', 'index')->name('index');
             Route::post('store', 'store')->name('store');
             Route::get('create', 'create')->name('create');
+            Route::get('edit/{id}', 'edit')->name('edit');
+            Route::post('update/{id}', 'update')->name('update');
+            Route::get('destroy/{id}', 'destroy')->name('destroy');
+            Route::get('show/{id}', 'show')->name('show');
         });
 
         Route::prefix('roles')->as('roles.')->controller(RoleController::class)->group(function () {

@@ -31,15 +31,49 @@
                         <td>{{ $item?->vehicle_number }}</td>
 
                         <td>
-                            <a href="#">
-                                <i class="fa fa-eye"></i>
-                                More Option
-                            </a>
+                            <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
+                                data-bs-target="#moreOptionsModal__{{ $item->id }}">
+                                <i class="fa fa-plus"></i>
+                                MORE OPTIONS
+                            </button>
                         </td>
-
                     </tr>
+                    {{-- ------------ More Option Modal --------------------- --}}
+                    <div class="modal fade" id="moreOptionsModal__{{ $item->id }}" tabindex="-1"
+                        aria-labelledby="moreOptionsLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="moreOptionsLabel">Options</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="d-flex flex-wrap justify-content-center"
+                                        style="background-color: #ffff; padding: 20px;">
+                                        <a href="{{ route('bilties.edit', $item->id) }}" class="btn btn-light m-2">
+                                            <i class="fa fa-edit"></i>
+                                            Edit</a>
+                                        <a href="{{ route('bilties.destroy', $item->id) }}" class="btn btn-light m-2">
+                                            <i class="fa fa-trash"></i>
+                                            DELETE</a>
+                                        <a href="{{ route('bilties.show', $item->id) }}" class="btn btn-light m-2">
+                                            <i class="fa fa-eye"></i>
+                                            VIEW </a>
+                                        <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                            data-bs-target="#signatureModal__{{ $item->id }}">
+                                            <i class="fa fa-signature"></i>
+                                            CUSTOMER SIGN</button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 @endforeach
             </tbody>
+
+
         </x-auth.datatable>
     </x-auth.card>
 
