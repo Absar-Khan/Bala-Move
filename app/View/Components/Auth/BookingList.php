@@ -14,17 +14,19 @@ class BookingList extends Component
     public $label;
     public $column;
     public $multiple;
+    public $existing;
 
     /**
      * Create a new component instance.
      */
-    public function __construct($label = null, $column = null, $multiple = null)
+    public function __construct($label = null, $column = null, $multiple = null, $existing = null)
     {
         $bookingRepo = app(BookingRepository::class);
         $this->bookings = $bookingRepo->index(BookingStatus::ALL->value);
         $this->label = $label;
         $this->column = $column;
         $this->multiple = $multiple;
+        $this->existing = $existing;
     }
 
     /**
