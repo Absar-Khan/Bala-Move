@@ -32,7 +32,7 @@ Route::group(
 
         Route::prefix('reminder')->as('reminder.')->controller(ReminderController::class)->group(function () {
             Route::get('', 'index')->name('index');
-            Route::get('create', 'create')->name('create');
+            Route::get('create/{id?}', 'create')->name('create');
             Route::post('store', 'store')->name('store');
             Route::get('{id}/edit', 'edit')->name('edit');
             Route::put('{id}/update', 'update')->name('update');
@@ -118,7 +118,6 @@ Route::group(
             Route::post('update/{id}', 'update')->name('update');
             Route::get('destroy/{id}', 'destroy')->name('destroy');
             Route::get('show/{id}', 'show')->name('show');
-
         });
 
         Route::prefix('roles')->as('roles.')->controller(RoleController::class)->group(function () {
