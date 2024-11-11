@@ -60,9 +60,12 @@ return new class extends Migration
             $table->decimal('freight', 10, 2)->nullable();
             $table->decimal('to_pay', 10, 2)->nullable();
             $table->string('payable_at')->nullable();
-            $table->decimal('packing', 10, 2)->nullable();
-            $table->decimal('loading', 10, 2)->nullable();
-            $table->decimal('unloading', 10, 2)->nullable();
+            $table->string('packing')->nullable();
+
+            $table->string('loading')->nullable();
+            $table->string('unloading')->nullable();
+            $table->decimal('other_charges', 10, 2)->nullable();
+            $table->string('gst_payable')->nullable();
 
             $table->string('status')->default('1');
             $table->timestamps();

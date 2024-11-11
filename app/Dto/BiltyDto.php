@@ -37,11 +37,11 @@ class BiltyDto
     public ?float $freight;
     public ?float $to_pay;
     public ?string $payable_at;
-    public ?float $packing;
-    public ?float $loading;
-    public ?float $unloading;
-    // public ?float $other_charges;
-    // public ?string $gst_payable;
+    public ?string $packing;
+    public ?string $loading;
+    public ?string $unloading;
+    public ?string $other_charges;
+    public ?string $gst_payable;
 
     /**
      * Create a new DTO instance.
@@ -86,8 +86,8 @@ class BiltyDto
         $this->packing = $request['packing'] ?? null;
         $this->loading = $request['loading'] ?? null;
         $this->unloading = $request['unloading'] ?? null;
-        // $this->other_charges = $request['other_charges'] ?? null;
-        // $this->gst_payable = $request['gst_payable'] ?? null;
+        $this->other_charges = $request['other_charges'] ?? null;
+        $this->gst_payable = $request['gst_payable'] ?? null;
     }
 
     /**
@@ -145,8 +145,8 @@ class BiltyDto
             'packing' => $this->packing,
             'loading' => $this->loading,
             'unloading' => $this->unloading,
-            // 'other_charges' => $this->other_charges,
-            // 'gst_payable' => $this->gst_payable,
+            'other_charges' => $this->other_charges,
+            'gst_payable' => $this->gst_payable,
         ];
     }
 }

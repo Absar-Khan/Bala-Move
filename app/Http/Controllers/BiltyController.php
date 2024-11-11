@@ -154,6 +154,7 @@ class BiltyController extends Controller
             $this->_repo->store(BiltyDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
+            dd($th);
             return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
         }
     }

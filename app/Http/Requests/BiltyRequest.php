@@ -55,11 +55,11 @@ class BiltyRequest extends FormRequest
             'freight' => 'nullable|numeric',
             'to_pay' => 'nullable|numeric',
             'payable_at' => 'nullable|string',
-            'packing' => 'nullable|numeric',
-            'loading' => 'nullable|numeric',
-            'unloading' => 'nullable|numeric',
-            // 'other_charges' => 'nullable|numeric',
-            // 'gst_payable' => 'nullable|string',
+            'packing' => 'nullable|string',
+            'loading' => 'nullable|string',
+            'unloading' => 'nullable|string',
+            'other_charges' => 'nullable|numeric',
+            'gst_payable' => 'nullable|string',
         ];
     }
 }
