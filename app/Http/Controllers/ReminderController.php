@@ -39,9 +39,9 @@ class ReminderController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create($booking_id = null)
     {
-        return view($this->_directory . '.create');
+        return view($this->_directory . '.create', compact('booking_id'));
     }
 
     /**

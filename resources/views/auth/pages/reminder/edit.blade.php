@@ -8,7 +8,7 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            <x-auth.booking-list label="Job Number" />
+                            <x-auth.booking-list label="Job Number" existing="{{ $data->booking_id }}" />
                         </div>
                     </div>
 

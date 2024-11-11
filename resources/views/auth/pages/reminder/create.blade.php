@@ -2,11 +2,10 @@
     <div class="row">
         <div class="col-md-6 col-xl-6">
             <x-auth.card card-header="My reminder" header-button="">
-
                 <x-auth.form form-action="{{ route('reminder.store') }}" enctype="true">
                     <div class="row">
                         <div class="col-md-12">
-                            <x-auth.booking-list label="Job Number" />
+                            <x-auth.booking-list label="Job Number" existing="{{ $booking_id }}" />
                         </div>
                     </div>
 
