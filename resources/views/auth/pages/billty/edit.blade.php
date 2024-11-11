@@ -1,4 +1,4 @@
-<x-layouts.auth page-title="Edit Billty" sub-title="Edit Billty">
+<x-layouts.auth page-title="Edit Bilty" sub-title="Edit Bilty">
     <x-auth.card>
         <x-auth.form form-action="{{ route('bilties.update', $data?->id) }}" enctype="true">
             <div class="row mb-3">

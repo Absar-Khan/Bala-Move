@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\BillController;
 use App\Http\Controllers\BiltyController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\CarConditionController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\HomeController;
@@ -104,6 +105,16 @@ Route::group(
             Route::get('destroy/{id}', 'destroy')->name('destroy');
             Route::get('show/{id}', 'show')->name('show');
             Route::post('{bilty}/upload-signature', 'uploadSignature')->name('uploadSignature');
+        });
+        Route::prefix('car-condition')->as('carconditions.')->controller(CarConditionController::class)->group(function () {
+            Route::get('', 'index')->name('index');
+            Route::post('store', 'store')->name('store');
+            Route::get('create', 'create')->name('create');
+            Route::get('edit/{id}', 'edit')->name('edit');
+            Route::post('update/{id}', 'update')->name('update');
+            Route::get('destroy/{id}', 'destroy')->name('destroy');
+            Route::get('show/{id}', 'show')->name('show');
+
         });
 
         Route::prefix('roles')->as('roles.')->controller(RoleController::class)->group(function () {

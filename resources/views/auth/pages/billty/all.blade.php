@@ -1,4 +1,4 @@
-<x-layouts.auth page-title="Bills" sub-title="Bills">
+<x-layouts.auth page-title="Bilty" sub-title="Bilty">
     <x-auth.card>
         <div class="d-flex justify-content-between align-items-center">
             <h5>Bills Details</h5>
@@ -12,8 +12,8 @@
                 <tr>
                     <th>LR Number</th>
                     <th>LR Date</th>
-                    <th>From Location</th>
-                    <th>To Location</th>
+                    <th>From</th>
+                    <th>To</th>
                     <th>Vehicle Number</th>
 
 

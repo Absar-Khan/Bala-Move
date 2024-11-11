@@ -1,4 +1,4 @@
-<x-layouts.auth page-title="Create Billty" sub-title="Create Billty">
+<x-layouts.auth page-title="Create Bilty" sub-title="Create Bilty">
     <x-auth.card>
 
         <x-auth.form form-action="{{ route('bilties.store') }}" enctype="true">
