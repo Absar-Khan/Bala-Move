@@ -4,7 +4,6 @@
 
 <x-layouts.auth page-title="Booking Details" sub-title="This is the booking details of Mr./Miss {{ $data?->name }}">
     <x-auth.card card-header="{{ $data?->company->name }}">
-
         <x-slot:header-custom>
             <x-booking-status :itemdata="$data" />
         </x-slot>
@@ -31,9 +30,6 @@
                 <p class="mt-2"><i class="me-2 fa fa-envelope" aria-hidden="true"></i> {{ $data?->email }}</p>
             </div>
             <div class="col-md-6 text-end">
-                <p class="mt-2"><i class="me-2 fa fa-user" aria-hidden="true"></i>Assigned Employee
-                    <strong>{{ $data?->representative_name() }}</strong>
-                </p>
 
                 <p class="mt-2">
                     <i class="me-2 fa fa-building" aria-hidden="true"></i>From
@@ -64,7 +60,6 @@
             </div>
         </div>
         <hr />
-
         <div class="row">
             <h3>Additional Details</h3>
             <div class="col-md-3">
@@ -205,5 +200,36 @@
                 <div class="text-muted">No particulars available.</div>
             @endif
         </div>
+        <h3>Reviews</h3>
+        @if($data?->review->isNotEmpty())
+        <div class="mb-3">
+            @foreach ($data?->review as $item)
+                <div class="card p-3 mb-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">{{ $item->created_at->format('Y-m-d') }}</span>
+                        <span class="text-primary">{{ $item->booking->status }}</span>
+                    </div>
+                    <div class="text-muted">
+                        <strong>{{ $item->user->name }}</strong>
+                    </div>
+                    <div>
+                        @for ($i = 1; $i <= 5; $i++)
+                            @if ($i <= $item->star)
+                                <i class="bi bi-star-fill" style="color: gold;"></i>
+                            @else
+                                <i class="bi bi-star text-muted"></i>
+                            @endif
+                        @endfor
+                    </div>
+                    <div class="mt-2">
+                        <p class="mb-0">{{ $item->message }}</p>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+        @else
+        <div class="text-muted">No reviews available.</div>
+        @endif
+
     </x-auth.card>
 </x-layouts.auth>

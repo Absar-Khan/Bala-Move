@@ -184,7 +184,6 @@ class BookingController extends Controller
     public function show($id)
     {
         $data = $this->_repo->show($id);
-
         if ($data == null) {
             abort(404);
         }
