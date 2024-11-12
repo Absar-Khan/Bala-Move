@@ -240,19 +240,19 @@
                                 <div class="furniture-section">
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Sofa:</h6>
-                                    <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-couch"></i> Single Seater Sofa</li>
-                                        <li><i class="fas fa-couch"></i> 2 Seater Sofa</li>
-                                        <li><i class="fas fa-couch"></i> 3 Seater Sofa</li>
-                                        <li><i class="fas fa-couch"></i> 4 Seater Sofa</li>
-                                        <li><i class="fas fa-couch"></i> 5 Seater Sofa</li>
-                                        <li><i class="fas fa-couch"></i> 6 Seater Sofa</li>
-                                        <li><i class="fas fa-couch"></i> Recliner Sofa</li>
-                                        <li><i class="fas fa-couch"></i> Sofa cum bed</li>
-                                        <li><i class="fas fa-couch"></i> L shape sofa</li>
-                                        <li><i class="fas fa-couch"></i> Puffy</li>
-                                        <li><i class="fas fa-couch"></i> Settee/Setty</li>
-                                    </ul>
+                                        <ul class="list-unstyled pl-4">
+                                            <li><i class="fas fa-couch"></i> Single Seater Sofa:  {{$data?->sofa?->single_seater_sofa}}</li>
+                                            <li><i class="fas fa-couch"></i> 2 Seater : {{$data?->sofa?->twoseatersofa}}</li>
+                                            <li><i class="fas fa-couch"></i> 3 Seater : {{$data?->sofa?->threeseatersofa}}</li>
+                                            <li><i class="fas fa-couch"></i> 4 Seater : {{$data?->sofa?->fourseatersofa}}</li>
+                                            <li><i class="fas fa-couch"></i> 5 Seater : {{$data?->sofa?->fiveseatersofa}}</li>
+                                            <li><i class="fas fa-couch"></i> 6 Seater : {{$data?->sofa?->sixseatersofa}}</li>
+                                            <li><i class="fas fa-couch"></i> Recliner : {{$data?->sofa?->reclinersofa}}</li>
+                                            <li><i class="fas fa-couch"></i> Sofa cum bed: {{$data?->sofa?->sofa_cum_bed}}</li>
+                                            <li><i class="fas fa-couch"></i> L shape sofa: {{$data?->sofa?->l_shape_sofa}}</li>
+                                            <li><i class="fas fa-couch"></i> Puffy: {{$data?->sofa?->puffy}}</li>
+                                            <li><i class="fas fa-couch"></i> Settee/Setty: {{$data?->sofa?->settee}}</li>
+                                        </ul>
                                 </div>
 
                                 <!-- Bed Section -->
@@ -260,17 +260,17 @@
                                     <h6 class="subheading font-weight-bold"
                                         style="font-size: 1.2em; color: #dc3545; ">Bed:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-bed"></i> Double bed (Dismantallable) </li>
-                                        <li><i class="fas fa-bed"></i> Double bed (Non -Dismantallable)</li>
-                                        <li><i class="fas fa-bed"></i> Single bed (Dismantallable)</li>
-                                        <li><i class="fas fa-bed"></i> Single bed (Non -Dismantallable)</li>
-                                        <li><i class="fas fa-bed"></i> Bunk bed</li>
-                                        <li><i class="fas fa-bed"></i> Folding cot </li>
-                                        <li><i class="fas fa-bed"></i> Diwan </li>
-                                        <li><i class="fas fa-bed"></i> Hospital bed </li>
-                                        <li><i class="fas fa-bed"></i> Diwan cum bed </li>
-                                        <li><i class="fas fa-bed"></i> Baby Bed </li>
-                                        <li><i class="fas fa-bed"></i> Cradle </li>
+                                        <li><i class="fas fa-bed"></i> Double bed (Dismantallable): {{$data?->bed?->double_bed_dismantallable}} </li>
+                                        <li><i class="fas fa-bed"></i> Double bed (Non -Dismantallable: {{$data?->bed?->double_bed_non_dismantallable}})</li>
+                                        <li><i class="fas fa-bed"></i> Single bed (Dismantallable: {{$data?->bed?->single_bed_dismantallable}})</li>
+                                        <li><i class="fas fa-bed"></i> Single bed (Non -Dismantallable: {{$data?->bed?->single_bed_non_dismantallable}})</li>
+                                        <li><i class="fas fa-bed"></i> Bunk bed: {{$data?->bed?->bunk_bed}}</li>
+                                        <li><i class="fas fa-bed"></i> Folding cot: {{$data?->bed?->folding_cot}} </li>
+                                        <li><i class="fas fa-bed"></i> Diwan: {{$data?->bed?->diwan}} </li>
+                                        <li><i class="fas fa-bed"></i> Hospital bed: {{$data?->bed?->hospital_bed}} </li>
+                                        <li><i class="fas fa-bed"></i> Diwan cum bed: {{$data?->bed?->diwan_cum_bed}} </li>
+                                        <li><i class="fas fa-bed"></i> Baby Bed: {{$data?->bed?->baby_bed}} </li>
+                                        <li><i class="fas fa-bed"></i> Cradle: {{$data?->bed?->cradle}} </li>
                                     </ul>
                                 </div>
 
@@ -279,10 +279,10 @@
                                     <h6 class="subheading font-weight-bold"
                                         style="font-size: 1.2em; color: #dc3545; ">Mattress:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-bed"></i> Single matress foldable</li>
-                                        <li><i class="fas fa-bed"></i> Single matress non foldable</li>
-                                        <li><i class="fas fa-bed"></i> Double mattress foldable</li>
-                                        <li><i class="fas fa-bed"></i> Double mattress non foldable</li>
+                                        <li><i class="fas fa-bed"></i> Single matress foldable: {{$data?->materess?->single_mattress_foldable}}</li>
+                                        <li><i class="fas fa-bed"></i> Single matress non foldable: {{$data?->materess?->single_mattress_non_foldable}}</li>
+                                        <li><i class="fas fa-bed"></i> Double mattress foldable: {{$data?->materess?->double_mattress_foldable}}</li>
+                                        <li><i class="fas fa-bed"></i> Double mattress non foldable: {{$data?->materess?->double_mattress_non_foldable}}</li>
                                     </ul>
                                 </div>
                             </div>
@@ -294,21 +294,21 @@
                                     <h6 class="subheading font-weight-bold"
                                         style="font-size: 1.2em; color: #dc3545; ">Almirah/Wardrobe:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-warehouse"></i> Half size almirah</li>
-                                        <li><i class="fas fa-warehouse"></i> Double door almirah (metal)</li>
-                                        <li><i class="fas fa-warehouse"></i> Double door almirah ( wooden )</li>
-                                        <li><i class="fas fa-warehouse"></i> Double door almirah ( plastic )</li>
-                                        <li><i class="fas fa-warehouse"></i> Sliding door almirah</li>
-                                        <li><i class="fas fa-warehouse"></i> Triple door almirah (metal)</li>
-                                        <li><i class="fas fa-warehouse"></i> Triple door almirah (wooden)</li>
-                                        <li><i class="fas fa-warehouse"></i> Four door almirah (metal)</li>
-                                        <li><i class="fas fa-warehouse"></i> Four door almirah (wooden)</li>
-                                        <li><i class="fas fa-warehouse"></i> Five door almirah (metal)</li>
-                                        <li><i class="fas fa-warehouse"></i> Five door almirah (wooden)</li>
-                                        <li><i class="fas fa-warehouse"></i> Chest of drawer (small size)</li>
-                                        <li><i class="fas fa-warehouse"></i> Chest of drawer (medium size)</li>
-                                        <li><i class="fas fa-warehouse"></i> Cloth wardrobe</li>
-                                        <li><i class="fas fa-warehouse"></i> Sliding door wardrobe</li>
+                                        <li><i class="fas fa-warehouse"></i> Half size almirah: {{$data?->almirah?->half_size_almirah}} </li>
+                                        <li><i class="fas fa-warehouse"></i> Double door almirah (metal): {{$data?->almirah?->double_door_metal_almirah}} </li>
+                                        <li><i class="fas fa-warehouse"></i> Double door almirah ( wooden ): {{$data?->almirah?->double_door_wooden_almirah}} </li>
+                                        <li><i class="fas fa-warehouse"></i> Double door almirah ( plastic ): {{$data?->almirah?->double_door_plastic_almirah}} </li>
+                                        <li><i class="fas fa-warehouse"></i> Sliding door almirah: {{$data?->almirah?->sliding_door_almirah}} </li>
+                                        <li><i class="fas fa-warehouse"></i> Triple door almirah (metal): {{$data?->almirah?->triple_door_metal_almirah}} </li>
+                                        <li><i class="fas fa-warehouse"></i> Triple door almirah (wooden): {{$data?->almirah?->triple_door_wooden_almirah}} </li>
+                                        <li><i class="fas fa-warehouse"></i> Four door almirah (metal): {{$data?->almirah?->four_door_metal_almirah}} </li>
+                                        <li><i class="fas fa-warehouse"></i> Four door almirah (wooden): {{$data?->almirah?->four_door_wooden_almirah}} </li>
+                                        <li><i class="fas fa-warehouse"></i> Five door almirah (metal): {{$data?->almirah?->five_door_metal_almirah}} </li>
+                                        <li><i class="fas fa-warehouse"></i> Five door almirah (wooden): {{$data?->almirah?->five_door_wooden_almirah}} </li>
+                                        <li><i class="fas fa-warehouse"></i> Chest of drawer (small size): {{$data?->almirah?->small_chest_of_drawer}}</li>
+                                        <li><i class="fas fa-warehouse"></i> Chest of drawer (medium size): {{$data?->almirah?->medium_chest_of_drawer}}</li>
+                                        <li><i class="fas fa-warehouse"></i> Cloth wardrobe: {{$data?->almirah?->cloth_wardrobe}}</li>
+                                        <li><i class="fas fa-warehouse"></i> Sliding door wardrobe: {{$data?->almirah?->sliding_door_wardrobe}}</li>
                                     </ul>
                                 </div>
 
@@ -317,17 +317,17 @@
                                     <h6 class="subheading font-weight-bold"
                                         style="font-size: 1.2em; color: #dc3545; ">Chair:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-chair"></i> Plastic chair</li>
-                                        <li><i class="fas fa-chair"></i> Dinning Table chair</li>
-                                        <li><i class="fas fa-chair"></i> Office chair</li>
-                                        <li><i class="fas fa-chair"></i> Computer chair</li>
-                                        <li><i class="fas fa-chair"></i> Rocking chair</li>
-                                        <li><i class="fas fa-chair"></i> Bean Bag</li>
-                                        <li><i class="fas fa-chair"></i> Puffy</li>
-                                        <li><i class="fas fa-chair"></i> Folding Chair</li>
-                                        <li><i class="fas fa-chair"></i> Bench</li>
-                                        <li><i class="fas fa-chair"></i> Wooden chair</li>
-                                        <li><i class="fas fa-chair"></i> Cane chair
+                                        <li><i class="fas fa-chair"></i> Plastic chair: {{$data?->chair?->plastic_chair}}</li>
+                                        <li><i class="fas fa-chair"></i> Dinning Table chair: {{$data?->chair?->dinning_table_chair}}</li>
+                                        <li><i class="fas fa-chair"></i> Office chair: {{$data?->chair?->office_chair}}</li>
+                                        <li><i class="fas fa-chair"></i> Computer chair: {{$data?->chair?->computer_chair}}</li>
+                                        <li><i class="fas fa-chair"></i> Rocking chair: {{$data?->chair?->rocking_chair}}</li>
+                                        <li><i class="fas fa-chair"></i> Bean Bag: {{$data?->chair?->bean_bag}}</li>
+                                        <li><i class="fas fa-chair"></i> Puffy: {{$data?->chair?->puffy}}</li>
+                                        <li><i class="fas fa-chair"></i> Folding Chair: {{$data?->chair?->folding_chair}}</li>
+                                        <li><i class="fas fa-chair"></i> Bench: {{$data?->chair?->bench}}</li>
+                                        <li><i class="fas fa-chair"></i> Wooden chair: {{$data?->chair?->wooden_chair}}</li>
+                                        <li><i class="fas fa-chair"></i> Cane chair: {{$data?->chair?->cane_chair}}
                                         </li>
                                     </ul>
                                 </div>
@@ -337,19 +337,19 @@
                                     <h6 class="subheading font-weight-bold"
                                         style="font-size: 1.2em; color: #dc3545; ">Table:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-table"></i> Office Table</li>
-                                        <li><i class="fas fa-table"></i> Study Table</li>
-                                        <li><i class="fas fa-table"></i> Computer Table</li>
-                                        <li><i class="fas fa-table"></i> Center Table</li>
-                                        <li><i class="fas fa-table"></i> Teapoy Table</li>
-                                        <li><i class="fas fa-table"></i> Dinning Table</li>
-                                        <li><i class="fas fa-table"></i> Bed side Table</li>
-                                        <li><i class="fas fa-table"></i> Side Table</li>
-                                        <li><i class="fas fa-table"></i> Corner Table</li>
-                                        <li><i class="fas fa-table"></i> Folding Table Small</li>
-                                        <li><i class="fas fa-table"></i> Folding Table Big</li>
-                                        <li><i class="fas fa-table"></i> Console Table</li>
-                                        <li><i class="fas fa-table"></i> Plastic Table</li>
+                                        <li><i class="fas fa-table"></i> Office Table: {{$data?->table?->office_table}}</li>
+                                        <li><i class="fas fa-table"></i> Study Table: {{$data?->table?->study_table}}</li>
+                                        <li><i class="fas fa-table"></i> Computer Table: {{$data?->table?->computer_table}}</li>
+                                        <li><i class="fas fa-table"></i> Center Table: {{$data?->table?->center_table}}</li>
+                                        <li><i class="fas fa-table"></i> Teapoy Table: {{$data?->table?->teapoy_table}}</li>
+                                        <li><i class="fas fa-table"></i> Dinning Table: {{$data?->table?->dinning_table}}</li>
+                                        <li><i class="fas fa-table"></i> Bed side Table: {{$data?->table?->bed_side_table}}</li>
+                                        <li><i class="fas fa-table"></i> Side Table: {{$data?->table?->side_table}}</li>
+                                        <li><i class="fas fa-table"></i> Corner Table: {{$data?->table?->corner_table}}</li>
+                                        <li><i class="fas fa-table"></i> Folding Table Small: {{$data?->table?->folding_table_small}}</li>
+                                        <li><i class="fas fa-table"></i> Folding Table Big: {{$data?->table?->folding_table_big}}</li>
+                                        <li><i class="fas fa-table"></i> Console Table: {{$data?->table?->console_table}}</li>
+                                        <li><i class="fas fa-table"></i> Plastic Table: {{$data?->table?->plastic_table}}</li>
                                     </ul>
                                 </div>
 
@@ -358,23 +358,23 @@
                                     <h6 class="subheading font-weight-bold"
                                         style="font-size: 1.2em; color: #dc3545; ">Others:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-th-large"></i> Wall unit</li>
-                                        <li><i class="fas fa-tv"></i> TV unit/TV trolley</li>
-                                        <li><i class="fas fa-book"></i> Bookshelf (small)</li>
-                                        <li><i class="fas fa-books"></i> Bookshelf (big)</li>
-                                        <li><i class="fas fa-utensils"></i> Crockery unit</li>
-                                        <li><i class="fas fa-glass-whiskey"></i> Glass (crockery) showcase</li>
-                                        <li><i class="fas fa-vial"></i> Showcase</li>
-                                        <li><i class="fas fa-praying-hands"></i> Marble mandir (big)</li>
-                                        <li><i class="fas fa-pray"></i> Marble mandir (medium)</li>
-                                        <li><i class="fas fa-ankh"></i> Wooden mandir</li>
-                                        <li><i class="fas fa-table"></i> Dressing table</li>
-                                        <li><i class="fas fa-shoe-prints"></i> Shoe rack</li>
-                                        <li><i class="fas fa-wine-glass-alt"></i> Bar unit</li>
-                                        <li><i class="fas fa-circle"></i> Mirror</li>
-                                        <li><i class="fas fa-cube"></i> Corner stand</li>
-                                        <li><i class="fas fa-cocktail"></i> Bar trolley</li>
-                                        <li><i class="fas fa-folder"></i> File rack</li>
+                                        <li><i class="fas fa-th-large"></i> Wall unit: {{$data?->others?->wall_unit}}</li>
+                                        <li><i class="fas fa-tv"></i> TV unit/TV trolley: {{$data?->others?->tv_unit}}</li>
+                                        <li><i class="fas fa-book"></i> Bookshelf (small): {{$data?->others?->small_bookshelf}}</li>
+                                        <li><i class="fas fa-books"></i> Bookshelf (big): {{$data?->others?->big_bookshelf}}</li>
+                                        <li><i class="fas fa-utensils"></i> Crockery unit: {{$data?->others?->crockery_unit}}</li>
+                                        <li><i class="fas fa-glass-whiskey"></i> Glass (crockery) showcase: {{$data?->others?->glass_showcase}}</li>
+                                        <li><i class="fas fa-vial"></i> Showcase: {{$data?->others?->showcase}}</li>
+                                        <li><i class="fas fa-praying-hands"></i> Marble mandir (big): {{$data?->others?->marble_mandir_big}}</li>
+                                        <li><i class="fas fa-pray"></i> Marble mandir (medium): {{$data?->others?->marble_mandir_medium}}</li>
+                                        <li><i class="fas fa-ankh"></i> Wooden mandir: {{$data?->others?->wooden_mandir}}</li>
+                                        <li><i class="fas fa-table"></i> Dressing table: {{$data?->others?->dressing_table}}</li>
+                                        <li><i class="fas fa-shoe-prints"></i> Shoe rack: {{$data?->others?->shoe_rack}}</li>
+                                        <li><i class="fas fa-wine-glass-alt"></i> Bar unit: {{$data?->others?->bar_unit}}</li>
+                                        <li><i class="fas fa-circle"></i> Mirror: {{$data?->others?->mirror}}</li>
+                                        <li><i class="fas fa-cube"></i> Corner stand: {{$data?->others?->corner_stand}}</li>
+                                        <li><i class="fas fa-cocktail"></i> Bar trolley: {{$data?->others?->bar_trolley}}</li>
+                                        <li><i class="fas fa-folder"></i> File rack: {{$data?->others?->file_rack}}</li>
 
 
                                     </ul>
@@ -396,11 +396,11 @@
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         TV:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-tv"></i> Upto 28"</li>
-                                        <li><i class="fas fa-tv"></i> 29" to 43"</li>
-                                        <li><i class="fas fa-tv"></i> 49" to 55"</li>
-                                        <li><i class="fas fa-tv"></i> Above 55"</li>
-                                        <li><i class="fas fa-tv"></i> Home Theater</li>
+                                        <li><i class="fas fa-tv"></i> Upto 28": {{$data?->tv?->up_to_28}}</li>
+                                        <li><i class="fas fa-tv"></i> 29" to 43": {{$data?->tv?->from_29_to_43}}</li>
+                                        <li><i class="fas fa-tv"></i> 49" to 55": {{$data?->tv?->from_49_to_55}}</li>
+                                        <li><i class="fas fa-tv"></i> Above 55": {{$data?->tv?->above_55}}</li>
+                                        <li><i class="fas fa-tv"></i> Home Theater: {{$data?->tv?->home_theater}}</li>
                                     </ul>
                                 </div>
 
@@ -410,11 +410,11 @@
                                         Fridge:</h6>
                                     <ul class="list-unstyled pl-4">
 
-                                        <li><i class="fa-solid fa-refrigerator"></i> Mini Fridge</li>
-                                        <li><i class="fa-solid fa-refrigerator"></i> Small - Upto 80 Ltrs</li>
-                                        <li><i class="fa-solid fa-refrigerator"></i> Medium - Upto 300 Ltrs</li>
-                                        <li><i class="fa-solid fa-refrigerator"></i> Large - Up to 400 Ltrs</li>
-                                        <li><i class="fa-solid fa-refrigerator"></i> Large - Above 450 Ltrs</li>
+                                        <li><i class="fa-solid fa-refrigerator"></i> Mini Fridge: {{$data?->fridge?->mini_fridge}}</li>
+                                        <li><i class="fa-solid fa-refrigerator"></i> Small - Upto 80 Ltrs: {{$data?->fridge?->upto_80_ltrs}}</li>
+                                        <li><i class="fa-solid fa-refrigerator"></i> Medium - Upto 300 Ltrs: {{$data?->fridge?->medium_300_ltrs}}</li>
+                                        <li><i class="fa-solid fa-refrigerator"></i> Large - Up to 400 Ltrs: {{$data?->fridge?->upto_400_ltrs}}</li>
+                                        <li><i class="fa-solid fa-refrigerator"></i> Large - Above 450 Ltrs: {{$data?->fridge?->above_450}}</li>
                                     </ul>
                                 </div>
 
@@ -423,12 +423,12 @@
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         AC/Cooler/Fan:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-snowflake"></i> AC (Split)</li>
-                                        <li><i class="fas fa-snowflake"></i> AC (Window)</li>
-                                        <li><i class="fas fa-snowflake"></i> AC Tower</li>
-                                        <li><i class="fas fa-snowflake"></i> Cooler</li>
-                                        <li><i class="fas fa-fan"></i> Ceiling Fan</li>
-                                        <li><i class="fas fa-fan"></i> Table Fan</li>
+                                        <li><i class="fas fa-snowflake"></i> AC (Split): {{$data?->ac?->ac_split}}</li>
+                                        <li><i class="fas fa-snowflake"></i> AC (Window): {{$data?->ac?->ac_window}}</li>
+                                        <li><i class="fas fa-snowflake"></i> AC Tower: {{$data?->ac?->ac_tower}}</li>
+                                        <li><i class="fas fa-snowflake"></i> Cooler: {{$data?->ac?->cooler}}</li>
+                                        <li><i class="fas fa-fan"></i> Ceiling Fan: {{$data?->ac?->ceiling_fan}}</li>
+                                        <li><i class="fas fa-fan"></i> Table Fan: {{$data?->ac?->table_fan}}</li>
                                     </ul>
                                 </div>
                             </div>
@@ -440,14 +440,14 @@
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Home Utility:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-cogs"></i> Swing Machine</li>
-                                        <li><i class="fas fa-cogs"></i> Vacuum Cleaner</li>
-                                        <li><i class="fas fa-cogs"></i> Lamp</li>
-                                        <li><i class="fas fa-cogs"></i> Iron Board</li>
-                                        <li><i class="fas fa-cogs"></i> Dish Antenna</li>
-                                        <li><i class="fas fa-cogs"></i> Decorative Items</li>
-                                        <li><i class="fas fa-cogs"></i> Mirror Big</li>
-                                        <li><i class="fas fa-cogs"></i> Ladder</li>
+                                        <li><i class="fas fa-cogs"></i> Swing Machine: {{$data->homeutility->swing_machine}}</li>
+                                        <li><i class="fas fa-cogs"></i> Vacuum Cleaner: {{$data->homeutility->vacuum_cleaner}}</li>
+                                        <li><i class="fas fa-cogs"></i> Lamp: {{$data->homeutility->lamp}}</li>
+                                        <li><i class="fas fa-cogs"></i> Iron Board: {{$data->homeutility->iron_board}}</li>
+                                        <li><i class="fas fa-cogs"></i> Dish Antenna: {{$data->homeutility->dish_antenna}}</li>
+                                        <li><i class="fas fa-cogs"></i> Decorative Items: {{$data->homeutility->decorative_items}}</li>
+                                        <li><i class="fas fa-cogs"></i> Mirror Big: {{$data->homeutility->mirror_big}}</li>
+                                        <li><i class="fas fa-cogs"></i> Ladder: {{$data->homeutility->ladder}}</li>
                                     </ul>
                                 </div>
                             </div>
@@ -467,12 +467,12 @@
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Bathroom Utility:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-bath"></i> Washing Machine</li>
-                                        <li><i class="fas fa-bath"></i> Bucket</li>
-                                        <li><i class="fas fa-bath"></i> Tub</li>
-                                        <li><i class="fas fa-bath"></i> Geyser</li>
-                                        <li><i class="fas fa-bath"></i> Bath Tub</li>
-                                        <li><i class="fas fa-bath"></i> Water Drum</li>
+                                        <li><i class="fas fa-bath"></i> Washing Machine: {{$data?->bathroomutility?->washing_machine}}</li>
+                                        <li><i class="fas fa-bath"></i> Bucket: {{$data?->bathroomutility?->bucket}}</li>
+                                        <li><i class="fas fa-bath"></i> Tub: {{$data?->bathroomutility?->tub}}</li>
+                                        <li><i class="fas fa-bath"></i> Geyser: {{$data?->bathroomutility?->geyser}}</li>
+                                        <li><i class="fas fa-bath"></i> Bath Tub: {{$data?->bathroomutility?->bathtub}}</li>
+                                        <li><i class="fas fa-bath"></i> Water Drum: {{$data?->bathroomutility?->water_drum}}</li>
                                     </ul>
                                 </div>
                             </div>
@@ -484,17 +484,17 @@
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Kitchen Utility:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-cogs"></i> Kitchen Trolley</li>
-                                        <li><i class="fas fa-cogs"></i> Kitchen Wall Unit</li>
-                                        <li><i class="fas fa-cogs"></i> Gas Stove</li>
-                                        <li><i class="fas fa-cogs"></i> Kitchen Rack</li>
-                                        <li><i class="fas fa-cogs"></i> Cooking Range</li>
-                                        <li><i class="fas fa-cogs"></i> Gas Cylinder</li>
-                                        <li><i class="fas fa-cogs"></i> Microwave/OTG</li>
-                                        <li><i class="fas fa-cogs"></i> Water Purifier</li>
-                                        <li><i class="fas fa-cogs"></i> Dish Washer</li>
-                                        <li><i class="fas fa-cogs"></i> Exhaust Fan</li>
-                                        <li><i class="fas fa-cogs"></i> Chimney</li>
+                                        <li><i class="fas fa-cogs"></i> Kitchen Trolley: {{$data?->kithchenutility?->kitchen_trolley}}</li>
+                                        <li><i class="fas fa-cogs"></i> Kitchen Wall Unit: {{$data?->kithchenutility?->kitchen_wall_unit}}</li>
+                                        <li><i class="fas fa-cogs"></i> Gas Stove: {{$data?->kithchenutility?->gas_stove}}</li>
+                                        <li><i class="fas fa-cogs"></i> Kitchen Rack: {{$data?->kithchenutility?->kitchen_rack}}</li>
+                                        <li><i class="fas fa-cogs"></i> Cooking Range: {{$data?->kithchenutility?->cooking_range}}</li>
+                                        <li><i class="fas fa-cogs"></i> Gas Cylinder: {{$data?->kithchenutility?->gas_cylinder}}</li>
+                                        <li><i class="fas fa-cogs"></i> Microwave/OTG: {{$data?->kithchenutility?->microwave_otg}}</li>
+                                        <li><i class="fas fa-cogs"></i> Water Purifier: {{$data?->kithchenutility?->water_purifier}}</li>
+                                        <li><i class="fas fa-cogs"></i> Dish Washer: {{$data?->kithchenutility?->dishwasher}}</li>
+                                        <li><i class="fas fa-cogs"></i> Exhaust Fan: {{$data?->kithchenutility?->exhaust_fan}}</li>
+                                        <li><i class="fas fa-cogs"></i> Chimney: {{$data?->kithchenutility?->chimney}}</li>
                                     </ul>
                                 </div>
                             </div>
@@ -514,8 +514,8 @@
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Carton:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-box"></i> Self Packed Boxes</li>
-                                        <li><i class="fas fa-box"></i> Company Carton Boxes</li>
+                                        <li><i class="fas fa-box"></i> Self Packed Boxes: {{$data?->cartoon?->self_packed_boxes}}</li>
+                                        <li><i class="fas fa-box"></i> Company Carton Boxes: {{$data?->cartoon?->company_carton_boxes}}</li>
                                     </ul>
                                 </div>
 
@@ -524,9 +524,9 @@
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Gunny Bags:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-bags-shopping"></i> Self Packed Bags</li>
-                                        <li><i class="fas fa-bags-shopping"></i> Company Gunny Bags</li>
-                                        <li><i class="fas fa-bags-shopping"></i> Self Packed Jumbo Plastic Bags</li>
+                                        <li><i class="fas fa-bags-shopping"></i> Self Packed Bags: {{$data?->gunny_bag?->self_packed_bags}}</li>
+                                        <li><i class="fas fa-bags-shopping"></i> Company Gunny Bags: {{$data?->gunny_bag?->company_gunny_bags}}</li>
+                                        <li><i class="fas fa-bags-shopping"></i> Self Packed Jumbo Plastic Bags: {{$data?->gunny_bag?->self_packed_jumbo_plastic_bags}}</li>
                                     </ul>
                                 </div>
                             </div>
@@ -538,9 +538,9 @@
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Bags:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-suitcase"></i> Small Suitcase/Bags</li>
-                                        <li><i class="fas fa-suitcase"></i> Medium Suitcase/Bags</li>
-                                        <li><i class="fas fa-suitcase"></i> Large Suitcase/Bags</li>
+                                        <li><i class="fas fa-suitcase"></i> Small Suitcase/Bags: {{$data?->suitcase?->small_suitcase_bags}}</li>
+                                        <li><i class="fas fa-suitcase"></i> Medium Suitcase/Bags: {{$data?->suitcase?->medium_suitcase_bags}}</li>
+                                        <li><i class="fas fa-suitcase"></i> Large Suitcase/Bags: {{$data?->suitcase?->large_suitcase_bags}}</li>
                                     </ul>
                                 </div>
 
@@ -549,9 +549,9 @@
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Trunk:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-cogs"></i> Iron/Wooden Trunk (Small)</li>
-                                        <li><i class="fas fa-cogs"></i> Iron/Wooden Trunk (Medium)</li>
-                                        <li><i class="fas fa-cogs"></i> Iron/Wooden Trunk (Big)</li>
+                                        <li><i class="fas fa-cogs"></i> Iron/Wooden Trunk (Small): {{$data?->trunk?->iron_wooden_trunk_small}}</li>
+                                        <li><i class="fas fa-cogs"></i> Iron/Wooden Trunk (Medium): {{$data?->trunk?->iron_wooden_trunk_medium}}</li>
+                                        <li><i class="fas fa-cogs"></i> Iron/Wooden Trunk (Big): {{$data?->trunk?->iron_wooden_trunk_big}}</li>
                                     </ul>
                                 </div>
                             </div>
@@ -571,10 +571,10 @@
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Vehicle:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-bicycle"></i> Cycle</li>
-                                        <li><i class="fas fa-motorcycle"></i> Scooty</li>
-                                        <li><i class="fas fa-motorcycle"></i> Bike</li>
-                                        <li><i class="fas fa-car"></i> Car</li>
+                                        <li><i class="fas fa-bicycle"></i> Cycle: {{$data?->vehicle->cycle}}</li>
+                                        <li><i class="fas fa-motorcycle"></i> Scooty: {{$data?->vehicle->scooty}}</li>
+                                        <li><i class="fas fa-motorcycle"></i> Bike: {{$data?->vehicle->bike}}</li>
+                                        <li><i class="fas fa-car"></i> Car: {{$data?->vehicle->car}}</li>
                                     </ul>
                                 </div>
 
@@ -583,9 +583,9 @@
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Gym Equipment:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-bicycle"></i> Exercise Cycle</li>
-                                        <li><i class="fas fa-running"></i> Treadmill</li>
-                                        <li><i class="fas fa-dumbbell"></i> Weights/Dumbbells</li>
+                                        <li><i class="fas fa-bicycle"></i> Exercise Cycle: {{$data?->gym_equipment?->exercise_cycle}}</li>
+                                        <li><i class="fas fa-running"></i> Treadmill: {{$data?->gym_equipment?->treadmill}}</li>
+                                        <li><i class="fas fa-dumbbell"></i> Weights/Dumbbells: {{$data?->gym_equipment?->weights_dumbbells}}</li>
                                     </ul>
                                 </div>
                             </div>
@@ -597,9 +597,9 @@
                                     <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Plants:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-leaf"></i> Small Plants</li>
-                                        <li><i class="fas fa-leaf"></i> Medium Plants</li>
-                                        <li><i class="fas fa-leaf"></i> Big Plants</li>
+                                        <li><i class="fas fa-leaf"></i> Small Plants: {{$data?->plant?->small_plants}}</li>
+                                        <li><i class="fas fa-leaf"></i> Medium Plants: {{$data?->plant?->medium_plants}}</li>
+                                        <li><i class="fas fa-leaf"></i> Big Plants: {{$data?->plant?->big_plants}}</li>
                                     </ul>
                                 </div>
 
@@ -609,7 +609,7 @@
                                         style="font-size: 1.2em; color: #dc3545; text-decoration: underline;">
                                         Invertor/Battery:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        <li><i class="fas fa-plug"></i> Invertor/Battery</li>
+                                        <li><i class="fas fa-plug"></i> Invertor/Battery: {{$data?->invertor->invertor}}</li>
                                     </ul>
                                 </div>
                             </div>
