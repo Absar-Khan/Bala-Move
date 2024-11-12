@@ -16,6 +16,7 @@ use App\Http\Controllers\BookingForm\Tab9Controller;
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DemoController;
+use App\Http\Controllers\RepresentativeController;
 use App\Http\Controllers\ReviewsController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
@@ -46,7 +47,6 @@ Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)
     Route::post('store/{company_id}', 'store')->name('store');
     Route::get('edit/{id}/{company_id}/{booking_id}', 'edit')->name('edit');
     Route::post('update/{id}/{company_id}', 'update')->name('update');
-
     Route::get('preview/{company_id}/{booking_id}', 'preview')->name('preview');
 });
 
@@ -106,7 +106,9 @@ Route::prefix('reviews')->as('reviews.')->controller(ReviewsController::class)->
     Route::post('store', 'store')->name('store');
     Route::get('create/{company_id}', 'create')->name('create');
 });
-
+Route::prefix('representatives')->as('representatives.')->controller(RepresentativeController::class)->group(function () {
+    Route::post('store', 'store')->name('store');
+});
 Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(function () {
     Route::get('edit/{id}', 'edit')->name('edit');
     Route::post('update/{id}', 'update')->name('update');

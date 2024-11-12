@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 class Bilty extends Model
 {
     use HasFactory, HasUuids, FileUpload, FileRelationship;
+    protected $table = 'bilties';
 
     /**
      * The attributes that are mass assignable.
