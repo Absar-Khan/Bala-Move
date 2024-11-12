@@ -16,4 +16,10 @@ class Representative extends Model
      * @var array<int, string>
      */
     protected $fillable = ['represantative', 'booking_id'];
+
+
+    public function user()
+    {
+        return $this->belongsTo(User::class,'represantative');
+    }
 }

@@ -290,10 +290,10 @@ class Booking extends Model
         return $this->hasOne(Invertor::class, 'booking_id');
     }
 
-    public function representative()
-    {
-        return $this->belongsTo(User::class, 'representative_id');
-    }
+    // public function representative()
+    // {
+    //     return $this->belongsTo(User::class, 'representative_id');
+    // }
 
     public function representative_name()
     {
@@ -321,5 +321,10 @@ class Booking extends Model
     public function carcondition()
     {
         return $this->hasMany(CarCondition::class);
+    }
+
+    public function representative()
+    {
+        return $this->hasMany(Representative::class);
     }
 }

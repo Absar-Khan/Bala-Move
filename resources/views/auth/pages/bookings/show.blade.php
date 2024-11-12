@@ -47,14 +47,17 @@
     </x-auth.card>
 
     <x-auth.card card-header="Tagging Representatives">
-        {{-- <x-slot:header-custom>
+        @foreach ($data->representative as $item)
+            <div class="text-muted">{{ $item->user->name }}</div>
+        @endforeach
+        <x-slot:header-custom>
             <x-auth.form form-action="{{route('representatives.store')}}" enctype="">
                 <input type="hidden" name="booking_id" value="{{$data->id}}">
                 <x-auth.employee-list label=""/>
-            <x-auth.input-button btn-class="mb-3" btn-type="submit"
+            <x-auth.input-button btn-class="mb-3 mt-2" btn-type="submit"
             btn-value="{{ __('Tag') }}" />
             </x-auth.form>
-        </x-slot> --}}
+        </x-slot>
     </x-auth.card>
 
     <x-auth.card card-header="Shifting Date">
@@ -345,7 +348,23 @@
         $data->status === BookingStatus::COMPLETED->value ||
             $data->status === BookingStatus::QUOTED->value ||
             $data->status === BookingStatus::CONFIRM->value)
-        <x-auth.card card-header="Payment Details"></x-auth.card>
+        <x-auth.card card-header="Payment Details">
+
+            @foreach ($data->bilty as $item)
+            <h3 style="margin-top: 0;">Payment Details</h3>
+            <ul >
+                <li><strong style="font-weight: 700; margin-right: 10px;">Freight:</strong> {{$item->freight}}</li>
+                <li><strong style="font-weight: 700; margin-right: 10px;">To Pay:</strong> {{$item->to_pay}}</li>
+                <li><strong style="font-weight: 700; margin-right: 10px;">Payable At:</strong> {{$item->payable_at}}</li>
+                <li><strong style="font-weight: 700; margin-right: 10px;">Packing Charges:</strong> {{$item->packing}}</li>
+                <li><strong style="font-weight: 700; margin-right: 10px;">Loading Charges:</strong> {{$item->loading}}</li>
+                <li><strong style="font-weight: 700; margin-right: 10px;">Unloading Charges:</strong> {{$item->unloading}}</li>
+                <li><strong style="font-weight: 700; margin-right: 10px;">Other Charges:</strong> {{$item->other_charges}}</li>
+                <li><strong style="font-weight: 700; margin-right: 10px;">GST Payable:</strong> {{$item->gst_payable}}</li>
+                <li><strong style="font-weight: 700; margin-right: 10px;">Status:</strong> {{$item->status}}</li>
+            </ul>
+            @endforeach
+        </x-auth.card>
     @endif
 
     @if ($data->status === BookingStatus::COMPLETED->value || $data->status === BookingStatus::CONFIRM->value)

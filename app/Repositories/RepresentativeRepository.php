@@ -38,7 +38,17 @@ class RepresentativeRepository
     public function store(RepresentativeDto $data)
     {
         $dataArray = $data->toArray();
-        return $this->add($this->_model, $dataArray);
+
+        for ($i = 0; $i < count($dataArray['represantative']); $i++) {
+            $tagArray = [
+                'booking_id' => $dataArray['booking_id'],
+                'represantative' => $dataArray['represantative'][$i],
+            ];
+
+            $this->add($this->_model, $tagArray);
+        }
+
+        return true;
 
     }
 

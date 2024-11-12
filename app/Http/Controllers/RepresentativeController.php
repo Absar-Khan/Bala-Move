@@ -54,11 +54,9 @@ class RepresentativeController extends Controller
      */
     public function store(RepresentativeRequest $request)
     {
-        // dd($request->validated());
         try {
             $this->_repo->store(RepresentativeDto::fromRequest($request->validated()));
-            dd('done');
-            return view($this->_directory . '.show')->with('success', 'Successfully created.');
+            return redirect()->back()->with('success', 'User assigned');
         } catch (\Throwable $th) {
             dd($th);
             return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
