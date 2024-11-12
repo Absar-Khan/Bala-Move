@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Money Receipt PDF</title>
@@ -7,24 +8,30 @@
         body {
             font-family: Arial, sans-serif;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
             margin: 20px 0;
         }
-        th, td {
+
+        th,
+        td {
             border: 1px solid #ddd;
             padding: 8px;
             text-align: left;
         }
+
         th {
             background-color: #f2f2f2;
             width: 30%;
         }
+
         .header {
             text-align: center;
             margin-bottom: 20px;
         }
+
         .footer {
             text-align: right;
             margin-top: 20px;
@@ -32,19 +39,26 @@
         }
     </style>
 </head>
+
 <body>
 
- @php
-                    if ($data && $data->file) {
-                        $path = $data->file->path('thumbnail');
-                        $imageContents = Storage::get($path);
-                        $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
-                    } else {
-                        $placeholderPath = public_path('assets/img/signature/download.png');
-                        $imageContents = file_get_contents($placeholderPath);
-                        $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
-                    }
-                @endphp
+    @php
+        if ($data && $data->file) {
+            $path = 'public/' . $data->file->path;
+            if (Storage::exists($path)) {
+                $imageContents = Storage::get($path);
+                $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
+            } else {
+                $placeholderPath = public_path('assets/img/signature/download.png');
+                $imageContents = file_get_contents($placeholderPath);
+                $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
+            }
+        } else {
+            $placeholderPath = public_path('assets/img/signature/download.png');
+            $imageContents = file_get_contents($placeholderPath);
+            $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
+        }
+    @endphp
 
     <div class="header">
         <h1>Money Receipt</h1>
@@ -91,9 +105,10 @@
         <tr>
             <th>Signature</th>
             <td>
-                  <img src="{{ $signatureBase64 }}" alt="Signature" style="width: 100px;">
+                <img src="{{ $signatureBase64 }}" alt="Signature" style="width: 100px;">
             </td>
         </tr>
     </table>
 </body>
+
 </html>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Dto\BookingDto;
 use App\Http\Requests\BookingRequest;
+use App\Models\Booking;
 use App\Models\Company;
 use Illuminate\Http\Request;
 
@@ -29,7 +30,7 @@ class FrontendController extends Controller
         return view('site.bookdemo');
     }
 
-    public function create_booking($tab, $company_id)
+    public function create_booking($tab, $company_id, $booking_id = null)
     {
         try {
             $company = Company::whereId($company_id)->first();
@@ -37,10 +38,17 @@ class FrontendController extends Controller
             if (is_null($company)) {
                 abort(404);
             }
+            if ($tab == 10 && $booking_id) {
+                $booking = Booking::with('tab9')->findOrFail($booking_id);
+                $bookingDataTab9 = $booking->tab9;
+            } else {
+                $bookingDataTab9 = null;
+            }
+
 
             $tab = "tab" . $tab;
 
-            return view('auth.pages.bookings.new_bookings.' . $tab, compact('company'));
+            return view('auth.pages.bookings.new_bookings.' . $tab, compact('company', 'bookingDataTab9'));
         } catch (\Throwable $th) {
             return redirect()->route('welcome')->with('error', 'Something went wrong..');
         }

@@ -3122,7 +3122,7 @@
         </div>
 
         <div class="d-flex justify-content-end pt-4">
-            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '1']) }}"
+            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '2','booking_id' => request()->booking_id]) }}"
                 class="mb-3 mx-2 btn btn-secondary">
                 {{ __('Previous') }}
             </a>

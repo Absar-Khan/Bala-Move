@@ -42,13 +42,13 @@
                         <input type="number" min="0" class="form-control" name="blance">
                     </div>
                     <div class="col-md-6">
-                        <label for="jobNumber" class="form-label">Total</label>
+                        <label for="jobNumber" class="form-label">Total Amount </label>
                         <input type="number" min="0" class="form-control" name="total">
                     </div>
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6">
-                        <label for="name" class="form-label">Payment_Mode</label>
+                        <label for="name" class="form-label">Payment Mode</label>
                     <select name="payment_mode" id="" class="form-control">
                         <option value="" selected disabled>Select Payment Mode</option>
                         <option value="cash">Cash</option>
