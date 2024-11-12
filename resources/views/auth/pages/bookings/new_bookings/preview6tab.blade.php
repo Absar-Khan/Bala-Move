@@ -353,7 +353,21 @@
                                     </ul>
                                 </div>
 
+
+                                 <!-- Mattress Section -->
+                                <div class="furniture-section">
+                                    <h6 class="subheading font-weight-bold"
+                                        style="font-size: 1.2em; color: #dc3545; ">Mattress:</h6>
+                                    <ul class="list-unstyled pl-4">
+                                        <li><i class="fas fa-bed"></i> Single matress foldable: {{$data?->materess?->single_mattress_foldable}}</li>
+                                        <li><i class="fas fa-bed"></i> Single matress non foldable: {{$data?->materess?->single_mattress_non_foldable}}</li>
+                                        <li><i class="fas fa-bed"></i> Double mattress foldable: {{$data?->materess?->double_mattress_foldable}}</li>
+                                        <li><i class="fas fa-bed"></i> Double mattress non foldable: {{$data?->materess?->double_mattress_non_foldable}}</li>
+                                    </ul>
+                                </div>
+
                                 <!-- Others Section -->
+
                                 <div class="furniture-section">
                                     <h6 class="subheading font-weight-bold"
                                         style="font-size: 1.2em; color: #dc3545; ">Others:</h6>
@@ -606,7 +620,7 @@
                                 <!-- Invertor/Battery Section -->
                                 <div class="utility-section">
                                     <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545; text-decoration: underline;">
+                                        style="font-size: 1.2em; color: #dc3545;">
                                         Invertor/Battery:</h6>
                                     <ul class="list-unstyled pl-4">
                                         <li><i class="fas fa-plug"></i> Invertor/Battery: {{$data?->invertor->invertor}}</li>
