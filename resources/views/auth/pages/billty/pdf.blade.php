@@ -42,10 +42,8 @@
 
 <body>
     @php
-        use Illuminate\Support\Facades\Storage;
-
         if ($data && $data->file) {
-            $path = $data->file->filepath ?? '';
+            $path = 'public/' . $data->file->path;
             if (Storage::exists($path)) {
                 $imageContents = Storage::get($path);
                 $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);

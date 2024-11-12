@@ -60,7 +60,7 @@
                                         <a href="{{ route('bilties.show', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             Details </a>
-                                             <a href="{{ route('bilties.viewPdf', $item->id) }}" class="btn btn-light m-2">
+                                             <a href="{{ route('bilties.viewPdf', $item->id) }}"target="_blank" class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i> View PDF
                                         </a>
                                         <a href="{{ route('bilties.downloadPdf', $item->id) }}"

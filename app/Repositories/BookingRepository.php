@@ -9,6 +9,7 @@ use App\Dto\OnsiteDto;
 use App\Dto\ReminderDto;
 use App\Events\BookingCanceledEvent;
 use App\Events\BookingConfirmedEvent;
+use App\Events\DiscountEvent;
 use App\Events\MovingDateUpdated;
 use App\Helper\BaseQuery;
 use App\Helper\BookingStatus;
@@ -184,9 +185,10 @@ class BookingRepository
                 );
             }
         }
-
         $booking->status = $statusChange;
-
+        if (isset($data['discount'])) {
+            $booking->discount = $data['discount'];
+        }
         if ($booking->status === BookingStatus::LOST->value || $booking->status === BookingStatus::BOGUS->value) {
             event(new BookingCanceledEvent($booking));
         }
@@ -202,6 +204,24 @@ class BookingRepository
         $booking->update();
         $booking->tab2->update(['moving_date' => $data['moving_date']]);
     }
+    public function discount($data)
+    {
+        $booking = $this->show($data['booking_id']);
+
+        if ($booking == null) {
+            throw new NotFoundHttpException('Booking not found');
+        }
+
+
+        if (isset($data['discount'])) {
+            $booking->discount = $data['discount'];
+            $booking->update();
+            event(new DiscountEvent($booking));
+        }
+
+
+    }
+
 
     public function change_confirm($data)
     {

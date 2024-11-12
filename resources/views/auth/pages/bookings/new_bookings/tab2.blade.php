@@ -61,7 +61,7 @@
         </div>
 
         <div class="d-flex justify-content-end">
-            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '1']) }}"
+            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '1','booking_id' => request()->booking_id]) }}"
                 class="mb-3 mx-2 btn btn-secondary">
                 {{ __('Previous') }}
             </a>

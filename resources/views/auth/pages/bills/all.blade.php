@@ -90,19 +90,25 @@
         <x-auth.datatable>
             <thead>
                 <tr>
-                    <th>SR#</th>
-                    <th>shifting_date</th>
-                    <th>receipt_number</th>
-                    <th>total</th>
+                    {{-- <th>SR#</th> --}}
+                    <th>Receipt Number</th>
+                    <th>Shifting Date</th>
+                    <th>Name</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Total Amount</th>
                     <th>More Option</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($data['all'] as $key => $item)
                     <tr>
-                        <td><span class="badge bg-primary">{{ $loop->iteration }}</span></td>
-                        <td><span class="badge bg-warning text-dark">{{ $item?->shifting_date }}</span></td>
+                        {{-- <td><span class="badge bg-primary">{{ $loop->iteration }}</span></td> --}}
                         <td><span class="badge bg-primary">{{ $item?->receipt_number }}</span></td>
+                        <td><span class="badge bg-warning text-dark">{{ $item?->shifting_date }}</span></td>
+                        <td>{{ $item?->name }}</td>
+                        <td>{{ $item?->move_from }}</td>
+                        <td>{{ $item?->move_to }}</td>
                         <td>{{ $item?->total }}</td>
                         <td>
                             <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
@@ -134,7 +140,7 @@
                                         <a href="{{ route('bills.show', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             Details</a>
-                                        <a href="{{ route('bills.viewPdf', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('bills.viewPdf', $item->id) }}" target="_blank" class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i> View PDF
                                         </a>
                                         <a href="{{ route('bills.downloadPdf', $item->id) }}"

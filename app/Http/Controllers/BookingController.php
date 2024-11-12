@@ -11,6 +11,7 @@ use App\Http\Requests\BookingRequest;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ChangeBookingStatusRequest;
 use App\Http\Requests\ConfirmBookingRequest;
+use App\Http\Requests\DiscountBookingRequest;
 use App\Http\Requests\OnsiteCreateRequest;
 use App\Http\Requests\Tab2Request;
 use App\Models\Company;
@@ -118,11 +119,19 @@ class BookingController extends Controller
             } elseif ($th instanceof InvalidStageException) {
                 $requiredStage = $th->getRequiredStage();
                 $message = $th->getMessage();
-                // dd(route("create_booking", $requiredStage));
                 return redirect()->route("create_booking", $requiredStage)->with('error', $message);
             } else {
                 return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
             }
+        }
+    }
+    public function discount(DiscountBookingRequest $request)
+    {
+        try {
+            $this->_repo->discount($request->validated());
+            return redirect()->back()->with('success', 'Discount updated');
+        } catch (\Throwable $th) {
+            return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
         }
     }
 
