@@ -22,7 +22,7 @@ class RepresentativeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'represantative' => 'nullable|array|exists:users,id',
+            'represantative' => 'required|array|exists:users,id',
             'booking_id' => 'required|exists:bookings,id',
         ];
     }
