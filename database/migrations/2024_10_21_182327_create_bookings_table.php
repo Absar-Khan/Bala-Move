@@ -37,7 +37,7 @@ return new class extends Migration
 
             $table->string('reminder_date')->nullable();
             $table->string('reminder_note')->nullable();
-
+            $table->integer('discount')->nullable();
             $table->string('status')->default(BookingStatus::NEW);
             $table->string('stage')->default(1);
             $table->boolean('email_sent')->default(false);
