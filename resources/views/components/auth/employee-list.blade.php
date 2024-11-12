@@ -1,5 +1,5 @@
-{{-- <x-auth.select2 label="Select Representative" name="represantative" id="represantative" :data="$list" /> --}}
-<div class='required field mt-3'>
+<x-auth.select2 label="" name="represantative[]" id="represantative" :data="$loopData" multiple="true" />
+{{-- <div class='required field'>
     @if ($label != null)
         <label for="represantative" class="form-label fs  fw-semibold">{{ $label }}</label>
     @endif
@@ -25,4 +25,4 @@
     @if ($errors->has('represantative'))
         <span for="represantative" class="text-danger">{{ $errors->first('represantative') }}</span>
     @endif
-</div>
+</div> --}}

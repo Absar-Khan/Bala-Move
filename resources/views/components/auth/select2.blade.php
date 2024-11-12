@@ -11,7 +11,7 @@
     is-invalid
     @enderror" name="{{ $name }}"
         id="{{ $id }}" @if ($multiple == 'true') multiple="multiple" @endif>
-        <option value="" selected disabled>Select {{ $label }}</option>
+        <option value="" disabled>Select {{ $label }}</option>
 
         @if ($loopData == null)
         @else

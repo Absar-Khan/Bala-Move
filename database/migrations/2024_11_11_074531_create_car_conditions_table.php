@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('car_conditions', function (Blueprint $table) {
             $table->UUID('id')->primary();
-            $table->foreignUuid('booking_id')->references('id')->on('bookings')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignUuid('booking_id')->references('id')->on( 'bookings')->onDelete('cascade')->onUpdate('cascade');
             // Owner Information
             $table->string('name');
             $table->string('from');

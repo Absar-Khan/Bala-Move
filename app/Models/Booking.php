@@ -313,4 +313,12 @@ class Booking extends Model
     {
         return $this->hasMany(Bilty::class);
     }
+    public function bill()
+    {
+        return $this->hasMany(Bill::class);
+    }
+    public function carcondition()
+    {
+        return $this->hasMany(CarCondition::class);
+    }
 }
