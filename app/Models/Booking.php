@@ -309,4 +309,8 @@ class Booking extends Model
     {
         return $this->hasMany(Reviews::class);
     }
+    public function bilty()
+    {
+        return $this->hasMany(Bilty::class);
+    }
 }

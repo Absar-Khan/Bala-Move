@@ -312,9 +312,24 @@
             </tbody>
         </x-auth.datatable>
     </x-auth.card>
-
     @if ($data->status === BookingStatus::CONFIRM->value)
-        <x-auth.card card-header="Crew and Vehicle Information"></x-auth.card>
+        <x-auth.card card-header="Crew and Vehicle Information">
+            @foreach ($data->bilty as $item)
+            <div class="col-md-3">
+                <div class="text-muted">Crew Details</div>
+                <strong>N/A</strong>
+            </div>
+            <div class="col-md-3">
+                <div class="text-muted">Vehicle</div>
+                <strong>{{$item?->vehicle_number}}</strong>
+            </div>
+            <div class="col-md-3">
+                <div class="text-muted">Dispatch note</div>
+                <strong>N/A</strong>
+            </div>
+            @endforeach
+
+        </x-auth.card>
     @endif
 
     @if (
