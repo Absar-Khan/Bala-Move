@@ -81,6 +81,7 @@ Route::group(
                 Route::post('change/status/booking', 'change_status')->name('change_status');
                 Route::post('discount/booking', 'discount')->name('discount');
                 Route::post('share', 'shareWithCustomer')->name('share_with_customer');
+                Route::post('set-permission', 'storePermissions')->name('store_permissions');
 
 
                 Route::middleware(['booking_status'])->group(function () {
