@@ -303,7 +303,6 @@ class BookingController extends Controller
     }
     public function shareWithCustomer(ShareWithCustomerRequest $request)
     {
-        dd($request->all());
         try {
             $booking = $this->_repo->show($request->booking_id);
 
@@ -326,14 +325,10 @@ class BookingController extends Controller
     public function storePermissions(BookingPermissionRequest $request)
     {
         try {
-
             $this->_repo->store_permission($request->validated());
-
-
             return response()->json(['success' => true]);
         } catch (\Exception $td) {
-            dd($td);
-            Log::error('Error storing permissions: ' . $e->getMessage());
+            Log::error('Error storing permissions: ' . $td->getMessage());
             return response()->json(['success' => false, 'message' => 'There was an error processing the request.'], 500);
         }
     }
