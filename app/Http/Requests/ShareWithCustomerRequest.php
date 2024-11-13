@@ -21,7 +21,6 @@ class ShareWithCustomerRequest extends FormRequest
      */
     public function rules(): array
     {
-dd(request()->all());
         return [
             'booking_id' => 'required|exists:bookings,id',
             'share_option_customer' => 'required|in:email,whatsapp',
