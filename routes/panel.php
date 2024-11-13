@@ -80,6 +80,8 @@ Route::group(
                 Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');
                 Route::post('change/status/booking', 'change_status')->name('change_status');
                 Route::post('discount/booking', 'discount')->name('discount');
+                Route::post('share', 'shareWithCustomer')->name('share_with_customer');
+
 
                 Route::middleware(['booking_status'])->group(function () {
                     Route::get('{booking}', 'index')->name('index')->middleware('can:all_bookings');
