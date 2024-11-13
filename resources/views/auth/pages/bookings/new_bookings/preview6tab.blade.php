@@ -1283,7 +1283,7 @@
         <div class="mt-3">
             <x-auth.card card-header="From">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab4s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab4s.edit', ['id' => $data?->tab4?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1291,9 +1291,9 @@
                         <i class="align-middle me-1 fas fa-plus"></i> Edit
                     </a>
                 </x-slot>
-
+                {{-- @dd($data->tab4->full_address_from) --}}
                 <div id="stops-wrapper">
-                    @foreach (json_decode($data->tab4->full_address_from) as $index => $fullAddress)
+                    @foreach ($data->tab4->full_address_from as $index => $fullAddress)
                         <div class="stop-section">
                             <div class="row custom-inline-form">
 
@@ -1325,7 +1325,7 @@
                                     <div class="mb-3">
                                         <label class="fw-bold" for="floor">{{ __('Floor') }}</label>
                                         <p>
-                                            {{ json_decode($data?->tab4?->floor_from)[$index] ?? __('N/A') }}
+                                            {{ $data?->tab4?->floor_from[$index] ?? __('N/A') }}
                                             <!-- Displaying floor -->
                                         </p>
                                     </div>
@@ -1336,7 +1336,7 @@
                                     <div class="mb-3">
                                         <label class="fw-bold" for="lift">{{ __('Lift Available') }}</label>
                                         <p>
-                                            {{ json_decode($data?->tab4?->lift_from)[$index] ?? __('N/A') }}
+                                            {{ $data?->tab4?->lift_from[$index] ?? __('N/A') }}
                                             <!-- Displaying lift option -->
                                         </p>
                                     </div>
@@ -1348,7 +1348,7 @@
                                         <label class="fw-bold"
                                             for="distance">{{ __('Distance from vehicle to stairs') }}</label>
                                         <p>
-                                            {{ json_decode($data?->tab4?->distance_from)[$index] ?? __('N/A') }}
+                                            {{$data?->tab4?->distance_from[$index] ?? __('N/A') }}
                                             <!-- Displaying distance -->
                                         </p>
                                     </div>
@@ -1376,7 +1376,7 @@
 
             <x-auth.card card-header="To">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab5s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab5s.edit', ['id' => $data?->tab5?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1386,7 +1386,7 @@
                 </x-slot>
 
                 <div id="stops-wrapper">
-                    @foreach (json_decode($data->tab5->full_address_to) as $index => $fullAddress)
+                    @foreach ($data->tab5->full_address_to as $index => $fullAddress)
                         <div class="stop-section">
                             <div class="row custom-inline-form">
 
@@ -1401,7 +1401,7 @@
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Size') }}</label> <!-- Bold label -->
                                         <p>
-                                            {{ json_decode($data?->tab5?->size)[$index] ?? __('N/A') }}
+                                            {{$data?->tab5?->size[$index] ?? __('N/A') }}
                                             <!-- Displaying size -->
                                         </p>
                                     </div>
@@ -1412,7 +1412,7 @@
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Floor') }}</label> <!-- Bold label -->
                                         <p>
-                                            {{ json_decode($data?->tab5?->floor_to)[$index] ?? __('N/A') }}
+                                            {{$data?->tab5?->floor_to[$index] ?? __('N/A') }}
                                             <!-- Displaying floor -->
                                         </p>
                                     </div>
@@ -1424,7 +1424,7 @@
                                         <label class="fw-bold">{{ __('Lift Available') }}</label>
                                         <!-- Bold label -->
                                         <p>
-                                            {{ json_decode($data?->tab5?->lift_to)[$index] ?? __('N/A') }}
+                                            {{ $data?->tab5?->lift_to[$index] ?? __('N/A') }}
                                             <!-- Displaying lift option -->
                                         </p>
                                     </div>
@@ -1436,7 +1436,7 @@
                                         <label class="fw-bold">{{ __('Distance from vehicle to stairs') }}</label>
                                         <!-- Bold label -->
                                         <p>
-                                            {{ json_decode($data?->tab5?->distance_to)[$index] ?? __('N/A') }}
+                                            {{ $data?->tab5?->distance_to[$index] ?? __('N/A') }}
                                             <!-- Displaying distance -->
                                         </p>
                                     </div>
@@ -1459,7 +1459,7 @@
         <div class="mt-3">
             <x-auth.card card-header="Additional Details">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab6s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab6s.edit', ['id' => $data?->tab6?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1514,7 +1514,7 @@
 
             <x-auth.card card-header="Additional Services">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab7s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab7s.edit', ['id' => $data?->tab7?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1563,7 +1563,7 @@
 
             <x-auth.card card-header="Note">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab8s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab8s.edit', ['id' => $data?->tab8?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1592,7 +1592,7 @@
 
             <x-auth.card card-header="Insurance Details">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab9s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab9s.edit', ['id' => $data?->tab9?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
@@ -1628,7 +1628,7 @@
 
             <x-auth.card card-header="Shifting Date">
                 <x-slot:header-custom>
-                    <a href="{{ route('tab10s.edit', ['id' => $data?->tab2?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
+                    <a href="{{ route('tab10s.edit', ['id' => $data?->tab10?->id, 'company_id' => request()->company_id, 'booking_id' => request()->booking_id]) }}"
                         class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
                         style="text-decoration: none; color: white;"
                         onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"

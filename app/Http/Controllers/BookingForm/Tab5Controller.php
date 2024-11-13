@@ -60,6 +60,7 @@ class Tab5Controller extends Controller
             $this->_repo->store(Tab5Dto::fromRequest($request->validated()));
             return redirect()->route('create_booking', ['tab' => "6", 'company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Data Successfully created.');
         } catch (\Throwable $th) {
+            // dd($th);
             return redirect()->back()->with('error', 'Something went wrong. Please try again.');
         }
     }
