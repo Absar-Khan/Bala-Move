@@ -5,21 +5,20 @@ namespace App\Dto\BookingForm;
 class Tab4Dto
 {
     public readonly string $booking_id;
-    public readonly ?string $full_address_from;
-    public readonly ?string $size;
-    public readonly ?string $floor_from;
-    public readonly ?string $lift_from;
-    public readonly ?string $distance_from;
-
+    public readonly ?array $full_address_from;
+    public readonly ?array $size;
+    public readonly ?array $floor_from;
+    public readonly ?array $lift_from;
+    public readonly ?array $distance_from;
     public function __construct($request)
     {
         $this->booking_id = $request['booking_id'];
-        $this->full_address_from = json_encode($request['full_address_from'] ?? null);
-        $this->size = json_encode($request['size'] ?? null);
+        $this->full_address_from =$request['full_address_from'] ?? null;
+        $this->size = $request['size'] ?? null;
         // $this->floor_from = $request['floor_from'][0]?? null;
-        $this->floor_from = json_encode($request['floor_from'] ?? null);
-        $this->lift_from = json_encode($request['lift_from'] ?? null);
-        $this->distance_from = json_encode($request['distance_from'] ?? null);
+        $this->floor_from =$request['floor_from'] ?? null;
+        $this->lift_from = $request['lift_from'] ?? null;
+        $this->distance_from = $request['distance_from'] ?? null;
     }
 
     public static function fromRequest($request)

@@ -1,10 +1,5 @@
-<x-new-bookings page-title="Tab 5" :company="$company">
 
-    <x-auth.form form-action="{{ route('tab6s.update', ['id' => $data->id, 'company_id' => request()->company_id]) }}"
-        enctype="">
-        @method('POST')
-        @csrf
-        <x-new-bookings page-title="Tab 1">
+        <x-new-bookings page-title="Tab 5">
 
             <x-auth.form
                 form-action="{{ route('tab5s.update', ['id' => $data->id, 'company_id' => request()->company_id]) }}"
@@ -15,7 +10,7 @@
                 <x-auth.card card-header="To">
 
                     <div id="stops-wrapper">
-                        @foreach (json_decode($data->full_address_to) as $index => $fullAddress)
+                        @foreach ($data->full_address_to as $index => $fullAddress)
                             <div class="stop-section">
                                 <div class="row custom-inline-form">
 
@@ -58,12 +53,11 @@
                                             <label for="floor_to">{{ __('Floor') }}</label>
                                             <select name="floor_to[]" id="floor_to_{{ $index }}"
                                                 class="form-control">
-                                                <option value=""
-                                                    {{ is_null(json_decode($data->floor_to)[$index]) ? 'selected' : '' }}>
+                                                <option value="" {{ $data->floor_to[$index] ? 'selected' : '' }}>
                                                     Floor</option>
                                                 @foreach (range(1, 50) as $floor)
                                                     <option value="{{ $floor }}"
-                                                        {{ $floor == json_decode($data->floor_to)[$index] ? 'selected' : '' }}>
+                                                        {{ $floor == $data->floor_to[$index] ? 'selected' : '' }}>
                                                         {{ $floor }}
                                                     </option>
                                                 @endforeach
@@ -77,12 +71,11 @@
                                             <label for="lift_to">{{ __('Lift Available') }}</label>
                                             <select name="lift_to[]" id="lift_to_{{ $index }}"
                                                 class="form-control">
-                                                <option value=""
-                                                    {{ is_null(json_decode($data->lift_to)[$index]) ? 'selected' : '' }}>
+                                                <option value="" {{ $data->lift_to[$index] ? 'selected' : '' }}>
                                                     No Lift</option>
                                                 @foreach (['All Items', 'Only Small Items', 'All item except all furniture', 'All item except 1 to 5 items', 'All item except 5 to 10 items'] as $liftOption)
                                                     <option value="{{ $liftOption }}"
-                                                        {{ json_decode($data->lift_to)[$index] === $liftOption ? 'selected' : '' }}>
+                                                        {{ $data->lift_to[$index] === $liftOption ? 'selected' : '' }}>
                                                         {{ $liftOption }}</option>
                                                 @endforeach
                                             </select>
@@ -97,11 +90,11 @@
                                             <select name="distance_to[]" id="distance_to_{{ $index }}"
                                                 class="form-control">
                                                 <option value=""
-                                                    {{ is_null(json_decode($data->distance_to)[$index]) ? 'selected' : '' }}>
+                                                    {{ $data->distance_to[$index] ? 'selected' : '' }}>
                                                     Very Close</option>
                                                 @foreach (['50MT', '100MT', '100MT+'] as $distanceOption)
                                                     <option value="{{ $distanceOption }}"
-                                                        {{ json_decode($data->distance_to)[$index] === $distanceOption ? 'selected' : '' }}>
+                                                        {{ $data->distance_to[$index] === $distanceOption ? 'selected' : '' }}>
                                                         {{ $distanceOption }}</option>
                                                 @endforeach
 
