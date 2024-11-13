@@ -2,9 +2,17 @@
     use App\Helper\BookingStatus;
 @endphp
 
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#statusModal-{{ $itemdata->id }}">
-    {{ $itemdata->status }}
-</button>
+@if (isset($changedate))
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+        data-bs-target="#changeMovingDateModal-{{ $itemdata->id }}">
+        {{ $itemdata->tab2?->moving }}
+    </button>
+@else
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#statusModal-{{ $itemdata->id }}">
+        {{ $itemdata->status }}
+    </button>
+@endif
+
 <x-auth.form form-action="{{ route('bookings.change_status') }}">
 
     <div class="modal fade" id="statusModal-{{ $itemdata->id }}" data-bs-backdrop="static" data-bs-keyboard="false"

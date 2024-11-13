@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Notifications\ShareBookingWhatsApp;
 use App\Dto\BookingDto;
 use App\Dto\OnsiteDto;
@@ -20,7 +21,6 @@ use App\Http\Requests\ShareWithCustomerRequest;
 use App\Http\Requests\Tab2Request;
 use App\Models\Company;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -131,6 +131,7 @@ class BookingController extends Controller
             }
         }
     }
+
     public function discount(DiscountBookingRequest $request)
     {
         try {
@@ -205,17 +206,6 @@ class BookingController extends Controller
         return view($this->_directory . '.show', compact('data'));
     }
 
-    // public function preview($company_id, $id)
-    // {
-    //     $company = Company::whereId($company_id)->first();
-    //     $data = $this->_repo->show($id);
-
-    //     if ($data == null) {
-    //         abort(404);
-    //     }
-
-    //     return view($this->_preview . '.preview6tab', compact('data', 'company'));
-    // }
     public function preview($company_id, $id)
     {
         $company = Company::whereId($company_id)->first();
@@ -241,14 +231,12 @@ class BookingController extends Controller
      */
     public function edit($id, $company_id)
     {
-
         $company = Company::whereId($company_id)->first();
         $data = $this->_repo->show($id);
         if ($data == null) {
             abort(404);
         }
 
-        // return view($this->_directory . '.edit', compact('data'));
         return view('auth.pages.bookings.new_bookings.edit_booking.tab1', compact('data', 'company'));
     }
 
@@ -259,16 +247,11 @@ class BookingController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(BookingRequest $request, $id)
-
     {
-
-
         try {
             $this->_repo->update($id, BookingDto::fromRequest($request->validated()));
-            // return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
             return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
         } catch (\Throwable $th) {
-
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage();
 
@@ -301,7 +284,6 @@ class BookingController extends Controller
     }
     public function shareWithCustomer(ShareWithCustomerRequest $request)
     {
-        // dd($request->all());
         try {
             $booking = $this->_repo->show($request->booking_id);
 
@@ -321,6 +303,7 @@ class BookingController extends Controller
             return redirect()->back()->with('error', 'Something went wrong');
         }
     }
+
     public function storePermissions(BookingPermissionRequest $request)
     {
         try {

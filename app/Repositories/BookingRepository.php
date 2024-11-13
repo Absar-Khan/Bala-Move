@@ -59,8 +59,11 @@ class BookingRepository
             $date = now()->format('Y-m-d');
         }
 
-        $bookings = $this->_model->whereDate('created_at', $date)
+        $bookings = $this->_model
             ->whereIn('status', [BookingStatus::CONFIRM->value, BookingStatus::ONSITE->value])
+            ->whereHas('tab2', function ($query) use ($date) {
+                $query->where('moving_date', $date);
+            })
             ->get()
             ->groupBy('status');
 
@@ -219,8 +222,6 @@ class BookingRepository
             $booking->update();
             event(new DiscountEvent($booking));
         }
-
-
     }
 
 

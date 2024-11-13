@@ -80,7 +80,7 @@
 
             <div class="col-md-3 text-center">
                 <div class="text-muted">Moving Date</div>
-                <strong>{{ $data?->tab2?->moving }}</strong>
+                <strong><x-booking-status :itemdata="$data" changedate="true" /> </strong>
             </div>
 
             @if ($data->status === BookingStatus::ONSITE->value)
@@ -696,8 +696,7 @@
                                     $data?->tv?->above_55 > 0 ||
                                     $data?->tv?->home_theater > 0)
                                 <div class="appliance-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         TV:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->tv?->up_to_28 > 0)
@@ -734,8 +733,7 @@
                                     $data?->fridge?->upto_400_ltrs > 0 ||
                                     $data?->fridge?->above_450 > 0)
                                 <div class="appliance-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Fridge:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->fridge?->mini_fridge > 0)
@@ -772,8 +770,7 @@
                                     $data?->ac?->ceiling_fan > 0 ||
                                     $data?->ac?->table_fan > 0)
                                 <div class="appliance-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         AC/Cooler/Fan:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->ac?->ac_split > 0)
@@ -811,8 +808,7 @@
                         <div class="col-md-6">
                             @if ($data?->computer?->computer > 0 || $data?->computer?->printer > 0 || $data?->computer?->scanner > 0)
                                 <div class="appliance-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Computer/Printer:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->computer?->computer > 0)
@@ -847,8 +843,7 @@
                                     $data?->homeutility?->mirror_big > 0 ||
                                     $data?->homeutility?->ladder > 0)
                                 <div class="appliance-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Home Utility:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->homeutility?->swing_machine > 0)
@@ -928,8 +923,7 @@
                                     $data?->bathroomutility?->bathtub > 0 ||
                                     $data?->bathroomutility?->water_drum > 0)
                                 <div class="utility-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Bathroom Utility:
                                     </h6>
                                     <ul class="list-unstyled pl-4">
@@ -978,8 +972,7 @@
                                     $data?->kithchenutility?->exhaust_fan > 0 ||
                                     $data?->kithchenutility?->chimney > 0)
                                 <div class="utility-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
                                         Kitchen Utility:
                                     </h6>
                                     <ul class="list-unstyled pl-4">
@@ -1057,8 +1050,8 @@
                             <!-- Carton Section -->
                             @if ($data?->cartoon?->self_packed_boxes > 0 || $data?->cartoon?->company_carton_boxes > 0)
                                 <div class="utility-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">Carton:</h6>
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
+                                        Carton:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->cartoon?->self_packed_boxes > 0)
                                             <li><i class="fas fa-box"></i> Self Packed Boxes:
@@ -1079,8 +1072,8 @@
                                     $data?->gunnybag?->company_gunny_bags > 0 ||
                                     $data?->gunnybag?->self_packed_jumbo_plastic_bags > 0)
                                 <div class="utility-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">Gunny Bags:</h6>
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
+                                        Gunny Bags:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->gunnybag?->self_packed_bags > 0)
                                             <li><i class="fas fa-bags-shopping"></i> Self Packed Bags:
@@ -1107,8 +1100,8 @@
                                     $data?->suitcase?->medium_suitcase_bags > 0 ||
                                     $data?->suitcase?->large_suitcase_bags > 0)
                                 <div class="utility-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">Suitcase/Bags:</h6>
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
+                                        Suitcase/Bags:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->suitcase?->small_suitcase_bags > 0)
                                             <li><i class="fas fa-bags-shopping"></i> Small suitcase/Bags:
@@ -1135,8 +1128,8 @@
                                     $data?->trunk?->iron_wooden_trunk_medium > 0 ||
                                     $data?->trunk?->iron_wooden_trunk_big > 0)
                                 <div class="utility-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">Trunks:</h6>
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
+                                        Trunks:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->trunk?->iron_wooden_trunk_small > 0)
                                             <li><i class="fas fa-box"></i> Iron/wooden trunk (small):
@@ -1186,8 +1179,8 @@
                                     $data?->vehicle?->bike > 0 ||
                                     $data?->vehicle?->car > 0)
                                 <div class="utility-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">Vehicle:</h6>
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
+                                        Vehicle:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->vehicle?->cycle > 0)
                                             <li><i class="fas fa-bicycle"></i> Cycle:
@@ -1216,8 +1209,8 @@
                                     $data?->gym_equipment?->treadmill > 0 ||
                                     $data?->gym_equipment?->weights_dumbbells > 0)
                                 <div class="utility-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">Gym Equipment:</h6>
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
+                                        Gym Equipment:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->gym_equipment?->exercise_cycle > 0)
                                             <li><i class="fas fa-bicycle"></i> Exercise Cycle:
@@ -1246,8 +1239,8 @@
                                     $data?->musical_instrument?->tabla > 0 ||
                                     $data?->musical_instrument?->drums > 0)
                                 <div class="instrument-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">Instruments:</h6>
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
+                                        Instruments:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->musical_instrument?->piano > 0)
                                             <li><i class="fas fa-music"></i> Piano:
@@ -1279,8 +1272,8 @@
                         <div class="col-md-6">
                             @if ($data?->plant?->small_plants > 0 || $data?->plant?->medium_plants > 0 || $data?->plant?->big_plants > 0)
                                 <div class="utility-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">Plants:</h6>
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
+                                        Plants:</h6>
                                     <ul class="list-unstyled pl-4">
                                         @if ($data?->plant?->small_plants > 0)
                                             <li><i class="fas fa-leaf"></i> Small Plants:
@@ -1303,8 +1296,8 @@
                         <div class="col-md-6">
                             @if ($data?->invertor?->invertor > 0)
                                 <div class="utility-section">
-                                    <h6 class="subheading font-weight-bold"
-                                        style="font-size: 1.2em; color: #dc3545;">Invertor/Battery:</h6>
+                                    <h6 class="subheading font-weight-bold" style="font-size: 1.2em; color: #dc3545;">
+                                        Invertor/Battery:</h6>
                                     <ul class="list-unstyled pl-4">
                                         <li><i class="fas fa-plug"></i> Invertor/Battery:
                                             {{ $data?->invertor?->invertor }}</li>
@@ -1621,7 +1614,8 @@
                         {{ $item->payment_amount }}</li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Balance:</strong> {{ $item->blance }}
                     </li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Total:</strong> {{ $item->total }}</li>
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Total:</strong> {{ $item->total }}
+                    </li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Shifting Date:</strong>
                         {{ $item->shifting_date }}</li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Payment Mode:</strong>
@@ -1793,7 +1787,14 @@
         </x-auth.card>
     @endif
 
-    <x-auth.card card-header="*Discount"></x-auth.card>
+    <x-auth.card card-header="*Discount">
+        <x-slot:header-custom>
+            <div class="d-flex justify-content-start gap-2">
+                <x-discount :itemdata="$data" />
+            </div>
+        </x-slot>
+
+    </x-auth.card>
 
     @if ($data->status === BookingStatus::COMPLETED->value)
         <x-auth.card card-header="Reviews">
