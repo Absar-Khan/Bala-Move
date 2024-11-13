@@ -15,6 +15,7 @@ use App\Helper\BaseQuery;
 use App\Helper\BookingStatus;
 use App\Helper\FileUpload;
 use App\Models\Booking;
+use App\Models\BookingPermission;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use App\Helper\InvalidStageException;
 use App\Models\Reminder;
@@ -237,6 +238,17 @@ class BookingRepository
         }
 
         throw new NotFoundHttpException('Booking not found');
+    }
+    public function store_permission($data)
+    {
+        $booking = $this->show($data['booking_id']);
+        if ($booking == null) {
+            throw new NotFoundHttpException('Booking not found');
+        }
+        BookingPermission::create([
+            'booking_id' => $data['booking_id'],
+            'permissions' => json_encode($data['permissions']),
+        ]);
     }
 
     public function change_date($data)
