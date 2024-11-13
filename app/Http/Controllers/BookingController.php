@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Dto\BookingDto;
 use App\Dto\OnsiteDto;
+use App\Events\ShareWithCustomer;
 use App\Helper\BookingStatus;
 use App\Helper\InvalidStageException;
 use App\Repositories\BookingRepository;
@@ -13,6 +14,7 @@ use App\Http\Requests\ChangeBookingStatusRequest;
 use App\Http\Requests\ConfirmBookingRequest;
 use App\Http\Requests\DiscountBookingRequest;
 use App\Http\Requests\OnsiteCreateRequest;
+use App\Http\Requests\ShareWithCustomerRequest;
 use App\Http\Requests\Tab2Request;
 use App\Models\Company;
 use Illuminate\Http\Request;
@@ -293,4 +295,21 @@ class BookingController extends Controller
             }
         }
     }
+    public function shareWithCustomer(ShareWithCustomerRequest $request)
+    {
+        try {
+            $booking = $this->_repo->show($request->booking_id);
+            // if ($booking && $booking->status === 'confirm') {
+                event(new ShareWithCustomer($booking));
+                return redirect()->back()->with('success', 'Booking shared successfully');
+            // } else {
+                return redirect()->back()->with('error', 'Booking cannot be shared. Ensure it is confirmed.');
+            // }
+        } catch (\Throwable $th) {
+            dd($th);
+            return redirect()->back()->with('error', 'Something went wrong');
+        }
+    }
+
+
 }
