@@ -153,6 +153,10 @@
                                             style="font-size: 1.2em; color: #dc3545;">
                                             Sofa:</h6>
                                         <ul class="list-unstyled pl-4">
+                                            @if ($data?->sofa?->single_seater_sofa > 0)
+                                                <li><i class="fas fa-couch"></i> Single seater sofa:
+                                                    {{ $data?->sofa?->single_seater_sofa }}</li>
+                                            @endif
                                             @if ($data?->sofa?->twoseatersofa > 0)
                                                 <li><i class="fas fa-couch"></i> 2 Seater:
                                                     {{ $data?->sofa?->twoseatersofa }}</li>
@@ -198,8 +202,6 @@
                                     </div>
                                 @endif
                             </div>
-
-
 
                             <!-- Bed Section -->
                             <div class="col-md-6">
@@ -272,37 +274,75 @@
                                 @endif
                             </div>
 
-                            <!-- Mattress Section -->
+
+                            <!-- Chairs Section -->
                             <div class="col-md-6">
                                 @if (
-                                    $data?->materess?->single_mattress_foldable > 0 ||
-                                        $data?->materess?->single_mattress_non_foldable > 0 ||
-                                        $data?->materess?->double_mattress_foldable > 0 ||
-                                        $data?->materess?->double_mattress_non_foldable > 0)
+                                    $data?->chair?->plastic_chair > 0 ||
+                                        $data?->chair?->dinning_table_chair > 0 ||
+                                        $data?->chair?->office_chair > 0 ||
+                                        $data?->chair?->computer_chair > 0 ||
+                                        $data?->chair?->rocking_chair > 0 ||
+                                        $data?->chair?->bean_bag > 0 ||
+                                        $data?->chair?->puffy > 0 ||
+                                        $data?->chair?->folding_chair > 0 ||
+                                        $data?->chair?->bench > 0 ||
+                                        $data?->chair?->wooden_chair > 0 ||
+                                        $data?->chair?->cane_chair > 0)
                                     <div class="furniture-section">
                                         <h6 class="subheading font-weight-bold"
                                             style="font-size: 1.2em; color: #dc3545;">
-                                            Mattress:</h6>
+                                            chairs:</h6>
                                         <ul class="list-unstyled pl-4">
-                                            @if ($data?->materess?->single_mattress_foldable > 0)
-                                                <li><i class="fas fa-bed"></i> Single mattress foldable:
-                                                    {{ $data?->materess?->single_mattress_foldable }}</li>
+                                            @if ($data?->chair?->plastic_chair > 0)
+                                                <li><i class="fas fa-chair"></i> Plastic chair:
+                                                    {{ $data?->chair?->plastic_chair }}</li>
                                             @endif
-                                            @if ($data?->materess?->single_mattress_non_foldable > 0)
-                                                <li><i class="fas fa-bed"></i> Single mattress non-foldable:
-                                                    {{ $data?->materess?->single_mattress_non_foldable }}</li>
+                                            @if ($data?->chair?->dinning_table_chair > 0)
+                                                <li><i class="fas fa-chair"></i> Dinning table chair:
+                                                    {{ $data?->chair?->dinning_table_chair }}</li>
                                             @endif
-                                            @if ($data?->materess?->double_mattress_foldable > 0)
-                                                <li><i class="fas fa-bed"></i> Double mattress foldable:
-                                                    {{ $data?->materess?->double_mattress_foldable }}</li>
+                                            @if ($data?->chair?->office_chair > 0)
+                                                <li><i class="fas fa-chair"></i> Office chair:
+                                                    {{ $data?->chair?->office_chair }}</li>
                                             @endif
-                                            @if ($data?->materess?->double_mattress_non_foldable > 0)
-                                                <li><i class="fas fa-bed"></i> Double mattress non-foldable:
-                                                    {{ $data?->materess?->double_mattress_non_foldable }}</li>
+                                            @if ($data?->chair?->computer_chair > 0)
+                                                <li><i class="fas fa-chair"></i> Computer chair:
+                                                    {{ $data?->chair?->computer_chair }}</li>
                                             @endif
+                                            @if ($data?->chair?->rocking_chair > 0)
+                                                <li><i class="fas fa-chair"></i> Rocking chair:
+                                                    {{ $data?->chair?->rocking_chair }}</li>
+                                            @endif
+                                            @if ($data?->chair?->bean_bag > 0)
+                                                <li><i class="fas fa-chair"></i> Bean bag:
+                                                    {{ $data?->chair?->bean_bag }}</li>
+                                            @endif
+                                            @if ($data?->chair?->puffy > 0)
+                                                <li><i class="fas fa-chair"></i> Puffy:
+                                                    {{ $data?->chair?->puffy }}</li>
+                                            @endif
+                                            @if ($data?->chair?->folding_chair > 0)
+                                                <li><i class="fas fa-chair"></i> Folding chair:
+                                                    {{ $data?->chair?->folding_chair }}</li>
+                                            @endif
+                                            @if ($data?->chair?->bench > 0)
+                                                <li><i class="fas fa-chair"></i> Bench:
+                                                    {{ $data?->chair?->bench }}</li>
+                                            @endif
+                                            @if ($data?->chair?->wooden_chair > 0)
+                                                <li><i class="fas fa-chair"></i> wooden chair:
+
+                                                    {{ $data?->chair?->wooden_chair }}</li>
+                                            @endif
+                                            @if ($data?->chair?->cane_chair > 0)
+                                                <li><i class="fas fa-chair"></i> Cane chair
+
+                                                    {{ $data?->chair?->cane_chair }}</li>
+                                            @endif
+
                                         </ul>
                                     </div>
-
                                 @endif
                             </div>
 
@@ -339,28 +379,272 @@
                                                 <li><i class="fas fa-warehouse"></i> Double door almirah (plastic):
                                                     {{ $data?->almirah?->double_door_plastic_almirah }}</li>
                                             @endif
-                                            @if ($data?->almirah?->three_door_wooden_almirah > 0)
+                                            @if ($data?->almirah?->sliding_door_almirah > 0)
+                                                <li><i class="fas fa-warehouse"></i> Sliding door almirah:
+                                                    {{ $data?->almirah?->sliding_door_almirah }}</li>
+                                            @endif
+                                            @if ($data?->almirah?->triple_door_wooden_almirah > 0)
                                                 <li><i class="fas fa-warehouse"></i> Three door almirah (wooden):
-                                                    {{ $data?->almirah?->three_door_wooden_almirah }}</li>
+                                                    {{ $data?->almirah?->triple_door_wooden_almirah }}</li>
                                             @endif
-                                            @if ($data?->almirah?->three_door_metal_almirah > 0)
+                                            @if ($data?->almirah?->triple_door_metal_almirah > 0)
                                                 <li><i class="fas fa-warehouse"></i> Three door almirah (metal):
-                                                    {{ $data?->almirah?->three_door_metal_almirah }}</li>
+                                                    {{ $data?->almirah?->triple_door_metal_almirah }}</li>
                                             @endif
-                                            @if ($data?->almirah?->three_door_plastic_almirah > 0)
-                                                <li><i class="fas fa-warehouse"></i> Three door almirah (plastic):
-                                                    {{ $data?->almirah?->three_door_plastic_almirah }}</li>
+                                            @if ($data?->almirah?->four_door_metal_almirah > 0)
+                                                <li><i class="fas fa-warehouse"></i> four door metal almirah:
+                                                    {{ $data?->almirah?->four_door_metal_almirah }}</li>
                                             @endif
                                             @if ($data?->almirah?->four_door_wooden_almirah > 0)
                                                 <li><i class="fas fa-warehouse"></i> Four door almirah (wooden):
                                                     {{ $data?->almirah?->four_door_wooden_almirah }}</li>
                                             @endif
-                                            @if ($data?->almirah?->four_door_metal_almirah > 0)
-                                                <li><i class="fas fa-warehouse"></i> Four door almirah (metal):
-                                                    {{ $data?->almirah?->four_door_metal_almirah }}</li>
+                                            @if ($data?->almirah?->five_door_metal_almirah > 0)
+                                                <li><i class="fas fa-warehouse"></i> five door metal almirah
+                                                    (metal):
+                                                    {{ $data?->almirah?->five_door_metal_almirah }}</li>
+                                            @endif
+                                            @if ($data?->almirah?->five_door_wooden_almirah > 0)
+                                                <li><i class="fas fa-warehouse"></i> five door wooden almirah
+                                                    (metal):
+                                                    {{ $data?->almirah?->five_door_wooden_almirah }}</li>
+                                            @endif
+                                            @if ($data?->almirah?->small_chest_of_drawer > 0)
+                                                <li><i class="fas fa-warehouse"></i> Small chest of drawer:
+
+                                                    {{ $data?->almirah?->small_chest_of_drawer }}</li>
+                                            @endif
+                                            @if ($data?->almirah?->medium_chest_of_drawer > 0)
+                                                <li><i class="fas fa-warehouse"></i> Medium chest of drawer:
+                                                    {{ $data?->almirah?->medium_chest_of_drawer }}</li>
+                                            @endif
+                                            @if ($data?->almirah?->cloth_wardrobe > 0)
+                                                <li><i class="fas fa-warehouse"></i> Cloth wardrobe:
+                                                    {{ $data?->almirah?->cloth_wardrobe }}</li>
+                                            @endif
+                                            @if ($data?->almirah?->sliding_door_wardrobe > 0)
+                                                <li><i class="fas fa-warehouse"></i> Sliding door wardrobe:
+                                                    {{ $data?->almirah?->sliding_door_wardrobe }}</li>
                                             @endif
                                         </ul>
                                     </div>
+                                @endif
+                            </div>
+
+                            <!-- tables Section -->
+                            <div class="col-md-6">
+                                @if (
+                                    $data?->table?->office_table > 0 ||
+                                        $data?->table?->study_table > 0 ||
+                                        $data?->table?->office_table > 0 ||
+                                        $data?->table?->computer_table > 0 ||
+                                        $data?->table?->center_table > 0 ||
+                                        $data?->table?->teapoy_table > 0 ||
+                                        $data?->table?->dinning_table > 0 ||
+                                        $data?->table?->bed_side_table > 0 ||
+                                        $data?->table?->side_table > 0 ||
+                                        $data?->table?->corner_table > 0 ||
+                                        $data?->table?->folding_table_small > 0 ||
+                                        $data?->table?->folding_table_big > 0 ||
+                                        $data?->table?->console_table > 0 ||
+                                        $data?->table?->plastic_table > 0)
+                                    <div class="furniture-section">
+                                        <h6 class="subheading font-weight-bold"
+                                            style="font-size: 1.2em; color: #dc3545;">
+                                            Tables:</h6>
+                                        <ul class="list-unstyled pl-4">
+                                            @if ($data?->table?->office_table > 0)
+                                                <li><i class="fas fa-table"></i> Office table:
+                                                    {{ $data?->table?->office_table }}</li>
+                                            @endif
+                                            @if ($data?->table?->study_table > 0)
+                                                <li><i class="fas fa-table"></i> Study table:
+                                                    {{ $data?->table?->study_table }}</li>
+                                            @endif
+                                            @if ($data?->table?->computer_table > 0)
+                                                <li><i class="fas fa-table"></i> Computer table:
+                                                    {{ $data?->table?->computer_table }}</li>
+                                            @endif
+                                            @if ($data?->table?->center_table > 0)
+                                                <li><i class="fas fa-table"></i> Center table:
+                                                    {{ $data?->table?->center_table }}</li>
+                                            @endif
+                                            @if ($data?->table?->teapoy_table > 0)
+                                                <li><i class="fas fa-table"></i> Teapoy table:
+                                                    {{ $data?->table?->teapoy_table }}</li>
+                                            @endif
+                                            @if ($data?->table?->dinning_table > 0)
+                                                <li><i class="fas fa-table"></i> Dinning table:
+                                                    {{ $data?->table?->dinning_table }}</li>
+                                            @endif
+                                            @if ($data?->table?->bed_side_table > 0)
+                                                <li><i class="fas fa-table"></i> Bed side table:
+                                                    {{ $data?->table?->bed_side_table }}</li>
+                                            @endif
+                                            @if ($data?->table?->side_table > 0)
+                                                <li><i class="fas fa-table"></i> Side table:
+                                                    {{ $data?->table?->side_table }}</li>
+                                            @endif
+                                            @if ($data?->table?->corner_table > 0)
+                                                <li><i class="fas fa-table"></i> Corner table:
+                                                    {{ $data?->table?->corner_table }}</li>
+                                            @endif
+                                            @if ($data?->table?->folding_table_small > 0)
+                                                <li><i class="fas fa-table"></i> Folding table small:
+
+                                                    {{ $data?->table?->folding_table_small }}</li>
+                                            @endif
+                                            @if ($data?->table?->folding_table_big > 0)
+                                                <li><i class="fas fa-table"></i> Folding table big :
+
+                                                    {{ $data?->table?->folding_table_big }}</li>
+                                            @endif
+                                            @if ($data?->table?->console_table > 0)
+                                                <li><i class="fas fa-table"></i> Console table :
+
+                                                    {{ $data?->table?->console_table }}</li>
+                                            @endif
+                                            @if ($data?->table?->plastic_table > 0)
+                                                <li><i class="fas fa-table"></i> Plastic table :
+
+                                                    {{ $data?->table?->plastic_table }}</li>
+                                            @endif
+
+                                        </ul>
+                                    </div>
+                                @endif
+                            </div>
+
+                            <!-- Others Section -->
+                            <div class="col-md-6">
+                                @if (
+                                    $data?->others?->wall_unit > 0 ||
+                                        $data?->others?->tv_unit > 0 ||
+                                        $data?->others?->small_bookshelf > 0 ||
+                                        $data?->others?->big_bookshelf > 0 ||
+                                        $data?->others?->crockery_unit > 0 ||
+                                        $data?->others?->glass_showcase > 0 ||
+                                        $data?->others?->showcase > 0 ||
+                                        $data?->others?->marble_mandir_big > 0 ||
+                                        $data?->others?->marble_mandir_medium > 0 ||
+                                        $data?->others?->wooden_mandir > 0 ||
+                                        $data?->others?->dressing_table > 0 ||
+                                        $data?->others?->shoe_rack > 0 ||
+                                        $data?->others?->bar_unit > 0 ||
+                                        $data?->others?->mirror > 0 ||
+                                        $data?->others?->corner_stand > 0 ||
+                                        $data?->others?->bar_trolley > 0 ||
+                                        $data?->others?->file_rack > 0)
+                                    <div class="furniture-section">
+                                        <h6 class="subheading font-weight-bold"
+                                            style="font-size: 1.2em; color: #dc3545;">
+                                            others/Wardrobe:</h6>
+                                        <ul class="list-unstyled pl-4">
+                                            @if ($data?->others?->wall_unit > 0)
+                                                <li><i class="fas fa-cogs"></i> Wall unit:
+                                                    {{ $data?->others?->wall_unit }}</li>
+                                            @endif
+                                            @if ($data?->others?->tv_unit > 0)
+                                                <li><i class="fas fa-tv"></i> TV unit:
+                                                    {{ $data?->others?->tv_unit }}</li>
+                                            @endif
+                                            @if ($data?->others?->small_bookshelf > 0)
+                                                <li><i class="fas fa-book"></i> Small bookshelf:
+                                                    {{ $data?->others?->small_bookshelf }}</li>
+                                            @endif
+                                            @if ($data?->others?->big_bookshelf > 0)
+                                                <li><i class="fas fa-book-open"></i> Big bookshelf:
+                                                    {{ $data?->others?->big_bookshelf }}</li>
+                                            @endif
+                                            @if ($data?->others?->crockery_unit > 0)
+                                                <li><i class="fas fa-utensils"></i> Crockery unit:
+                                                    {{ $data?->others?->crockery_unit }}</li>
+                                            @endif
+                                            @if ($data?->others?->glass_showcase > 0)
+                                                <li><i class="fas fa-glass"></i> Glass showcase:
+                                                    {{ $data?->others?->glass_showcase }}</li>
+                                            @endif
+                                            @if ($data?->others?->showcase > 0)
+                                                <li><i class="fas fa-cocktail"></i> Showcase:
+                                                    {{ $data?->others?->showcase }}</li>
+                                            @endif
+                                            @if ($data?->others?->marble_mandir_big > 0)
+                                                <li><i class="fas fa-warehouse"></i> Marble mandir big:
+                                                    {{ $data?->others?->marble_mandir_big }}</li>
+                                            @endif
+                                            @if ($data?->others?->marble_mandir_medium > 0)
+                                                <li><i class="fas fa-warehouse"></i> Marble mandir medium:
+                                                    {{ $data?->others?->marble_mandir_medium }}</li>
+                                            @endif
+                                            @if ($data?->others?->wooden_mandir > 0)
+                                                <li><i class="fas fa-warehouse"></i> Wooden mandir:
+                                                    {{ $data?->others?->wooden_mandir }}</li>
+                                            @endif
+                                            @if ($data?->others?->dressing_table > 0)
+                                                <li><i class="fas fa-cocktail"></i> Dressing table:
+                                                    {{ $data?->others?->dressing_table }}</li>
+                                            @endif
+                                            @if ($data?->others?->shoe_rack > 0)
+                                                <li><i class="fas fa-shoe-prints"></i> Shoe rack:
+                                                    {{ $data?->others?->shoe_rack }}</li>
+                                            @endif
+                                            @if ($data?->others?->bar_unit > 0)
+                                                <li><i class="fas fa-cocktail"></i> Bar unit:
+                                                    {{ $data?->others?->bar_unit }}</li>
+                                            @endif
+                                            @if ($data?->others?->mirror > 0)
+                                                <li><i class="fas fa-circle"></i> Mirror:
+                                                    {{ $data?->others?->mirror }}</li>
+                                            @endif
+                                            @if ($data?->others?->corner_stand > 0)
+                                                <li><i class="fas fa-cogs"></i> Corner stand:
+                                                    {{ $data?->others?->corner_stand }}</li>
+                                            @endif
+                                            @if ($data?->others?->bar_trolley > 0)
+                                                <li><i class="fas fa-cocktail"></i> Bar trolley:
+                                                    {{ $data?->others?->bar_trolley }}</li>
+                                            @endif
+                                            @if ($data?->others?->file_rack > 0)
+                                                <li><i class="fas fa-file-alt"></i> File rack:
+                                                    {{ $data?->others?->file_rack }}</li>
+                                            @endif
+
+                                        </ul>
+                                    </div>
+                                @endif
+                            </div>
+
+                            <!-- Mattress Section -->
+                            <div class="col-md-6">
+                                @if (
+                                    $data?->materess?->single_mattress_foldable > 0 ||
+                                        $data?->materess?->single_mattress_non_foldable > 0 ||
+                                        $data?->materess?->double_mattress_foldable > 0 ||
+                                        $data?->materess?->double_mattress_non_foldable > 0)
+                                    <div class="furniture-section">
+                                        <h6 class="subheading font-weight-bold"
+                                            style="font-size: 1.2em; color: #dc3545;">
+                                            Mattress:</h6>
+                                        <ul class="list-unstyled pl-4">
+                                            @if ($data?->materess?->single_mattress_foldable > 0)
+                                                <li><i class="fas fa-bed"></i> Single mattress foldable:
+                                                    {{ $data?->materess?->single_mattress_foldable }}</li>
+                                            @endif
+                                            @if ($data?->materess?->single_mattress_non_foldable > 0)
+                                                <li><i class="fas fa-bed"></i> Single mattress non-foldable:
+                                                    {{ $data?->materess?->single_mattress_non_foldable }}</li>
+                                            @endif
+                                            @if ($data?->materess?->double_mattress_foldable > 0)
+                                                <li><i class="fas fa-bed"></i> Double mattress foldable:
+                                                    {{ $data?->materess?->double_mattress_foldable }}</li>
+                                            @endif
+                                            @if ($data?->materess?->double_mattress_non_foldable > 0)
+                                                <li><i class="fas fa-bed"></i> Double mattress non-foldable:
+                                                    {{ $data?->materess?->double_mattress_non_foldable }}</li>
+                                            @endif
+                                        </ul>
+                                    </div>
+
                                 @endif
                             </div>
 
@@ -368,7 +652,7 @@
                     </div>
                 </div>
             @endif
-
+            {{-- section tv --}}
             @if (
                 $data?->tv?->up_to_28 > 0 ||
                     $data?->tv?->from_29_to_43 > 0 ||
@@ -386,6 +670,9 @@
                     $data?->ac?->cooler > 0 ||
                     $data?->ac?->ceiling_fan > 0 ||
                     $data?->ac?->table_fan > 0 ||
+                    $data?->computer?->computer > 0 ||
+                    $data?->computer?->printer > 0 ||
+                    $data?->computer?->scanner > 0 ||
                     $data?->homeutility?->swing_machine > 0 ||
                     $data?->homeutility?->vacuum_cleaner > 0 ||
                     $data?->homeutility?->lamp > 0 ||
@@ -502,7 +789,8 @@
                                                 {{ $data?->ac?->ac_tower }}</li>
                                         @endif
                                         @if ($data?->ac?->cooler > 0)
-                                            <li><i class="fas fa-snowflake"></i> Cooler: {{ $data?->ac?->cooler }}
+                                            <li><i class="fas fa-snowflake"></i> Cooler:
+                                                {{ $data?->ac?->cooler }}
                                             </li>
                                         @endif
                                         @if ($data?->ac?->ceiling_fan > 0)
@@ -510,9 +798,36 @@
                                                 {{ $data?->ac?->ceiling_fan }}</li>
                                         @endif
                                         @if ($data?->ac?->table_fan > 0)
-                                            <li><i class="fas fa-fan"></i> Table Fan: {{ $data?->ac?->table_fan }}
+                                            <li><i class="fas fa-fan"></i> Table Fan:
+                                                {{ $data?->ac?->table_fan }}
                                             </li>
                                         @endif
+                                    </ul>
+                                </div>
+                            @endif
+                        </div>
+
+                        <!-- computer Section -->
+                        <div class="col-md-6">
+                            @if ($data?->computer?->computer > 0 || $data?->computer?->printer > 0 || $data?->computer?->scanner > 0)
+                                <div class="appliance-section">
+                                    <h6 class="subheading font-weight-bold"
+                                        style="font-size: 1.2em; color: #dc3545;">
+                                        Computer/Printer:</h6>
+                                    <ul class="list-unstyled pl-4">
+                                        @if ($data?->computer?->computer > 0)
+                                            <li><i class="fa-solid fa-desktop"></i> Computer:
+                                                {{ $data?->computer?->computer }}</li>
+                                        @endif
+                                        @if ($data?->computer?->printer > 0)
+                                            <li><i class="fa-solid fa-print"></i> Printer:
+                                                {{ $data?->computer?->printer }}</li>
+                                        @endif
+                                        @if ($data?->computer?->scanner > 0)
+                                            <li><i class="fa-solid fa-scanner"></i> Scanner:
+                                                {{ $data?->computer?->scanner }}</li>
+                                        @endif
+
                                     </ul>
                                 </div>
                             @endif
@@ -545,7 +860,8 @@
                                                 {{ $data?->homeutility?->vacuum_cleaner }}</li>
                                         @endif
                                         @if ($data?->homeutility?->lamp > 0)
-                                            <li><i class="fas fa-cogs"></i> Lamp: {{ $data?->homeutility?->lamp }}
+                                            <li><i class="fas fa-cogs"></i> Lamp:
+                                                {{ $data?->homeutility?->lamp }}
                                             </li>
                                         @endif
                                         @if ($data?->homeutility?->iron_board > 0)
@@ -584,17 +900,17 @@
                     $data?->bathroomutility?->geyser > 0 ||
                     $data?->bathroomutility?->bathtub > 0 ||
                     $data?->bathroomutility?->water_drum > 0 ||
-                    $data?->kitchenutility?->kitchen_trolley > 0 ||
-                    $data?->kitchenutility?->kitchen_wall_unit > 0 ||
-                    $data?->kitchenutility?->gas_stove > 0 ||
-                    $data?->kitchenutility?->kitchen_rack > 0 ||
-                    $data?->kitchenutility?->cooking_range > 0 ||
-                    $data?->kitchenutility?->gas_cylinder > 0 ||
-                    $data?->kitchenutility?->microwave_otg > 0 ||
-                    $data?->kitchenutility?->water_purifier > 0 ||
-                    $data?->kitchenutility?->dishwasher > 0 ||
-                    $data?->kitchenutility?->exhaust_fan > 0 ||
-                    $data?->kitchenutility?->chimney > 0)
+                    $data?->kithchenutility?->kitchen_trolley > 0 ||
+                    $data?->kithchenutility?->kitchen_wall_unit > 0 ||
+                    $data?->kithchenutility?->gas_stove > 0 ||
+                    $data?->kithchenutility?->kitchen_rack > 0 ||
+                    $data?->kithchenutility?->cooking_range > 0 ||
+                    $data?->kithchenutility?->gas_cylinder > 0 ||
+                    $data?->kithchenutility?->microwave_otg > 0 ||
+                    $data?->kithchenutility?->water_purifier > 0 ||
+                    $data?->kithchenutility?->dishwasher > 0 ||
+                    $data?->kithchenutility?->exhaust_fan > 0 ||
+                    $data?->kithchenutility?->chimney > 0)
                 <div class="container mb-4">
                     <h5 class="heading" style="color: #dc3545; font-size: 1.5em; font-weight: bold;">
                         Kitchen/Bathroom
@@ -650,66 +966,66 @@
                         <div class="col-md-6">
                             <!-- Kitchen Utility Section -->
                             @if (
-                                $data?->kitchenutility?->kitchen_trolley > 0 ||
-                                    $data?->kitchenutility?->kitchen_wall_unit > 0 ||
-                                    $data?->kitchenutility?->gas_stove > 0 ||
-                                    $data?->kitchenutility?->kitchen_rack > 0 ||
-                                    $data?->kitchenutility?->cooking_range > 0 ||
-                                    $data?->kitchenutility?->gas_cylinder > 0 ||
-                                    $data?->kitchenutility?->microwave_otg > 0 ||
-                                    $data?->kitchenutility?->water_purifier > 0 ||
-                                    $data?->kitchenutility?->dishwasher > 0 ||
-                                    $data?->kitchenutility?->exhaust_fan > 0 ||
-                                    $data?->kitchenutility?->chimney > 0)
+                                $data?->kithchenutility?->kitchen_trolley > 0 ||
+                                    $data?->kithchenutility?->kitchen_wall_unit > 0 ||
+                                    $data?->kithchenutility?->gas_stove > 0 ||
+                                    $data?->kithchenutility?->kitchen_rack > 0 ||
+                                    $data?->kithchenutility?->cooking_range > 0 ||
+                                    $data?->kithchenutility?->gas_cylinder > 0 ||
+                                    $data?->kithchenutility?->microwave_otg > 0 ||
+                                    $data?->kithchenutility?->water_purifier > 0 ||
+                                    $data?->kithchenutility?->dishwasher > 0 ||
+                                    $data?->kithchenutility?->exhaust_fan > 0 ||
+                                    $data?->kithchenutility?->chimney > 0)
                                 <div class="utility-section">
                                     <h6 class="subheading font-weight-bold"
                                         style="font-size: 1.2em; color: #dc3545;">
                                         Kitchen Utility:
                                     </h6>
                                     <ul class="list-unstyled pl-4">
-                                        @if ($data?->kitchenutility?->kitchen_trolley > 0)
+                                        @if ($data?->kithchenutility?->kitchen_trolley > 0)
                                             <li><i class="fas fa-cogs"></i> Kitchen Trolley:
-                                                {{ $data?->kitchenutility?->kitchen_trolley }}</li>
+                                                {{ $data?->kithchenutility?->kitchen_trolley }}</li>
                                         @endif
-                                        @if ($data?->kitchenutility?->kitchen_wall_unit > 0)
+                                        @if ($data?->kithchenutility?->kitchen_wall_unit > 0)
                                             <li><i class="fas fa-cogs"></i> Kitchen Wall Unit:
-                                                {{ $data?->kitchenutility?->kitchen_wall_unit }}</li>
+                                                {{ $data?->kithchenutility?->kitchen_wall_unit }}</li>
                                         @endif
-                                        @if ($data?->kitchenutility?->gas_stove > 0)
+                                        @if ($data?->kithchenutility?->gas_stove > 0)
                                             <li><i class="fas fa-cogs"></i> Gas Stove:
-                                                {{ $data?->kitchenutility?->gas_stove }}</li>
+                                                {{ $data?->kithchenutility?->gas_stove }}</li>
                                         @endif
-                                        @if ($data?->kitchenutility?->kitchen_rack > 0)
+                                        @if ($data?->kithchenutility?->kitchen_rack > 0)
                                             <li><i class="fas fa-cogs"></i> Kitchen Rack:
-                                                {{ $data?->kitchenutility?->kitchen_rack }}</li>
+                                                {{ $data?->kithchenutility?->kitchen_rack }}</li>
                                         @endif
-                                        @if ($data?->kitchenutility?->cooking_range > 0)
+                                        @if ($data?->kithchenutility?->cooking_range > 0)
                                             <li><i class="fas fa-cogs"></i> Cooking Range:
-                                                {{ $data?->kitchenutility?->cooking_range }}</li>
+                                                {{ $data?->kithchenutility?->cooking_range }}</li>
                                         @endif
-                                        @if ($data?->kitchenutility?->gas_cylinder > 0)
+                                        @if ($data?->kithchenutility?->gas_cylinder > 0)
                                             <li><i class="fas fa-cogs"></i> Gas Cylinder:
-                                                {{ $data?->kitchenutility?->gas_cylinder }}</li>
+                                                {{ $data?->kithchenutility?->gas_cylinder }}</li>
                                         @endif
-                                        @if ($data?->kitchenutility?->microwave_otg > 0)
+                                        @if ($data?->kithchenutility?->microwave_otg > 0)
                                             <li><i class="fas fa-cogs"></i> Microwave/OTG:
-                                                {{ $data?->kitchenutility?->microwave_otg }}</li>
+                                                {{ $data?->kithchenutility?->microwave_otg }}</li>
                                         @endif
-                                        @if ($data?->kitchenutility?->water_purifier > 0)
+                                        @if ($data?->kithchenutility?->water_purifier > 0)
                                             <li><i class="fas fa-cogs"></i> Water Purifier:
-                                                {{ $data?->kitchenutility?->water_purifier }}</li>
+                                                {{ $data?->kithchenutility?->water_purifier }}</li>
                                         @endif
-                                        @if ($data?->kitchenutility?->dishwasher > 0)
+                                        @if ($data?->kithchenutility?->dishwasher > 0)
                                             <li><i class="fas fa-cogs"></i> Dish Washer:
-                                                {{ $data?->kitchenutility?->dishwasher }}</li>
+                                                {{ $data?->kithchenutility?->dishwasher }}</li>
                                         @endif
-                                        @if ($data?->kitchenutility?->exhaust_fan > 0)
+                                        @if ($data?->kithchenutility?->exhaust_fan > 0)
                                             <li><i class="fas fa-cogs"></i> Exhaust Fan:
-                                                {{ $data?->kitchenutility?->exhaust_fan }}</li>
+                                                {{ $data?->kithchenutility?->exhaust_fan }}</li>
                                         @endif
-                                        @if ($data?->kitchenutility?->chimney > 0)
+                                        @if ($data?->kithchenutility?->chimney > 0)
                                             <li><i class="fas fa-cogs"></i> Chimney:
-                                                {{ $data?->kitchenutility?->chimney }}</li>
+                                                {{ $data?->kithchenutility?->chimney }}</li>
                                         @endif
                                     </ul>
                                 </div>
@@ -759,31 +1075,86 @@
                         <!-- Gunny Bags Section -->
                         <div class="col-md-6">
                             @if (
-                                $data?->gunny_bag?->self_packed_bags > 0 ||
-                                    $data?->gunny_bag?->company_gunny_bags > 0 ||
-                                    $data?->gunny_bag?->self_packed_jumbo_plastic_bags > 0)
+                                $data?->gunnybag?->self_packed_bags > 0 ||
+                                    $data?->gunnybag?->company_gunny_bags > 0 ||
+                                    $data?->gunnybag?->self_packed_jumbo_plastic_bags > 0)
                                 <div class="utility-section">
                                     <h6 class="subheading font-weight-bold"
                                         style="font-size: 1.2em; color: #dc3545;">Gunny Bags:</h6>
                                     <ul class="list-unstyled pl-4">
-                                        @if ($data?->gunny_bag?->self_packed_bags > 0)
+                                        @if ($data?->gunnybag?->self_packed_bags > 0)
                                             <li><i class="fas fa-bags-shopping"></i> Self Packed Bags:
-                                                {{ $data?->gunny_bag?->self_packed_bags }}</li>
+                                                {{ $data?->gunnybag?->self_packed_bags }}</li>
                                         @endif
-                                        @if ($data?->gunny_bag?->company_gunny_bags > 0)
+                                        @if ($data?->gunnybag?->company_gunny_bags > 0)
                                             <li><i class="fas fa-bags-shopping"></i> Company Gunny Bags:
-                                                {{ $data?->gunny_bag?->company_gunny_bags }}</li>
+                                                {{ $data?->gunnybag?->company_gunny_bags }}</li>
                                         @endif
-                                        @if ($data?->gunny_bag?->self_packed_jumbo_plastic_bags > 0)
+                                        @if ($data?->gunnybag?->self_packed_jumbo_plastic_bags > 0)
                                             <li><i class="fas fa-bags-shopping"></i> Self Packed Jumbo Plastic
-                                                Bags: {{ $data?->gunny_bag?->self_packed_jumbo_plastic_bags }}
+                                                Bags: {{ $data?->gunnybag?->self_packed_jumbo_plastic_bags }}
                                             </li>
                                         @endif
                                     </ul>
                                 </div>
                             @endif
                         </div>
-                        <!-- Additional sections for Bags and Trunk follow similar structure -->
+
+                        <!-- Bags Section -->
+                        <div class="col-md-6">
+                            @if (
+                                $data?->suitcase?->small_suitcase_bags > 0 ||
+                                    $data?->suitcase?->medium_suitcase_bags > 0 ||
+                                    $data?->suitcase?->large_suitcase_bags > 0)
+                                <div class="utility-section">
+                                    <h6 class="subheading font-weight-bold"
+                                        style="font-size: 1.2em; color: #dc3545;">Suitcase/Bags:</h6>
+                                    <ul class="list-unstyled pl-4">
+                                        @if ($data?->suitcase?->small_suitcase_bags > 0)
+                                            <li><i class="fas fa-bags-shopping"></i> Small suitcase/Bags:
+                                                {{ $data?->suitcase?->small_suitcase_bags }}</li>
+                                        @endif
+                                        @if ($data?->suitcase?->medium_suitcase_bags > 0)
+                                            <li><i class="fas fa-bags-shopping"></i> Medium suitcase/Bags:
+                                                {{ $data?->suitcase?->medium_suitcase_bags }}</li>
+                                        @endif
+                                        @if ($data?->suitcase?->large_suitcase_bags > 0)
+                                            <li><i class="fas fa-bags-shopping"></i> Large suitcase/Bags
+                                                {{ $data?->suitcase?->large_suitcase_bags }}
+                                            </li>
+                                        @endif
+                                    </ul>
+                                </div>
+                            @endif
+                        </div>
+
+                        <!-- Trunk Section -->
+                        <div class="col-md-6">
+                            @if (
+                                $data?->trunk?->iron_wooden_trunk_small > 0 ||
+                                    $data?->trunk?->iron_wooden_trunk_medium > 0 ||
+                                    $data?->trunk?->iron_wooden_trunk_big > 0)
+                                <div class="utility-section">
+                                    <h6 class="subheading font-weight-bold"
+                                        style="font-size: 1.2em; color: #dc3545;">Trunks:</h6>
+                                    <ul class="list-unstyled pl-4">
+                                        @if ($data?->trunk?->iron_wooden_trunk_small > 0)
+                                            <li><i class="fas fa-box"></i> Iron/wooden trunk (small):
+                                                {{ $data?->trunk?->iron_wooden_trunk_small }}</li>
+                                        @endif
+                                        @if ($data?->trunk?->iron_wooden_trunk_medium > 0)
+                                            <li><i class="fas fa-box"></i> Iron/wooden trunk (medium):
+                                                {{ $data?->trunk?->iron_wooden_trunk_medium }}</li>
+                                        @endif
+                                        @if ($data?->trunk?->iron_wooden_trunk_big > 0)
+                                            <li><i class="fas fa-box"></i> Iron/wooden trunk (big):
+                                                {{ $data?->trunk?->iron_wooden_trunk_big }}</li>
+                                        @endif
+
+                                    </ul>
+                                </div>
+                            @endif
+                        </div>
                     </div>
                 </div>
             @endif
@@ -793,6 +1164,11 @@
                     $data?->vehicle?->scooty > 0 ||
                     $data?->vehicle?->bike > 0 ||
                     $data?->vehicle?->car > 0 ||
+                    ($data?->music_intrument?->piano > 0 ||
+                        $data?->music_intrument?->guitar > 0 ||
+                        $data?->music_intrument?->veena > 0 ||
+                        $data?->music_intrument?->tabla > 0 ||
+                        $data?->music_intrument?->drums > 0) ||
                     ($data?->gym_equipment?->exercise_cycle > 0 ||
                         $data?->gym_equipment?->treadmill > 0 ||
                         $data?->gym_equipment?->weights_dumbbells > 0) ||
@@ -855,6 +1231,45 @@
                                             <li><i class="fas fa-dumbbell"></i> Weights/Dumbbells:
                                                 {{ $data?->gym_equipment?->weights_dumbbells }}</li>
                                         @endif
+                                    </ul>
+                                </div>
+                            @endif
+                        </div>
+
+                        <!-- Instrument Section -->
+                        <div class="col-md-6">
+
+                            @if (
+                                $data?->musical_instrument?->piano > 0 ||
+                                    $data?->musical_instrument?->guitar > 0 ||
+                                    $data?->musical_instrument?->veena > 0 ||
+                                    $data?->musical_instrument?->tabla > 0 ||
+                                    $data?->musical_instrument?->drums > 0)
+                                <div class="instrument-section">
+                                    <h6 class="subheading font-weight-bold"
+                                        style="font-size: 1.2em; color: #dc3545;">Instruments:</h6>
+                                    <ul class="list-unstyled pl-4">
+                                        @if ($data?->musical_instrument?->piano > 0)
+                                            <li><i class="fas fa-music"></i> Piano:
+                                                {{ $data?->musical_instrument?->piano }}</li>
+                                        @endif
+                                        @if ($data?->musical_instrument?->guitar > 0)
+                                            <li><i class="fas fa-guitar"></i> Guitar:
+                                                {{ $data?->musical_instrument?->guitar }}</li>
+                                        @endif
+                                        @if ($data?->musical_instrument?->veena > 0)
+                                            <li><i class="fas fa-violin"></i> Veena:
+                                                {{ $data?->musical_instrument?->veena }}</li>
+                                        @endif
+                                        @if ($data?->musical_instrument?->tabla > 0)
+                                            <li><i class="fas fa-drum"></i> Tabla:
+                                                {{ $data?->musical_instrument?->tabla }}</li>
+                                        @endif
+                                        @if ($data?->musical_instrument?->drums > 0)
+                                            <li><i class="fas fa-drum"></i> Drums:
+                                                {{ $data?->musical_instrument?->drums }}</li>
+                                        @endif
+
                                     </ul>
                                 </div>
                             @endif
