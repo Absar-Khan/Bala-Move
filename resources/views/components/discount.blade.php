@@ -1,12 +1,12 @@
 @php
     use App\Helper\BookingStatus;
 @endphp
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#statusModal-{{ $itemdata->id }}">
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#discountModal-{{ $itemdata->id }}">
     {{ $itemdata->discount ? 'Discount: ' . $itemdata->discount . '%' : 'Add Discount' }}
 </button>
 
 <x-auth.form form-action="{{ route('bookings.discount') }}">
-    <div class="modal fade" id="statusModal-{{ $itemdata->id }}" data-bs-backdrop="static" data-bs-keyboard="false"
+    <div class="modal fade" id="discountModal-{{ $itemdata->id }}" data-bs-backdrop="static" data-bs-keyboard="false"
         tabindex="-1" aria-labelledby="modalLabel-{{ $itemdata->id }}" aria-hidden="true">
 
         <div class="modal-dialog">
