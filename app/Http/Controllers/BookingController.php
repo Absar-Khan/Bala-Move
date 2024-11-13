@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use App\Notifications\ShareBookingWhatsApp;
 use App\Dto\BookingDto;
 use App\Dto\OnsiteDto;
@@ -21,7 +20,6 @@ use App\Http\Requests\ShareWithCustomerRequest;
 use App\Http\Requests\Tab2Request;
 use App\Models\Company;
 use Illuminate\Http\Request;
-use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -303,6 +301,7 @@ class BookingController extends Controller
     }
     public function shareWithCustomer(ShareWithCustomerRequest $request)
     {
+        // dd($request->all());
         try {
             $booking = $this->_repo->show($request->booking_id);
 

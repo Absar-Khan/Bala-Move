@@ -1,6 +1,6 @@
-<!-- Share With Team Button -->
+
 <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#permissionsModal-{{ $itemdatateam->id }}" data-booking-id="{{ $itemdatateam->id }}">
-    Set Permissions
+   Share With Team
 </button>
 
 <!-- Permission Modal -->
@@ -102,12 +102,12 @@
                 .then(data => {
                     if (data.success) {
 
-                        // Hide the Permissions Modal after successful submission
+
                         const permissionsModal = document.querySelector(`#permissionsModal-${this.dataset.bookingId}`);
                         const bootstrapPermissionsModal = bootstrap.Modal.getInstance(permissionsModal);
                         bootstrapPermissionsModal.hide();
 
-                        // Open the Team Modal directly after permissions are updated
+
                         const teamModalToOpen = new bootstrap.Modal(document.getElementById(`teamModal-${this.dataset.bookingId}`));
                         teamModalToOpen.show();
                     } else {
