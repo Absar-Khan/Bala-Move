@@ -1,6 +1,6 @@
 
 <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#permissionsModal-{{ $itemdatateam->id }}" data-booking-id="{{ $itemdatateam->id }}">
-   Share With Team
+   <i class="bi bi-share"></i> Share With Team
 </button>
 
 <!-- Permission Modal -->

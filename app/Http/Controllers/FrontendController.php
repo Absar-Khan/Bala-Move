@@ -6,10 +6,16 @@ use App\Dto\BookingDto;
 use App\Http\Requests\BookingRequest;
 use App\Models\Booking;
 use App\Models\Company;
+use App\Repositories\BookingRepository;
 use Illuminate\Http\Request;
 
 class FrontendController extends Controller
 {
+    protected $_repo;
+    public function __construct(BookingRepository $bookingRepository)
+    {
+        $this->_repo = $bookingRepository;
+    }
     public function index()
     {
         return view('site.welcome');
@@ -115,6 +121,20 @@ class FrontendController extends Controller
             }
         } catch (\Throwable $th) {
             return redirect()->back()->with('error', $th->getMessage());
+        }
+    }
+    public function details($id)
+    {
+        try {
+            $data = $this->_repo->show($id);
+
+
+            if (!$data) {
+                return redirect()->route('welcome')->with('error', 'Booking not found');
+            }
+            return view('auth.pages.bookings.details', compact('data'));
+        } catch (\Throwable $th) {
+            return redirect()->route('welcome')->with('error', 'Something went wrong..');
         }
     }
 }
