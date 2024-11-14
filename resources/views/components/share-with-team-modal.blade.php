@@ -1,14 +1,15 @@
-<button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#teamModal-{{ $itemdatateam->id }}">
-    Share With Team
+
+<button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#permissionsModal-{{ $itemdatateam->id }}" data-booking-id="{{ $itemdatateam->id }}">
+   <i class="bi bi-share"></i> Share With Team
 </button>
 
 <!-- Permission Modal -->
-<div class="modal fade" id="teamModal-{{ $itemdatateam->id }}" tabindex="-1"
-    aria-labelledby="teamModalLabel-{{ $itemdatateam->id }}" aria-hidden="true">
+<div class="modal fade" id="permissionsModal-{{ $itemdatateam->id }}" tabindex="-1"
+    aria-labelledby="permissionsModalLabel-{{ $itemdatateam->id }}" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="teamModalLabel-{{ $itemdatateam->id }}">Set Permissions</h5>
+                <h5 class="modal-title" id="permissionsModalLabel-{{ $itemdatateam->id }}">Set Permissions</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -53,21 +54,20 @@
     </div>
 </div>
 
-<!-- Team  Modal -->
-
-<div class="modal fade" id="customerModal-{{ $itemdatateam->id }}" tabindex="-1"
-    aria-labelledby="customerModalLabel-{{ $itemdatateam->id }}" aria-hidden="true">
+<!-- Team Modal -->
+<div class="modal fade" id="teamModal-{{ $itemdatateam->id }}" tabindex="-1"
+    aria-labelledby="teamModalLabel-{{ $itemdatateam->id }}" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="customerModalLabel-{{ $itemdatateam->id }}">Share With Team</h5>
+                <h5 class="modal-title" id="teamModalLabel-{{ $itemdatateam->id }}">Share With Team</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <form action="{{ route('bookings.share_with_customer') }}" method="POST">
                     @csrf
-                    <input type="hidden" name="booking_idddd" value="{{ $itemdatateam->id }}">
-                    <input type="hidden" name="type" value="test">
+                    <input type="hidden" name="booking_id" value="{{ $itemdatateam->id }}">
+                    <input type="hidden" name="type" value="team">
                     <div class="form-group">
                         <label for="share_option_customer">Share via:</label>
                         <select name="share_option_customer" id="share_option_customer" class="form-control" required>
@@ -102,13 +102,14 @@
                 .then(data => {
                     if (data.success) {
 
-                        const teamModal = document.querySelector(
-                            `#teamModal-${this.dataset.bookingId}`);
-                        const bootstrapModal = bootstrap.Modal.getInstance(teamModal);
-                        bootstrapModal.hide();
-                        const customerModal = new bootstrap.Modal(document.getElementById(
-                            `customerModal-${this.dataset.bookingId}`));
-                        customerModal.show();
+
+                        const permissionsModal = document.querySelector(`#permissionsModal-${this.dataset.bookingId}`);
+                        const bootstrapPermissionsModal = bootstrap.Modal.getInstance(permissionsModal);
+                        bootstrapPermissionsModal.hide();
+
+
+                        const teamModalToOpen = new bootstrap.Modal(document.getElementById(`teamModal-${this.dataset.bookingId}`));
+                        teamModalToOpen.show();
                     } else {
                         alert('An error occurred: ' + (data.message || 'Unknown error'));
                     }
@@ -120,3 +121,8 @@
         });
     });
 </script>
+
+
+
+
+

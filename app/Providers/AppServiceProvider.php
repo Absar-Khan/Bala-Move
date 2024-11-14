@@ -8,10 +8,13 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use App\Helper\Helpers;
+use App\Notifications\Channel\WhatsappNotificationChannel;
 use App\Repositories\SettingRepository;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\View;
+use Twilio\Rest\Client;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,6 +28,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+
+
         $dbConnectionStatus = Helpers::dbConnectionStatus();
 
         if ($dbConnectionStatus) {

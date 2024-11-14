@@ -36,7 +36,9 @@
                                         @foreach ($bookings['confirm'] as $item)
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $item->job_no }}</td>
+                                                <td><a
+                                                        href="{{ route('bookings.show', $item->id) }}">{{ $item->job_no }}</a>
+                                                </td>
                                                 <td>{{ $item->from }}</td>
                                                 <td>{{ $item->to }}</td>
                                             </tr>
@@ -116,7 +118,10 @@
                                         @foreach ($bookings['alerts'] as $alert)
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $alert->booking->job_no }}</td>
+                                                <td>
+                                                    <a
+                                                        href="{{ route('bookings.show', $alert->booking->id) }}">{{ $alert->booking->job_no }}</a>
+                                                </td>
                                                 <td>{{ $alert->booking->representative_name() }}</td>
                                                 <td>{{ $alert->note }}</td>
                                                 <td>{{ $alert->date }}</td>

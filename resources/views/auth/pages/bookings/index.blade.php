@@ -46,11 +46,6 @@
                             <th>From</th>
                             <th>To</th>
                             <th>Moving Date</th>
-                            @if ($data['all']->contains('status', BookingStatus::CONFIRM->value))
-                                <th>Discount</th>
-                            @endif
-
-
                             <th>Status</th>
                         </tr>
                     </thead>
@@ -63,17 +58,6 @@
                                 <td>{{ $item->from }}</td>
                                 <td>{{ $item->to }}</td>
                                 <td>{{ $item->tab2?->moving }}</td>
-                                @if ($item->status == BookingStatus::CONFIRM->value)
-                                    <td>
-                                        <x-discount :itemdata="$item" />
-                                    </td>
-                                @else
-                                    @if ($data['all']->contains('status', BookingStatus::CONFIRM->value))
-                                        <td></td>
-                                    @else
-                                    @endif
-                                @endif
-
                                 <td>
                                     <x-booking-status :itemdata="$item" />
                                 </td>

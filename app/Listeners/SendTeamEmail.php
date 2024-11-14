@@ -27,6 +27,7 @@ class SendTeamEmail
     public function handle(ShareWithTeam $event)
     {
         $booking = $event->booking;
+        // dd($booking);
         Mail::to($booking->email)->send(new ShareTeamDetailsMail($booking));
     }
 }
