@@ -295,6 +295,11 @@ class Booking extends Model
     // {
     //     return $this->belongsTo(User::class, 'representative_id');
     // }
+    public function bookings_permissions()
+    {
+        return $this->hasOne(BookingPermission::class, 'booking_id');
+    }
+
 
     public function representative_name()
     {
