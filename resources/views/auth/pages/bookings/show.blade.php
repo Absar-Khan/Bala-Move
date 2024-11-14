@@ -4,9 +4,15 @@
 
 <x-layouts.auth page-title="Booking Details" sub-title="This is the booking details of Mr./Miss {{ $data?->name }}">
     <x-auth.card card-header="{{ $data?->company->name }}">
-        <x-slot:header-custom>
-            <x-booking-status :itemdata="$data" />
+         <x-slot:header-custom>
+            <div class="d-flex justify-content-start gap-2">
+                <x-booking-status :itemdata="$data" />
+
+                <x-share-with-customer-modal :itemdatacustomer="$data" />
+                <x-share-with-team-modal :itemdatateam="$data" />
+            </div>
         </x-slot>
+
 
         <div class="row">
             <div class="col-md-6">
