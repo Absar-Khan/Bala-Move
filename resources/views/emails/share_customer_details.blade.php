@@ -1,7 +1,11 @@
 @component('mail::message')
 # Booking Details
+
 Dear {{ $booking?->name }},
+
 Thank you for choosing **{{ $booking?->company?->name }}**.
+
+---
 
 ### Booking Information:
 - **Job Number**: {{ $booking->job_no }}
@@ -12,66 +16,100 @@ Thank you for choosing **{{ $booking?->company?->name }}**.
 - **From**: {{ $booking->from }}
 - **To**: {{ $booking->to }}
 - **Status**: {{ $booking->status }}
-- **Reminder Date**: {{ $booking->reminder_date }}
+- **Reminder Date**: {{ \Carbon\Carbon::parse($booking->reminder_date)->format('F j, Y') }}
 - **Reminder Note**: {{ $booking->reminder_note }}
 - **Discount**: {{ $booking->discount }}%
 
-{{-- Tab 2 --}}
-### Shifting Date:
-- **Moving date**:{{$data?->tab2?->moving_date}}
-- **Time**:{{$data?->tab2?->time}}
-- **Service type**:{{$data->tab2->flexible_date || $data->tab2->one_day_advance || $data->tab2->shift_in_2_days}}
+---
 
-{{-- Tab 4 --}}
-### From:
-- **Full Address**: {{$data->tab4->full_address_from}}
-- **Size**: {{$data->tab4->size}}
-- **Floor**: {{$data->tab4->floor_from}}
-- **Lift Available**: {{$data->tab4->lift_from}}
-- **Distance from vehicle to stairs**: {{$data->tab4->distance_from}}
+### Shifting Date (Tab 2):
+- **Moving Date**: {{ \Carbon\Carbon::parse($booking?->tab2?->moving_date)->format('F j, Y') }}
+- **Time**: {{ $booking?->tab2?->time }}
+- **Service Type**: {{ implode(', ', array_filter([$booking->tab2->flexible_date, $booking->tab2->one_day_advance, $booking->tab2->shift_in_2_days])) }}
 
-{{-- Tab 5 --}}
-### To :
-- **Full Address**: {{$data->tab5->full_address_to}}
-- **Size**: {{$data->tab5->size}}
-- **Floor**: {{$data->tab5->floor_from}}
-- **Lift Available**: {{$data->tab5->lift_from}}
-- **Distance from vehicle to stairs**: {{$data->tab5->distance_from}}
+---
 
-{{-- Tab 6 --}}
-### Additional Details :
-**Do you have any specific items that may require special packing/handling/storage packing?**
- {{$data->tab6->special_item_details}}
+### From Address (Tab 4):
+- **Full Address**: {{ is_array($booking->tab4->full_address_from) ? implode(', ', $booking->tab4->full_address_from) : $booking->tab4->full_address_from }}
+- **Size**: {{ is_array($booking->tab4->size) ? implode(', ', $booking->tab4->size) : $booking->tab4->size }}
+- **Floor**: {{ is_array($booking->tab4->floor_from) ? implode(', ', $booking->tab4->floor_from) : $booking->tab4->floor_from }}
+- **Lift Available**: {{ is_array($booking->tab4->lift_from) ? implode(', ', $booking->tab4->lift_from) : $booking->tab4->lift_from }}
+- **Distance from Vehicle to Stairs**: {{ is_array($booking->tab4->distance_from) ? implode(', ', $booking->tab4->distance_from) : $booking->tab4->distance_from }}
 
-{{-- Tab 7 --}}
-### Additional Services :
-- **Service**: {{$data->tab7->services}}
-- **Amount**: {{$data->tab7->amounts}}
-- **Quantity**: {{$data->tab7->quantities}}
-- **Note**: {{$data->tab7->notes}}
+---
 
-{{-- Tab 8 --}}
-### Note :
-- **Note for Customer**: {{$data->tab8->note_for_customer}}
-- **Note for Company**: {{$data->tab8->note_for_company}}
+### To Address (Tab 5):
+- **Full Address**: {{ is_array($booking->tab5->full_address_to) ? implode(', ', $booking->tab5->full_address_to) : $booking->tab5->full_address_to }}
+- **Size**: {{ is_array($booking->tab5->size) ? implode(', ', $booking->tab5->size) : $booking->tab5->size }}
+- **Floor**: {{ is_array($booking->tab5->floor_from) ? implode(', ', $booking->tab5->floor_from) : $booking->tab5->floor_from }}
+- **Lift Available**: {{ is_array($booking->tab5->lift_from) ? implode(', ', $booking->tab5->lift_from) : $booking->tab5->lift_from }}
+- **Distance from Vehicle to Stairs**: {{ is_array($booking->tab5->distance_from) ? implode(', ', $booking->tab5->distance_from) : $booking->tab5->distance_from }}
 
-{{-- Tab 9 --}}
-### Insurance Details :
-- **Amount**: {{$data->tab9->amount}}
-- **Premium**: {{$data->tab9->premium}}
-- **Type**: {{ $data->tab9->type}}
+---
 
-{{-- Tab 10 --}}
-### Shifting Quote:
-@if($data->tab10->save_or_quote === 'quote')
-| SR# | Particular | Unit | Amount |
-|:---:|------------|------|--------|
-@foreach ($data->tab10->particulars as $index => $particular)
-| {{ $index + 1 }} | {{ $particular }} | {{ $data->tab10->units[$index] ?? '' }} | {{ $data->tab10->amounts[$index] ?? '' }} |
-@endforeach
+### Additional Details (Tab 6):
+@if ($booking->tab6->special_items === 'yes' && !is_null($booking->tab6->special_item_details))
+- **Special Handling/Storage Required**: {{ is_array($booking->tab6->special_item_details) ? implode(', ', $booking->tab6->special_item_details) : $booking->tab6->special_item_details }}
+@else
+- **Special Handling/Storage Required**: No special handling or storage requirements.
 @endif
 
+---
+
+### Additional Services (Tab 7):
+@php
+    $services = is_string($booking->tab7->services) ? json_decode($booking->tab7->services, true) : $booking->tab7->services;
+    $amounts = is_string($booking->tab7->amounts) ? json_decode($booking->tab7->amounts, true) : $booking->tab7->amounts;
+    $quantities = is_string($booking->tab7->quantities) ? json_decode($booking->tab7->quantities, true) : $booking->tab7->quantities;
+    $notes = is_string($booking->tab7->notes) ? json_decode($booking->tab7->notes, true) : $booking->tab7->notes;
+@endphp
+
+@if (is_array($services) && is_array($amounts) && is_array($quantities) && is_array($notes))
+@foreach ($services as $index => $service)
+- **Service**: {{ $service ?? 'N/A' }}
+- **Amount**: {{ $amounts[$index] ?? 'N/A' }}
+- **Quantity**: {{ $quantities[$index] ?? 'N/A' }}
+- **Note**: {{ $notes[$index] ?? 'N/A' }}
+@endforeach
+@else
+- **Service**: {{ $booking->tab7->services }}
+- **Amount**: {{ $booking->tab7->amounts }}
+- **Quantity**: {{ $booking->tab7->quantities }}
+- **Note**: {{ $booking->tab7->notes }}
+@endif
+
+---
+
+### Notes (Tab 8):
+- **Note for Customer**: {{ $booking->tab8->note_for_customer }}
+- **Note for Company**: {{ $booking->tab8->note_for_company }}
+
+---
+
+### Insurance Details (Tab 9):
+- **Amount**: {{ $booking->tab9->amount }}
+- **Premium**: {{ $booking->tab9->premium }}
+- **Type**: {{ $booking->tab9->type }}
+
+---
+
+### Shifting Quote (Tab 10):
+@if ($booking->tab10->save_or_quote === 'quote')
+    @php
+        $particulars = is_string($booking->tab10->particulars) ? json_decode($booking->tab10->particulars, true) : $booking->tab10->particulars;
+        $units = is_string($booking->tab10->units) ? json_decode($booking->tab10->units, true) : $booking->tab10->units;
+        $amounts = is_string($booking->tab10->amounts) ? json_decode($booking->tab10->amounts, true) : $booking->tab10->amounts;
+    @endphp
+
+| SR# | Particular | Unit | Amount |
+|:---:|------------|------|--------|
+    @foreach ($particulars as $index => $particular)
+    | {{ $index + 1 }} | {{ $particular ?? 'N/A' }} | {{ $units[$index] ?? 'N/A' }} | {{ $amounts[$index] ?? 'N/A' }} |
+    @endforeach
+@endif
+
+---
 
 Best regards,
-{{ $booking?->company?->name }}
+**{{ $booking?->company?->name }}**
 @endcomponent
