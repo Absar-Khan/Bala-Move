@@ -279,10 +279,11 @@ class BookingRepository
     public function store_permission($data)
     {
         $this->checkRecord($data['booking_id']);
+        $permissions = !empty($data['permissions']) ? json_encode($data['permissions']) : null;
 
         BookingPermission::create([
             'booking_id' => $data['booking_id'],
-            'permissions' => json_encode($data['permissions']),
+            'permissions' => $permissions,
         ]);
     }
 

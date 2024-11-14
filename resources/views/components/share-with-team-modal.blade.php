@@ -1,6 +1,6 @@
-
-<button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#permissionsModal-{{ $itemdatateam->id }}" data-booking-id="{{ $itemdatateam->id }}">
-   <i class="bi bi-share"></i> Share With Team
+<button type="button" class="btn btn-secondary" data-bs-toggle="modal"
+    data-bs-target="#permissionsModal-{{ $itemdatateam->id }}" data-booking-id="{{ $itemdatateam->id }}">
+    <i class="bi bi-share"></i> Share With Team
 </button>
 
 <!-- Permission Modal -->
@@ -13,6 +13,10 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
+                <p class="text-muted" style="background-color: #f8d7da; padding: 10px; border-radius: 5px;">
+                    If you do not select any permission, none of the data for this tab will be visible.
+                </p>
+
                 <form id="permissionsForm-{{ $itemdatateam->id }}"
                     action="{{ route('bookings.store_permissions', ['booking_id' => $itemdatateam->id]) }}"
                     method="POST" data-booking-id="{{ $itemdatateam->id }}">
@@ -54,6 +58,7 @@
     </div>
 </div>
 
+
 <!-- Team Modal -->
 <div class="modal fade" id="teamModal-{{ $itemdatateam->id }}" tabindex="-1"
     aria-labelledby="teamModalLabel-{{ $itemdatateam->id }}" aria-hidden="true">
@@ -64,20 +69,21 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="{{ route('bookings.share_with_customer') }}" method="POST">
-                    @csrf
-                    <input type="hidden" name="booking_id" value="{{ $itemdatateam->id }}">
-                    <input type="hidden" name="type" value="team">
-                    <div class="form-group">
-                        <label for="share_option_customer">Share via:</label>
-                        <select name="share_option_customer" id="share_option_customer" class="form-control" required>
-                            <option value="" disabled selected>Select an option</option>
-                            <option value="email">📧 Email</option>
-                            <option value="whatsapp">📱 WhatsApp</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary mt-3">Send</button>
-                </form>
+                <div class="d-flex flex-wrap gap-2">
+                    <form action="{{ route('bookings.share_with_customer') }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="booking_id" value="{{ $itemdatateam->id }}">
+                        <input type="hidden" name="share_option_customer" value="email">
+                        <input type="hidden" name="type" value="team">
+                        <button type="submit" class="btn btn-primary mb-2">
+                            <i class="fas fa-envelope"></i> Email
+                        </button>
+                    </form>
+                    <button type="button" class="btn btn-success mb-2"
+                        onclick="shareViaWhatsApp('{{ $itemdatateam->id }}')">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -89,6 +95,19 @@
             e.preventDefault();
 
             const formData = new FormData(this);
+            formData.delete('permissions[]');
+
+            const permissions = Array.from(this.querySelectorAll('input[name="permissions[]"]:checked'))
+                .map(checkbox => checkbox.value);
+
+            if (permissions.length === 0) {
+                permissions.push('none');
+            }
+
+            permissions.forEach(permission => {
+                formData.append('permissions[]', permission);
+            });
+
             const action = this.action;
 
             fetch(action, {
@@ -101,17 +120,17 @@
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-
-
-                        const permissionsModal = document.querySelector(`#permissionsModal-${this.dataset.bookingId}`);
-                        const bootstrapPermissionsModal = bootstrap.Modal.getInstance(permissionsModal);
+                        const permissionsModal = document.querySelector(
+                            `#permissionsModal-${this.dataset.bookingId}`);
+                        const bootstrapPermissionsModal = bootstrap.Modal.getInstance(
+                            permissionsModal);
                         bootstrapPermissionsModal.hide();
 
-
-                        const teamModalToOpen = new bootstrap.Modal(document.getElementById(`teamModal-${this.dataset.bookingId}`));
+                        const teamModalToOpen = new bootstrap.Modal(document.getElementById(
+                            `teamModal-${this.dataset.bookingId}`));
                         teamModalToOpen.show();
                     } else {
-                        alert('An error occurred: ' + (data.message || 'Unknown error'));
+                        alert(data.message || 'Unknown error');
                     }
                 })
                 .catch(error => {
@@ -120,9 +139,14 @@
                 });
         });
     });
+
+
+    function shareViaWhatsApp(bookingId) {
+        const domain = '{{ env('APP_URL') }}';
+        const bookingUrl = `${domain}/booking/team/details/{{ $itemdatateam->id }}`;
+
+        const whatsappUrl = `https://wa.me/?text=Check%20Out%20Booking%20Details%20${encodeURIComponent(bookingUrl)}`;
+
+        window.open(whatsappUrl, '_blank');
+    }
 </script>
-
-
-
-
-
