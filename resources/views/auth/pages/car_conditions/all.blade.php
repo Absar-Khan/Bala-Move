@@ -7,6 +7,7 @@
                 Create
             </a>
         </div>
+
         <x-auth.datatable>
             <thead>
                 <tr>
@@ -55,13 +56,16 @@
                                 <div class="modal-body">
                                     <div class="d-flex flex-wrap justify-content-center"
                                         style="background-color: #ffff; padding: 20px;">
-                                        <a href="{{ route('carconditions.edit', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('carconditions.edit', $item->id) }}"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-edit"></i>
                                             Edit</a>
-                                        <a href="{{ route('carconditions.destroy', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('carconditions.destroy', $item->id) }}"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
                                             DELETE</a>
-                                        <a href="{{ route('carconditions.show', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('carconditions.show', $item->id) }}"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             VIEW </a>
 

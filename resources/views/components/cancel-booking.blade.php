@@ -1,4 +1,4 @@
-<button type="button" class="me-3 btn btn-primary" data-bs-toggle="modal"
+<button type="button" class="ms-3 btn btn-primary" data-bs-toggle="modal"
     data-bs-target="#cancelBooking-{{ $bookingid }}">
     Cancel Booking
 </button>
@@ -15,11 +15,13 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <input type="hidden" name="booking_id" value="{{ $bookingid }}">
                 <p>Are you sure you want to cancel your booking?</p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary">Yes</button>
+                <x-auth.form form-action="{{ route('bookings.cancel') }}">
+                    <input type="hidden" name="booking_id" value="{{ $bookingid }}">
+                    <button type="submit" class="btn btn-primary">Yes</button>
+                </x-auth.form>
             </div>
         </div>
     </div>

@@ -7,8 +7,7 @@
     </a>
     <div class="sidebar-content">
         <div class="sidebar-user">
-            <img src="{{ auth()->user()->profile() }}" class="img-fluid rounded-circle mb-2"
-                alt="{{ auth()->user()->name }}" />
+            <img src="{{ auth()->user()->profile() }}" class="img-fluid mb-2" alt="{{ auth()->user()->name }}" />
             <div class="fw-bold">{{ auth()->user()->name }}</div>
             <small>{{ auth()->user()->email }}</small>
         </div>
@@ -100,13 +99,13 @@
                     </a>
                     <ul id="users" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
                         <li class="sidebar-item">
-                            <a class="sidebar-link" href="{{route('bills.index')}}">Bills</a>
+                            <a class="sidebar-link" href="{{ route('bills.index') }}">Bills</a>
                         </li>
                         <li class="sidebar-item">
-                            <a class="sidebar-link" href="{{route('bilties.index')}}">Bilty</a>
+                            <a class="sidebar-link" href="{{ route('bilties.index') }}">Bilty</a>
                         </li>
                         <li class="sidebar-item">
-                            <a class="sidebar-link" href="{{route('carconditions.index')}}">Car Condition</a>
+                            <a class="sidebar-link" href="{{ route('carconditions.index') }}">Car Condition</a>
                         </li>
                     </ul>
                 </li>

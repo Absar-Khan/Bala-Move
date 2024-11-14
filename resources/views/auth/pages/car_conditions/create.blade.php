@@ -4,7 +4,7 @@
         <x-auth.form form-action="{{ route('carconditions.store') }}" enctype="true">
             <div class="row mb-3">
                 <div class="col-md-6">
-                    <x-auth.booking-list label="Job Number" />
+                    <x-auth.booking-list label="Job Number" existing="{{ $bookingid }}" />
                 </div>
             </div>
             <!-- Owner Details -->
