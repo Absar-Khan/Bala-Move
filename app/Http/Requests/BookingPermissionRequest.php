@@ -28,7 +28,8 @@ class BookingPermissionRequest extends FormRequest
         return [
 
             'booking_id' => 'required|exists:bookings,id',
-            'permissions' => 'required|array',
+            'permissions' => 'nullable|array',
+            'permissions.*' => 'nullable|string',
         ];
     }
 

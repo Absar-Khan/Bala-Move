@@ -310,7 +310,6 @@ class BookingController extends Controller
                 return redirect()->back()->with('success', 'Booking shared successfully via WhatsApp');
             }
         } catch (\Throwable $th) {
-            dd($th);
             return redirect()->back()->with('error', 'Something went wrong');
         }
     }
@@ -325,4 +324,14 @@ class BookingController extends Controller
             return response()->json(['success' => false, 'message' => 'There was an error processing the request.'], 500);
         }
     }
+    public function preview_booking($id)
+    {
+        try {
+            $data = $this->_repo->show($id);
+            return view('auth.pages.bookings.preview', compact('data'));
+        } catch (\Throwable $th) {
+            return redirect()->route('welcome')->with('error', 'Something went wrong..');
+        }
+    }
+
 }

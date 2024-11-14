@@ -28,7 +28,9 @@ class SendTeamEmail
     public function handle(ShareWithTeam $event)
     {
         $booking = $event->booking;
-        $permissions = BookingPermission::where('booking_id', $booking->id)->first();
+        $permissions = BookingPermission::where('booking_id', $booking->id)
+        ->latest('updated_at')
+        ->first();
         $services = $booking->tab7->services;
         Mail::to($booking->email)->send(new ShareTeamDetailsMail($booking, $permissions, $services));
     }

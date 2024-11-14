@@ -13,6 +13,10 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
+                <p class="text-muted" style="background-color: #f8d7da; padding: 10px; border-radius: 5px;">
+                    If you do not select any permission, none of the data for this tab will be visible.
+                </p>
+
                 <form id="permissionsForm-{{ $itemdatateam->id }}"
                     action="{{ route('bookings.store_permissions', ['booking_id' => $itemdatateam->id]) }}"
                     method="POST" data-booking-id="{{ $itemdatateam->id }}">
@@ -54,6 +58,7 @@
     </div>
 </div>
 
+
 <!-- Team Modal -->
 <div class="modal fade" id="teamModal-{{ $itemdatateam->id }}" tabindex="-1"
     aria-labelledby="teamModalLabel-{{ $itemdatateam->id }}" aria-hidden="true">
@@ -78,8 +83,6 @@
                         onclick="shareViaWhatsApp('{{ $itemdatateam->id }}')">
                         <i class="fab fa-whatsapp"></i> WhatsApp
                     </button>
-
-
                 </div>
             </div>
         </div>
@@ -92,6 +95,19 @@
             e.preventDefault();
 
             const formData = new FormData(this);
+            formData.delete('permissions[]');
+
+            const permissions = Array.from(this.querySelectorAll('input[name="permissions[]"]:checked'))
+                .map(checkbox => checkbox.value);
+
+            if (permissions.length === 0) {
+                permissions.push('none');
+            }
+
+            permissions.forEach(permission => {
+                formData.append('permissions[]', permission);
+            });
+
             const action = this.action;
 
             fetch(action, {
@@ -104,20 +120,17 @@
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-
-
                         const permissionsModal = document.querySelector(
                             `#permissionsModal-${this.dataset.bookingId}`);
                         const bootstrapPermissionsModal = bootstrap.Modal.getInstance(
                             permissionsModal);
                         bootstrapPermissionsModal.hide();
 
-
                         const teamModalToOpen = new bootstrap.Modal(document.getElementById(
                             `teamModal-${this.dataset.bookingId}`));
                         teamModalToOpen.show();
                     } else {
-                        alert((data.message || 'Unknown error'));
+                        alert(data.message || 'Unknown error');
                     }
                 })
                 .catch(error => {
@@ -126,6 +139,7 @@
                 });
         });
     });
+
 
     function shareViaWhatsApp(bookingId) {
         const domain = '{{ env('APP_URL') }}';
