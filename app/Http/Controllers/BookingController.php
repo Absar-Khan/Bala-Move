@@ -206,6 +206,16 @@ class BookingController extends Controller
         return view($this->_directory . '.show', compact('data'));
     }
 
+    public function confirm_bookings_detail($id)
+    {
+        $data = $this->_repo->show($id);
+        if ($data == null) {
+            abort(404);
+        }
+
+        return view($this->_directory . '.confirm_booking_detail', compact('data'));
+    }
+
     public function preview($company_id, $id)
     {
         $company = Company::whereId($company_id)->first();

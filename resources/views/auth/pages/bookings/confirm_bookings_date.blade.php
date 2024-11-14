@@ -2,43 +2,54 @@
     sub-title="All confirm bookings acourding to date">
     <div class="row">
         <div class="col-md-12 col-xl-12">
-            <x-auth.card card-header="Confirm bookings" header-button="">
-                <x-auth.datatable>
-                    <thead>
-                        <tr>
-                            <th>SR#</th>
-                            <th>Job Id</th>
-                            <th>From</th>
-                            <th>To</th>
-                            <th>Detail</th>
-                            <th>Job Complete?</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($data['all'] as $key => $item)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $item->job_no }}</td>
-                                <td>{{ $item->from }}</td>
-                                <td>{{ $item->to }}</td>
-                                <td style="display: flex; justify-content: space-between; align-items: center;">
-                                    <a href="{{ route('bookings.show', $item->id) }}" class="btn btn-info btn-sm"> <i
-                                            class="fa fa-eye"></i>
-                                    </a>
-                                </td>
-                                <td>
-                                    <div class="form-check form-switch">
-                                        <input class="form-check-input" type="checkbox" role="switch"
-                                            id="flexSwitchCheckChecked" onchange="changeConfirm('{{ $item->id }}')">
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </x-auth.datatable>
-            </x-auth.card>
+            @foreach ($data['all'] as $key => $item)
+                <x-auth.card card-header="" header-button="">
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary p-2">{{ $loop->iteration }}</span>
+
+                        <span class="badge bg-danger p-2">
+                            <a href="{{ route('bookings.show', $item->id) }}" class="text-white">{{ $item->job_no }}</a>
+                        </span>
+
+                        <span class="badge bg-warning p-2">From: {{ $item->from }}</span>
+                        <span class="badge bg-warning p-2">To: {{ $item->to }}</span>
+
+                        <a href="#" class="btn btn-info btn-sm" onclick="toggleDetails('{{ $item->id }}')">
+                            <i class="fa fa-eye"></i>
+                        </a>
+                    </div>
+
+                    <div id="details-{{ $item->id }}" style="display: none;">
+                        <div class="row mt-5">
+                            <div class="col-md-12 d-flex">
+                                <x-add-vehicle referid="{{ $item->id }}" type="Booking" />
+
+                                <x-add-crew referid="{{ $item->id }}" type="Booking" />
+
+                                <x-booking-status :itemdata="$item" changedate="true" />
+
+                                <button type="button" class="ms-2 me-2 btn btn-success"
+                                    onclick="changeConfirm('{{ $item->id }}')">
+                                    Completed?
+                                </button>
+
+                                <x-cancel-booking bookingid="{{ $item->id }}" />
+                            </div>
+                        </div>
+                    </div>
+
+                </x-auth.card>
+            @endforeach
         </div>
     </div>
+
+    <script>
+        function toggleDetails(id) {
+            const detailsRow = document.getElementById(`details-${id}`);
+            detailsRow.style.display = detailsRow.style.display === 'none' ? 'table-row' : 'none';
+        }
+    </script>
 
     <script>
         function changeConfirm(id) {
