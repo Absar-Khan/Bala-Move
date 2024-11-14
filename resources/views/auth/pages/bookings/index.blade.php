@@ -47,6 +47,7 @@
                             <th>To</th>
                             <th>Moving Date</th>
                             <th>Status</th>
+                            <th>PreView</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -60,6 +61,10 @@
                                 <td>{{ $item->tab2?->moving }}</td>
                                 <td>
                                     <x-booking-status :itemdata="$item" />
+                                </td>
+                                <td>
+                                    <a href="{{ route('bookings.booking.preview', $item->id) }}"
+                                        class="btn btn-info">Preview</a>
                                 </td>
                             </tr>
                         @endforeach

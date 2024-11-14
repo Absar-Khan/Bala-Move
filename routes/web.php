@@ -39,7 +39,7 @@ Route::controller(FrontendController::class)->group(function () {
     Route::get('booking/details/{booking_id}', 'details')->name('details');
     Route::get('booking/team/details/{booking_id}', 'team_details')->name('team_details');
     Route::get('booking/{tab}/{company_id}/{booking_id?}', 'create_booking')->middleware('check_booking_tab')->name('create_booking');
-    Route::post('booking/preview', 'preview')->name('booking.success');
+    Route::post('booking/preview/{booking_id}', 'preview')->name('booking.success');
     Route::post('booking/success', 'success')->name('booking.success');
     Route::post('booking-search/{search}', 'booking_search')->name('booking_search');
 });
@@ -49,6 +49,7 @@ Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)
     Route::post('store/{company_id}', 'store')->name('store');
     Route::get('edit/{id}/{company_id}/{booking_id}', 'edit')->name('edit');
     Route::post('update/{id}/{company_id}', 'update')->name('update');
+    Route::get('booking-preview/{booking_id}', 'preview_booking')->name('booking.preview');
     Route::get('preview/{company_id}/{booking_id}', 'preview')->name('preview');
 
 });
