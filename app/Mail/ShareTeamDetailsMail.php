@@ -18,9 +18,14 @@ class ShareTeamDetailsMail extends Mailable
      * Create a new message instance.
      */
     public $booking;
-    public function __construct(Booking $booking)
+    public $permissions;
+    public $services;
+    public function __construct(Booking $booking, $permissions, $services)
     {
         $this->booking = $booking;
+        $this->permissions = $permissions;
+        $this->services = $services;
+
     }
 
     public function build()
@@ -28,6 +33,8 @@ class ShareTeamDetailsMail extends Mailable
         return $this->markdown('emails.share_team_details')
             ->with([
                 'booking' => $this->booking,
+                'permissions' => $this->permissions,
+            'services' => $this->services
             ])
             ->subject('Your Booking Details');
     }

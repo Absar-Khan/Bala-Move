@@ -1,6 +1,6 @@
-
-<button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#permissionsModal-{{ $itemdatateam->id }}" data-booking-id="{{ $itemdatateam->id }}">
-   <i class="bi bi-share"></i> Share With Team
+<button type="button" class="btn btn-secondary" data-bs-toggle="modal"
+    data-bs-target="#permissionsModal-{{ $itemdatateam->id }}" data-booking-id="{{ $itemdatateam->id }}">
+    <i class="bi bi-share"></i> Share With Team
 </button>
 
 <!-- Permission Modal -->
@@ -64,20 +64,23 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="{{ route('bookings.share_with_customer') }}" method="POST">
-                    @csrf
-                    <input type="hidden" name="booking_id" value="{{ $itemdatateam->id }}">
-                    <input type="hidden" name="type" value="team">
-                    <div class="form-group">
-                        <label for="share_option_customer">Share via:</label>
-                        <select name="share_option_customer" id="share_option_customer" class="form-control" required>
-                            <option value="" disabled selected>Select an option</option>
-                            <option value="email">📧 Email</option>
-                            <option value="whatsapp">📱 WhatsApp</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary mt-3">Send</button>
-                </form>
+                <div class="d-flex flex-wrap gap-2">
+                    <form action="{{ route('bookings.share_with_customer') }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="booking_id" value="{{ $itemdatateam->id }}">
+                        <input type="hidden" name="share_option_customer" value="email">
+                        <input type="hidden" name="type" value="team">
+                        <button type="submit" class="btn btn-primary mb-2">
+                            <i class="fas fa-envelope"></i> Email
+                        </button>
+                    </form>
+                    <button type="button" class="btn btn-success mb-2"
+                        onclick="shareViaWhatsApp('{{ $itemdatateam->id }}')">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </button>
+
+
+                </div>
             </div>
         </div>
     </div>
@@ -103,15 +106,18 @@
                     if (data.success) {
 
 
-                        const permissionsModal = document.querySelector(`#permissionsModal-${this.dataset.bookingId}`);
-                        const bootstrapPermissionsModal = bootstrap.Modal.getInstance(permissionsModal);
+                        const permissionsModal = document.querySelector(
+                            `#permissionsModal-${this.dataset.bookingId}`);
+                        const bootstrapPermissionsModal = bootstrap.Modal.getInstance(
+                            permissionsModal);
                         bootstrapPermissionsModal.hide();
 
 
-                        const teamModalToOpen = new bootstrap.Modal(document.getElementById(`teamModal-${this.dataset.bookingId}`));
+                        const teamModalToOpen = new bootstrap.Modal(document.getElementById(
+                            `teamModal-${this.dataset.bookingId}`));
                         teamModalToOpen.show();
                     } else {
-                        alert('An error occurred: ' + (data.message || 'Unknown error'));
+                        alert((data.message || 'Unknown error'));
                     }
                 })
                 .catch(error => {
@@ -120,9 +126,13 @@
                 });
         });
     });
+
+    function shareViaWhatsApp(bookingId) {
+        const domain = '{{ env('APP_URL') }}';
+        const bookingUrl = `${domain}/booking/details/{{ $itemdatateam->id }}`;
+
+        const whatsappUrl = `https://wa.me/?text=Check%20Out%20Booking%20Details%20${encodeURIComponent(bookingUrl)}`;
+
+        window.open(whatsappUrl, '_blank');
+    }
 </script>
-
-
-
-
-
