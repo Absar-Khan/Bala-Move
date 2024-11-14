@@ -111,7 +111,7 @@
                         const teamModalToOpen = new bootstrap.Modal(document.getElementById(`teamModal-${this.dataset.bookingId}`));
                         teamModalToOpen.show();
                     } else {
-                        alert('An error occurred: ' + (data.message || 'Unknown error'));
+                        alert((data.message || 'Unknown error'));
                     }
                 })
                 .catch(error => {
