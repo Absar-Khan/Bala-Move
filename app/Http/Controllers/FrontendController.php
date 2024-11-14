@@ -137,4 +137,18 @@ class FrontendController extends Controller
             return redirect()->route('welcome')->with('error', 'Something went wrong..');
         }
     }
+    public function team_details($id)
+    {
+        try {
+            $data = $this->_repo->show($id);
+
+
+            if (!$data) {
+                return redirect()->route('welcome')->with('error', 'Booking not found');
+            }
+            return view('auth.pages.bookings.team_details', compact('data'));
+        } catch (\Throwable $th) {
+            return redirect()->route('welcome')->with('error', 'Something went wrong..');
+        }
+    }
 }
