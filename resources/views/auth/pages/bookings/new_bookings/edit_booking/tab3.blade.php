@@ -1,5 +1,5 @@
 <x-new-bookings page-title="Tab 3" :company="$company">
-
+    {{-- @dd($data) --}}
     <x-auth.form form-action="{{ route('tab3s.update', ['company_id' => request()->company_id]) }}" enctype="">
         @method('POST')
         @csrf
@@ -9,6 +9,29 @@
 
             <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
             <input type="hidden" name="company_id" value="{{ request()->company_id }}">
+            <input type="hidden" name="sofa_id" value="{{ $data->sofa->id }}">
+            <input type="hidden" name="bed_id" value="{{ $data->bed->id }}">
+            <input type="hidden" name="materess_id" value="{{ $data->materess->id }}">
+            <input type="hidden" name="almirah_id" value="{{ $data->almirah->id }}">
+            <input type="hidden" name="chair_id" value="{{ $data->chair->id }}">
+            <input type="hidden" name="table_id" value="{{ $data->table->id }}">
+            <input type="hidden" name="others_id" value="{{ $data->others->id }}">
+            <input type="hidden" name="tv_id" value="{{ $data->tv->id }}">
+            <input type="hidden" name="ac_id" value="{{ $data->ac->id }}">
+            <input type="hidden" name="fridge_id" value="{{ $data->fridge->id }}">
+            <input type="hidden" name="computer_id" value="{{ $data->computer->id }}">
+            <input type="hidden" name="homeutility_id" value="{{ $data->homeutility->id }}">
+            <input type="hidden" name="bathroomutility_id" value="{{ $data->bathroomutility->id }}">
+            <input type="hidden" name="kitchenutility_id" value="{{ $data->kitchenutility->id }}">
+            <input type="hidden" name="cartoon_id" value="{{ $data->cartoon->id }}">
+            <input type="hidden" name="gunnybag_id" value="{{ $data->gunnybag->id }}">
+            <input type="hidden" name="suitcase_id" value="{{ $data->suitcase->id }}">
+            <input type="hidden" name="trunk_id" value="{{ $data->trunk->id }}">
+            <input type="hidden" name="vehicle_id" value="{{ $data->vehicle->id }}">
+            <input type="hidden" name="gym_equipment_id" value="{{ $data->gym_equipment->id }}">
+            <input type="hidden" name="plant_id" value="{{ $data->plant->id }}">
+            <input type="hidden" name="musical_instrument_id" value="{{ $data->musical_instrument->id }}">
+            <input type="hidden" name="invertor_id" value="{{ $data->invertor->id }}">
 
 
 
