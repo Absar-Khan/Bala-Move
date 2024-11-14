@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Dto\BookingDto;
 use App\Http\Requests\BookingRequest;
 use App\Models\Booking;
+use App\Models\BookingPermission;
 use App\Models\Company;
 use App\Repositories\BookingRepository;
 use Illuminate\Http\Request;
@@ -142,7 +143,7 @@ class FrontendController extends Controller
         try {
             $data = $this->_repo->show($id);
 
-
+            $permissions = BookingPermission::where('booking_id', $id)->first();
             if (!$data) {
                 return redirect()->route('welcome')->with('error', 'Booking not found');
             }

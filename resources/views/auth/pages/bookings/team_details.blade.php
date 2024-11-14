@@ -1,6 +1,11 @@
 <x-new-bookings page-title="WhatsApp Details">
     <div class="container my-4">
             <!-- Company Details Section -->
+            @php
+            $permissions = json_decode($data->bookings_permissions->permissions, true);
+            // dd($permissions);
+           @endphp
+
                 <div class="card mb-4">
                     <div class="card-header bg-secondary text-white">
                         <h5 class="mb-0 text-white">Company & Job Details</h5>
@@ -56,6 +61,7 @@
 
 
                 {{-- inventory --}}
+                @if (in_array('items', $permissions))
                 <div class="card mb-4">
                     <div class="card-header bg-secondary  text-white">
                         <h5 class="mb-0 text-white">Inventory Details</h5>
@@ -1275,7 +1281,9 @@
                         </div>
                     @endif
                 </div>
+                @endif
         <!-- From Details Section -->
+        @if (in_array('address', $permissions))
         <div class="card mb-4">
             <div class="card-header bg-secondary  text-white">
                 <h5 class="mb-0 text-white">From Details</h5>
@@ -1352,7 +1360,9 @@
                 </div>
             </div>
         </div>
+        @endif
         <!-- Stops Section -->
+        @if (in_array('address', $permissions))
         <div id="stops-wrapper">
             @foreach ($data->tab5->full_address_to as $index => $fullAddress)
                 <div class="card mb-4">
@@ -1432,7 +1442,7 @@
                 </div>
             @endforeach
         </div>
-
+        @endif
 
 
         <div class="card mb-4">
@@ -1480,6 +1490,7 @@
             </div>
         </div>
 
+        @if (in_array('additional_services', $permissions))
         <div class="card mb-4">
             <div class="card-header bg-secondary text-white">
                 <h5 class="mb-0 text-white">Additional Services</h5>
@@ -1513,9 +1524,11 @@
                 @endforeach
             </div>
         </div>
+        @endif
 
 
         <!-- Notes Section -->
+        @if (in_array('customer_note', $permissions))
         <div class="card mb-4">
             <div class="card-header bg-secondary text-white">
                 <h5 class="mb-0 text-white">Note Details</h5>
@@ -1532,7 +1545,7 @@
                 </div>
             </div>
         </div>
-
+        @endif
 
         <div class="card mb-4">
             <div class="card-header bg-secondary text-white">
