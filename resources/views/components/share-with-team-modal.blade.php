@@ -129,7 +129,7 @@
 
     function shareViaWhatsApp(bookingId) {
         const domain = '{{ env('APP_URL') }}';
-        const bookingUrl = `${domain}/booking/details/{{ $itemdatateam->id }}`;
+        const bookingUrl = `${domain}/booking/team/details/{{ $itemdatateam->id }}`;
 
         const whatsappUrl = `https://wa.me/?text=Check%20Out%20Booking%20Details%20${encodeURIComponent(bookingUrl)}`;
 
