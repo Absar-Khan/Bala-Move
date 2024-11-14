@@ -2,6 +2,7 @@
     use App\Helper\BookingStatus;
 @endphp
 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#discountModal-{{ $itemdata->id }}">
+    <i class="align-middle me-1 fas fa-plus"></i>
     {{ $itemdata->discount ? 'Discount: ' . $itemdata->discount . '%' : 'Add Discount' }}
 </button>
 

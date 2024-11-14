@@ -41,7 +41,7 @@ class UserSeeder extends Seeder
         $user2->mobile_number = "8978678678";
         $user2->save();
         $user2->assignRole(Constants::COMPANY);
-        $user2->file()->create(['name' => 'profile.jpg', 'path' => 'users/profile.png', 'type' => Constants::PROFILETYPE]);
+        $user2->file()->create(['name' => 'logo.png', 'path' => 'settings/logo.png', 'type' => Constants::PROFILETYPE]);
 
         $company = $user2->company()->create([
             'name' => 'companyname',

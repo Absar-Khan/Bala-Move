@@ -64,9 +64,12 @@ Route::group(
         Route::controller(BookingController::class)->as('bookings.')->group(function () {
             Route::get('onsite-bookings', 'onsite_bookings')->name('onsite')->middleware('can:all_bookings');
             Route::get('confirm/{date}/bookings', 'confirm_bookings_date')->name('confirm_date')->middleware('can:all_bookings');
-            Route::get('confirm/{id}/detail', 'confirm_bookings_detail')->name('confirm_detail')->middleware('can:all_bookings');
             Route::get('confirm-bookings', 'confirm_bookings')->name('confirm')->middleware('can:all_bookings');
             Route::post('change-confirm', 'change_confirm')->name('change_confirm')->middleware('can:all_bookings');
+            Route::post('cancel-booking', 'cancel_booking')->name('cancel')->middleware('can:all_bookings');
+            Route::post('complete-booking', 'complete_booking')->name('complete')->middleware('can:all_bookings');
+            Route::post('add-crew', 'add_crew')->name('add_crew')->middleware('can:all_bookings');
+            Route::post('add-dispatch', 'add_dispatch_note')->name('add_dispatch')->middleware('can:all_bookings');
 
             Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
             Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');
@@ -75,8 +78,6 @@ Route::group(
 
             Route::prefix('bookings')->group(function () {
                 Route::get('detail/{booking_id}', 'show')->name('show')->middleware('can:view_booking');
-
-
                 Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
                 Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');
                 Route::post('change/status/booking', 'change_status')->name('change_status');
@@ -103,6 +104,7 @@ Route::group(
             Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
             Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
         });
+
         Route::prefix('billty')->as('bilties.')->controller(BiltyController::class)->group(function () {
             Route::get('', 'index')->name('index');
             Route::post('store', 'store')->name('store');
@@ -115,10 +117,11 @@ Route::group(
             Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
             Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
         });
+
         Route::prefix('car-condition')->as('carconditions.')->controller(CarConditionController::class)->group(function () {
             Route::get('', 'index')->name('index');
             Route::post('store', 'store')->name('store');
-            Route::get('create', 'create')->name('create');
+            Route::get('create/{id?}', 'create')->name('create');
             Route::get('edit/{id}', 'edit')->name('edit');
             Route::post('update/{id}', 'update')->name('update');
             Route::get('destroy/{id}', 'destroy')->name('destroy');

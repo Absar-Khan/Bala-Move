@@ -41,9 +41,9 @@ class CarConditionController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create($bookingid = null)
     {
-        return view($this->_directory . '.create');
+        return view($this->_directory . '.create', compact('bookingid'));
     }
 
     /**

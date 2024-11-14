@@ -3,8 +3,12 @@
 namespace App\Repositories;
 
 use App\Constants\Constants;
+use App\Dto\AddCrew;
 use App\Dto\BookingDto;
 use App\Dto\BookingForm\Tab2Dto;
+use App\Dto\CancelBookingDto;
+use App\Dto\CompleteBookingDto;
+use App\Dto\DispatchNoteDto;
 use App\Dto\OnsiteDto;
 use App\Dto\ReminderDto;
 use App\Events\BookingCanceledEvent;
@@ -122,6 +126,28 @@ class BookingRepository
         return $this->add($this->_model, $data->toArray());
     }
 
+    public function add_crew(AddCrew $data)
+    {
+        $dataArr = $data->toArray();
+        $booking = $this->checkRecord($dataArr['booking_id']);
+
+        $booking->crew_name = $dataArr['crew_name'];
+        $booking->update();
+
+        return $booking;
+    }
+
+    public function add_dispatch_note(DispatchNoteDto $data)
+    {
+        $dataArr = $data->toArray();
+        $booking = $this->checkRecord($dataArr['booking_id']);
+
+        $booking->dispatch_note = $dataArr['dispatch_note'];
+        $booking->update();
+
+        return $booking;
+    }
+
     public function onsite_store(OnsiteDto $data)
     {
         $dataArr = $data->toArray();
@@ -162,11 +188,7 @@ class BookingRepository
 
     public function change_status($data)
     {
-        $booking = $this->show($data['booking_id']);
-
-        if ($booking == null) {
-            throw new NotFoundHttpException('Booking not found');
-        }
+        $booking = $this->checkRecord($data['booking_id']);
 
         $requiredStages = [
             BookingStatus::SAVED->value => 6,
@@ -189,6 +211,7 @@ class BookingRepository
                 );
             }
         }
+
         $booking->status = $statusChange;
         if (isset($data['discount'])) {
             $booking->discount = $data['discount'];
@@ -208,14 +231,10 @@ class BookingRepository
         $booking->update();
         $booking->tab2->update(['moving_date' => $data['moving_date']]);
     }
+
     public function discount($data)
     {
-        $booking = $this->show($data['booking_id']);
-
-        if ($booking == null) {
-            throw new NotFoundHttpException('Booking not found');
-        }
-
+        $booking = $this->checkRecord($data['booking_id']);
 
         if (isset($data['discount'])) {
             $booking->discount = $data['discount'];
@@ -224,28 +243,43 @@ class BookingRepository
         }
     }
 
+    public function cancel_booking(CancelBookingDto $data)
+    {
+        $dataArr = $data->toArray();
+
+        return $this->statusUpdate($dataArr['booking_id'], BookingStatus::CONFIRM->value, BookingStatus::QUOTED->value);
+    }
+
+    public function complete_booking(CompleteBookingDto $data)
+    {
+        $dataArr = $data->toArray();
+
+        $booking = $this->statusUpdate($dataArr['booking_id'], BookingStatus::CONFIRM->value, BookingStatus::COMPLETED->value);
+        $booking->completed_at = $dataArr['completed_at'];
+        return $booking->update();
+    }
 
     public function change_confirm($data)
     {
-        $booking = $this->show($data['booking_id']);
+        return $this->statusUpdate($data['booking_id'], BookingStatus::CONFIRM->value, BookingStatus::COMPLETED->value);
+    }
 
-        if ($booking == null) {
-            throw new NotFoundHttpException('Booking not found');
-        }
+    private function statusUpdate($bookingid, $checkStatus, $updateStatus)
+    {
+        $booking = $this->checkRecord($bookingid);
 
-        if ($booking->status === BookingStatus::CONFIRM->value) {
-            $booking->update(['status' => BookingStatus::COMPLETED->value]);
-            return true;
+        if ($booking->status === $checkStatus) {
+            $booking->update(['status' => $updateStatus]);
+            return $booking;
         }
 
         throw new NotFoundHttpException('Booking not found');
     }
+
     public function store_permission($data)
     {
-        $booking = $this->show($data['booking_id']);
-        if ($booking == null) {
-            throw new NotFoundHttpException('Booking not found');
-        }
+        $this->checkRecord($data['booking_id']);
+
         BookingPermission::create([
             'booking_id' => $data['booking_id'],
             'permissions' => json_encode($data['permissions']),
@@ -254,7 +288,8 @@ class BookingRepository
 
     public function change_date($data)
     {
-        $booking = $this->show($data['booking_id']);
+        $booking = $this->checkRecord($data['booking_id']);
+
         if (isset($data['moving_date'])) {
             $booking->tab2->moving_date = $data['moving_date'];
             $booking->tab2->save();
@@ -276,7 +311,7 @@ class BookingRepository
         $result = $this->show($id);
 
         if ($result == null) {
-            return null;
+            throw new NotFoundHttpException('Booking not found');
         }
 
         return $result;
