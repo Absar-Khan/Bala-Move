@@ -246,9 +246,10 @@ class BookingRepository
         if ($booking == null) {
             throw new NotFoundHttpException('Booking not found');
         }
+        $permissions = !empty($data['permissions']) ? json_encode($data['permissions']) : null;
         BookingPermission::create([
             'booking_id' => $data['booking_id'],
-            'permissions' => json_encode($data['permissions']),
+            'permissions' => $permissions,
         ]);
     }
 

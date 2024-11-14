@@ -5,7 +5,7 @@
 <!-- Customer Modal -->
 <div class="modal fade" id="customerModal-{{ $itemdatacustomer->id }}" tabindex="-1"
     aria-labelledby="customerModalLabel-{{ $itemdatacustomer->id }}" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-top">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="customerModalLabel-{{ $itemdatacustomer->id }}">Share With Customer</h5>
@@ -26,17 +26,18 @@
 
 
                     <button type="button" class="btn btn-success mb-2"
-                        onclick="shareViaWhatsApp('{{ $itemdatacustomer->id }}')">
+                        onclick="shareViaWhatsAppCustomer('{{ $itemdatacustomer->id }}')">
                         <i class="fab fa-whatsapp"></i> WhatsApp
                     </button>
                 </div>
+
             </div>
         </div>
     </div>
 </div>
 
 <script>
- function shareViaWhatsApp(bookingId) {
+ function shareViaWhatsAppCustomer(bookingId) {
         const domain = '{{ env('APP_URL') }}';
         const bookingUrl = `${domain}/booking/details/{{ $itemdatacustomer->id }}`;
 
