@@ -30,27 +30,49 @@
                     <label>{{ __('Amount') }}</label>
                 </div>
             </div>
+            @php
+                $particulars = [
+                    'Freight',
+                    'Packing',
+                    'Loading',
+                    'Unloading',
+                    'Unpacking',
+                    'Insurance',
+                    'Car',
+                    'Storage',
+                    'GST',
+                ];
+            @endphp
 
-            @foreach ($data->particulars as $index => $particular)
+            @foreach ($particulars as $key => $particular)
                 <div class="row mb-3">
                     <div class="col">
-                        <input type="text" class="form-control" value="{{ $index + 1 }}" readonly>
+                        <input type="text" class="form-control" value="{{ $key + 1 }}" readonly>
                     </div>
                     <div class="col">
-                        <input type="text" class="form-control" name="particulars[]" placeholder="Particular"
-                            value="{{ $particular }}">
+                        <input type="text" class="form-control" name="particulars[]" value="{{ $particular }}"
+                            readonly>
                     </div>
+
                     <div class="col">
-                        <input type="text" class="form-control" name="units[]" placeholder="Unit"
-                            value="{{ $data->units[$index] ?? '' }}">
+                        @if ($particular == 'Insurance')
+                            <input type="text" class="form-control" value="233"
+                                readonly>
+                        @else
+                            <input type="text" class="form-control" name="units[]" placeholder="Unit">
+                        @endif
                     </div>
+
                     <div class="col">
-                        <input type="text" class="form-control" name="amounts[]" placeholder="Amount"
-                            value="{{ $data->amounts[$index] ?? '' }}">
+                        @if ($particular == 'Insurance')
+                            <input type="text" class="form-control" value="3000"
+                                readonly>
+                        @else
+                            <input type="number" class="form-control" name="amounts[]" placeholder="Amount">
+                        @endif
                     </div>
                 </div>
             @endforeach
-
         </div>
 
         <x-auth.input-button btn-class=" mt-3mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Update') }}" />

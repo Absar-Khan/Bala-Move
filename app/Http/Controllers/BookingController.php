@@ -300,6 +300,7 @@ class BookingController extends Controller
                 return redirect()->back()->with('success', 'Booking shared successfully via WhatsApp');
             }
         } catch (\Throwable $th) {
+            dd($th);
             return redirect()->back()->with('error', 'Something went wrong');
         }
     }
@@ -315,3 +316,45 @@ class BookingController extends Controller
         }
     }
 }
+
+
+// {{-- Tab 5 --}}
+// ### To :
+// - **Full Address**: {{$booking->tab5->full_address_to}}
+// - **Size**: {{$booking->tab5->size}}
+// - **Floor**: {{$booking->tab5->floor_from}}
+// - **Lift Available**: {{$booking->tab5->lift_from}}
+// - **Distance from vehicle to stairs**: {{$booking->tab5->distance_from}}
+
+// {{-- Tab 6 --}}
+// ### Additional Details :
+// **Do you have any specific items that may require special packing/handling/storage packing?**
+//  {{$booking->tab6->special_item_details}}
+
+// {{-- Tab 7 --}}
+// ### Additional Services :
+// - **Service**: {{$booking->tab7->services}}
+// - **Amount**: {{$booking->tab7->amounts}}
+// - **Quantity**: {{$booking->tab7->quantities}}
+// - **Note**: {{$booking->tab7->notes}}
+
+// {{-- Tab 8 --}}
+// ### Note :
+// - **Note for Customer**: {{$booking->tab8->note_for_customer}}
+// - **Note for Company**: {{$booking->tab8->note_for_company}}
+
+// {{-- Tab 9 --}}
+// ### Insurance Details :
+// - **Amount**: {{$booking->tab9->amount}}
+// - **Premium**: {{$booking->tab9->premium}}
+// - **Type**: {{ $booking->tab9->type}}
+
+// {{-- Tab 10 --}}
+// ### Shifting Quote:
+// @if($booking->tab10->save_or_quote === 'quote')
+// | SR# | Particular | Unit | Amount |
+// |:---:|------------|------|--------|
+// @foreach ($booking->tab10->particulars as $index => $particular)
+// | {{ $index + 1 }} | {{ $particular }} | {{ $booking->tab10->units[$index] ?? '' }} | {{ $booking->tab10->amounts[$index] ?? '' }} |
+// @endforeach
+// @endif
