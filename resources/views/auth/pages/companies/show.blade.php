@@ -127,5 +127,42 @@
             </tbody>
         </x-auth.datatable>
     </x-auth.card>
+    <x-auth.card card-header="Booking Details">
+        <x-auth.datatable>
+            <thead>
+                <tr>
+                    <th>SR#</th>
+                    <th>Job Id</th>
+                    <th>Date</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Moving Date</th>
+                    <th>Status</th>
+                    <th>PreView</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (isset($company) && isset($company->booking))
+                    @foreach ($company->booking  as $key => $item)
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td><a href="{{ route('bookings.show', $item->id) }}">{{ $item->job_no }}</a></td>
+                                <td>{{ $item->created_date }}</td>
+                                <td>{{ $item->from }}</td>
+                                <td>{{ $item->to }}</td>
+                                <td>{{ $item->tab2?->moving }}</td>
+                                <td>
+                                    <x-booking-status :itemdata="$item" />
+                                </td>
+                                <td>
+                                    <a href="{{ route('bookings.booking.preview', $item->id) }}"
+                                        class="btn btn-info">Preview</a>
+                                </td>
+                            </tr>
+                        @endforeach
+                @endif
+            </tbody>
+        </x-auth.datatable>
+    </x-auth.card>
 
 </x-layouts.auth>
