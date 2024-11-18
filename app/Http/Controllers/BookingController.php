@@ -113,12 +113,10 @@ class BookingController extends Controller
 
     public function onsite_store(OnsiteCreateRequest $request)
     {
-        // dd($request->all());
         try {
             $this->_repo->onsite_store(OnsiteDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.onsite_create')->with('success', 'Onsite form created');
         } catch (\Throwable $th) {
-            dd($th);
             return redirect()->route($this->_route . '.onsite_create')->with('error', 'Something went wrong..');
         }
     }

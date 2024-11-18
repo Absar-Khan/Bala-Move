@@ -153,7 +153,6 @@ class BookingRepository
 
     public function onsite_store(OnsiteDto $data)
     {
-        // dd($data);
         $dataArr = $data->toArray();
         $dataArr['status'] = BookingStatus::ONSITE->value;
 
