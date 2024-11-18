@@ -1592,9 +1592,9 @@
     @endif
 
     @if ($data->status === BookingStatus::COMPLETED->value || $data->status === BookingStatus::CONFIRM->value)
-        <x-auth.card card-header="Bill / Bilty / Car Condition">
-            <h3>Bill</h3>
-            <hr/>
+        <x-auth.card card-header="Bill">
+            {{-- <h3>Bill</h3>
+            <hr/> --}}
             @foreach ($data->bill as $item)
                 <ul>
 
@@ -1611,8 +1611,11 @@
 
                 </ul>
             @endforeach
-            <h3>Bilty</h3>
-            <hr/>
+        </x-auth.card>
+
+        <x-auth.card card-header="Bilty">
+            {{-- <h3>Bilty</h3>
+            <hr/> --}}
             @foreach ($data->bilty as $item)
             <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
                 <div style="flex: 1; min-width: 300px;">
@@ -1699,8 +1702,11 @@
                 </div>
             </div>
          @endforeach
-            <h3>Car Condition</h3>
-            <hr/>
+        </x-auth.card>
+
+        <x-auth.card card-header="Car Condition">
+            {{-- <h3>Car Condition</h3>
+            <hr/> --}}
             @foreach ($data->carcondition as $item)
                 <ul>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong> {{$item->name}}</li>
@@ -1726,14 +1732,15 @@
         </x-auth.card>
     @endif
 
+    @if ($data->status === BookingStatus::SAVED->value || $data->status === BookingStatus::QUOTED->value)
     <x-auth.card card-header="*Discount">
         <x-slot:header-custom>
             <div class="d-flex justify-content-start gap-2">
                 <x-discount :itemdata="$data" />
             </div>
         </x-slot>
-
     </x-auth.card>
+    @endif
 
     @if ($data->status === BookingStatus::COMPLETED->value)
         <x-auth.card card-header="Reviews">
