@@ -54,19 +54,21 @@
 
                     <div class="col">
                         @if ($particular == 'Insurance')
-                            <input type="text" class="form-control" value="{{$bookingDataTab9?->amount}}" readonly>
+                            <input type="text" class="form-control" name="amounts[]" value="{{$bookingDataTab9?->amount}}" readonly>
                         @else
-                            <input type="text" class="form-control" name="units[]" placeholder="Unit">
+                            <input type="number" class="form-control" name="amounts[]" placeholder="Amount">
                         @endif
                     </div>
 
                     <div class="col">
                         @if ($particular == 'Insurance')
-                            <input type="text" class="form-control" value="{{$bookingDataTab9?->premium}}" readonly>
+                            <input type="text" class="form-control" name="units[]" value="{{$bookingDataTab9?->premium}}" readonly>
                         @else
-                            <input type="number" class="form-control" name="amounts[]" placeholder="Amount">
+                            <input type="text" class="form-control" name="units[]" placeholder="Unit">
                         @endif
                     </div>
+
+                    
                 </div>
             @endforeach
         </div>

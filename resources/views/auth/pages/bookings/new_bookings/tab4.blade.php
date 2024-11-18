@@ -13,21 +13,17 @@
         <div id="stops-wrapper">
             <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
             <input type="hidden" name="company_id" value="{{ request()->company_id }}">
-
+        
             <!-- Initial set of inputs for the form -->
             <div class="stop-section">
                 <div class="row custom-inline-form">
-                    <!-- Full Address Input -->
+                    <!-- Left Column: Three Input Fields -->
                     <div class="col-md-6">
                         <div class="mb-3">
-                            <label for="moving_date">{{ __('Full Address') }}</label>
+                            <label for="full_address_from">{{ __('Full Address') }}</label>
                             <input type="text" name="full_address_from[]" id="full_address_from" class="form-control"
                                 placeholder="{{ __('Full Address') }}" required>
                         </div>
-                    </div>
-
-                    <!-- Size Dropdown -->
-                    <div class="col-md-6">
                         <div class="mb-3">
                             <label for="size">{{ __('Size') }}</label>
                             <select name="size[]" id="size" class="form-control" required>
@@ -39,14 +35,8 @@
                                 <option value="4BHK+">{{ __('4BHK+') }}</option>
                             </select>
                         </div>
-                    </div>
-                </div>
-
-                <div class="row custom-inline-form">
-                    <!-- Floor Dropdown with 1-50 Loop -->
-                    <div class="col-md-6">
                         <div class="mb-3">
-                            <label for="floor">{{ __('Floor') }}</label>
+                            <label for="floor_from">{{ __('Floor') }}</label>
                             <select name="floor_from[]" id="floor_from" class="form-control" required>
                                 <option value="" disabled selected>{{ __('Floor') }}</option>
                                 @foreach (range(1, 50) as $floor)
@@ -55,11 +45,11 @@
                             </select>
                         </div>
                     </div>
-
-                    <!-- Lift Available Dropdown -->
+        
+                    <!-- Right Column: Three Input Fields -->
                     <div class="col-md-6">
                         <div class="mb-3">
-                            <label for="lift">{{ __('Lift Available') }}</label>
+                            <label for="lift_from">{{ __('Lift Available') }}</label>
                             <select name="lift_from[]" id="lift_from" class="form-control" required>
                                 <option value="No Lift">{{ __('No Lift') }}</option>
                                 <option value="All Items">{{ __('All Items') }}</option>
@@ -72,16 +62,10 @@
                                 </option>
                             </select>
                         </div>
-                    </div>
-                </div>
-
-                <div class="row custom-inline-form">
-                    <!-- Distance from Vehicle to Stairs -->
-                    <div class="col-md-6">
                         <div class="mb-3">
-                            <label for="distance">{{ __('Distance from vehicle to stairs') }}</label>
+                            <label for="distance_from">{{ __('Distance from vehicle to stairs') }}</label>
                             <select name="distance_from[]" id="distance_from" class="form-control" required>
-                                <option value="" disabled selected>{{ __('Very Close') }}</option>
+                                <option value="" selected>{{ __('Very Close') }}</option>
                                 <option value="50MT">{{ __('50MT') }}</option>
                                 <option value="100MT">{{ __('100MT') }}</option>
                                 <option value="100MT+">{{ __('100MT+') }}</option>
@@ -90,17 +74,22 @@
                     </div>
                 </div>
             </div>
-
+        </div>
+        
+        <!-- Buttons for Adding and Hiding Stop -->
+        <div class="d-flex justify-content-start mb-4" style="gap: 10px;">
+            <button type="button" class="btn btn-primary" id="add-stop">{{ __('Add Stop') }}</button>
+            <button type="button" class="btn btn-danger d-none" id="hide-stop">{{ __('Hide Stop') }}</button>
         </div>
 
-        <!-- Button to add a new stop -->
+        {{-- <!-- Button to add a new stop -->
         <div class="d-flex justify-content-start mb-4" id="add-stop-wrapper">
             <button type="button" class="btn btn-primary" id="add-stop">{{ __('Add Stop') }}</button>
-        </div>
+        </div> --}}
 
         <!-- Next and Previous Buttons -->
         <div class="d-flex justify-content-end">
-            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '3','booking_id' => request()->booking_id]) }}"
+            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '3', 'booking_id' => request()->booking_id]) }}"
                 class="mb-3 mx-2 btn btn-secondary">
                 {{ __('Previous') }}
             </a>
@@ -109,42 +98,58 @@
 
     </x-auth.form>
     <script>
-        // Counter for the number of stops added
-        let stopCount = 0;
-
-        document.getElementById('add-stop').addEventListener('click', function() {
-            let stopsWrapper = document.getElementById('stops-wrapper');
-            let addStopButton = document.getElementById('add-stop'); // The "Add Stop" button itself
-
-            // Allow adding only one new stop
-            if (stopCount === 0) { // This allows only one new stop
-                let newStop = stopsWrapper.querySelector('.stop-section').cloneNode(true);
-
-                // Clear the values of the cloned stop to make it ready for new input
-                newStop.querySelectorAll('input[type="text"], select').forEach(input => {
+        // Reference DOM elements
+        const stopsWrapper = document.getElementById('stops-wrapper');
+        const addStopButton = document.getElementById('add-stop');
+        const hideStopButton = document.getElementById('hide-stop');
+        let stopCount = 0; // Track the number of stops added
+    
+        // Handle Add Stop button click
+        addStopButton.addEventListener('click', function () {
+            if (stopCount === 0) {
+                // Clone the initial stop section
+                const newStop = stopsWrapper.querySelector('.stop-section').cloneNode(true);
+    
+                // Clear input and dropdown values
+                newStop.querySelectorAll('input, select').forEach(input => {
                     input.value = '';
-                    input.selectedIndex = 0; // Reset select dropdowns
+                    input.selectedIndex = 0; // Reset dropdown
                 });
-
-                // Create a border element
-                let borderDiv = document.createElement('div');
-                borderDiv.style.borderBottom = '2px solid #ccc'; // Adjust thickness and color
-                borderDiv.style.marginBottom = '5px'; // Optional margin below the border
-
-                // Append the new section and the border before the "Add Stop" button
-                stopsWrapper.appendChild(borderDiv);
+    
+                // Add a visible Note field in the cloned section
+                const noteField = document.createElement('div');
+                noteField.classList.add('mb-3');
+                noteField.innerHTML = `
+                    <label for="note">{{ __('Note') }}</label>
+                    <input type="text" name="note[]" class="form-control" placeholder="{{ __('Enter a note') }}">
+                `;
+                newStop.querySelector('.row').appendChild(noteField);
+    
+                // Append the new stop section to the wrapper
                 stopsWrapper.appendChild(newStop);
-
+    
+                // Show the Hide button
+                hideStopButton.classList.remove('d-none');
+    
                 // Increment the stop count
                 stopCount++;
-
-                // No need to disable the button or change its color
             } else {
-                // If button is clicked again, show alert message
-                alert("You can only add 1 stop.");
+                alert("You can only add 1 additional stop.");
+            }
+        });
+    
+        // Handle Hide Stop button click
+        hideStopButton.addEventListener('click', function () {
+            // Remove the last added stop section
+            const addedStop = stopsWrapper.lastElementChild;
+            if (addedStop) {
+                stopsWrapper.removeChild(addedStop);
+                stopCount--;
+                hideStopButton.classList.add('d-none'); // Hide the button
             }
         });
     </script>
+    
 
 
 

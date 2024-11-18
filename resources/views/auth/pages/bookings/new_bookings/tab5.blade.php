@@ -84,16 +84,18 @@
                 </div>
             </div>
         </div>
+     
+      
 
-        <!-- Button to add a new stop -->
-        <div class="d-flex justify-content-start mb-4">
+        <div class="d-flex justify-content-start mb-4" style="gap: 10px;">
             <button type="button" class="btn btn-primary" id="add-stop">{{ __('Add Stop') }}</button>
+            <button type="button" class="btn btn-danger d-none" id="hide-stop">{{ __('Hide Stop') }}</button>
         </div>
 
         <!-- Next and Previous Buttons -->
         <div class="d-flex justify-content-end">
 
-            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '4','booking_id' => request()->booking_id]) }}"
+            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '4', 'booking_id' => request()->booking_id]) }}"
                 class="mb-3 mx-2 btn btn-secondary">
                 {{ __('Previous') }}
             </a>
@@ -106,14 +108,12 @@
 
 
     <script>
-        // Counter for the number of stops added
         let stopCount = 0;
 
-        document.getElementById('add-stop').addEventListener('click', function() {
+        function handleAddStopClick() {
             let stopsWrapper = document.getElementById('stops-wrapper');
-            let addStopButton = document.getElementById('add-stop'); // The "Add Stop" button itself
+            const hideStopButton = document.getElementById('hide-stop');
 
-            // Allow adding only one new stop
             if (stopCount === 0) { // This allows only one new stop
                 let newStop = stopsWrapper.querySelector('.stop-section').cloneNode(true);
 
@@ -123,32 +123,64 @@
                     input.selectedIndex = 0; // Reset select dropdowns
                 });
 
+                // Add a unique ID or data-attribute to the cloned stop for removal reference
+                newStop.setAttribute('data-stop-id', stopCount); // Add a unique identifier for each stop
+
                 // Create a border element
-                let borderDiv = document.createElement('div');
-                borderDiv.style.borderBottom = '2px solid #ccc'; // Adjust thickness and color
-                borderDiv.style.marginBottom = '5px'; // Optional margin below the border
+                // let borderDiv = document.createElement('div');
+                // borderDiv.style.borderBottom = '2px solid #ccc'; // Adjust thickness and color
+                // borderDiv.style.marginBottom = '5px'; // Optional margin below the border
 
-                // Append the new section and the border before the "Add Stop" button
-                stopsWrapper.appendChild(borderDiv);
+                // Add a visible Note field in the cloned section (at the end)
+                const noteField = document.createElement('div');
+                noteField.classList.add('mb-3');
+                noteField.innerHTML = `
+            <label for="note">{{ __('Note') }}</label>
+            <input type="text" name="note[]" class="form-control" placeholder="{{ __('Enter a note') }}">
+        `;
+
+                // Append the border and the new stop section first
                 stopsWrapper.appendChild(newStop);
+                // stopsWrapper.appendChild(borderDiv);
 
-                // Increment the stop count
-                stopCount++;
+                // Append the Note field at the end of the stop section
+                newStop.appendChild(noteField);
 
-                // No need to disable the button or change its color
+                // Show the "Hide Stop" button when a stop is added
+                hideStopButton.classList.remove('d-none');
+
+                stopCount++; // Increment the stop count
             } else {
                 // If button is clicked again, show alert message
                 alert("You can only add 1 stop.");
             }
-        });
+        }
+
+        function handleHideStopClick() {
+            let stopsWrapper = document.getElementById('stops-wrapper');
+            const hideStopButton = document.getElementById('hide-stop');
+
+            // Find the last added stop section based on the stopCount
+            let stopToRemove = stopsWrapper.querySelector('[data-stop-id="' + (stopCount - 1) + '"]');
+
+            if (stopToRemove) {
+                // Remove the last added stop section and its border
+                stopsWrapper.removeChild(stopToRemove);
+                // stopsWrapper.removeChild(stopsWrapper.lastElementChild); // Remove the borderDiv as well
+
+                stopCount--; // Decrease the stop count
+
+                // If no stops remain, hide the "Hide Stop" button
+                if (stopCount === 0) {
+                    hideStopButton.classList.add('d-none'); // Hide the button when no more stops
+                }
+            }
+        }
+
+        // Add event listeners for both tabs
+        document.getElementById('add-stop').addEventListener('click', handleAddStopClick);
+        document.getElementById('hide-stop').addEventListener('click', handleHideStopClick);
     </script>
-
-
-
-
-
-
-
 
 
 </x-new-bookings>

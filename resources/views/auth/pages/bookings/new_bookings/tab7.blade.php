@@ -9,12 +9,12 @@
         <div id="additional-services-wrapper">
 
             <div class="row mb-3 additional-service">
-                <div class="col" style="padding-top: 14px">
+                <div class="col" style="padding-top: 0px">
                     <label class="fw-bold" style="color: red;">{{ __('Service') }}</label>
                     <select name="services[]" class="form-control">
                         <option value="">{{ __('Select Service') }}</option>
                         <option value="furniture_removal_fitting">{{ __('Remove and fitting of basic furniture') }}
-                        </option>
+                        </option>   
                         <option value="ac_remove_only">{{ __('AC remove only') }}</option>
                         <option value="ac_fitting_only">{{ __('AC fitting only') }}</option>
                         <option value="ac_remove_fitting">{{ __('AC remove and fitting') }}</option>
@@ -42,7 +42,7 @@
                     <x-auth.input-field type="text" name="notes[]" id="notes[]" required=""
                         place="{{ __('Note') }}" val="" extraclasses="mb-3" />
                 </div>
-                <div class="col-auto pt-5">
+                <div class="col-auto pt-4">
                     <button type="button" class="btn btn-success add-service-btn">+</button>
                 </div>
             </div>

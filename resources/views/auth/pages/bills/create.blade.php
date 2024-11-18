@@ -67,6 +67,7 @@
                         <option value="cash">Cash</option>
                         <option value="card">Card</option>
                         <option value="banktransfer">Bank Transfer</option>
+                        <option value="upi">UPI</option>
                     </select>
                 </div>
                 <div class="col-md-6">
