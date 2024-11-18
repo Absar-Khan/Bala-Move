@@ -55,7 +55,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="lrDate" class="form-label">LR Date</label>
-                                <input type="date" class="form-control" id="lrDate" name="lr_date">
+                                <input type="date" class="form-control" id="lrDate" name="lr_date"  onclick="this.showPicker()">
                             </div>
                             <div class="mb-3">
                                 <label for="fromLocation" class="form-label">From</label>
@@ -189,7 +189,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="policyDate" class="form-label">Policy Date</label>
-                                <input type="date" class="form-control" id="policyDate" name="policy_date">
+                                <input type="date" class="form-control" id="policyDate" name="policy_date" onclick="this.showPicker()">
                             </div>
                             <div class="mb-3">
                                 <label for="insuranceAmount" class="form-label">Insurance Amount</label>

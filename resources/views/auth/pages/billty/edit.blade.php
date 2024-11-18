@@ -60,7 +60,7 @@
                         <div class="mb-3">
                             <label for="lrDate" class="form-label">LR Date</label>
                             <input type="date" class="form-control" id="lrDate" name="lr_date"
-                                value="{{ $data?->lr_date }}">
+                                value="{{ $data?->lr_date }}"  onclick="this.showPicker()">
                         </div>
 
                         <!-- From Location -->

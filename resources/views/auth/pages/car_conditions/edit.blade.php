@@ -36,7 +36,7 @@
             <div class="mb-3">
                 <label for="date" class="form-label">Date</label>
                 <input type="date" class="form-control" id="date" name="date"
-                    value="{{ old('date', $data->date) }}" required>
+                    value="{{ old('date', $data->date) }}"  onclick="this.showPicker()" required>
             </div>
 
             <!-- Vehicle Details -->

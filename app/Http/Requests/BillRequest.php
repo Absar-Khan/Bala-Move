@@ -32,7 +32,7 @@ class BillRequest extends FormRequest
             'blance' => 'nullable|numeric|min:0',
             'total' => 'required|numeric|min:0',
             'shifting_date' => 'required|date',
-            'payment_mode' => 'required|string|in:cash,card,banktransfer',
+            'payment_mode' => 'required|string|in:cash,card,banktransfer,upi',
         ];
     }
 }

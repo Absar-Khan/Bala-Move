@@ -7,7 +7,9 @@
     </a>
     <div class="sidebar-content">
         <div class="sidebar-user">
-            <img src="{{ auth()->user()->profile() }}" class="img-fluid mb-2" alt="{{ auth()->user()->name }}" />
+            <img src="{{ auth()->user()->profile() }}"
+                style="width: auto; height: auto; max-width: 100%; max-height: 100%;" alt="{{ auth()->user()->name }}" />
+
             <div class="fw-bold">{{ auth()->user()->name }}</div>
             <small>{{ auth()->user()->email }}</small>
         </div>

@@ -62,7 +62,7 @@
 
                 <div class="modal-body">
                     <input type="date" name="moving_date" value="{{ $itemdata->tab2?->moving_date }}"
-                        class="form-control" required>
+                        class="form-control"  onclick="this.showPicker()" required>
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Change</button>
