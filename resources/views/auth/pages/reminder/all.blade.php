@@ -29,6 +29,7 @@
                         </tr>
                     </thead>
                     <tbody>
+                        {{-- @dd($reminder) --}}
                         @foreach ($reminder as $alert)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
@@ -36,11 +37,11 @@
                                         href="{{ route('bookings.show', $alert?->booking?->id) }}">{{ $alert?->booking?->job_no }}</a>
                                 </td>
                                 <td>{{ $alert->booking->representative_name() }}</td>
-                                <td>{{ $alert->note }}</td>
-                                <td>{{ $alert->date }}</td>
-                                <td>{{ $alert->time }}</td>
-                                <td>{{ $alert->status }}</td>
-                                <td>{{ $alert->created }}</td>
+                                <td>{{ $alert?->note }}</td>
+                                <td>{{ $alert?->date }}</td>
+                                <td>{{ $alert?->time }}</td>
+                                <td>{{ $alert?->status }}</td>
+                                <td>{{ $alert?->created }}</td>
                                 <td> <a href="{{ route('reminder.edit', $alert?->id) }}"
                                         class="btn btn-warning btn-sm"> <i class="fa fa-edit"></i>
                                     </a>

@@ -30,6 +30,7 @@ class ReminderController extends Controller
      */
     public function index()
     {
+
         $reminder = $this->_repo->index();
         return view($this->_directory . '.all', compact('reminder'));
     }
