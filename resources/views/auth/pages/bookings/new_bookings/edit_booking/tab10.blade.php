@@ -30,50 +30,49 @@
                     <label>{{ __('Amount') }}</label>
                 </div>
             </div>
-            @php
-                $particulars = [
-                    'Freight',
-                    'Packing',
-                    'Loading',
-                    'Unloading',
-                    'Unpacking',
-                    'Insurance',
-                    'Car',
-                    'Storage',
-                    'GST',
-                ];
-            @endphp
-
-            @foreach ($particulars as $key => $particular)
-                <div class="row mb-3">
-                    <div class="col">
-                        <input type="text" class="form-control" value="{{ $key + 1 }}" readonly>
+        
+            @if (isset($bookingDataTab10))
+                @foreach ($bookingDataTab10->particulars as $key => $particular)
+                    <div class="row mb-3">
+                        {{-- SR# --}}
+                        <div class="col">
+                            <input type="text" class="form-control" value="{{ $key + 1 }}" readonly>
+                        </div>
+        
+                        {{-- Particular --}}
+                        <div class="col">
+                            <input type="text" class="form-control" name="particulars[]" value="{{ $particular }}" readonly>
+                        </div>
+        
+                        {{-- Amount --}}
+                        <div class="col">
+                            @if ($particular == 'Insurance')
+                                <input type="text" class="form-control" name="amounts[]" 
+                                       value="{{ $bookingDataTab10->amounts[$key] ?? '' }}" readonly>
+                            @else
+                                <input type="number" class="form-control" name="amounts[]" 
+                                       value="{{ $bookingDataTab10->amounts[$key] ?? '' }}" placeholder="Amount">
+                            @endif
+                        </div>
+        
+                        {{-- Unit --}}
+                        <div class="col">
+                            @if ($particular == 'Insurance')
+                                <input type="text" class="form-control" name="units[]" 
+                                       value="{{ $bookingDataTab10->units[$key] ?? '' }}" readonly>
+                            @else
+                                <input type="text" class="form-control" name="units[]" 
+                                       value="{{ $bookingDataTab10->units[$key] ?? '' }}" placeholder="Unit">
+                            @endif
+                        </div>
                     </div>
-                    <div class="col">
-                        <input type="text" class="form-control" name="particulars[]" value="{{ $particular }}"
-                            readonly>
-                    </div>
-
-                    <div class="col">
-                        @if ($particular == 'Insurance')
-                            <input type="text" class="form-control" value="233"
-                                readonly>
-                        @else
-                            <input type="text" class="form-control" name="units[]" placeholder="Unit">
-                        @endif
-                    </div>
-
-                    <div class="col">
-                        @if ($particular == 'Insurance')
-                            <input type="text" class="form-control" value="3000"
-                                readonly>
-                        @else
-                            <input type="number" class="form-control" name="amounts[]" placeholder="Amount">
-                        @endif
-                    </div>
-                </div>
-            @endforeach
+                @endforeach
+            @else
+                <p>{{ __('No data available') }}</p>
+            @endif
         </div>
+        
+
 
         <x-auth.input-button btn-class=" mt-3mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Update') }}" />
 

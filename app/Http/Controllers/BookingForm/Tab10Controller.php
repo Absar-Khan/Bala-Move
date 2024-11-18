@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Dto\BookingForm\Tab10Dto;
 use App\Http\Requests\Tab10Request;
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
 use App\Repositories\Tab10Repository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -91,12 +92,21 @@ class Tab10Controller extends Controller
         $company = Company::whereId($company_id)->first();
         $data = $this->_repo->show($id);
 
+        if ( $booking_id) {
+            $booking = Booking::with('tab10')->findOrFail($booking_id);
+            $bookingDataTab10 = $booking->tab10;
+        } else {
+            $bookingDataTab10 = null;
+        }
+    //    dd($bookingDataTab10);
+
+
         if ($data == null) {
             abort(404);
         }
 
         // return view($this->_directory . '.edit', compact('data'));
-        return view('auth.pages.bookings.new_bookings.edit_booking.tab10', compact('data', 'company','booking_id'));
+        return view('auth.pages.bookings.new_bookings.edit_booking.tab10', compact('data', 'company','booking_id','bookingDataTab10'));
     }
 
     /**
