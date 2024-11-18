@@ -26,7 +26,7 @@
                         <label for="name" class="form-label">Payment_Type</label>
                         <select name="payment_type" class="form-control">
                             <option value="" selected disabled>Select Payment Type</option>
-                            <option value="advnace">Advance</option>
+                            <option value="advance">Advance</option>
                             <option value="part">Part</option>
                             <option value="full">Full</option>
                         </select>
