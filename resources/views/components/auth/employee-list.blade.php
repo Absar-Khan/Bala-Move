@@ -1,4 +1,4 @@
-<x-auth.select2 label="" name="represantative[]" id="represantative" :data="$loopData" multiple="true" />
+<x-auth.select2 label="Represantative" name="represantative[]" id="represantative" :data="$loopData" multiple="true" />
 {{-- <div class='required field'>
     @if ($label != null)
         <label for="represantative" class="form-label fs  fw-semibold">{{ $label }}</label>
