@@ -6,14 +6,14 @@
  var bookingId = $('#booking_id').val();
 // alert(bookingId)
         if (bookingId) {
-            var url = '{{ route('bookings.show', ':id') }}'.replace(':id', bookingId);
+            var url = '{{ route('bookings.booking_show', ':id') }}'.replace(':id', bookingId);
 
 
             $.ajax({
                 url: url,
                 method: 'GET',
                 success: function(data) {
-                    alert(data)
+                    console.log(data);
 
                     $('#name').val(data.name);
                     $('#move_from').val(data.move_from);

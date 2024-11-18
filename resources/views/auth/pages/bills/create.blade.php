@@ -5,17 +5,25 @@
             <div class="row mb-3">
                 <div class="col-md-6">
                     <x-auth.booking-list label="Job Number" />
-
-                    {{-- <x-auth.booking-list label="Job Number" /> --}}
                 </div>
                 <div class="col-md-6 mt-3">
                     <label for="name" class="form-label">Name</label>
-                    <input type="text" class="form-control" id="name" name="name">
+                    <input type="text" class="form-control" id="name" name="name" disabled>
                 </div>
 
                 <div class="row mb-3">
                     <div class="col-md-6">
-                        <label for="name" class="form-label">Payment_Type</label>
+                        <label for="jobNumber" class="form-label">Move From</label>
+                        <input type="text" class="form-control"id="move_from" name="move_from"disabled>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="jobNumber" class="form-label">Move To</label>
+                        <input type="text" class="form-control"id="move_to" name="move_to"disabled>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label">Payment Type</label>
                         <select name="payment_type" class="form-control">
                             <option value="" selected disabled>Select Payment Type</option>
                             <option value="advance">Advance</option>
@@ -24,19 +32,16 @@
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label  class="form-label">Payment_Amount</label>
+                        <label class="form-label">Payment Amount</label>
                         <input type="number" min="0" class="form-control" name="payment_amount">
                     </div>
 
                 </div>
-                <div class="col-md-6">
-                    <label for="jobNumber" class="form-label">Move_To</label>
-                    <input type="text" class="form-control" name="move_to">
-                </div>
+
             </div>
             <div class="row mb-3">
                 <div class="col-md-6">
-                    <label for="name" class="form-label">Payment_Type</label>
+                    <label for="name" class="form-label">Payment Type</label>
                     <select name="payment_type" class="form-control">
                         <option value="" selected disabled>Select Payment Type</option>
                         <option value="advnace">Advance</option>
@@ -45,7 +50,7 @@
                     </select>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Payment_Amount</label>
+                    <label class="form-label">Payment Amount</label>
                     <input type="number" min="0" class="form-control" name="payment_amount">
                 </div>
             </div>
@@ -72,7 +77,7 @@
                 </div>
                 <div class="col-md-6">
                     <label for="shifting_date" class="form-label">Shifting Date</label>
-                    <input type="date" class="form-control" name="shifting_date" id="shifting_date">
+                    <input type="date" class="form-control" name="shifting_date" id="shifting_date"disabled>
                 </div>
             </div>
             <div class="modal-footer">
@@ -81,4 +86,3 @@
         </x-auth.form>
     </x-auth.card>
 </x-layouts.auth>
-

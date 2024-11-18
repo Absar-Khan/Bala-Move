@@ -254,6 +254,20 @@ class BookingController extends Controller
         }
         return view($this->_directory . '.show', compact('data'));
     }
+    public function booking_show($id)
+    {
+        $data = $this->_repo->show($id);
+
+        if ($data == null) {
+            return response()->json(['error' => 'Booking not found'], 404);
+        }
+        return response()->json([
+            'name' => $data->name,
+            'move_from' => $data->from,
+            'move_to' => $data->to,
+            'shifting_date' => $data->tab2->moving_date,
+        ]);
+    }
 
     public function preview($company_id, $id)
     {
