@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Dto\AddCrew;
 use App\Notifications\ShareBookingWhatsApp;
 use App\Dto\BookingDto;
+use App\Dto\CancelBookingDto;
+use App\Dto\CompleteBookingDto;
+use App\Dto\DispatchNoteDto;
 use App\Dto\OnsiteDto;
 use App\Events\ShareWithCustomer;
 use App\Events\ShareWithTeam;
@@ -12,8 +16,12 @@ use App\Helper\InvalidStageException;
 use App\Repositories\BookingRepository;
 use App\Http\Requests\BookingRequest;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\AddCrewRequest;
+use App\Http\Requests\AddDispatchNoteRequest;
 use App\Http\Requests\BookingPermissionRequest;
+use App\Http\Requests\CacnelBookingRequest;
 use App\Http\Requests\ChangeBookingStatusRequest;
+use App\Http\Requests\CompleteBookingRequest;
 use App\Http\Requests\ConfirmBookingRequest;
 use App\Http\Requests\DiscountBookingRequest;
 use App\Http\Requests\OnsiteCreateRequest;
@@ -192,6 +200,47 @@ class BookingController extends Controller
         }
     }
 
+    public function add_crew(AddCrewRequest $request)
+    {
+        try {
+            $this->_repo->add_crew(AddCrew::fromRequest($request->validated()));
+            return redirect()->back()->with('success', 'Booking successfully created.');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', 'Something went wrong. Please try again.');
+        }
+    }
+
+    public function add_dispatch_note(AddDispatchNoteRequest $request)
+    {
+        try {
+            $this->_repo->add_dispatch_note(DispatchNoteDto::fromRequest($request->validated()));
+            return redirect()->back()->with('success', 'Booking successfully created.');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', 'Something went wrong. Please try again.');
+        }
+    }
+
+    public function cancel_booking(CacnelBookingRequest $request)
+    {
+        try {
+            $this->_repo->cancel_booking(CancelBookingDto::fromRequest($request->validated()));
+            return back()->with('success', 'Booking canceled');
+        } catch (\Throwable $th) {
+            return back()->with('error', 'Something went wrong. Please try again.');
+        }
+    }
+
+    public function complete_booking(CompleteBookingRequest $request)
+    {
+        try {
+            $this->_repo->complete_booking(CompleteBookingDto::fromRequest($request->validated()));
+            return back()->with('success', 'Booking Completed');
+        } catch (\Throwable $th) {
+
+            return back()->with('error', 'Something went wrong. Please try again.');
+        }
+    }
+
     /**
      * Display the specified resource.
      *
@@ -204,16 +253,6 @@ class BookingController extends Controller
             abort(404);
         }
         return view($this->_directory . '.show', compact('data'));
-    }
-
-    public function confirm_bookings_detail($id)
-    {
-        $data = $this->_repo->show($id);
-        if ($data == null) {
-            abort(404);
-        }
-
-        return view($this->_directory . '.confirm_booking_detail', compact('data'));
     }
 
     public function preview($company_id, $id)

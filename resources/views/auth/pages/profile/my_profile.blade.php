@@ -35,8 +35,7 @@
                                 place="{{ __('login.username_placeholder') }}" val="{{ auth()->user()->about }}"
                                 extraclasses="mb-3" label="{{ __('login.biography_label') }}" />
 
-                            <x-auth.input-button btn-class="" btn-type="submit"
-                                btn-value="{{ __('login.login_button') }}" />
+                            <x-auth.input-button btn-class="" btn-type="submit" btn-value="Update Profile" />
                         </div>
                     </div>
                 </div>

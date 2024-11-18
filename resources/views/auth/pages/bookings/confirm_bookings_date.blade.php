@@ -1,3 +1,9 @@
+@php
+    $requestedDate = request()->date;
+    $isTodayOrTomorrow =
+        $requestedDate == today()->toDateString() || $requestedDate == today()->addDay()->toDateString();
+@endphp
+
 <x-layouts.auth page-title="Confirm bookings for ( {{ request()->date }} )"
     sub-title="All confirm bookings acourding to date">
     <div class="row">
@@ -15,6 +21,10 @@
                         <span class="badge bg-warning p-2">From: {{ $item->from }}</span>
                         <span class="badge bg-warning p-2">To: {{ $item->to }}</span>
 
+                        @if ($isTodayOrTomorrow)
+                            <span class="badge bg-success p-2">{{ $item?->bill?->total_amount ?? '0 $' }}</span>
+                        @endif
+
                         <a href="#" class="btn btn-info btn-sm" onclick="toggleDetails('{{ $item->id }}')">
                             <i class="fa fa-eye"></i>
                         </a>
@@ -23,18 +33,18 @@
                     <div id="details-{{ $item->id }}" style="display: none;">
                         <div class="row mt-5">
                             <div class="col-md-12 d-flex">
-                                <x-add-vehicle referid="{{ $item->id }}" type="Booking" />
-
+                                <a href="{{ route('carconditions.create', $item->id) }}" class="btn btn-warning me-3"><i
+                                        class="align-middle me-1 fas fa-plus"></i> Add
+                                    Vehicle</a>
                                 <x-add-crew referid="{{ $item->id }}" type="Booking" />
-
                                 <x-booking-status :itemdata="$item" changedate="true" />
-
-                                <button type="button" class="ms-2 me-2 btn btn-success"
-                                    onclick="changeConfirm('{{ $item->id }}')">
-                                    Completed?
-                                </button>
-
+                                <x-complete-booking :booking="$item" />
                                 <x-cancel-booking bookingid="{{ $item->id }}" />
+
+                                @if ($isTodayOrTomorrow)
+                                    <x-add-dispatch-note referid="{{ $item->id }}" />
+                                    <x-share-with-team-modal :itemdatateam="$item" />
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -48,36 +58,6 @@
         function toggleDetails(id) {
             const detailsRow = document.getElementById(`details-${id}`);
             detailsRow.style.display = detailsRow.style.display === 'none' ? 'table-row' : 'none';
-        }
-    </script>
-
-    <script>
-        function changeConfirm(id) {
-            let route = "{{ route('bookings.change_confirm') }}"
-
-            $.ajax({
-                url: route,
-                type: 'POST',
-                data: {
-                    'booking_id': id,
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function(response) {
-                    showToaster('success', 'success', 'Status changed');
-
-                    setTimeout(function() {
-                        location.reload();
-                    }, 1000);
-                },
-                error: function(xhr, status, error) {
-                    let errorMessage = "An error occurred";
-                    if (xhr.responseJSON && xhr.responseJSON.errors && xhr.responseJSON.errors.booking_id) {
-                        errorMessage = xhr.responseJSON.errors.booking_id[0];
-                    }
-
-                    showToaster('error', 'Error', errorMessage);
-                }
-            });
         }
     </script>
 

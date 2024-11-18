@@ -12,7 +12,7 @@ use Illuminate\Notifications\Notifiable;
 
 class Booking extends Model
 {
-    use HasFactory, HasUuids,Notifiable;
+    use HasFactory, HasUuids, Notifiable;
 
     protected static function boot()
     {
@@ -46,6 +46,8 @@ class Booking extends Model
         'reminder_note',
         'email_sent',
         'discount',
+        'crew_name',
+        'dispatch_note',
     ];
 
     protected $casts = [
@@ -322,8 +324,9 @@ class Booking extends Model
     }
     public function bill()
     {
-        return $this->hasMany(Bill::class);
+        return $this->hasOne(Bill::class);
     }
+
     public function carcondition()
     {
         return $this->hasMany(CarCondition::class);
