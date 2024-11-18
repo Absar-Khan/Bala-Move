@@ -12,11 +12,22 @@
                     <label for="name" class="form-label">Name</label>
                     <input type="text" class="form-control" id="name" name="name">
                 </div>
-            </div>
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <label for="name" class="form-label">Move_From</label>
-                    <input type="text" class="form-control" name="move_from">
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label">Payment_Type</label>
+                        <select name="payment_type" class="form-control">
+                            <option value="" selected disabled>Select Payment Type</option>
+                            <option value="advance">Advance</option>
+                            <option value="part">Part</option>
+                            <option value="full">Full</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label  class="form-label">Payment_Amount</label>
+                        <input type="number" min="0" class="form-control" name="payment_amount">
+                    </div>
+
                 </div>
                 <div class="col-md-6">
                     <label for="jobNumber" class="form-label">Move_To</label>

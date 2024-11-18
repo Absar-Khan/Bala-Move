@@ -1629,12 +1629,11 @@
     @endif
 
     @if ($data->status === BookingStatus::COMPLETED->value || $data->status === BookingStatus::CONFIRM->value)
-        <x-auth.card card-header="Bill / Bilty / Car Condition">
-            <h3>Bill</h3>
-            <hr />
-            @if (!is_null($data->bill))
-                @foreach ($data->bill as $item)
-                    <ul>
+        <x-auth.card card-header="Bill">
+            {{-- <h3>Bill</h3>
+            <hr/> --}}
+            @foreach ($data->bill as $item)
+                <ul>
 
                         <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong> {{ $item->name }}
                         </li>
@@ -1658,6 +1657,25 @@
                             {{ $item->shifting_date }}</li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Payment Mode:</strong>
                             {{ $item->payment_mode }}</li>
+
+                </ul>
+            @endforeach
+        </x-auth.card>
+
+        <x-auth.card card-header="Bilty">
+            {{-- <h3>Bilty</h3>
+            <hr/> --}}
+            @foreach ($data->bilty as $item)
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 style="margin-top: 0;">Bilty</h3>
+                    <ul>
+                        <li><strong style="font-weight: 700; margin-right: 10px;">LR Number:</strong> {{$item->lr_number}}</li>
+                        <li><strong style="font-weight: 700; margin-right: 10px;">LR Date:</strong> {{$item->lr_date}}</li>
+                        <li><strong style="font-weight: 700; margin-right: 10px;">Move From:</strong> {{$item->from_location}}</li>
+                        <li><strong style="font-weight: 700; margin-right: 10px;">Move To:</strong> {{$item->to_location}}</li>
+                        <li><strong style="font-weight: 700; margin-right: 10px;">Vehicle Number:</strong> {{$item->vehicle_number}}</li>
+                        <li><strong style="font-weight: 700; margin-right: 10px;">Risk Carrier:</strong> {{$item->risk_carrier}}</li>
 
                     </ul>
                 @endforeach
@@ -1762,36 +1780,16 @@
                         </div>
                     </div>
 
-                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
-                        <div style="flex: 1; min-width: 300px;">
-                            <h3 style="margin-top: 0;">Payment</h3>
-                            <ul>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Freight:</strong>
-                                    {{ $item->freight }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">To Pay:</strong>
-                                    {{ $item->to_pay }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Payable At:</strong>
-                                    {{ $item->payable_at }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Packing Charges:</strong>
-                                    {{ $item->packing }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Loading Charges:</strong>
-                                    {{ $item->loading }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Unloading Charges:</strong>
-                                    {{ $item->unloading }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Other Charges:</strong>
-                                    {{ $item->other_charges }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">GST Payable:</strong>
-                                    {{ $item->gst_payable }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Status:</strong>
-                                    {{ $item->status }}</li>
+                    </ul>
+                </div>
+            </div>
+         @endforeach
+        </x-auth.card>
 
-                            </ul>
-                        </div>
-                    </div>
-                @endforeach
-            @endif
-            <h3>Car Condition</h3>
-            <hr />
+        <x-auth.card card-header="Car Condition">
+            {{-- <h3>Car Condition</h3>
+            <hr/> --}}
+
             @foreach ($data->carcondition as $item)
                 <ul>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong> {{ $item->name }}</li>
@@ -1830,14 +1828,15 @@
         </x-auth.card>
     @endif
 
+    @if ($data->status === BookingStatus::SAVED->value || $data->status === BookingStatus::QUOTED->value)
     <x-auth.card card-header="*Discount">
         <x-slot:header-custom>
             <div class="d-flex justify-content-start gap-2">
                 <x-discount :itemdata="$data" />
             </div>
         </x-slot>
-
     </x-auth.card>
+    @endif
 
     @if ($data->status === BookingStatus::COMPLETED->value)
         <x-auth.card card-header="Reviews">

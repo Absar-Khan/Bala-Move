@@ -67,17 +67,31 @@
 
                                     <!-- Lift Available Dropdown -->
                                     <div class="col-md-6">
-                                        <div class="mb-3">
+                                        {{-- <div class="mb-3">
                                             <label for="lift_to">{{ __('Lift Available') }}</label>
                                             <select name="lift_to[]" id="lift_to_{{ $index }}"
                                                 class="form-control">
                                                 <option value="" {{ $data->lift_to[$index] ? 'selected' : '' }}>
                                                     No Lift</option>
-                                                @foreach (['All Items', 'Only Small Items', 'All item except all furniture', 'All item except 1 to 5 items', 'All item except 5 to 10 items'] as $liftOption)
+                                                @foreach (['No Lift','All Items', 'Only Small Items', 'All item except all furniture', 'All item except 1 to 5 items', 'All item except 5 to 10 items'] as $liftOption)
                                                     <option value="{{ $liftOption }}"
                                                         {{ $data->lift_to[$index] === $liftOption ? 'selected' : '' }}>
                                                         {{ $liftOption }}</option>
                                                 @endforeach
+                                            </select>
+                                        </div> --}}
+                                        <div class="mb-3">
+                                            <label for="lift">{{ __('Lift Available') }}</label>
+                                            <select name="lift_to[]" id="lift_to" class="form-control" required>
+                                                <option value="No Lift">{{ __('No Lift') }}</option>
+                                                <option value="All Items">{{ __('All Items') }}</option>
+                                                <option value="Only Small Items">{{ __('Only Small Items') }}</option>
+                                                <option value="All item except all furniture">{{ __('All item except all furniture') }}
+                                                </option>
+                                                <option value="All item except 1 to 5 items">{{ __('All item except 1 to 5 items') }}
+                                                </option>
+                                                <option value="All item except 5 to 10 items">{{ __('All item except 5 to 10 items') }}
+                                                </option>
                                             </select>
                                         </div>
                                     </div>

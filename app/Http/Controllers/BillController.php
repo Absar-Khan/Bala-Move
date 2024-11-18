@@ -59,6 +59,7 @@ class BillController extends Controller
      */
     public function store(BillRequest $request)
     {
+        // dd($request->all());
         try {
             $this->_repo->store(BillDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');

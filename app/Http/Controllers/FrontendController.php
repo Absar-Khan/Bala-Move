@@ -55,7 +55,7 @@ class FrontendController extends Controller
 
             $tab = "tab" . $tab;
 
-            return view('auth.pages.bookings.new_bookings.' . $tab, compact('company', 'bookingDataTab9'));
+            return view('auth.pages.bookings.new_bookings.' . $tab, compact('company', 'bookingDataTab9','booking'));
         } catch (\Throwable $th) {
             return redirect()->route('welcome')->with('error', 'Something went wrong..');
         }
