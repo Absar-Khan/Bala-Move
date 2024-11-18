@@ -49,13 +49,15 @@ class FrontendController extends Controller
                 $booking = Booking::with('tab9')->findOrFail($booking_id);
                 $bookingDataTab9 = $booking->tab9;
             } else {
+
+                $booking = $this->_repo->show($booking_id);
                 $bookingDataTab9 = null;
             }
 
 
             $tab = "tab" . $tab;
 
-            return view('auth.pages.bookings.new_bookings.' . $tab, compact('company', 'bookingDataTab9','booking'));
+            return view('auth.pages.bookings.new_bookings.' . $tab, compact('company', 'bookingDataTab9', 'booking'));
         } catch (\Throwable $th) {
             return redirect()->route('welcome')->with('error', 'Something went wrong..');
         }
