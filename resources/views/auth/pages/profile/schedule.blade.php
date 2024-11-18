@@ -4,15 +4,13 @@
             <x-auth.card card-header="My Schedule" header-button="">
                 <x-slot:header-custom>
 
-                    <x-auth.input-field type="date" name="date" id="datesearch" required="true" place=""
-                        val="{{ request()->date == null ? now()->format('Y-m-d') : request()->date }}" label=""
-                        extra-attributes="onchange=changeDate()" />
+                    <x-auth.date-filter />
 
                 </x-slot>
 
                 <div class="accordion border border-1 rounded-2" id="confirm">
-                    <div class="p-2 rounded-2" for="factivate" data-bs-toggle="collapse"
-                        data-bs-target="#confirmAcording" aria-expanded="true" aria-controls="confirmAcording"
+                    <div class="p-2 rounded-2" for="factivate" data-bs-toggle="collapse" data-bs-target="#confirmAcording"
+                        aria-expanded="true" aria-controls="confirmAcording"
                         style="background-color: #ed1c24 !important;">
                         <h5 class="card-title text-center text-white"><i
                                 class="align-middle me-2 fas fa-fw fa-check"></i> Confirm
@@ -138,14 +136,4 @@
         </div>
     </div>
 
-    @section('auth_scripts')
-        <script>
-            function changeDate() {
-                let date = document.getElementById('datesearch').value;
-                let baseUrl = "{{ route('schedule', ['date' => '']) }}/";
-                let fullUrl = `${baseUrl}${date}`;
-                window.location.href = fullUrl;
-            }
-        </script>
-    @endsection
 </x-layouts.auth>
