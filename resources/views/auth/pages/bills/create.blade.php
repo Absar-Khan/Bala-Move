@@ -61,7 +61,7 @@
                 </div>
                 <div class="col-md-6">
                     <label for="shifting_date" class="form-label">Shifting Date</label>
-                    <input type="date" class="form-control" name="shifting_date" id="shifting_date">
+                    <input type="date" class="form-control" name="shifting_date" id="shifting_date"  onclick="this.showPicker()">
                 </div>
             </div>
             <div class="modal-footer">

@@ -13,7 +13,7 @@
                     <div class="mb-3">
                         <label for="moving_date">{{ __('Moving Date') }}</label>
                         <input type="date" name="moving_date" id="moving_date" class="form-control"
-                            value="{{ $data?->moving_date }}" placeholder="{{ __('Moving Date') }}">
+                            value="{{ $data?->moving_date }}" placeholder="{{ __('Moving Date') }}" onclick="this.showPicker()">
                     </div>
                 </div>
 

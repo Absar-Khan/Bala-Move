@@ -11,11 +11,11 @@
         <h3 style="color: red;">{{ __('Shifting Date') }}</h3>
 
         <div class="row custom-inline-form">
-            <div class="col-md-6">
+            <div class="col-md-3">
                 <div class="mb-3">
                     <label for="moving_date">{{ __('Moving Date') }}</label>
                     <input type="date" name="moving_date" id="moving_date" class="form-control"
-                        placeholder="{{ __('Moving Date') }}" min="{{ \Carbon\Carbon::today()->toDateString() }}">
+                        placeholder="{{ __('Moving Date') }}" min="{{ \Carbon\Carbon::today()->toDateString() }}" onclick="this.showPicker()">
                 </div>
             </div>
 
