@@ -1,6 +1,6 @@
 <x-new-bookings page-title="WhatsApp Details">
     <div class="container my-4">
-            <!-- Company Details Section -->
+
             @php
             $permissions = json_decode($data->bookings_permissions->permissions, true);
             // dd($permissions);

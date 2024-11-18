@@ -51,7 +51,7 @@
                         <div class="mb-3">
                             <label for="lift_from">{{ __('Lift Available') }}</label>
                             <select name="lift_from[]" id="lift_from" class="form-control" required>
-                                <option value="" selected>{{ __('No Lift') }}</option>
+                                <option value="No Lift">{{ __('No Lift') }}</option>
                                 <option value="All Items">{{ __('All Items') }}</option>
                                 <option value="Only Small Items">{{ __('Only Small Items') }}</option>
                                 <option value="All item except all furniture">{{ __('All item except all furniture') }}
