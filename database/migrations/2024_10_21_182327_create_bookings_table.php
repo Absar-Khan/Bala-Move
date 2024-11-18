@@ -20,9 +20,6 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id')->nullable();
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
 
-            $table->unsignedBigInteger('representative_id')->nullable();
-            $table->foreign('representative_id')->references('id')->on('users')->onDelete('cascade');
-
             $table->foreignUuid('company_id')->references('id')->on('companies')->onDelete('cascade')->onUpdate('cascade');
 
             $table->string('job_no')->nullable();

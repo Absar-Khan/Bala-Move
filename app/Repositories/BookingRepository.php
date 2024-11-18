@@ -11,6 +11,7 @@ use App\Dto\CompleteBookingDto;
 use App\Dto\DispatchNoteDto;
 use App\Dto\OnsiteDto;
 use App\Dto\ReminderDto;
+use App\Dto\RepresentativeDto;
 use App\Events\BookingCanceledEvent;
 use App\Events\BookingConfirmedEvent;
 use App\Events\DiscountEvent;
@@ -32,15 +33,17 @@ class BookingRepository
 
     private $_imgPath = 'files/';
     private $_model = null;
+    private $representativeRepository;
 
     /**
      * Create a new service instance.
      *
      * @return $reauest, $modal
      */
-    public function __construct(Booking $model)
+    public function __construct(Booking $model, RepresentativeRepository $representativeRepository)
     {
         $this->_model = $model;
+        $this->representativeRepository = $representativeRepository;
     }
 
     /**
@@ -154,7 +157,12 @@ class BookingRepository
         $dataArr['status'] = BookingStatus::ONSITE->value;
 
         $booking = $this->store(BookingDto::fromRequest($dataArr));
-
+        $representativeData = [
+            'represantative' => $dataArr['represantative'],
+            'booking_id' => $booking->id,
+        ];
+        $representativeDto = RepresentativeDto::fromRequest($representativeData);
+        $this->representativeRepository->store($representativeDto);
         $dataArr['moving_date'] = $dataArr['shift_date'];
         $tab2Dto = Tab2Dto::fromRequest($dataArr);
 

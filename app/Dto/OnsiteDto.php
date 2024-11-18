@@ -7,7 +7,8 @@ class OnsiteDto
     public ?string $name;
     public ?string $email;
     public ?string $mobile;
-    public ?string $represantative;
+    public $represantative;
+
     public ?string $to;
     public ?string $from;
     public ?string $address;

@@ -25,7 +25,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <x-auth.employee-list label="Select Representative" />
+                                <x-auth.employee-list label="" />
                         </div>
                     </div>
 
@@ -69,8 +69,9 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            <x-auth.text-area name="note" id="note" required="true" place="{{ __('Note') }}"
-                                val="" extraclasses="mb-3" label="{{ __('Note') }}" />
+                            <x-auth.text-area name="note" id="note" required="true"
+                                place="{{ __('Note') }}" val="" extraclasses="mb-3"
+                                label="{{ __('Note') }}" />
                         </div>
                     </div>
 
@@ -78,8 +79,8 @@
 
                     <div class="row">
                         <div class="col-md-3">
-                            <x-auth.input-field type="date" name="reminder_date" id="reminder_date" required=""
-                                place="{{ __('Shifting Date') }}" val="" extraclasses="mb-3"
+                            <x-auth.input-field type="date" name="reminder_date" id="reminder_date"
+                                required="" place="{{ __('Shifting Date') }}" val="" extraclasses="mb-3"
                                 label="{{ __('Shifting Date') }}"
                                 extra-attributes="min={{ \Carbon\Carbon::today()->toDateString() }}" />
                         </div>

@@ -302,16 +302,18 @@ class Booking extends Model
         return $this->hasOne(BookingPermission::class, 'booking_id');
     }
 
+    public function representatives()
+    {
+        return $this->hasMany(Representative::class);
+    }
 
     public function representative_name()
     {
-        if (is_null($this->representative)) {
-            $data = "Not Assigned Yet";
-        } else {
-            $data = $this->representative->name;
-        }
+        $names = $this->representatives->map(function ($representative) {
+            return $representative->user?->name;
+        })->filter();
 
-        return $data;
+        return $names->isEmpty() ? 'Not Assigned Yet' : $names->implode(', ');
     }
 
     public function review()
