@@ -6,6 +6,10 @@
     <div class="row">
         <div class="col-md-12 col-xl-12">
             <x-auth.card card-header="Confirm bookings" header-button="">
+                <x-slot:header-custom>
+                    <x-auth.date-filter route="bookings.confirm_date" />
+                </x-slot>
+
                 <x-auth.datatable>
                     <thead>
                         <tr>
