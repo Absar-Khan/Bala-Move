@@ -46,7 +46,9 @@ class BillController extends Controller
      */
     public function create()
     {
-        return view($this->_directory . '.create');
+        $data['all'] = $this->_repo->index();
+        return view($this->_directory .
+            '.create', compact('data'));
     }
 
     /**
@@ -177,5 +179,4 @@ class BillController extends Controller
         $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
         return $pdf->stream('bill_' . $id . '.pdf');
     }
-
 }

@@ -10,8 +10,8 @@
     <select class="select_2 form-control @error($name)
     is-invalid
     @enderror" name="{{ $name }}"
-        id="{{ $id }}" @if ($multiple == 'true') multiple="multiple" @endif>
-        <option value="" disabled>Select {{ $label }}</option>
+        id="{{ $id }}" @if ($multiple == 'true') multiple="multiple" @endif {{$extra}}>
+        <option value="" disabled selected>Select {{ $label }}</option>
 
         @if ($loopData == null)
         @else

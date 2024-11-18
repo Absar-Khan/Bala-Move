@@ -15,11 +15,12 @@ class Select2 extends Component
     public $existingId = null;
     public $column = null;
     public $multiple = null;
+    public $extra = null;
 
     /**
      * Create a new component instance.
      */
-    public function __construct($label, $name, $id, $data = null, $existingId = null, $column = 'name', $multiple = null)
+    public function __construct($label, $name, $id, $data = null, $existingId = null, $column = 'name', $multiple = null, $extra = null)
     {
         $this->label = $label;
         $this->name = $name;
@@ -28,6 +29,7 @@ class Select2 extends Component
         $this->existingId = $existingId;
         $this->column = $column;
         $this->multiple = $multiple;
+        $this->extra = $extra;
     }
 
     /**
