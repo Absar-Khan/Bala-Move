@@ -33,7 +33,7 @@ class BookingRequest extends FormRequest
 
         return [
             'user_id' => 'nullable|integer|exists:users,id',
-            'name' => 'required|string|max:255',
+            'name' => 'nullable|string|max:255',
             'email' => 'required|email|max:255',
             'mobile_number' => 'required|string|max:20',
             'whatsaap' => 'required|string|max:20',
