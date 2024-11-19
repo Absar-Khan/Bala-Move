@@ -6,10 +6,10 @@
         <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
         <input type="hidden" name="company_id" value="{{ request()->company_id }}">
         <div class="mb-3">
-            <input type="radio" id="save_option" name="save_or_quote" value="save">
+            <input type="radio" id="save_option" name="save_or_quote" value="save" {{$booking?->tab10?->save_or_quote=='save'?'checked':''}}>
             <label for="save_option">{{ __('Save') }}</label>
 
-            <input type="radio" id="quote_option" name="save_or_quote" value="quote">
+            <input type="radio" id="quote_option" name="save_or_quote" value="quote" {{$booking?->tab10?->save_or_quote=='quote'?'checked':''}}>
             <label for="quote_option">{{ __('Quote') }}</label>
         </div>
         <div id="quote_form" style="display: block;">
@@ -40,37 +40,35 @@
                     'Storage',
                     'GST',
                 ];
+
             @endphp
-
-            @foreach ($particulars as $key => $particular)
-                <div class="row mb-3">
-                    <div class="col">
-                        <input type="text" class="form-control" value="{{ $key + 1 }}" readonly>
-                    </div>
-                    <div class="col">
-                        <input type="text" class="form-control" name="particulars[]" value="{{ $particular }}"
-                            readonly>
-                    </div>
-
-                    <div class="col">
-                        @if ($particular == 'Insurance')
-                            <input type="text" class="form-control" name="amounts[]" value="{{$bookingDataTab9?->amount}}" readonly>
-                        @else
-                            <input type="number" class="form-control" name="amounts[]" placeholder="Amount">
-                        @endif
-                    </div>
-
-                    <div class="col">
-                        @if ($particular == 'Insurance')
-                            <input type="text" class="form-control" name="units[]" value="{{$bookingDataTab9?->premium}}" readonly>
-                        @else
-                            <input type="text" class="form-control" name="units[]" placeholder="Unit">
-                        @endif
-                    </div>
-
-                    
+            @foreach ($booking->tab10->particulars as $key => $particular)
+            <div class="row mb-3">
+                <div class="col">
+                    <input type="text" class="form-control" value="{{ $key + 1 }}" readonly>
                 </div>
+                <div class="col">
+                    <input type="text" class="form-control" name="particulars[]" value="{{ $particular }}" readonly>
+                </div>
+
+                <div class="col">
+                    @if ($particular == 'Insurance')
+                        <input type="text" class="form-control" name="amounts[]" value="{{ $booking->tab10->amounts[$key] }}" readonly>
+                    @else
+                        <input type="number" class="form-control" name="amounts[]" value="{{ $booking->tab10->amounts[$key] }}" placeholder="Amount">
+                    @endif
+                </div>
+
+                <div class="col">
+                    @if ($particular == 'Insurance')
+                        <input type="text" class="form-control" name="units[]" value="{{ $booking->tab10->units[$key] }}" readonly>
+                    @else
+                        <input type="text" class="form-control" name="units[]" value="{{ $booking->tab10->units[$key] }}" placeholder="Unit">
+                    @endif
+                </div>
+            </div>
             @endforeach
+
         </div>
 
 

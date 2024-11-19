@@ -2188,7 +2188,13 @@
             </x-auth.card>
             @endif
         </div>
-        <x-auth.input-button btn-class="mb-3 mt-3 btn-primary w-100" btn-type="submit"
+        <div class="d-flex justify-content-end">
+            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '10','booking_id' => request()->booking_id]) }}"
+                class="mb-3 mx-2 btn btn-secondary">
+                {{ __('Previous') }}
+            </a>
+        <x-auth.input-button btn-class="mb-3 mx-2 btn-primary w-20" btn-type="submit"
             btn-value="{{ __('Submit') }}" />
+        </div>
     </x-auth.form>
 </x-new-bookings>
