@@ -33,12 +33,8 @@ class BillRequest extends FormRequest
             'total' => 'required|numeric|min:0',
             'shifting_date' => 'required|date',
             'payment_mode' => 'required|string|in:cash,card,banktransfer,upi',
-            'co' => 'nullable|string|max:255',
             'mobile_no' => 'nullable|string|max:15',
-            'vehicle_no' => 'nullable|string|max:20',
-            'gst_no' => 'nullable|string|max:20',
-            'from' => 'nullable|string|max:255',
-            'to' => 'nullable|string|max:255',
+
         ];
     }
 }
