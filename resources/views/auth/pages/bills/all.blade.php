@@ -156,9 +156,9 @@
                                             data-bs-target="#receiptModal__{{ $item->id }}">
                                             <i class=""></i>
                                             SEND</button>
-                                        <button class="btn btn-light m-2">NOTE</button>
+                                        {{-- <button class="btn btn-light m-2">NOTE</button>
                                         <button class="btn btn-light m-2">REMINDER</button>
-                                        <button class="btn btn-light m-2">GENERATE BILL/BILTY</button>
+                                        <button class="btn btn-light m-2">GENERATE BILL/BILTY</button> --}}
                                     </div>
                                 </div>
                             </div>
@@ -201,15 +201,15 @@
                                         aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <a href="#" class="btn btn-primary">
+                                    {{-- <a href="#" class="btn btn-primary">
                                         <i class="fab fa-facebook"></i>
-                                        FaceBook</a>
+                                        FaceBook</a> --}}
                                     <a href="#" class="btn btn-success">
                                         <i class="fab fa-whatsapp"></i>
                                         Whatsapp</a>
-                                    <a href="#" class="btn btn-info">
+                                    {{-- <a href="#" class="btn btn-info">
                                         <i class="fab fa-twitter"></i>
-                                        Twitter</a>
+                                        Twitter</a> --}}
                                     <a href="#" class="btn btn-secondary">
                                         <i class="fas fa-envelope"></i>
                                         Email</a>
