@@ -38,7 +38,13 @@ class Bill extends Model
         'blance',
         'total',
         'shifting_date',
-        'payment_mode'
+        'payment_mode',
+        'co',
+        'mobile_no',
+        'vehicle_no',
+        'gst_no',
+        'from',
+        'to'
     ];
 
     public function booking()
