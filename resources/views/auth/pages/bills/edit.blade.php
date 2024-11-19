@@ -26,7 +26,7 @@
                         <label for="name" class="form-label">Payment_Type</label>
                         <select name="payment_type" class="form-control">
                             <option value="" selected disabled>Select Payment Type</option>
-                            <option value="advnace" {{$data->payment_type=='advance'?'selected':''}}>Advance</option>
+                            <option value="advance" {{$data->payment_type=='advance'?'selected':''}}>Advance</option>
                             <option value="part" {{$data->payment_type=='part'?'selected':''}}>Part</option>
                             <option value="full" {{$data->payment_type=='full'?'selected':''}}>Full</option>
                         </select>
