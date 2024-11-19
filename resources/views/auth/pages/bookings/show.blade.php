@@ -1627,45 +1627,47 @@
             @endforeach
         </x-auth.card>
     @endif
-
     @if ($data->status === BookingStatus::COMPLETED->value || $data->status === BookingStatus::CONFIRM->value)
         <x-auth.card card-header="Bill">
             {{-- <h3>Bill</h3>
             <hr/> --}}
-            @foreach ($data->bill as $item)
+        @if(isset($data->bill))
+            @foreach ($data?->bill as $item)
                 <ul>
 
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong> {{ $item->name }}
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong> {{ $item?->name }}
                     </li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Receipt Number:</strong>
-                        {{ $item->receipt_number }}</li>
+                        {{ $item?->receipt_number }}</li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Move From:</strong>
-                        {{ $item->move_from }}</li>
+                        {{ $item?->move_from }}</li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Move To:</strong>
-                        {{ $item->move_to }}
+                        {{ $item?->move_to }}
                     </li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Payment Type:</strong>
-                        {{ $item->payment_type }}</li>
+                        {{ $item?->payment_type }}</li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Payment Amount:</strong>
-                        {{ $item->payment_amount }}</li>
+                        {{ $item?->payment_amount }}</li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Balance:</strong>
-                        {{ $item->blance }}
+                        {{ $item?->blance }}
                     </li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Total:</strong> {{ $item->total }}
                     </li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Shifting Date:</strong>
-                        {{ $item->shifting_date }}</li>
+                        {{ $item?->shifting_date }}</li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Payment Mode:</strong>
-                        {{ $item->payment_mode }}</li>
+                        {{ $item?->payment_mode }}</li>
 
                 </ul>
             @endforeach
+        @endif
         </x-auth.card>
 
         <x-auth.card card-header="Bilty">
             {{-- <h3>Bilty</h3>
             <hr/> --}}
-            @foreach ($data->bilty as $item)
+        @if(isset($data->bilty))
+            @foreach ($data?->bilty as $item)
                 <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
                     <div style="flex: 1; min-width: 300px;">
                         <h3 style="margin-top: 0;">Bilty</h3>
@@ -1794,13 +1796,14 @@
                     </div>
                 </div>
             @endforeach
+        @endif
         </x-auth.card>
 
         <x-auth.card card-header="Car Condition">
             {{-- <h3>Car Condition</h3>
             <hr/> --}}
-
-            @foreach ($data->carcondition as $item)
+            @if(isset($data->carcondition))
+            @foreach ($data?->carcondition as $item)
                 <ul>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong> {{ $item->name }}</li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Receipt Number:</strong>
@@ -1835,6 +1838,7 @@
 
                 </ul>
             @endforeach
+            @endif
         </x-auth.card>
     @endif
 
