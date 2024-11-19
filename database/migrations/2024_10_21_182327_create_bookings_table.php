@@ -23,7 +23,7 @@ return new class extends Migration
             $table->foreignUuid('company_id')->references('id')->on('companies')->onDelete('cascade')->onUpdate('cascade');
 
             $table->string('job_no')->nullable();
-            $table->string('name');
+            $table->string('name')->nullable();
             $table->string('email')->nullable();
             $table->string('mobile_number');
             $table->string('whatsaap')->nullable();

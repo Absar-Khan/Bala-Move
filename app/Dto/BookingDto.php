@@ -6,7 +6,7 @@ use App\Helper\BookingStatus;
 
 class BookingDto
 {
-    public readonly string $name;
+    public  ?string $name;
     public $user_id;
     public readonly string $company_id;
     public readonly string $email;
@@ -25,7 +25,7 @@ class BookingDto
     public function __construct($request)
     {
         $this->user_id = isset($request['user_id']) ? $request['user_id'] : null;
-        $this->name = $request['name'];
+        $this->name = isset($request['name']) ? $request['name'] : null;
 
         if (isset(request()->company_id)) {
             $this->company_id = request()->company_id;
