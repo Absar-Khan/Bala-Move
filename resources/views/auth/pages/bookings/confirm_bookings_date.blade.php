@@ -5,6 +5,7 @@
 
 <x-layouts.auth page-title="Confirm Bookings for {{ request()->date }}"
     sub-title="Manage all confirmed bookings according to the selected date">
+      <x-auth.card card-header="">
     <div class="container mt-5">
         <div class="row justify-content-center">
             <div class="col-lg-12">
@@ -80,7 +81,7 @@
             </div>
         </div>
     </div>
-
+   </x-auth.card>
     <script>
         function toggleDetails(id) {
             const detailsRow = document.getElementById(`details-${id}`);
