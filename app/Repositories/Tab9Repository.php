@@ -38,8 +38,6 @@ class Tab9Repository
     public function store(Tab9Dto $data)
     {
         $dataArray = $data->toArray();
-
-
         $dataResult = $this->add($this->_model, $dataArray);
 
 

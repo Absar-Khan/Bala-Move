@@ -34,13 +34,13 @@ class BookingRequest extends FormRequest
         return [
             'user_id' => 'nullable|integer|exists:users,id',
             'name' => 'nullable|string|max:255',
-            'email' => 'required|email|max:255',
-            'mobile_number' => 'required|string|max:20',
-            'whatsaap' => 'required|string|max:20',
-            'from' => 'required|string|max:255',
-            'to' => 'required|string|max:255',
-            'service_type' => 'required|array',
-            'service_type.*' => 'string|max:255',
+            'email' => 'nullable|email|max:255',
+            'mobile_number' => 'nullable|string|max:20',
+            'whatsaap' => 'nullable|string|max:20',
+            'from' => 'nullable|string|max:255',
+            'to' => 'nullable|string|max:255',
+            'service_type' => 'nullable|array',
+            'service_type.*' => 'nullable|string|max:255',
             'company_id' => 'required',
         ];
     }

@@ -26,8 +26,8 @@ class Tab8Request extends FormRequest
         return [
             'booking_id' => 'required|exists:bookings,id',
             'company_id' => 'required|exists:companies,id',
-            'note_for_customer' => 'required|string|max:255',
-            'note_for_company' => 'required|string|max:255',
+            'note_for_customer' => 'nullable|string|max:255',
+            'note_for_company' => 'nullable|string|max:255',
         ];
     }
 

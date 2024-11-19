@@ -8,14 +8,14 @@ class BookingDto
 {
     public  ?string $name;
     public $user_id;
-    public readonly string $company_id;
-    public readonly string $email;
-    public readonly string $mobile_number;
-    public readonly string $whatsaap;
-    public readonly string $from;
-    public readonly string $to;
-    public readonly string $status;
-    public readonly array $service_type;
+    public ?string $company_id;
+    public ?string $email;
+    public ?string $mobile_number;
+    public ?string $whatsaap;
+    public ?string $from;
+    public ?string $to;
+    public ?string $status;
+    public ?array $service_type;
 
     /**
      * Create a new controller instance.
@@ -34,8 +34,7 @@ class BookingDto
                 ? auth()->user()->company_id
                 : null;
         }
-
-        $this->email = $request['email'];
+        $this->email = isset($request['email']) ? $request['email'] : null;
         $this->mobile_number = $request['mobile_number'];
         $this->whatsaap = $request['whatsaap'];
         $this->from = $request['from'];

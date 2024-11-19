@@ -25,10 +25,10 @@ return new class extends Migration
             $table->string('job_no')->nullable();
             $table->string('name')->nullable();
             $table->string('email')->nullable();
-            $table->string('mobile_number');
+            $table->string('mobile_number')->nullable();
             $table->string('whatsaap')->nullable();
-            $table->string('from');
-            $table->string('to');
+            $table->string('from')->nullable();
+            $table->string('to')->nullable();
 
             $table->string('service_type')->nullable();
 

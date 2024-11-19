@@ -5,9 +5,9 @@ namespace App\Dto\BookingForm;
 class Tab9Dto
 {
     public readonly string $booking_id;
-    public readonly string $amount;
-    public readonly string $premium;
-    public readonly string $type;
+    public readonly ?string $amount;
+    public readonly ?string $premium;
+    public readonly ?string $type;
 
     public function __construct(array $request) {
         $this->booking_id = $request['booking_id'];

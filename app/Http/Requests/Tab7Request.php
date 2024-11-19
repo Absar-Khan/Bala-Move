@@ -26,12 +26,12 @@ class Tab7Request extends FormRequest
         return [
             'booking_id' => 'required|exists:bookings,id',
             'company_id' => 'required|exists:companies,id',
-            'services' => 'required|array',
-            'services.*' => 'required|string|distinct',
-            'amounts' => 'required|array',
-            'amounts.*' => 'required|numeric|min:0',
-            'quantities' => 'required|array',
-            'quantities.*' => 'required|integer|min:1',
+            'services' => 'nullable|array',
+            'services.*' => 'nullable|string|distinct',
+            'amounts' => 'nullable|array',
+            'amounts.*' => 'nullable|numeric|min:0',
+            'quantities' => 'nullable|array',
+            'quantities.*' => 'nullable|integer|min:1',
             'notes' => 'nullable|array',
             'notes.*' => 'nullable|string|max:255',
         ];

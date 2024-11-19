@@ -26,7 +26,7 @@ class Tab6Request extends FormRequest
         return [
             'booking_id' => 'required|exists:bookings,id',
             'company_id' => 'required|exists:companies,id',
-            'special_items' => 'required|in:yes,no',
+            'special_items' => 'nullable|in:yes,no',
             'special_item_details' => 'nullable|string|max:500',
         ];
     }
