@@ -42,32 +42,61 @@
                 ];
 
             @endphp
+            @if ($booking?->tab10?->particulars)
             @foreach ($booking?->tab10?->particulars as $key => $particular)
-            <div class="row mb-3">
-                <div class="col">
-                    <input type="text" class="form-control" value="{{ $key + 1 }}" readonly>
-                </div>
-                <div class="col">
-                    <input type="text" class="form-control" name="particulars[]" value="{{ $particular }}" readonly>
-                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        <input type="text" class="form-control" value="{{ $key + 1 }}" readonly>
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" name="particulars[]" value="{{ $particular }}" readonly>
+                    </div>
 
-                <div class="col">
-                    @if ($particular == 'Insurance')
-                        <input type="text" class="form-control" name="amounts[]" value="{{ $booking?->tab10?->amounts[$key] }}" readonly>
-                    @else
-                        <input type="number" class="form-control" name="amounts[]" value="{{ $booking?->tab10?->amounts[$key] }}" placeholder="Amount">
-                    @endif
-                </div>
+                    <div class="col">
+                        @if ($particular == 'Insurance')
+                            <input type="text" class="form-control" name="amounts[]" value="{{ $booking?->tab10?->amounts[$key] }}" readonly>
+                        @else
+                            <input type="number" class="form-control" name="amounts[]" value="{{ $booking?->tab10?->amounts[$key] }}" placeholder="Amount">
+                        @endif
+                    </div>
 
-                <div class="col">
-                    @if ($particular == 'Insurance')
-                        <input type="text" class="form-control" name="units[]" value="{{ $booking?->tab10?->units[$key] }}" readonly>
-                    @else
-                        <input type="text" class="form-control" name="units[]" value="{{ $booking?->tab10?->units[$key] }}" placeholder="Unit">
-                    @endif
+                    <div class="col">
+                        @if ($particular == 'Insurance')
+                            <input type="text" class="form-control" name="units[]" value="{{ $booking?->tab10?->units[$key] }}" readonly>
+                        @else
+                            <input type="text" class="form-control" name="units[]" value="{{ $booking?->tab10?->units[$key] }}" placeholder="Unit">
+                        @endif
+                    </div>
                 </div>
-            </div>
             @endforeach
+        @else
+            @foreach ($particulars as $key => $particular)
+                <div class="row mb-3">
+                    <div class="col">
+                        <input type="text" class="form-control" value="{{ $key + 1 }}" readonly>
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" name="particulars[]" value="{{ $particular }}" readonly>
+                    </div>
+
+                    <div class="col">
+                        @if($particular=='Insurance')
+                        <input type="number" class="form-control" name="amounts[]" value="{{$booking?->tab9?->amount}}" placeholder="Amount" readonly>
+                        @else
+                        <input type="number" class="form-control" name="amounts[]" placeholder="Amount">
+                        @endif
+                    </div>
+
+                    <div class="col">
+                        @if($particular=='Insurance')
+                        <input type="text" class="form-control" name="units[]" value="{{$booking?->tab9?->premium}}" placeholder="Unit" readonly>
+                        @else
+                        <input type="text" class="form-control" name="units[]" placeholder="Unit">
+                        @endif
+                    </div>
+                </div>
+            @endforeach
+        @endif
 
         </div>
 
