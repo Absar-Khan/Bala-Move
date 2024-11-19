@@ -30,7 +30,9 @@
                     @endif
 
                     @if ($company)
-                        <img src="{{ $company->logo() }}" alt="site logo" class="img-thumbnail" style="max-height: 110px;">
+                        <img src="{{ auth()->user()->profile() }}"
+                            style="width: auto; height: auto; max-width: 100%; max-height: 100%;"
+                            alt="{{ auth()->user()->name }}" />
                         <h4 class="mt-3" style="color: #ed1c24;">{{ $company->name }}</h4>
                         <p class="mt-2">{{ $company->tag_line }}</p>
                     @else

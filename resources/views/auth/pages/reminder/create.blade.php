@@ -9,11 +9,18 @@
                         </div>
                     </div>
 
-                    <div class="row mt-3">
+                    {{-- <div class="row mt-3">
                         <div class="col-md-12">
                             <x-auth.input-field type="date" name="reminder_date" id="date" required="true"
                                 place="{{ __('Reminder Date') }}" val="" extraclasses=""
                                 label="{{ __('Reminder Date') }}" />
+                        </div>
+                    </div> --}}
+                      <div class="row mt-3">
+                        <div class="col-md-12">
+                            <label for="date"><strong>{{ __('Reminder Date') }}</strong></label>
+                            <input type="date" class="form-control" id="date" name="reminder_date" required
+                                placeholder="{{ __('Reminder Date') }}" onclick="this.showPicker()" value="">
                         </div>
                     </div>
 
@@ -39,13 +46,22 @@
                         </div>
                     </div>
 
-                    <div class="row mt-3">
+
+                    {{-- <div class="row mt-3">
                         <div class="col-md-12">
                             <x-auth.input-field type="time" name="time" id="time" required="true"
                                 place="{{ __('Reminder Time') }}" val="" extraclasses=""
                                 label="{{ __('Reminder Time') }}" />
                         </div>
+                    </div> --}}
+                      <div class="row mt-3">
+                        <div class="col-md-12">
+                            <label for="time"><strong>{{ __('Reminder Time') }}</strong></label>
+                            <input type="time" class="form-control" id="time" name="time" required
+                                placeholder="{{ __('Reminder Time') }}" value="" onclick="this.showPicker()">
+                        </div>
                     </div>
+
 
                     <div class="row mt-3">
                         <div class="col-md-12">

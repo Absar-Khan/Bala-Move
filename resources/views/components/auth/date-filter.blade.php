@@ -1,7 +1,7 @@
 <x-auth.input-field type="date" name="date" id="datesearch" required="true" place=""
     val="{{ request()->date ?? now()->format('Y-m-d') }}" label="" extra-attributes="onchange=changeDate()" />
 
-<x-auth.input-field type="hidden" name="" id="baseUrl" required="true" place=""
+<x-auth.input-field type="hidden" name="" id="baseUrl" required="true" place="" extraclasses="onclick='this.showPicker()'"
     val="{{ isset($route) ? $route : route('schedule', ['date' => '']) . '/' }}" label="" />
 
 <script>
