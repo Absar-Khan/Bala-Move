@@ -16,26 +16,38 @@
                     <th>Phone_No</th>
                     <th>Total</th>
                     <th>Signature</th>
+                    <th>C/O</th>
+                    <th>Mobile no</th>
+                    <th>vehicle no</th>
+                    <th>GST no</th>
+                    <th>From</th>
+                    <th>to</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>{{ $data->receipt_number }}</td>
+                    <td>{{ $data?->receipt_number }}</td>
                     <td>N/A</td>
                     <td>N/A</td>
-                    <td>{{ $data->move_from }}</td>
-                    <td>{{ $data->move_to }}</td>
-                    <td>{{ $data->payment_type }}</td>
-                    <td>{{ $data->payment_mode }}</td>
-                    <td>{{ auth()->user()->company->ph_no }}</td>
-                    <td>{{ $data->total }}</td>
+                    <td>{{ $data?->move_from }}</td>
+                    <td>{{ $data?->move_to }}</td>
+                    <td>{{ $data?->payment_type }}</td>
+                    <td>{{ $data?->payment_mode }}</td>
+                    <td>{{ auth()->user()->company?->ph_no }}</td>
+                    <td>{{ $data?->total }}</td>
                     <td>
-                        @if ($data && $data->file)
-                            <img src="{{ $data->fileUrl('thumbnail') }}" class="img-fluid">
+                        @if ($data && $data?->file)
+                            <img src="{{ $data?->fileUrl('thumbnail') }}" class="img-fluid">
                         @else
                             <img src="{{ asset('assets/img/signature/download.png') }}" class="img-fluid">
                         @endif
                     </td>
+                    <td>{{$data?->co}}</td>
+                    <td>{{$data?->mobile_no}}</td>
+                    <td>{{$data?->vehicle_no}}</td>
+                    <td>{{$data?->gst_no}}</td>
+                    <td>{{$data?->from}}</td>
+                    <td>{{$data?->to}}</td>
                 </tr>
             </tbody>
         </x-auth.datatable>

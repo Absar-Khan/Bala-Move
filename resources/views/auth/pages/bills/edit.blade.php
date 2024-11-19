@@ -26,7 +26,7 @@
                         <label for="name" class="form-label">Payment_Type</label>
                         <select name="payment_type" class="form-control">
                             <option value="" selected disabled>Select Payment Type</option>
-                            <option value="advnace" {{$data->payment_type=='advance'?'selected':''}}>Advance</option>
+                            <option value="advance" {{$data->payment_type=='advance'?'selected':''}}>Advance</option>
                             <option value="part" {{$data->payment_type=='part'?'selected':''}}>Part</option>
                             <option value="full" {{$data->payment_type=='full'?'selected':''}}>Full</option>
                         </select>
@@ -59,6 +59,38 @@
                     <div class="col-md-6">
                         <label for="shifting_date" class="form-label">Shifting Date</label>
                         <input type="date" class="form-control" name="shifting_date" id="shifting_date" value="{{$data->shifting_date}}"  onclick="this.showPicker()">
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="co" class="form-label">C/O</label>
+                        <input type="text" class="form-control" name="co" id="co">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="mobile_no" class="form-label">Mobile number</label>
+                        <input type="text" class="form-control" name="mobile_no" id="mobile_no">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="vehicle_no" class="form-label">Vehicle number</label>
+                        <input type="number" class="form-control" name="vehicle_no" id="vehicle_no">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="gst_no" class="form-label">GST number</label>
+                        <input type="number" class="form-control" name="gst_no" id="gst_no">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="from" class="form-label">From address</label>
+                        <input type="text" class="form-control" name="from" id="from">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="to" class="form-label">To address</label>
+                        <input type="text" class="form-control" name="to" id="to">
                     </div>
                 </div>
             <div class="modal-footer">
