@@ -39,12 +39,8 @@ class Bill extends Model
         'total',
         'shifting_date',
         'payment_mode',
-        'co',
         'mobile_no',
-        'vehicle_no',
-        'gst_no',
-        'from',
-        'to'
+
     ];
 
     public function booking()

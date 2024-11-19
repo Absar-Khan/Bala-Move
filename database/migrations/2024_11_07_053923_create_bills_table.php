@@ -26,12 +26,7 @@ return new class extends Migration
             $table->string('total');
             $table->string('shifting_date');
             $table->string('payment_mode');
-            $table->string('co');
             $table->string('mobile_no');
-            $table->string('vehicle_no');
-            $table->string('gst_no');
-            $table->string('from');
-            $table->string('to');
             $table->timestamps();
         });
     }

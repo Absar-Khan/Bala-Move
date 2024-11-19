@@ -15,13 +15,7 @@ class BillDto
     public $total;
     public $shifting_date;
     public $payment_mode;
-    public $co;
     public $mobile_no;
-    public $vehicle_no;
-    public $gst_no;
-    public $from;
-    public $to;
-
     /**
      * Create a new controller instance.
      *
@@ -39,12 +33,7 @@ class BillDto
         $this->total = isset($request['total']) ? $request['total'] : null;
         $this->shifting_date = isset($request['shifting_date']) ? $request['shifting_date'] : null;
         $this->payment_mode = isset($request['payment_mode']) ? $request['payment_mode'] : null;
-        $this->co = isset($request['co']) ? $request['co'] : null;
-        $this->mobile_no = isset($request['mobile_no']) ? $request['mobile_no'] : null;
-        $this->vehicle_no = isset($request['vehicle_no']) ? $request['vehicle_no'] : null;
-        $this->gst_no = isset($request['gst_no']) ? $request['gst_no'] : null;
-        $this->from = isset($request['from']) ? $request['from'] : null;
-        $this->to = isset($request['to']) ? $request['to'] : null;
+        $this->mobile_no = isset($reauest['mobile_no']) ? $request['mobile_no'] : null;
     }
 
     public static function fromRequest($request)
@@ -65,13 +54,7 @@ class BillDto
             'total' => $this->total,
             'shifting_date' => $this->shifting_date,
             'payment_mode' => $this->payment_mode,
-            'co' => $this->co,
             'mobile_no' => $this->mobile_no,
-            'vehicle_no' => $this->vehicle_no,
-            'gst_no' => $this->gst_no,
-            'from' => $this->from,
-            'to' => $this->to,
-
         ];
     }
 
