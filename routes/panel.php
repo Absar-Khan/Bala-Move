@@ -8,6 +8,7 @@ use App\Http\Controllers\CarConditionController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\invoiceController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SettingController;
@@ -97,6 +98,22 @@ Route::group(
             Route::get('', 'index')->name('index');
         });
 
+        Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(function () {
+            Route::get('', 'index')->name('index');
+            Route::post('store', 'store')->name('store');
+            Route::get('create', 'create')->name('create');
+            Route::post('{bilty}/upload-signature', 'uploadSignature')->name('uploadSignature');
+            Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
+            Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
+        });
+        Route::prefix('invoices')->as('invoices.')->controller(invoiceController::class)->group(function () {
+            Route::get('', 'index')->name('index');
+            Route::post('store', 'store')->name('store');
+            Route::get('create', 'create')->name('create');
+            Route::post('{bilty}/upload-signature', 'uploadSignature')->name('uploadSignature');
+            Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
+            Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
+        });
         Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(function () {
             Route::get('', 'index')->name('index');
             Route::post('store', 'store')->name('store');
