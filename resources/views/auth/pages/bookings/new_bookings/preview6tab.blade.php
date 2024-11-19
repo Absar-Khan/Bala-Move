@@ -2173,11 +2173,11 @@
                             </div>
                             <div class="col text-center">
                                 <p class="form-control" style="border: none; background: transparent;">
-                                    {{ $data?->tab10?->units[$index] ?? '' }}</p>
+                                    {{ $data?->tab10?->units[$index] ?? 'N/A' }}</p>
                             </div>
                             <div class="col text-center">
                                 <p class="form-control" style="border: none; background: transparent;">
-                                    {{ $data?->tab10?->amounts[$index] ?? '' }}</p>
+                                    {{ $data?->tab10?->amounts[$index] ?? 'N/A' }}</p>
                             </div>
                         </div>
                     @endforeach
