@@ -4,12 +4,12 @@ namespace App\Dto\BookingForm;
 
 class Tab7Dto
 {
-    public readonly string $booking_id;
+    public readonly ?string $booking_id;
 
-    public array $services;
-    public array $amounts;
-    public array $quantities;
-    public array $notes;
+    public ?array $services;
+    public ?array $amounts;
+    public ?array $quantities;
+    public ?array $notes;
 
     public function __construct(array $request)
     {

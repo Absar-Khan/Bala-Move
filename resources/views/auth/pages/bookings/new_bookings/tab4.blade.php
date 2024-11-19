@@ -23,11 +23,11 @@
                         <div class="mb-3">
                             <label for="full_address_from">{{ __('Full Address') }}</label>
                             <input type="text" name="full_address_from[]" id="full_address_from" class="form-control"
-                                placeholder="{{ __('Full Address') }}"  value="{{$booking?->tab4?->full_address_from[0]}}" required>
+                                placeholder="{{ __('Full Address') }}"  value="{{$booking?->tab4?->full_address_from[0]}}">
                         </div>
                         <div class="mb-3">
                             <label for="size">{{ __('Size') }}</label>
-                            <select name="size[]" id="size" class="form-control" required>
+                            <select name="size[]" id="size" class="form-control" >
                                 <option value="" disabled selected>{{ __('Select Size') }}</option>
                                 <option value="1BHK" {{$booking?->tab4?->size[0]=='1BHK'?'selected':''}}>{{ __('1BHK') }}</option>
                                 <option value="2BHK" {{$booking?->tab4?->size[0]=='2BHK'?'selected':''}}>{{ __('2BHK') }}</option>
@@ -38,7 +38,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="floor_from">{{ __('Floor') }}</label>
-                            <select name="floor_from[]" id="floor_from" class="form-control" required>
+                            <select name="floor_from[]" id="floor_from" class="form-control" >
                                 <option value="" disabled selected>{{ __('Floor') }}</option>
                                 @foreach (range(1, 50) as $floor)
                                     <option value="{{ $floor }}" {{$booking?->tab4?->floor_from[0]==$floor?'selected':''}}>{{ $floor }}</option>
@@ -51,7 +51,7 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label for="lift_from">{{ __('Lift Available') }}</label>
-                            <select name="lift_from[]" id="lift_from" class="form-control" required>
+                            <select name="lift_from[]" id="lift_from" class="form-control" >
                                 <option value="No Lift" {{$booking?->tab4?->lift_from[0]=='No Lift'?'selected':''}}>{{ __('No Lift') }}</option>
                                 <option value="All Items" {{$booking?->tab4?->lift_from[0]=='All Items'?'selected':''}}>{{ __('All Items') }}</option>
                                 <option value="Only Small Items" {{$booking?->tab4?->lift_from[0]=='Only Small Items'?'selected':''}}>{{ __('Only Small Items') }}</option>
@@ -65,7 +65,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="distance_from">{{ __('Distance from vehicle to stairs') }}</label>
-                            <select name="distance_from[]" id="distance_from" class="form-control" required>
+                            <select name="distance_from[]" id="distance_from" class="form-control" >
                                 <option value="" selected>{{ __('Very Close') }}</option>
                                 <option value="50MT" {{$booking?->tab4?->distance_from[0]=='50MT'?'selected':''}}>{{ __('50MT') }}</option>
                                 <option value="100MT" {{$booking?->tab4?->distance_from[0]=='100MT'?'selected':''}}>{{ __('100MT') }}</option>
