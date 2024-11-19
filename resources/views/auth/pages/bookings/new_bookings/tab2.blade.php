@@ -15,7 +15,7 @@
                 <div class="mb-3">
                     <label for="moving_date">{{ __('Moving Date') }}</label>
                     <input type="date" name="moving_date" id="moving_date" class="form-control"
-                        placeholder="{{ __('Moving Date') }}" min="{{ \Carbon\Carbon::today()->toDateString() }}">
+                        placeholder="{{ __('Moving Date') }}" value="{{$booking?->tab2?->moving_date}}" min="{{ \Carbon\Carbon::today()->toDateString() }}">
                 </div>
             </div>
 
@@ -24,9 +24,9 @@
                     <label for="time">{{ __('Time') }}</label>
                     <select name="time" id="time" class="form-control">
                         <option value="" disabled selected>{{ __('Select Time') }}</option>
-                        <option value="Morning">{{ __('Morning') }}</option>
-                        <option value="Afternoon">{{ __('Afternoon') }}</option>
-                        <option value="Evening">{{ __('Evening') }}</option>
+                        <option value="Morning"{{$booking?->tab2?->time=='Morning'?'selected':''}}>{{ __('Morning') }}</option>
+                        <option value="Afternoon"{{$booking?->tab2?->time=='Afternoon'?'selected':''}}>{{ __('Afternoon') }}</option>
+                        <option value="Evening"{{$booking?->tab2?->time=='Evening'?'selected':''}}>{{ __('Evening') }}</option>
                     </select>
                 </div>
             </div>
@@ -41,19 +41,19 @@
                 <div class="row">
                     <div class="col-md-4 d-flex align-items-center">
                         <input type="checkbox" name="flexible_date" value="1" id="flexible_date"
-                            {{ old('flexible_date', isset($booking) && $booking->flexible_date) ? 'checked' : '' }}>
+                            {{ $booking?->tab2?->flexible_date==1?'checked':'' }}>
                         <label for="flexible_date" class="ms-2">Selected date is flexible</label>
                     </div>
 
                     <div class="col-md-4 d-flex align-items-center">
                         <input type="checkbox" name="one_day_advance" value="1" id="one_day_advance"
-                            {{ old('one_day_advance', isset($booking) && $booking->one_day_advance) ? 'checked' : '' }}>
+                        {{ $booking?->tab2?->one_day_advance==1?'checked':'' }}>
                         <label for="one_day_advance" class="ms-2">One day advance packing</label>
                     </div>
 
                     <div class="col-md-4 d-flex align-items-center">
                         <input type="checkbox" name="shift_in_2_days" value="1" id="shift_in_2_days"
-                            {{ old('shift_in_2_days', isset($booking) && $booking->shift_in_2_days) ? 'checked' : '' }}>
+                        {{ $booking?->tab2?->shift_in_2_days==1?'checked':'' }}>
                         <label for="shift_in_2_days" class="ms-2">Shifting in 2 days</label>
                     </div>
                 </div>

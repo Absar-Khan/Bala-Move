@@ -13,20 +13,20 @@
 
             <div class="form-check">
                 <input type="radio" name="special_items" id="special_items_yes" class="form-check-input"
-                    value="yes" onclick="toggleDetails(true)">
+                    value="yes" onclick="toggleDetails(true)" {{$booking?->tab6?->special_items=='yes'?'checked':''}}>
+
                 <label for="special_items_yes" class="form-check-label">{{ __('Yes') }}</label>
             </div>
             <div class="form-check">
                 <input type="radio" name="special_items" id="special_items_no" class="form-check-input" value="no"
-                    onclick="toggleDetails(false)">
+                    onclick="toggleDetails(false)" {{$booking?->tab6?->special_items=='no'?'checked':''}}>
                 <label for="special_items_no" class="form-check-label">{{ __('No') }}</label>
             </div>
         </div>
-
         <div id="additional-details" class="mb-3" style="display: none;">
             <label for="special_item_details">{{ __('If Yes, please specify here') }}</label>
             <textarea name="special_item_details" id="special_item_details" class="form-control"
-                placeholder="{{ __('Specify special items here') }}" rows="4"></textarea>
+                placeholder="{{ __('Specify special items here') }}" rows="4">{{$booking?->tab6?->special_item_details}}</textarea>
         </div>
 
 

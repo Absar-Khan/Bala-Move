@@ -6,9 +6,7 @@
                 enctype="">
                 @csrf
                 @method('POST')
-
                 <x-auth.card card-header="To">
-
                     <div id="stops-wrapper">
                         @foreach ($data->full_address_to as $index => $fullAddress)
                             <div class="stop-section">
@@ -20,7 +18,7 @@
                                             <label for="full_address_to">{{ __('Full Address') }}</label>
                                             <input type="text" name="full_address_to[]"
                                                 id="full_address_to_{{ $index }}" class="form-control"
-                                                value="{{ $fullAddress }}" placeholder="{{ __('Full Address') }}">
+                                                value="{{ $booking?->tab5?->full_address_to[0] }}" placeholder="{{ __('Full Address') }}">
                                         </div>
                                     </div>
 
@@ -32,16 +30,11 @@
                                                 <option value="" {{ !$data->size ? 'selected' : '' }}>
                                                     {{ __('Select Size') }}
                                                 </option>
-                                                <option value="1BHK" {{ $data->size == '1BHK' ? 'selected' : '' }}>
-                                                    1BHK</option>
-                                                <option value="2BHK" {{ $data->size == '2BHK' ? 'selected' : '' }}>
-                                                    2BHK</option>
-                                                <option value="3BHK" {{ $data->size == '3BHK' ? 'selected' : '' }}>
-                                                    3BHK</option>
-                                                <option value="4BHK" {{ $data->size == '4BHK' ? 'selected' : '' }}>
-                                                    4BHK</option>
-                                                <option value="4BHK+" {{ $data->size == '4BHK+' ? 'selected' : '' }}>
-                                                    4BHK+</option>
+                                                <option value="1BHK" {{$booking?->tab5?->size[0]=='1BHK'?'selected':''}}>{{ __('1BHK') }}></option>
+                                                <option value="2BHK" {{$booking?->tab5?->size[0]=='2BHK'?'selected':''}}>{{ __('2BHK') }}></option>
+                                                <option value="3BHK" {{$booking?->tab5?->size[0]=='3BHK'?'selected':''}}>{{ __('3BHK') }}></option>
+                                                <option value="4BHK" {{$booking?->tab5?->size[0]=='4BHK'?'selected':''}}>{{ __('4BHK') }}></option>
+                                                <option value="4BHK+" {{$booking?->tab5?->size[0]=='4BHK+'?'selected':''}}>{{ __('4BHK+') }}></option>
                                             </select>
                                         </div>
                                     </div>
@@ -57,8 +50,8 @@
                                                     Floor</option>
                                                 @foreach (range(1, 50) as $floor)
                                                     <option value="{{ $floor }}"
-                                                        {{ $floor == $data->floor_to[$index] ? 'selected' : '' }}>
-                                                        {{ $floor }}
+                                                    {{$booking?->tab5?->floor_from[0]==$floor?'selected':''}}>
+                                                        {{$booking?->tab5?->floor_from[0] }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -83,14 +76,14 @@
                                         <div class="mb-3">
                                             <label for="lift">{{ __('Lift Available') }}</label>
                                             <select name="lift_to[]" id="lift_to" class="form-control" required>
-                                                <option value="No Lift">{{ __('No Lift') }}</option>
-                                                <option value="All Items">{{ __('All Items') }}</option>
-                                                <option value="Only Small Items">{{ __('Only Small Items') }}</option>
-                                                <option value="All item except all furniture">{{ __('All item except all furniture') }}
+                                                <option value="No Lift" {{$booking?->tab5?->lift_to[0]=='No Lift'?'selected':''}}>{{ __('No Lift') }}</option>
+                                                <option value="All Items" {{$booking?->tab5?->lift_to[0]=='All Items'?'selected':''}}>{{ __('All Items') }}</option>
+                                                <option value="Only Small Items" {{$booking?->tab5?->lift_to[0]=='Only Small Items'?'selected':''}}>{{ __('Only Small Items') }}</option>
+                                                <option value="All item except all furniture" {{$booking?->tab5?->lift_to[0]=='All item except all furniture'?'selected':''}}>{{ __('All item except all furniture') }}
                                                 </option>
-                                                <option value="All item except 1 to 5 items">{{ __('All item except 1 to 5 items') }}
+                                                <option value="All item except 1 to 5 items" {{$booking?->tab5?->lift_to[0]=='All item except 1 to 5 items'?'selected':''}}>{{ __('All item except 1 to 5 items') }}
                                                 </option>
-                                                <option value="All item except 5 to 10 items">{{ __('All item except 5 to 10 items') }}
+                                                <option value="All item except 5 to 10 items" {{$booking?->tab5?->lift_to[0]=='All item except 5 to 10 items'?'selected':''}}>{{ __('All item except 5 to 10 items') }}
                                                 </option>
                                             </select>
                                         </div>
