@@ -41,7 +41,7 @@
                             <select name="floor_from[]" id="floor_from" class="form-control" required>
                                 <option value="" disabled selected>{{ __('Floor') }}</option>
                                 @foreach (range(1, 50) as $floor)
-                                    <option value="{{ $floor }}" {{$booking?->tab4?->floor_from[0]==$floor?'selected':''}}>{{ $booking?->tab4?->floor_from[0] }}</option>
+                                    <option value="{{ $floor }}" {{$booking?->tab4?->floor_from[0]==$floor?'selected':''}}>{{ $floor }}</option>
                                 @endforeach
                             </select>
                         </div>
