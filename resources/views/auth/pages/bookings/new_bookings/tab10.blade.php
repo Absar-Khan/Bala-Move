@@ -22,10 +22,10 @@
                     <label>{{ __('Particular') }}</label>
                 </div>
                 <div class="col">
-                    <label>{{ __('Unit') }}</label>
+                    <label>{{ __('Amount') }}</label>
                 </div>
                 <div class="col">
-                    <label>{{ __('Amount') }}</label>
+                    <label>{{ __('Unit') }}</label>
                 </div>
             </div>
             @php
