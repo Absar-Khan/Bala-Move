@@ -2,6 +2,7 @@
 
 namespace App\View\Components;
 
+use App\Models\Bill;
 use App\Models\Company;
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -17,7 +18,16 @@ class NewBookings extends Component
      */
     public function __construct($pageTitle)
     {
-        $companyId = request()->company_id;
+        $receiptId = request()->receiptId;
+
+        if ($receiptId != null) {
+            $bill = Bill::whereId($receiptId)->first();
+
+            $companyId = $bill->booking->company->id;
+        } else {
+            $companyId = request()->company_id;
+        }
+
         $this->pageTitle = $pageTitle;
 
         $this->company = Company::whereId($companyId)->first();

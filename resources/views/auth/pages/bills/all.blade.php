@@ -140,9 +140,11 @@
                                         <a href="{{ route('bills.show', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             Details</a>
+
                                         <a href="{{ route('bills.receipt', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             view receipt</a>
+
                                         <a href="{{ route('bills.viewPdf', $item->id) }}" target="_blank"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i> View PDF
@@ -153,13 +155,13 @@
                                         </a>
 
                                         <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
-                                            data-bs-target="#signatureModal__{{ $item->id }}">
+                                            data-bs-target="#receiptModal__{{ $item->id }}">
                                             <i class="fa fa-signature"></i>
                                             CUSTOMER SIGN</button>
-                                        <button class="btn btn-light m-2" data-bs-toggle="modal"
+                                        {{-- <button class="btn btn-light m-2" data-bs-toggle="modal"
                                             data-bs-target="#receiptModal__{{ $item->id }}">
                                             <i class=""></i>
-                                            SEND</button>
+                                            SEND</button> --}}
                                         {{-- <button class="btn btn-light m-2">NOTE</button>
                                         <button class="btn btn-light m-2">REMINDER</button>
                                         <button class="btn btn-light m-2">GENERATE BILL/BILTY</button> --}}
@@ -169,7 +171,7 @@
                         </div>
                     </div>
                     {{-- signature modal --}}
-                    <div class="modal fade" id="signatureModal__{{ $item->id }}" tabindex="-1"
+                    {{-- <div class="modal fade" id="signatureModal__{{ $item->id }}" tabindex="-1"
                         aria-labelledby="exampleModalLabel" aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
@@ -193,7 +195,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                     {{-- share receipt --}}
                     <div class="modal fade" id="receiptModal__{{ $item->id }}" tabindex="-1"
                         aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -208,9 +210,15 @@
                                     {{-- <a href="#" class="btn btn-primary">
                                         <i class="fab fa-facebook"></i>
                                         FaceBook</a> --}}
-                                    <a href="#" class="btn btn-success">
+                                    {{-- <a href="#" class="btn btn-success">
                                         <i class="fab fa-whatsapp"></i>
-                                        Whatsapp</a>
+                                        Whatsapp</a> --}}
+
+                                    <a href="#" class="btn btn-success"
+                                        onclick="shareViaWhatsAppCustomer('{{ $item->id }}')">
+                                        <i class="fab fa-whatsapp"></i>
+                                        WhatsApp
+                                    </a>
                                     {{-- <a href="#" class="btn btn-info">
                                         <i class="fab fa-twitter"></i>
                                         Twitter</a> --}}
@@ -231,5 +239,21 @@
     function toggleOptions() {
         const optionsPanel = document.getElementById("optionsPanel");
         optionsPanel.style.display = optionsPanel.style.display === "none" ? "block" : "none";
+    }
+</script>
+<script>
+    function shareViaWhatsAppCustomer(receiptId) {
+        const domain = '{{ env('APP_URL') }}';
+        const receiptUrl = `${domain}/bills/signature/${receiptId}`; // Dynamic receipt URL
+
+        // Custom message with the link clearly separated
+        const message =
+            `THIS MESSAGE SENT BY SHREE SIA PACKERS. Click on the below link to generate your signature for $ bill (Tax Invoice):\n\n${receiptUrl}`;
+
+        // Encode the message to make it URL safe for WhatsApp
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+
+        // Open WhatsApp with the formatted message
+        window.open(whatsappUrl, '_blank');
     }
 </script>

@@ -21,7 +21,7 @@ class BillRequest extends FormRequest
      */
     public function rules(): array
     {
-        // dd(request()->all());
+        //dd(request()->all());
         return [
             'booking_id' => 'required|string|max:255|exists:bookings,id',
             'name' => 'required|string|max:255',

@@ -40,7 +40,10 @@ class Bill extends Model
         'shifting_date',
         'payment_mode',
         'mobile_no',
-
+        'sig_name',
+        'sig_contact',
+        'sig_email',
+        'signature',
     ];
 
     public function booking()

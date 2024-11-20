@@ -8,7 +8,7 @@
                 </div>
                 <div class="col-md-6 mt-3">
                     <label for="name" class="form-label">Name</label>
-                    <input type="text" class="form-control" id="name" name="name" >
+                    <input type="text" class="form-control" id="name" name="name">
                 </div>
 
                 <div class="row mb-2">
@@ -40,7 +40,7 @@
             </div>
             <div class="row mb-3">
                 <div class="col-md-6">
-                    <label for="name" class="form-label">Blance</label>
+                    <label for="name" class="form-label">Balance</label>
                     <input type="number" min="0" class="form-control" name="blance">
                 </div>
                 <div class="col-md-6">
@@ -61,7 +61,8 @@
                 </div>
                 <div class="col-md-6">
                     <label for="shifting_date" class="form-label">Shifting Date</label>
-                    <input type="date" class="form-control" name="shifting_date" id="shifting_date"  onclick="this.showPicker()">
+                    <input type="date" class="form-control" name="shifting_date" id="shifting_date"
+                        onclick="this.showPicker()">
                 </div>
 
             </div>
