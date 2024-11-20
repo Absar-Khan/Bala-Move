@@ -10,25 +10,29 @@
         <x-auth.datatable>
             <thead>
                 <tr>
-                    <th>LR Number</th>
-                    <th>LR Date</th>
-                    <th>From</th>
-                    <th>To</th>
+                    <th>Bill Number</th>
+                    <th>Date</th>
+                    <th>Name</th>
+                    <th>C/O</th>
+                    <th>Mobile Number</th>
                     <th>Vehicle Number</th>
-
-
+                    <th>GST Number</th>
+                    <th>Moving Date</th>
                     <th>More Option</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($data['all'] as $key => $item)
                     <tr>
-                        <td><span class="badge bg-warning text-dark">{{ $item?->lr_number }}</span></td>
-                        <td><span class="badge bg-primary">{{ $item?->lr_date }}</span></td>
+                        <td><span class="badge bg-warning text-dark">{{ $item?->number }}</span></td>
+                        <td><span class="badge bg-primary">{{ $item?->date }}</span></td>
 
-                        <td>{{ $item?->from_location }}</td>
-                        <td>{{ $item?->to_location }}</td>
+                        <td>{{ $item?->name }}</td>
+                        <td>{{ $item?->co }}</td>
+                        <td>{{ $item?->mobile }}</td>
                         <td>{{ $item?->vehicle_number }}</td>
+                        <td>{{ $item?->gst_number }}</td>
+                        <td>{{ $item?->moving_date }}</td>
 
                         <td>
                             <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
