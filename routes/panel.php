@@ -27,6 +27,7 @@ Route::group(
             Route::get('profile', 'editprofile')->name('myprofile');
             Route::put('edit-my-profile', 'updatemyprofile')->name('updatemyprofile');
             Route::get('discount', 'discount_setting')->name('discount_setting');
+            Route::post('startvalue', 'start_value')->name('start_value');
 
             Route::get('schedule/{date?}', 'schedule')->name('schedule');
         });

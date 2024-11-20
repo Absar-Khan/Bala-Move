@@ -17,7 +17,7 @@
                     </a>
                     <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'discount_setting' ? 'active' : '' }}"
                         href="{{ route('discount_setting') }}">
-                        <i class="align-middle me-1 fas fa-fw fa-shield-alt"></i> Date of discount callendar
+                        <i class="align-middle me-1 fas fa-fw fa-shield-alt"></i> Set Bill starting value
                     </a>
                 </div>
             </x-auth.card>
