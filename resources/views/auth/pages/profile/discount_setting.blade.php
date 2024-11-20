@@ -10,6 +10,7 @@
                     class="form-control"
                     id="startValue"
                     name="startvalue"
+                    value="{{$value?->start_value}}"
                     placeholder="Enter start value"
                 />
             </div>

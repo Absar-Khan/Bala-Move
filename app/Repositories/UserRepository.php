@@ -220,6 +220,15 @@ class UserRepository
     public function start_value(DefaultValueDto $data)
     {
         $dataArray = $data->toArray();
-        return $this->add($this->_defaultModel, $dataArray);
+
+        $existingRecord =$this->_defaultModel->where('user_id', $dataArray['user_id'])->first();
+        if ($existingRecord) {
+            $existingRecord->update($dataArray);
+            return $existingRecord;
+        }
+        else
+        {
+            return $this->add($this->_defaultModel, $dataArray);
+        }
     }
 }
