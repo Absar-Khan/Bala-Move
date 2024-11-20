@@ -1,6 +1,3 @@
-{{-- <div class="splash active">
-    <div class="splash-icon"></div>
-</div> --}}
 <style>
     #preloader {
         position: fixed;
@@ -14,4 +11,4 @@
     }
 </style>
 
-<div id="preloader"></div>
+{{-- <div id="preloader"></div> --}}

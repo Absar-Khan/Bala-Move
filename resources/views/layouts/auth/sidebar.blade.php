@@ -7,8 +7,13 @@
     </a>
     <div class="sidebar-content">
         <div class="sidebar-user">
-            <img src="{{ auth()->user()->profile() }}"
-                style="width: auto; height: auto; max-width: 100%; max-height: 100%;" alt="{{ auth()->user()->name }}" />
+            @if (auth()->user()->hasRole(App\Constants\Constants::COMPANY))
+                <img src="{{ auth()->user()->company->logo() }}"
+                    style="width: auto; height: auto; max-width: 100%; max-height: 100%;"
+                    alt="{{ auth()->user()->name }}" />
+            @else
+                <img src="{{ auth()->user()->profile() }}" class="img-responsive" alt="{{ auth()->user()->name }}" />
+            @endif
 
             <div class="fw-bold">{{ auth()->user()->name }}</div>
             <small>{{ auth()->user()->email }}</small>
