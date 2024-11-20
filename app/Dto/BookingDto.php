@@ -16,6 +16,7 @@ class BookingDto
     public ?string $to;
     public ?string $status;
     public ?array $service_type;
+    public $booking_id;
 
     /**
      * Create a new controller instance.
@@ -25,6 +26,7 @@ class BookingDto
     public function __construct($request)
     {
         $this->user_id = isset($request['user_id']) ? $request['user_id'] : null;
+        $this->booking_id = isset($request['booking_id']) ? $request['booking_id'] : null;
         $this->name = isset($request['name']) ? $request['name'] : null;
 
         if (isset(request()->company_id)) {
@@ -51,6 +53,7 @@ class BookingDto
     public function toArray()
     {
         return [
+            'booking_id' => $this->booking_id,
             'user_id' => $this->user_id,
             'name' => $this->name,
             'company_id' => $this->company_id,

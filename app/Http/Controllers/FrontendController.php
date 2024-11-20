@@ -60,7 +60,6 @@ class FrontendController extends Controller
 
             }
 
-
             $tab = "tab" . $tab;
 
             return view('auth.pages.bookings.new_bookings.' . $tab, compact('company', 'bookingDataTab9', 'booking'));
