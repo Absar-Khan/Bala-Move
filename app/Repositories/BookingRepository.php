@@ -128,14 +128,16 @@ class BookingRepository
     {
         $dataArray = $data->toArray();
 
-        $existingRecord = $this->checkRecord($dataArray['booking_id']);
+        $existingRecord =$this->_model->where('id', $dataArray['booking_id'])->first();
 
         if ($existingRecord) {
             $existingRecord->update($dataArray);
             return $existingRecord;
         }
-
+        else
+        {
         return $this->add($this->_model, $dataArray);
+        }
     }
 
     public function add_crew(AddCrew $data)
