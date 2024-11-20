@@ -140,7 +140,11 @@
                                         <a href="{{ route('bills.show', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             Details</a>
-                                        <a href="{{ route('bills.viewPdf', $item->id) }}" target="_blank" class="btn btn-light m-2">
+                                        <a href="{{ route('bills.receipt', $item->id) }}" class="btn btn-light m-2">
+                                            <i class="fa fa-eye"></i>
+                                            view recipt</a>
+                                        <a href="{{ route('bills.viewPdf', $item->id) }}" target="_blank"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i> View PDF
                                         </a>
                                         <a href="{{ route('bills.downloadPdf', $item->id) }}"
