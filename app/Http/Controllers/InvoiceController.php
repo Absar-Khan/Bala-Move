@@ -3,14 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Dto\invoiceDto;
-use App\Repositories\invoiceRepository;
-use App\Http\Requests\invoiceRequest;
+use App\Repositories\InvoiceRepository;
+use App\Http\Requests\InvoiceRequest;
 use App\Http\Controllers\Controller;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-class invoiceController extends Controller
+class InvoiceController extends Controller
 {
     private $_repo = null;
     private $_directory = 'auth/pages/bill_invoice';
@@ -21,7 +21,7 @@ class invoiceController extends Controller
      *
      * @return $reauest, $modal
      */
-    public function __construct(invoiceRepository $repo)
+    public function __construct(InvoiceRepository $repo)
     {
         $this->_repo = $repo;
     }
@@ -54,14 +54,14 @@ class invoiceController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(invoiceRequest $request)
+    public function store(InvoiceRequest $request)
     {
 
         try {
             $this->_repo->store(invoiceDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
-            dd($th);
+
             return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
         }
     }
@@ -81,7 +81,16 @@ class invoiceController extends Controller
 
         return view($this->_directory . '.show', compact('data'));
     }
+    public function receipt($id)
+    {
+        $data = $this->_repo->show($id);
 
+        if ($data == null) {
+            abort(404);
+        }
+
+        return view($this->_directory . '.view_receipt', compact('data'));
+    }
     /**
      * Show the form for editing the specified resource.
      *
@@ -105,7 +114,7 @@ class invoiceController extends Controller
      * @param Request Validation $validation
      * @return \Illuminate\Http\Response
      */
-    public function update(invoiceRequest $request, $id)
+    public function update(InvoiceRequest $request, $id)
     {
         try {
             $this->_repo->update($id, invoiceDto::fromRequest($request->validated()));
