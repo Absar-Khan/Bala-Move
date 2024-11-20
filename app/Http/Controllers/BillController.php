@@ -84,7 +84,16 @@ class BillController extends Controller
 
         return view($this->_directory . '.show', compact('data'));
     }
+    public function receipt($id)
+    {
+        $data = $this->_repo->show($id);
 
+        if ($data == null) {
+            abort(404);
+        }
+
+        return view($this->_directory . '.viewRecipt', compact('data'));
+    }
     /**
      * Show the form for editing the specified resource.
      *

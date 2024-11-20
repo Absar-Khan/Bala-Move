@@ -16,17 +16,17 @@ return new class extends Migration
         Schema::create('bills', function (Blueprint $table) {
             $table->UUID('id')->primary();
             $table->foreignUuid('booking_id')->references('id')->on('bookings')->onDelete('cascade')->onUpdate('cascade');
-            $table->string('name');
-            $table->string('receipt_number');
-            $table->string('move_from');
-            $table->string('move_to');
-            $table->string('payment_type');
-            $table->string('payment_amount');
-            $table->string('blance');
-            $table->string('total');
-            $table->string('shifting_date');
-            $table->string('payment_mode');
-            $table->string('mobile_no');
+            $table->string('name')->nullable();
+            $table->string('receipt_number')->nullable();
+            $table->string('move_from')->nullable();
+            $table->string('move_to')->nullable();
+            $table->string('payment_type')->nullable();
+            $table->string('payment_amount')->nullable();
+            $table->string('blance')->nullable();
+            $table->string('total')->nullable();
+            $table->string('shifting_date')->nullable();
+            $table->string('payment_mode')->nullable();
+            $table->string('mobile_no')->nullable();
             $table->timestamps();
         });
     }
