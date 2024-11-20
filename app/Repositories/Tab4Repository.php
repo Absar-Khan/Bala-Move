@@ -37,10 +37,17 @@ class Tab4Repository
      */
     public function store(Tab4Dto $data)
     {
+        $dataArray = $data->toArray();
 
-        $data= $this->add($this->_model, $data->toArray());
+        $existingRecord = $this->_model->where('booking_id', $dataArray['booking_id'])->first();
 
+        if ($existingRecord) {
 
+            $existingRecord->update($dataArray);
+            return $existingRecord;
+        }
+
+        return $this->add($this->_model, $dataArray);
     }
 
     /**

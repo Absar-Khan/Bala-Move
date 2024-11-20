@@ -36,10 +36,36 @@ class Tab10Repository
     /**
      * Store a newly created resource in storage.
      */
+    // public function store(Tab10Dto $data)
+    // {
+    //     $dataArray = $data->toArray();
+    //     $dataResult = $this->add($this->_model, $dataArray);
+    //     if ($dataArray['save_or_quote'] === 'save') {
+    //         $dataResult->booking->update(['status' => BookingStatus::SAVED->value]);
+    //     } elseif ($dataArray['save_or_quote'] === 'quote') {
+    //         $dataResult->booking->update(['status' => BookingStatus::QUOTED->value]);
+    //     }
+
+    //     return true;
+    // }
+
     public function store(Tab10Dto $data)
     {
         $dataArray = $data->toArray();
-        $dataResult = $this->add($this->_model, $dataArray);
+
+        $existingRecord = $this->_model->where('booking_id', $dataArray['booking_id'])->first();
+
+        if ($existingRecord) {
+            if ($existingRecord->save_or_quote === 'save') {
+                $existingRecord->update(['save_or_quote' => 'save', 'quote' => null]);
+            }
+
+            $existingRecord->update($dataArray);
+            $dataResult = $existingRecord;
+        } else {
+            $dataResult = $this->add($this->_model, $dataArray);
+        }
+
         if ($dataArray['save_or_quote'] === 'save') {
             $dataResult->booking->update(['status' => BookingStatus::SAVED->value]);
         } elseif ($dataArray['save_or_quote'] === 'quote') {
@@ -48,6 +74,8 @@ class Tab10Repository
 
         return true;
     }
+
+
 
     /**
      * Display the specified resource.

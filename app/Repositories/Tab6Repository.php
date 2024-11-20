@@ -39,12 +39,15 @@ class Tab6Repository
     {
         $dataArray = $data->toArray();
 
+        $existingRecord = $this->_model->where('booking_id', $dataArray['booking_id'])->first();
 
-        $dataResult = $this->add($this->_model, $dataArray);
+        if ($existingRecord) {
 
+            $existingRecord->update($dataArray);
+            return $existingRecord;
+        }
 
-
-        return true;
+        return $this->add($this->_model, $dataArray);
     }
 
     /**
