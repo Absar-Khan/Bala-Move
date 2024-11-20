@@ -126,7 +126,18 @@ class BookingRepository
      */
     public function store(BookingDto $data)
     {
-        return $this->add($this->_model, $data->toArray());
+        $dataArray = $data->toArray();
+
+        $existingRecord =$this->_model->where('id', $dataArray['booking_id'])->first();
+
+        if ($existingRecord) {
+            $existingRecord->update($dataArray);
+            return $existingRecord;
+        }
+        else
+        {
+        return $this->add($this->_model, $dataArray);
+        }
     }
 
     public function add_crew(AddCrew $data)

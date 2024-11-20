@@ -4,8 +4,10 @@ namespace App\Repositories;
 
 use App\Constants\Constants;
 use App\Dto\CompanyDto;
+use App\Dto\DefaultValueDto;
 use App\Dto\EmployeeDto;
 use App\Dto\UserDto;
+use App\Models\DefaultValue;
 use App\Models\User;
 use App\Helper\BaseQuery;
 use App\Helper\FileUpload;
@@ -21,6 +23,7 @@ class UserRepository
     private $_imgPath = 'users/';
     private $_model = null;
     private $_companyModel = null;
+    private $_defaultModel = null;
 
     /**
      * Create a new service instance.
@@ -31,6 +34,8 @@ class UserRepository
     {
         $this->_model = new User();
         $this->_companyModel = new Company();
+        $this->_defaultModel = new DefaultValue();
+
     }
 
     /**
@@ -210,5 +215,11 @@ class UserRepository
         } else {
             return true;
         }
+    }
+
+    public function start_value(DefaultValueDto $data)
+    {
+        $dataArray = $data->toArray();
+        return $this->add($this->_defaultModel, $dataArray);
     }
 }

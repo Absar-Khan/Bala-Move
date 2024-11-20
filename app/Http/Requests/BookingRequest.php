@@ -30,17 +30,17 @@ class BookingRequest extends FormRequest
      */
     public function rules(): array
     {
-
         return [
             'user_id' => 'nullable|integer|exists:users,id',
-            'name' => 'nullable|string|max:255',
+            'booking_id' => 'nullable|uuid',
+            'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'mobile_number' => 'required|string|max:20',
             'whatsaap' => 'required|string|max:20',
             'from' => 'required|string|max:255',
             'to' => 'required|string|max:255',
             'service_type' => 'required|array',
-            'service_type.*' => 'string|max:255',
+            'service_type.*' => 'required|string|max:255',
             'company_id' => 'required',
         ];
     }

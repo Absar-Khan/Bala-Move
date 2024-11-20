@@ -55,6 +55,7 @@ class Tab9Controller extends Controller
      */
     public function store(Tab9Request $request)
     {
+        // dd($request->validated());
         try {
             $this->_repo->store(Tab9Dto::fromRequest($request->validated()));
             return redirect()->route('create_booking', ['tab' => "10", 'company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Data Successfully created.');

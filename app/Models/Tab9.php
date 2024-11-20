@@ -24,6 +24,8 @@ class Tab9 extends TabBaseModel
     ];
 
 
+
+
     protected function getBookingStage(): int
     {
         return 9;

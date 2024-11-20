@@ -8,14 +8,15 @@ class BookingDto
 {
     public  ?string $name;
     public $user_id;
-    public readonly string $company_id;
-    public readonly string $email;
-    public readonly string $mobile_number;
-    public readonly string $whatsaap;
-    public readonly string $from;
-    public readonly string $to;
-    public readonly string $status;
-    public readonly array $service_type;
+    public ?string $company_id;
+    public ?string $email;
+    public ?string $mobile_number;
+    public ?string $whatsaap;
+    public ?string $from;
+    public ?string $to;
+    public ?string $status;
+    public ?array $service_type;
+    public $booking_id;
 
     /**
      * Create a new controller instance.
@@ -25,6 +26,7 @@ class BookingDto
     public function __construct($request)
     {
         $this->user_id = isset($request['user_id']) ? $request['user_id'] : null;
+        $this->booking_id = isset($request['booking_id']) ? $request['booking_id'] : null;
         $this->name = isset($request['name']) ? $request['name'] : null;
 
         if (isset(request()->company_id)) {
@@ -34,8 +36,7 @@ class BookingDto
                 ? auth()->user()->company_id
                 : null;
         }
-
-        $this->email = $request['email'];
+        $this->email = isset($request['email']) ? $request['email'] : null;
         $this->mobile_number = $request['mobile_number'];
         $this->whatsaap = $request['whatsaap'];
         $this->from = $request['from'];
@@ -52,6 +53,7 @@ class BookingDto
     public function toArray()
     {
         return [
+            'booking_id' => $this->booking_id,
             'user_id' => $this->user_id,
             'name' => $this->name,
             'company_id' => $this->company_id,

@@ -35,9 +35,24 @@ class Tab2Repository
     /**
      * Store a newly created resource in storage.
      */
+    // public function store(Tab2Dto $data)
+    // {
+    //     return $this->add($this->_model, $data->toArray());
+    // }
+
     public function store(Tab2Dto $data)
     {
-        return $this->add($this->_model, $data->toArray());
+        $dataArray = $data->toArray();
+
+        $existingRecord = $this->_model->where('booking_id', $dataArray['booking_id'])->first();
+
+        if ($existingRecord) {
+
+            $existingRecord->update($dataArray);
+            return $existingRecord;
+        }
+
+        return $this->add($this->_model, $dataArray);
     }
 
     /**

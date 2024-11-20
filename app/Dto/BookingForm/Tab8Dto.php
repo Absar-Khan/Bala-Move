@@ -5,8 +5,8 @@ namespace App\Dto\BookingForm;
 class Tab8Dto
 {
     public readonly string $booking_id;
-    public readonly string $note_for_customer;
-    public readonly string $note_for_company;
+    public readonly ?string $note_for_customer;
+    public readonly ?string $note_for_company;
 
 
 

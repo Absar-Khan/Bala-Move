@@ -65,7 +65,6 @@ class BillController extends Controller
             $this->_repo->store(BillDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
-            dd($th->getMessage());
             return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
         }
     }
@@ -85,7 +84,16 @@ class BillController extends Controller
 
         return view($this->_directory . '.show', compact('data'));
     }
+    public function receipt($id)
+    {
+        $data = $this->_repo->show($id);
 
+        if ($data == null) {
+            abort(404);
+        }
+
+        return view($this->_directory . '.view_receipt', compact('data'));
+    }
     /**
      * Show the form for editing the specified resource.
      *

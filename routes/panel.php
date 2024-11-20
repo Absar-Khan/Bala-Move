@@ -8,6 +8,7 @@ use App\Http\Controllers\CarConditionController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SettingController;
@@ -26,6 +27,7 @@ Route::group(
             Route::get('profile', 'editprofile')->name('myprofile');
             Route::put('edit-my-profile', 'updatemyprofile')->name('updatemyprofile');
             Route::get('discount', 'discount_setting')->name('discount_setting');
+            Route::post('startvalue', 'start_value')->name('start_value');
 
             Route::get('schedule/{date?}', 'schedule')->name('schedule');
         });
@@ -109,6 +111,28 @@ Route::group(
             Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
             Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
         });
+        Route::prefix('invoices')->as('invoices.')->controller(InvoiceController::class)->group(function () {
+            Route::get('', 'index')->name('index');
+            Route::post('store', 'store')->name('store');
+            Route::get('create', 'create')->name('create');
+            Route::get('receipt/{id}', 'receipt')->name('receipt');
+            Route::get('edit/{id}', 'edit')->name('edit');
+            Route::post('update/{id}', 'update')->name('update');
+            Route::get('destroy/{id}', 'destroy')->name('destroy');
+            Route::get('show/{id}', 'show')->name('show');
+            Route::post('{bilty}/upload-signature', 'uploadSignature')->name('uploadSignature');
+            Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
+            Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
+        });
+        Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(function () {
+            Route::get('', 'index')->name('index');
+            Route::post('store', 'store')->name('store');
+            Route::get('create', 'create')->name('create');
+            Route::get('receipt/{id}', 'receipt')->name('receipt');
+            Route::post('{bilty}/upload-signature', 'uploadSignature')->name('uploadSignature');
+            Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
+            Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
+        });
 
         Route::prefix('billty')->as('bilties.')->controller(BiltyController::class)->group(function () {
             Route::get('', 'index')->name('index');
@@ -118,7 +142,10 @@ Route::group(
             Route::post('update/{id}', 'update')->name('update');
             Route::get('destroy/{id}', 'destroy')->name('destroy');
             Route::get('show/{id}', 'show')->name('show');
-            // Route::post('{bilty}/upload-signature', 'uploadSignature')->name('uploadSignature');
+
+
+            Route::post('{bilty}/upload-signature', 'uploadSignature')->name('uploadSignature');
+
             Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
             Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
         });

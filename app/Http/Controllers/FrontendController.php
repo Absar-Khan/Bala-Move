@@ -50,10 +50,15 @@ class FrontendController extends Controller
                 $bookingDataTab9 = $booking->tab9;
             } else {
 
+                // $booking =  Booking::with([
+                //     'tab2' => function ($query) {
+                //         $query->latest();
+                //     }
+                // ])->findOrFail($booking_id);
                 $booking = $this->_repo->show($booking_id);
                 $bookingDataTab9 = null;
-            }
 
+            }
 
             $tab = "tab" . $tab;
 

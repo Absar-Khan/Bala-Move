@@ -1,0 +1,121 @@
+<?php
+
+namespace App\Dto;
+
+class InvoiceDto
+{
+    public ?string $booking_id;
+    public ?string $date;
+    public ?string $number;
+    public ?string $name;
+    public ?string $co;
+    public ?string $mobile;
+    public ?string $vehicle_number;
+    public ?string $gst_number;
+    public ?string $moving_date;
+    public ?string $from_name;
+    public ?string $from_details;
+    public ?string $to_name;
+    public ?string $to_details;
+    public ?string $freight_visibility;
+    public ?float $freight_value;
+    public ?string $packing_visibility;
+    public ?float $packing_value;
+    public ?string $loading_visibility;
+    public ?float $loading_value;
+    public ?string $unloading_visibility;
+    public ?float $unloading_value;
+    public ?string $unpacking_visibility;
+    public ?float $unpacking_value;
+    public ?string $insurance_visibility;
+    public ?float $insurance_value;
+    public ?string $car_visibility;
+    public ?float $car_value;
+    public ?string $storage_visibility;
+    public ?float $storage_value;
+    public ?string $gst_visibility;
+    public ?string $gst_percentage;
+    public ?string $status;
+
+    /**
+     * Create a new DTO instance.
+     *
+     * @param $request
+     */
+    public function __construct($request)
+    {
+        $this->booking_id = $request['booking_id'] ?? null;
+        $this->date = $request['date']?? null;
+        $this->number = $request['number'] ?? null;
+        $this->name = $request['name'] ?? null;
+        $this->co = $request['co'] ?? null;
+        $this->mobile = $request['mobile'] ?? null;
+        $this->vehicle_number = $request['vehicle_number'] ?? null;
+        $this->gst_number = $request['gst_number'] ?? null;
+        $this->moving_date = $request['moving_date'] ?? null;
+        $this->from_name = $request['from_name'] ?? null;
+        $this->from_details = $request['from_details'] ?? null;
+        $this->to_name = $request['to_name'] ?? null;
+        $this->to_details = $request['to_details'] ?? null;
+        $this->freight_visibility = $request['freight_visibility'];
+        $this->freight_value = $request['freight_value'] ?? null;
+        $this->packing_visibility = $request['packing_visibility'];
+        $this->packing_value = $request['packing_value'] ?? null;
+        $this->loading_visibility = $request['loading_visibility'];
+        $this->loading_value = $request['loading_value'] ?? null;
+        $this->unloading_visibility = $request['unloading_visibility'];
+        $this->unloading_value = $request['unloading_value'] ?? null;
+        $this->unpacking_visibility = $request['unpacking_visibility'];
+        $this->unpacking_value = $request['unpacking_value'] ?? null;
+        $this->insurance_visibility = $request['insurance_visibility'];
+        $this->insurance_value = $request['insurance_value'] ?? null;
+        $this->car_visibility = $request['car_visibility'] ?? null;
+        $this->car_value = $request['car_value'] ?? null;
+        $this->storage_visibility = $request['storage_visibility'] ?? null;
+        $this->storage_value = $request['storage_value'] ?? null;
+        $this->gst_visibility = $request['gst_visibility'] ?? null;
+        $this->gst_percentage = $request['gst_percentage'] ?? null;
+    }
+
+    public static function fromRequest($request): self
+    {
+        return new self($request);
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'booking_id' => $this->booking_id,
+            'date' => $this->date,
+            'number' => $this->number,
+            'name' => $this->name,
+            'co' => $this->co,
+            'mobile' => $this->mobile,
+            'vehicle_number' => $this->vehicle_number,
+            'gst_number' => $this->gst_number,
+            'moving_date' => $this->moving_date,
+            'from_name' => $this->from_name,
+            'from_details' => $this->from_details,
+            'to_name' => $this->to_name,
+            'to_details' => $this->to_details,
+            'freight_visibility' => $this->freight_visibility,
+            'freight_value' => $this->freight_value,
+            'packing_visibility' => $this->packing_visibility,
+            'packing_value' => $this->packing_value,
+            'loading_visibility' => $this->loading_visibility,
+            'loading_value' => $this->loading_value,
+            'unloading_visibility' => $this->unloading_visibility,
+            'unloading_value' => $this->unloading_value,
+            'unpacking_visibility' => $this->unpacking_visibility,
+            'unpacking_value' => $this->unpacking_value,
+            'insurance_visibility' => $this->insurance_visibility,
+            'insurance_value' => $this->insurance_value,
+            'car_visibility' => $this->car_visibility,
+            'car_value' => $this->car_value,
+            'storage_visibility' => $this->storage_visibility,
+            'storage_value' => $this->storage_value,
+            'gst_visibility' => $this->gst_visibility,
+            'gst_percentage' => $this->gst_percentage,
+        ];
+    }
+}

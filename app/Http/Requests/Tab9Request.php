@@ -27,9 +27,9 @@ class Tab9Request extends FormRequest
         return [
             'booking_id' => 'required|exists:bookings,id',
             'company_id' => 'required|exists:companies,id',
-            'amount' => 'required|numeric',
-            'premium' => 'required|numeric',
-            'type' => 'required|string|max:255',
+            'amount' => 'nullable|numeric',
+            'premium' => 'nullable|numeric',
+            'type' => 'nullable|string|max:255',
         ];
     }
     protected function failedValidation(Validator $validator)
