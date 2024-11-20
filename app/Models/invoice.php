@@ -15,5 +15,37 @@ class invoice extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['name', 'status'];
+    protected $fillable = [
+        'booking_id',
+        'date',
+        'number',
+        'name',
+        'co',
+        'mobile',
+        'vehicle_number',
+        'gst_number',
+        'moving_date',
+        'from_name',
+        'from_details',
+        'to_name',
+        'to_details',
+        'freight_visibility',
+        'freight_value',
+        'packing_visibility',
+        'packing_value',
+        'loading_visibility',
+        'loading_value',
+        'unloading_visibility',
+        'unloading_value',
+        'unpacking_visibility',
+        'unpacking_value',
+        'insurance_visibility',
+        'insurance_value',
+        'car_visibility',
+        'car_value',
+        'storage_visibility',
+        'storage_value',
+        'gst_visibility',
+        'gst_percentage',
+    ];
 }

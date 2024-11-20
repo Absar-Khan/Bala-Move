@@ -37,17 +37,11 @@ class invoiceRepository
      */
     public function store(invoiceDto $data)
     {
+
         $dataArray = $data->toArray();
-        $image = $dataArray['image'];
-
-        unset($dataArray['image']);
-
         $dataResult = $this->add($this->_model, $dataArray);
 
-        if ($image != null) {
-            $imageUploaded = $this->uploadFile($image, $this->_imgPath);
-            $dataResult->images()->create($imageUploaded);
-        }
+
 
         return true;
     }
