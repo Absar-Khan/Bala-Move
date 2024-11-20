@@ -38,9 +38,16 @@ class Tab8Repository
     public function store(Tab8Dto $data)
     {
         $dataArray = $data->toArray();
-        $dataResult = $this->add($this->_model, $dataArray);
 
-        return true;
+        $existingRecord = $this->_model->where('booking_id', $dataArray['booking_id'])->first();
+
+        if ($existingRecord) {
+
+            $existingRecord->update($dataArray);
+            return $existingRecord;
+        }
+
+        return $this->add($this->_model, $dataArray);
     }
 
     /**
