@@ -52,8 +52,8 @@ class UserSeeder extends Seeder
             'tag_line' => 'transport company',
             'domain' => 'https://companyname.com',
         ]);
-        $company->file()->create(['name' => 'profile.jpg', 'path' => 'users/profile.png', 'type' => Constants::PROFILETYPE]);
-        $company->file()->create(['name' => 'profile.jpg', 'path' => 'users/profile.png', 'type' => Constants::STAMP]);
+        $company->file()->create(['name' => 'logo.png', 'path' => 'settings/logo.png', 'type' => Constants::PROFILETYPE]);
+        $company->file()->create(['name' => 'logo.png', 'path' => 'settings/logo.png', 'type' => Constants::STAMP]);
 
         $employee = $company->employee()->create([
             'username' => 'employeecompany',
