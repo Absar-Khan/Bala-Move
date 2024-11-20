@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Dto\DefaultValueDto;
 use App\Dto\UserDto;
+use App\Http\Requests\DefaultValueRequest;
 use App\Repositories\UserRepository;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ReminderRequest;
@@ -84,5 +86,11 @@ class UserController extends Controller
     public function reminder_store(ReminderRequest $request)
     {
         dd($request->all());
+    }
+    public function start_value(DefaultValueRequest $request)
+    {
+        // dd($request->all());
+        $this->_repo->start_value(DefaultValueDto::fromRequest($request->validated()));
+        return back()->with('success', 'Successfully created.');
     }
 }
