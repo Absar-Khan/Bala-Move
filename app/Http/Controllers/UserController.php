@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Dto\DefaultValueDto;
 use App\Dto\UserDto;
 use App\Http\Requests\DefaultValueRequest;
+use App\Models\DefaultValue;
 use App\Repositories\UserRepository;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ReminderRequest;
@@ -67,7 +68,8 @@ class UserController extends Controller
 
     public function discount_setting()
     {
-        return view($this->_directory . '.discount_setting');
+        $value=DefaultValue::first();
+        return view($this->_directory . '.discount_setting',compact('value'));
     }
 
     public function schedule($date = null)
