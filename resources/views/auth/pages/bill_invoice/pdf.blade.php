@@ -58,7 +58,7 @@
 
     <div class="container">
         <table>
-            <!-- First Row -->
+
             <tr>
                 <td class="label">Bill No:</td>
                 <td>{{ $data->number }}</td>
@@ -66,7 +66,7 @@
                 <td>{{ $data->date }}</td>
             </tr>
 
-            <!-- Second Row -->
+
             <tr>
                 <td class="label">Name:</td>
                 <td>{{ $data->name }}</td>
@@ -86,7 +86,7 @@
                 <td>{{ $data->moving_date }}</td>
             </tr>
 
-            <!-- From Section -->
+
             <tr>
                 <td class="label">From Name:</td>
                 <td>{{ $data->from_name }}</td>
@@ -94,7 +94,7 @@
                 <td>{{ $data->from_address }}</td>
             </tr>
 
-            <!-- To Section -->
+
             <tr>
                 <td class="label">To Name:</td>
                 <td>{{ $data->to_name }}</td>
@@ -102,7 +102,7 @@
                 <td>{{ $data->to_address }}</td>
             </tr>
 
-            <!-- Additional Charges -->
+
             <tr>
                 <td class="label">Freight:</td>
                 <td>{{ $data->freight_value }}</td>
@@ -124,7 +124,7 @@
                 <td>{{ $data->car_value }}</td>
             </tr>
 
-            <!-- Totals -->
+
             <tr>
                 <td class="label">Sub Total:</td>
                 <td>{{ $data->sub_total }}</td>
@@ -137,7 +137,7 @@
                 <td>{{ $data->total }}</td>
             </tr>
 
-            <!-- Payment Methods -->
+
             <tr>
                 <td class="label">Payment Method:</td>
                 <td class="full-width">
@@ -145,7 +145,7 @@
                 </td>
             </tr>
 
-            <!-- Footer -->
+
             <tr>
                 <td colspan="4" class="footer">
                     <p>Company Name: {{ auth()->user()->company->name }}</p>

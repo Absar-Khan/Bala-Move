@@ -18,7 +18,8 @@
                     <th>Vehicle Number</th>
                     <th>GST Number</th>
                     <th>Moving Date</th>
-                    <th>More Option</th>
+                    <th>Bill Detail</th>
+                    <th>Invoice Detail</th>
                 </tr>
             </thead>
             <tbody>
@@ -38,7 +39,14 @@
                             <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
                                 data-bs-target="#moreOptionsModal__{{ $item->id }}">
                                 <i class="fa fa-plus"></i>
-                                MORE OPTIONS
+                                Bill
+                            </button>
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-info" data-bs-toggle="modal"
+                                data-bs-target="#moreOptionsModal__{{ $item->id }}">
+                                <i class="fa fa-plus"></i>
+                               Invoice
                             </button>
                         </td>
                     </tr>
@@ -64,7 +72,11 @@
                                         <a href="{{ route('invoices.show', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             Details </a>
-                                             <a href="{{ route('invoices.viewPdf', $item->id) }}"target="_blank" class="btn btn-light m-2">
+                                        <a href="{{ route('invoices.receipt', $item->id) }}" class="btn btn-light m-2">
+                                            <i class="fa fa-eye"></i>
+                                            view receipt</a>
+                                        <a href="{{ route('invoices.viewPdf', $item->id) }}"target="_blank"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i> View PDF
                                         </a>
                                         <a href="{{ route('invoices.downloadPdf', $item->id) }}"

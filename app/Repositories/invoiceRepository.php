@@ -7,7 +7,7 @@ use App\Helper\BaseQuery;
 use App\Helper\FileUpload;
 use App\Models\invoice;
 
-class invoiceRepository
+class InvoiceRepository
 {
     use BaseQuery, FileUpload;
 
@@ -19,7 +19,7 @@ class invoiceRepository
      *
      * @return $reauest, $modal
      */
-    public function __construct(invoice $model)
+    public function __construct(Invoice $model)
     {
         $this->_model = $model;
     }
@@ -35,7 +35,7 @@ class invoiceRepository
     /**
      * Store a newly created resource in storage.
      */
-    public function store(invoiceDto $data)
+    public function store(InvoiceDto $data)
     {
 
         $dataArray = $data->toArray();
