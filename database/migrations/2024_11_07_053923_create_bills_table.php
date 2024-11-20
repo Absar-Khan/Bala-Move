@@ -27,6 +27,10 @@ return new class extends Migration
             $table->string('shifting_date');
             $table->string('payment_mode');
             $table->string('mobile_no');
+            $table->string('sig_name')->nullable();
+            $table->string('sig_email')->unique()->nullable();
+            $table->string('sig_contact')->nullable();
+            $table->text('signature')->nullable();
             $table->timestamps();
         });
     }

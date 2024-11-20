@@ -5,7 +5,10 @@ namespace App\Dto;
 class SignatureDto
 {
 
-    public $file;
+    public $signatureData;
+    public $email;
+    public $name;
+    public $phone;
 
     /**
      * Create a new controller instance.
@@ -14,20 +17,34 @@ class SignatureDto
      */
     public function __construct($request)
     {
-        $this->file = isset(request()->file) ? request()->file : null;
-
+        $this->signatureData = isset($request['signatureData']) ? $this->decodeBase64($request['signatureData']) : null;
+        $this->email = $request['email'];
+        $this->phone = $request['phone'];
+        $this->name = $request['name'];
     }
-
+    private function decodeBase64($base64Data)
+    {
+        $encodedData = preg_replace('/^data:image\/\w+;base64,/', '', $base64Data);
+        return base64_decode($encodedData);
+    }
     public static function fromRequest($request)
     {
+
+
         return new self($request);
     }
 
+
     public function toArray()
     {
+
+        // dd(request()->all());
         return [
 
-            'file' => $this->file
+            'sig_name' => $this->name,
+            'sig_email' => $this->email,
+            'sig_contact' => $this->phone,
+            'signature' => $this->signatureData,
         ];
     }
 }

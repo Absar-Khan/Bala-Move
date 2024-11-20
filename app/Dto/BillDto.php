@@ -23,6 +23,7 @@ class BillDto
      */
     public function __construct($request)
     {
+        //dd($request);
         $this->booking_id = isset($request['booking_id']) ? $request['booking_id'] : null;
         $this->name = isset($request['name']) ? $request['name'] : null;
         $this->move_from = isset($request['move_from']) ? $request['move_from'] : null;
@@ -33,12 +34,14 @@ class BillDto
         $this->total = isset($request['total']) ? $request['total'] : null;
         $this->shifting_date = isset($request['shifting_date']) ? $request['shifting_date'] : null;
         $this->payment_mode = isset($request['payment_mode']) ? $request['payment_mode'] : null;
-        $this->mobile_no = isset($reauest['mobile_no']) ? $request['mobile_no'] : null;
+        $this->mobile_no = isset($request['mobile_no']) ? $request['mobile_no'] : null;
     }
 
     public static function fromRequest($request)
     {
+
         return new self($request);
+        dd($request);
     }
 
     public function toArray()
@@ -57,5 +60,4 @@ class BillDto
             'mobile_no' => $this->mobile_no,
         ];
     }
-
 }

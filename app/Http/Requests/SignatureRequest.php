@@ -21,8 +21,14 @@ class SignatureRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'file' => 'required|file|mimes:jpg,png,jpeg,pdf|max:2048',
-        ];
+        // dd(request()->all());
+        return
+            [
+                'name' => 'required|string',
+                'phone' => 'required|string',
+                'email' => 'required|email',
+                'signatureData' => 'required',
+
+            ];
     }
 }

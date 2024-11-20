@@ -4,13 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Dto\BillDto;
 use App\Dto\SignatureDto;
-use App\Http\Requests\SignatureRequest;
-use App\Repositories\BillRepository;
-use App\Http\Requests\BillRequest;
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Barryvdh\DomPDF\Facade\Pdf;
+use App\Http\Requests\BillRequest;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use App\Repositories\BillRepository;
+use App\Http\Requests\SignatureRequest;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class BillController extends Controller
 {
@@ -145,12 +146,27 @@ class BillController extends Controller
 
     public function uploadSignature(SignatureRequest $request, $id)
     {
-
         try {
             $this->_repo->uploadSignature($id, SignatureDto::fromRequest($request->validated()));
+            // return redirect()->back()->with('messages', 'successfully stored signature');
             return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
         } catch (\Throwable $th) {
+            if ($th instanceof NotFoundHttpException) {
+                $message = $th->getMessage();
+                return redirect()->route($this->_route . '.index')->with('error', $message);
+            } else {
+                return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+            }
+        }
+    }
 
+    public function uploadSignatureBill(SignatureRequest $request, $id)
+    {
+        try {
+            $this->_repo->uploadSignatureBill($id, SignatureDto::fromRequest($request->validated()));
+            return redirect()->back()->with('messages', ' signature  sent to company  successfully');
+            // return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
+        } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage();
                 return redirect()->route($this->_route . '.index')->with('error', $message);
@@ -177,7 +193,15 @@ class BillController extends Controller
         if (!$data) {
             abort(404, 'Bill not found');
         }
+
         $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
         return $pdf->stream('bill_' . $id . '.pdf');
+    }
+    public function getRecipt()
+    {
+        $receiptId = DB::table('bills')->latest()->first();
+
+
+        return view('auth.pages.signature.form', compact('receiptId'));
     }
 }

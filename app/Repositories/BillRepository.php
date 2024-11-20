@@ -83,6 +83,7 @@ class BillRepository
     }
     public function uploadSignature($id, SignatureDto $data)
     {
+        //  dd($data);
         $dataResult = $this->checkRecord($id);
         $dataArray = $data->toArray();
 
@@ -98,5 +99,35 @@ class BillRepository
             $profileUpload['type'] = Constants::THUMBNAILTYPE;
             $dataResult->file()->create($profileUpload);
         }
+    }
+
+    public function uploadSignatureBill($id, SignatureDto $data)
+    {
+        $dataResult = $this->checkRecord($id);
+
+        if (!$dataResult) {
+            throw new \Exception("Record not found for ID: {$id}");
+        }
+
+        // Generate a unique file name for the signature
+        $fileName = uniqid('signature_') . '.png';
+        $filePath = public_path('images/signatures/' . $fileName);
+
+        // Ensure the directory exists
+        $directory = dirname($filePath);
+        if (!is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        file_put_contents($filePath, $data->signatureData);
+
+        $dataResult->update([
+            'sig_name'   => $data->name,
+            'sig_email'  => $data->email,
+            'sig_contact' => $data->phone,
+            'signature'  => 'images/signatures/' . $fileName,
+        ]);
+
+        return response()->json(['message' => 'Signature updated successfully.']);
     }
 }

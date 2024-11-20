@@ -105,8 +105,13 @@
         <tr>
             <th>Signature</th>
             <td>
-                <img src="{{ $signatureBase64 }}" alt="Signature" style="width: 100px;">
+                @if (!empty($data->signature))
+                    <img src="{{ $data->signature }}" alt="Signature" style="width: 100px;">
+                @else
+                    <span>No Signature</span>
+                @endif
             </td>
+
         </tr>
     </table>
 </body>

@@ -51,7 +51,6 @@ Route::prefix('bookings')->as('bookings.')->controller(BookingController::class)
     Route::post('update/{id}/{company_id}', 'update')->name('update');
     Route::get('booking-preview/{booking_id}', 'preview_booking')->name('booking.preview');
     Route::get('preview/{company_id}/{booking_id}', 'preview')->name('preview');
-
 });
 
 Route::prefix('tab2s')->as('tab2s.')->controller(Tab2Controller::class)->group(function () {
@@ -113,12 +112,7 @@ Route::prefix('reviews')->as('reviews.')->controller(ReviewsController::class)->
 Route::prefix('representatives')->as('representatives.')->controller(RepresentativeController::class)->group(function () {
     Route::post('store', 'store')->name('store');
 });
-Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(function () {
-    Route::get('edit/{id}', 'edit')->name('edit');
-    Route::post('update/{id}', 'update')->name('update');
-    Route::get('destroy/{id}', 'destroy')->name('destroy');
-    Route::get('show/{id}', 'show')->name('show');
-});
+
 Route::post('/bookdemo', [DemoController::class, 'bookdemo'])->name('savedemorequest');
 Route::post('/contact', [ContactController::class, 'contact'])->name('savecontactrequest');
 
@@ -137,3 +131,21 @@ Route::prefix('/account/')->group(function () {
         return view('auth.verify');
     })->name('verify_email')->middleware('CheckVerifiedAccount');
 });
+// Route::get('bills/signature/{receiptId}', function ($receiptId) {
+//     return view('auth.pages.signature.form', compact('receiptId'));
+// })->name('send.receipt');
+
+
+
+Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(
+    function () {
+        Route::post('upload-signature/{id}', [BillController::class, 'uploadSignature'])->name('uploadSignature');
+        Route::get('/signature/{receiptId}', [BillController::class, 'getRecipt'])->name('send.receipt');
+    }
+);
+Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(
+    function () {
+        Route::post('upload-signature/{id}', [BillController::class, 'uploadSignatureBill'])->name('uploadSignature');
+        Route::get('/signature/{receiptId}', [BillController::class, 'getRecipt'])->name('send.receipt');
+    }
+);

@@ -30,13 +30,12 @@
                     @endif
 
                     @if ($company)
-                        <img src="{{ auth()->user()->profile() }}"
+                        <img src="{{ $company->logo() }}"
                             style="width: auto; height: auto; max-width: 100%; max-height: 100%;"
-                            alt="{{ auth()->user()->name }}" />
+                            alt="{{ $company->name }}" />
                         <h4 class="mt-3" style="color: #ed1c24;">{{ $company->name }}</h4>
                         <p class="mt-2">{{ $company->tag_line }}</p>
                     @else
-                        <p>Company data is missing!</p>
                     @endif
                 </div>
 
