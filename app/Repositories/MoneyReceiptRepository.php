@@ -34,6 +34,7 @@ class MoneyReceiptRepository
         return $this->get_all($this->_model);
     }
 
+
     /**
      * Store a newly created resource in storage.
      */
