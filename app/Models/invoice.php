@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,6 +11,14 @@ class Invoice extends Model
 {
     use HasFactory, HasUuids;
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            CreatedByScope::billnumberCreatedBy($model);
+        });
+    }
     /**
      * The attributes that are mass assignable.
      *

@@ -56,7 +56,6 @@ class InvoiceController extends Controller
      */
     public function store(InvoiceRequest $request)
     {
-
         try {
             $this->_repo->store(invoiceDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');

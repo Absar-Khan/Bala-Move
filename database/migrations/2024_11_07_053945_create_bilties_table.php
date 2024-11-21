@@ -41,10 +41,12 @@ return new class extends Migration
 
             // Goods details fields
             $table->text('goods_description')->nullable();
+            $table->string('number')->nullable();
             $table->float('actual_weight')->nullable();
             $table->float('charged_weight')->nullable();
             $table->enum('weight_unit', ['kg', 'm3', 'ltr', 'CBM', 'cft', 'ftl', 'none'])->nullable();
             $table->text('private_marks')->nullable();
+            $table->text('note')->nullable();
 
             // Insurance fields
             $table->string('insurance_company')->nullable();
@@ -66,7 +68,8 @@ return new class extends Migration
             $table->string('unloading')->nullable();
             $table->decimal('other_charges', 10, 2)->nullable();
             $table->string('gst_payable')->nullable();
-
+            $table->string('st_charge')->nullable();
+            $table->string('gst_charge')->nullable();
             $table->string('status')->default('1');
             $table->timestamps();
         });
