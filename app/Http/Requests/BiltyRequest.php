@@ -57,6 +57,7 @@ class BiltyRequest extends FormRequest
             'freight' => 'nullable|numeric',
             'to_pay' => 'nullable|numeric',
             'payable_at' => 'nullable|string',
+            'paid' => 'nullable|string',
             'packing' => 'nullable|string',
             'loading' => 'nullable|string',
             'unloading' => 'nullable|string',
