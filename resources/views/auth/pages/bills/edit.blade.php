@@ -54,6 +54,8 @@
                         <option value="cash" {{$data->payment_mode=='cash'?'selected':''}}>Cash</option>
                         <option value="card" {{$data->payment_mode=='card'?'selected':''}}>Card</option>
                         <option value="banktransfer" {{$data->payment_mode=='banktransfer'?'selected':''}}>Bank Transfer</option>
+                        <option value="upi" {{$data->payment_mode=='upi'?'selected':''}}>UPI</option>
+
                     </select>
                     </div>
                     <div class="col-md-6">

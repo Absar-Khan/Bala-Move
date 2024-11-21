@@ -43,6 +43,11 @@
                                 type="button" role="tab" aria-controls="payments"
                                 aria-selected="false">Payments</button>
                         </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="invoice-tab" data-bs-toggle="tab" data-bs-target="#invoice"
+                                type="button" role="tab" aria-controls="invoice"
+                                aria-selected="false">Invoice</button>
+                        </li>
                     </ul>
                     <div class="tab-content mt-3" id="billTabsContent">
                         <!-- Bilty Tab -->
@@ -151,6 +156,7 @@
                                 <textarea class="form-control" id="goodsDescription" name="goods_description"></textarea>
                             </div>
                             <div class="mb-3">
+
                                 <label for="actualWeight" class="form-label">Number</label>
                                 <input type="number" class="form-control" id="actualWeight" name="number">
                             </div>

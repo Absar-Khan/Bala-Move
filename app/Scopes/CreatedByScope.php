@@ -25,6 +25,7 @@ class CreatedByScope
 
     public static function billnumberCreatedBy(Model $model)
     {
+
         $defaultvalue=DefaultValue::where('user_id',auth()->user()->id)->first();
         if($defaultvalue)
         {
@@ -38,6 +39,7 @@ class CreatedByScope
             $model->number = rand(10, 99);
         }
     }
+
     public static function lrnumberCreatedBy(Model $model)
     {
         $model->lr_number = 'LR-' . time();
