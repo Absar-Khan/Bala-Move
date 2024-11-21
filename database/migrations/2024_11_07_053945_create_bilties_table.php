@@ -62,6 +62,7 @@ return new class extends Migration
             $table->decimal('freight', 10, 2)->nullable();
             $table->decimal('to_pay', 10, 2)->nullable();
             $table->string('payable_at')->nullable();
+            $table->string('paid')->nullable();
             $table->string('packing')->nullable();
 
             $table->string('loading')->nullable();

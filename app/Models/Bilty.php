@@ -55,6 +55,7 @@ class Bilty extends Model
         'freight',
         'to_pay',
         'payable_at',
+        'paid',
         'packing',
         'loading',
         'unloading',

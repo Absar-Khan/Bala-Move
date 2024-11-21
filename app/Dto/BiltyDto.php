@@ -39,6 +39,7 @@ class BiltyDto
     public ?float $freight;
     public ?float $to_pay;
     public ?string $payable_at;
+    public ?string $paid;
     public ?string $packing;
     public ?string $loading;
     public ?string $unloading;
@@ -92,6 +93,7 @@ class BiltyDto
         $this->freight = $request['freight'] ?? null;
         $this->to_pay = $request['to_pay'] ?? null;
         $this->payable_at = $request['payable_at'] ?? null;
+        $this->paid = $request['paid'] ?? null;
         $this->packing = $request['packing'] ?? null;
         $this->loading = $request['loading'] ?? null;
         $this->unloading = $request['unloading'] ?? null;
@@ -158,6 +160,7 @@ class BiltyDto
             'freight' => $this->freight,
             'to_pay' => $this->to_pay,
             'payable_at' => $this->payable_at,
+            'paid' => $this->paid,
             'packing' => $this->packing,
             'loading' => $this->loading,
             'unloading' => $this->unloading,

@@ -216,11 +216,15 @@
                         <div class="tab-pane fade" id="halting-charges" role="tabpanel"
                             aria-labelledby="halting-charges-tab">
                             <div class="mb-3">
-                                <label for="haltingAmount" class="form-label">Halting Charges Amount</label>
+                                <label for="haltingAmount" class="form-label">
+                                    amount <span id="amountDisplay">------</span> per day
+                                </label>
                                 <input type="number" class="form-control" id="haltingAmount" name="halting_amount">
                             </div>
                             <div class="mb-3">
-                                <label for="haltingPerDay" class="form-label">Halting Charges Per Day</label>
+                                <label for="haltingPerDay" class="form-label">
+                                    after <span id="daysDisplay">------</span> days
+                                </label>
                                 <input type="text" class="form-control" id="haltingPerDay"
                                     name="halting_per_day">
                             </div>
@@ -239,6 +243,10 @@
                             <div class="mb-3">
                                 <label for="payableAt" class="form-label">To Be Paid At</label>
                                 <input type="text" class="form-control" id="payableAt" name="payable_at">
+                            </div>
+                            <div class="mb-3">
+                                <label for="payableAt" class="form-label">Paid</label>
+                                <input type="number" class="form-control" id="payableAt" name="paid">
                             </div>
                             <div class="mb-3">
                                 <label for="packing" class="form-label">Packing</label>
@@ -311,3 +319,17 @@
     </x-auth.card>
 
 </x-layouts.auth>
+<script>
+    const haltingAmountInput = document.getElementById('haltingAmount');
+    const haltingPerDayInput = document.getElementById('haltingPerDay');
+    const amountDisplay = document.getElementById('amountDisplay');
+    const daysDisplay = document.getElementById('daysDisplay');
+
+    haltingAmountInput.addEventListener('input', () => {
+        amountDisplay.textContent = haltingAmountInput.value || '------';
+    });
+
+    haltingPerDayInput.addEventListener('input', () => {
+        daysDisplay.textContent = haltingPerDayInput.value || '------';
+    });
+</script>

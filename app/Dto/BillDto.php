@@ -41,7 +41,6 @@ class BillDto
     {
 
         return new self($request);
-        dd($request);
     }
 
     public function toArray()
