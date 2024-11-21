@@ -43,6 +43,11 @@
                                 type="button" role="tab" aria-controls="payments"
                                 aria-selected="false">Payments</button>
                         </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="invoice-tab" data-bs-toggle="tab" data-bs-target="#invoice"
+                                type="button" role="tab" aria-controls="invoice"
+                                aria-selected="false">Invoice</button>
+                        </li>
                     </ul>
                     <div class="tab-content mt-3" id="billTabsContent">
                         <!-- Bilty Tab -->
@@ -76,8 +81,9 @@
                             <div class="mb-3">
                                 <label for="riskCarrier" class="form-label">Risk</label>
                                 <select class="form-select" id="riskCarrier" name="risk_carrier">
-                                    <option value="carrier">Carrier</option>
                                     <option value="owner">Owner</option>
+                                    <option value="carrier">Carrier</option>
+
                                 </select>
                             </div>
                         </div>
@@ -151,11 +157,11 @@
                                 <textarea class="form-control" id="goodsDescription" name="goods_description"></textarea>
                             </div>
                             <div class="mb-3">
-                                <label for="actualWeight" class="form-label">Actual Weight (kg)</label>
+                                <label for="actualWeight" class="form-label">Actual Weight </label>
                                 <input type="number" class="form-control" id="actualWeight" name="actual_weight">
                             </div>
                             <div class="mb-3">
-                                <label for="chargedWeight" class="form-label">Charged Weight (kg)</label>
+                                <label for="chargedWeight" class="form-label">Charged Weight </label>
                                 <input type="number" class="form-control" id="chargedWeight" name="charged_weight">
                             </div>
                             <div class="mb-3">
