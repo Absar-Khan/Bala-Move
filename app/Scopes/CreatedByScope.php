@@ -3,6 +3,7 @@
 namespace App\Scopes;
 
 use App\Helper\GenerateSlug;
+use App\Models\DefaultValue;
 use Illuminate\Database\Eloquent\Model;
 
 class CreatedByScope
@@ -22,13 +23,29 @@ class CreatedByScope
         $model->job_no = 'JOB-' . str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
     }
 
-    public static function receiptnumberCreatedBy(Model $model)
+    public static function billnumberCreatedBy(Model $model)
     {
-        $model->receipt_number = 'REC-' . date('Ymd') . str_pad(rand(0, 99999), 5, '0', STR_PAD_LEFT);
+        $defaultvalue=DefaultValue::where('user_id',auth()->user()->id)->first();
+        if($defaultvalue)
+        {
+            $nextnumber=$defaultvalue->start_value+1;
+            $defaultvalue->start_value=$nextnumber;
+            $defaultvalue->save();
+            $model->number = $nextnumber;
+        }
+        else
+        {
+            $model->number = rand(10, 99);
+        }
     }
     public static function lrnumberCreatedBy(Model $model)
     {
         $model->lr_number = 'LR-' . time();
+    }
+
+    public static function receiptnumberCreatedBy(Model $model)
+    {
+        $model->receipt_number = 'REC-' .time();
     }
 
     public static function setSlug(Model $model)

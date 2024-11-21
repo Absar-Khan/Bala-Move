@@ -42,10 +42,12 @@ class BiltyRequest extends FormRequest
             'consignee_mobile' => 'nullable|string',
             'consignee_gst' => 'nullable|string',
             'goods_description' => 'nullable|string',
+            'number' => 'nullable|string',
             'actual_weight' => 'nullable|numeric',
             'charged_weight' => 'nullable|numeric',
             'weight_unit' => 'nullable|string',
             'private_marks' => 'nullable|string',
+            'note' => 'nullable|string',
             'insurance_company' => 'nullable|string',
             'policy_number' => 'nullable|string',
             'policy_date' => 'nullable|date',
@@ -60,6 +62,8 @@ class BiltyRequest extends FormRequest
             'unloading' => 'nullable|string',
             'other_charges' => 'nullable|numeric',
             'gst_payable' => 'nullable|string',
+            'st_charge' => 'nullable|string',
+            'gst_charge' => 'nullable|string',
         ];
     }
 }

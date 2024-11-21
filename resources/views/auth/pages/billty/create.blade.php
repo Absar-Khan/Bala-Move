@@ -76,8 +76,8 @@
                             <div class="mb-3">
                                 <label for="riskCarrier" class="form-label">Risk</label>
                                 <select class="form-select" id="riskCarrier" name="risk_carrier">
-                                    <option value="carrier">Carrier</option>
                                     <option value="owner">Owner</option>
+                                    <option value="carrier">Carrier</option>
                                 </select>
                             </div>
                         </div>
@@ -128,10 +128,10 @@
                                 <label for="consigneeAddress" class="form-label">Consignee Address</label>
                                 <textarea class="form-control" id="consigneeAddress" name="consignee_address"></textarea>
                             </div>
-                            <div class="mb-3">
+                            {{-- <div class="mb-3">
                                 <label for="consigneeCity" class="form-label">City</label>
                                 <input type="text" class="form-control" id="consigneeCity" name="consignee_city">
-                            </div>
+                            </div> --}}
                             <div class="mb-3">
                                 <label for="consigneeMobile" class="form-label">Mobile Number</label>
                                 <input type="text" class="form-control" id="consigneeMobile"
@@ -147,15 +147,19 @@
                         <div class="tab-pane fade" id="goods-details" role="tabpanel"
                             aria-labelledby="goods-details-tab">
                             <div class="mb-3">
-                                <label for="goodsDescription" class="form-label">No/Description</label>
+                                <label for="goodsDescription" class="form-label">Description</label>
                                 <textarea class="form-control" id="goodsDescription" name="goods_description"></textarea>
                             </div>
                             <div class="mb-3">
-                                <label for="actualWeight" class="form-label">Actual Weight (kg)</label>
+                                <label for="actualWeight" class="form-label">Number</label>
+                                <input type="number" class="form-control" id="actualWeight" name="number">
+                            </div>
+                            <div class="mb-3">
+                                <label for="actualWeight" class="form-label">Actual Weight</label>
                                 <input type="number" class="form-control" id="actualWeight" name="actual_weight">
                             </div>
                             <div class="mb-3">
-                                <label for="chargedWeight" class="form-label">Charged Weight (kg)</label>
+                                <label for="chargedWeight" class="form-label">Charged Weight</label>
                                 <input type="number" class="form-control" id="chargedWeight" name="charged_weight">
                             </div>
                             <div class="mb-3">
@@ -171,8 +175,12 @@
                                 </select>
                             </div>
                             <div class="mb-3">
-                                <label for="privateMarks" class="form-label">Private Marks/Note</label>
+                                <label for="privateMarks" class="form-label">Private Marks</label>
                                 <textarea class="form-control" id="privateMarks" name="private_marks"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="privateMarks" class="form-label">Note</label>
+                                <textarea class="form-control" id="privateMarks" name="note"></textarea>
                             </div>
                         </div>
 
@@ -237,6 +245,14 @@
                             <div class="mb-3">
                                 <label for="unloading" class="form-label">Unloading</label>
                                 <input type="text" class="form-control" id="unloading" name="unloading">
+                            </div>
+                            <div class="mb-3">
+                                <label for="otherCharges" class="form-label"> ST Charge</label>
+                                <input type="number" class="form-control" id="STCharge" name="st_charge">
+                            </div>
+                            <div class="mb-3">
+                                <label for="otherCharges" class="form-label">GST Charge</label>
+                                <input type="number" class="form-control" id="GSTCharge" name="gst_charge">
                             </div>
                             <div class="mb-3">
                                 <label for="otherCharges" class="form-label">Other Charges</label>

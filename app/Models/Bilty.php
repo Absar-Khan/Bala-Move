@@ -40,10 +40,12 @@ class Bilty extends Model
         'consignee_mobile',
         'consignee_gst',
         'goods_description',
+        'number',
         'actual_weight',
         'charged_weight',
         'weight_unit',
         'private_marks',
+        'note',
         'insurance_company',
         'policy_number',
         'policy_date',
@@ -58,6 +60,8 @@ class Bilty extends Model
         'unloading',
         'other_charges',
         'gst_payable',
+        'st_charge',
+        'gst_charge',
     ];
 
     public function booking()

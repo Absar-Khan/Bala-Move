@@ -24,10 +24,12 @@ class BiltyDto
     public ?string $consignee_mobile;
     public ?string $consignee_gst;
     public ?string $goods_description;
+    public ?string $number;
     public ?float $actual_weight;
     public ?float $charged_weight;
     public ?string $weight_unit;
     public ?string $private_marks;
+    public ?string $note;
     public ?string $insurance_company;
     public ?string $policy_number;
     public ?string $policy_date;
@@ -42,6 +44,8 @@ class BiltyDto
     public ?string $unloading;
     public ?string $other_charges;
     public ?string $gst_payable;
+    public ?string $st_charge;
+    public ?string $gst_charge;
 
     /**
      * Create a new DTO instance.
@@ -70,10 +74,12 @@ class BiltyDto
         $this->consignee_mobile = $request['consignee_mobile'] ?? null;
         $this->consignee_gst = $request['consignee_gst'] ?? null;
         $this->goods_description = $request['goods_description'] ?? null;
+        $this->number = $request['number'] ?? null;
         $this->actual_weight = $request['actual_weight'] ?? null;
         $this->charged_weight = $request['charged_weight'] ?? null;
         $this->weight_unit = $request['weight_unit'] ?? null;
         $this->private_marks = $request['private_marks'] ?? null;
+        $this->note = $request['note'] ?? null;
         $this->insurance_company = $request['insurance_company'] ?? null;
         $this->policy_number = $request['policy_number'] ?? null;
         $this->policy_date = $request['policy_date'] ?? null;
@@ -88,6 +94,8 @@ class BiltyDto
         $this->unloading = $request['unloading'] ?? null;
         $this->other_charges = $request['other_charges'] ?? null;
         $this->gst_payable = $request['gst_payable'] ?? null;
+        $this->st_charge = $request['st_charge'] ?? null;
+        $this->gst_charge = $request['gst_charge'] ?? null;
     }
 
     /**
@@ -129,10 +137,12 @@ class BiltyDto
             'consignee_mobile' => $this->consignee_mobile,
             'consignee_gst' => $this->consignee_gst,
             'goods_description' => $this->goods_description,
+            'number' => $this->number,
             'actual_weight' => $this->actual_weight,
             'charged_weight' => $this->charged_weight,
             'weight_unit' => $this->weight_unit,
             'private_marks' => $this->private_marks,
+            'note' => $this->note,
             'insurance_company' => $this->insurance_company,
             'policy_number' => $this->policy_number,
             'policy_date' => $this->policy_date,
@@ -147,6 +157,8 @@ class BiltyDto
             'unloading' => $this->unloading,
             'other_charges' => $this->other_charges,
             'gst_payable' => $this->gst_payable,
+            'st_charge' => $this->st_charge,
+            'gst_charge' => $this->gst_charge,
         ];
     }
 }
