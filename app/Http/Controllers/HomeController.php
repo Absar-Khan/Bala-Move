@@ -23,8 +23,7 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return redirect()->route('schedule');
-        // return view('auth.pages.dashboard');
+        return view('auth.pages.dashboard');
     }
 
     public function logout()
