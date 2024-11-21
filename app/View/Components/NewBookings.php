@@ -2,7 +2,7 @@
 
 namespace App\View\Components;
 
-use App\Models\Bill;
+use App\Models\MoneyReceipt;
 use App\Models\Company;
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -21,7 +21,7 @@ class NewBookings extends Component
         $receiptId = request()->receiptId;
 
         if ($receiptId != null) {
-            $bill = Bill::whereId($receiptId)->first();
+            $bill = MoneyReceipt::whereId($receiptId)->first();
 
             $companyId = $bill->booking->company->id;
         } else {

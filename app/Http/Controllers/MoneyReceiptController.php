@@ -208,7 +208,7 @@ class MoneyReceiptController extends Controller
     }
     public function getRecipt()
     {
-        $receiptId = DB::table('bills')->latest()->first();
+        $receiptId = DB::table('money_receipts')->latest()->first();
 
 
         return view('auth.pages.signature.form', compact('receiptId'));

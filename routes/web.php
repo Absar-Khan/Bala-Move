@@ -141,8 +141,7 @@ Route::prefix('/account/')->group(function () {
 
 Route::prefix('moneyreceipts')->as('moneyreceipts.')->controller(MoneyReceiptController::class)->group(
     function () {
-        Route::post('upload-signature/{id}', [MoneyReceiptController::class, 'uploadSignature'])->name('uploadSignature');
+        Route::post('upload-signature/{id}', [MoneyReceiptController::class, 'uploadSignatureBill'])->name('uploadSignature');
         Route::get('/signature/{receiptId}', [MoneyReceiptController::class, 'getRecipt'])->name('send.receipt');
     }
 );
-
