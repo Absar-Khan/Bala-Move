@@ -283,6 +283,22 @@
                             </div>
                         </div>
 
+                        {{-- invoice Tab --}}
+                        <div class="tab-pane fade" id="invoice" role="tabpanel" aria-labelledby="payments-tab">
+                            <div class="mb-3">
+                                <label for="freight" class="form-label">Invoice Number</label>
+                                <input type="number" min="0" class="form-control" id="freight" name="invoice_number">
+                            </div>
+                            <div class="mb-3">
+                                <label for="freight" class="form-label">Goods Value</label>
+                                <input type="number" min="0" class="form-control" id="freight" name="goods_value">
+                            </div>
+                            <div class="mb-3">
+                                <label for="freight" class="form-label">Date</label>
+                                <input type="date" class="form-control" id="freight" name="date">
+                            </div>
+                        </div>
+
 
                     </div>
                 </div>
