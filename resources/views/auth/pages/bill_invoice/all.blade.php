@@ -19,7 +19,7 @@
                     <th>GST Number</th>
                     <th>Moving Date</th>
                     <th>Bill Detail</th>
-                    <th>Invoice Detail</th>
+
                 </tr>
             </thead>
             <tbody>
@@ -42,13 +42,7 @@
                                 Bill
                             </button>
                         </td>
-                        <td>
-                            <button type="button" class="btn btn-info" data-bs-toggle="modal"
-                                data-bs-target="#moreOptionsModal__{{ $item->id }}">
-                                <i class="fa fa-plus"></i>
-                               Invoice
-                            </button>
-                        </td>
+
                     </tr>
                     {{-- ------------ More Option Modal --------------------- --}}
                     <div class="modal fade" id="moreOptionsModal__{{ $item->id }}" tabindex="-1"
