@@ -24,8 +24,9 @@ class CreatedByScope
 
     public static function receiptnumberCreatedBy(Model $model)
     {
-        $model->receipt_number = 'REC-' . date('Ymd') . str_pad(rand(0, 99999), 5, '0', STR_PAD_LEFT);
+        $model->receipt_number = 'REC-' . date('Y') .'-'. str_pad(rand(0, 9), 1);
     }
+
     public static function lrnumberCreatedBy(Model $model)
     {
         $model->lr_number = 'LR-' . time();

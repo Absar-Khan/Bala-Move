@@ -93,6 +93,7 @@
                     {{-- <th>SR#</th> --}}
                     <th>Receipt Number</th>
                     <th>Shifting Date</th>
+                    <th>Payment Type</th>
                     <th>Name</th>
                     <th>From</th>
                     <th>To</th>
@@ -106,6 +107,7 @@
                         {{-- <td><span class="badge bg-primary">{{ $loop->iteration }}</span></td> --}}
                         <td><span class="badge bg-primary">{{ $item?->receipt_number }}</span></td>
                         <td><span class="badge bg-warning text-dark">{{ $item?->shifting_date }}</span></td>
+                        <td>{{ $item?->payment_type }}</td>
                         <td>{{ $item?->name }}</td>
                         <td>{{ $item?->move_from }}</td>
                         <td>{{ $item?->move_to }}</td>
