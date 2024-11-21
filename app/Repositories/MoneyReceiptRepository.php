@@ -3,17 +3,17 @@
 namespace App\Repositories;
 
 use App\Constants\Constants;
-use App\Dto\BillDto;
+use App\Dto\MoneyReceiptDto;
 use App\Dto\SignatureDto;
 use App\Helper\BaseQuery;
 use App\Helper\FileUpload;
-use App\Models\Bill;
+use App\Models\MoneyReceipt;
 
-class BillRepository
+class MoneyReceiptRepository
 {
     use BaseQuery, FileUpload;
 
-    private $_imgPath = 'BillsSignature/Signature';
+    private $_imgPath = 'MoneyReceiptSignature/Signature';
     private $_model = null;
 
     /**
@@ -21,7 +21,7 @@ class BillRepository
      *
      * @return $reauest, $modal
      */
-    public function __construct(Bill $model)
+    public function __construct(MoneyReceipt $model)
     {
         $this->_model = $model;
     }
@@ -37,10 +37,16 @@ class BillRepository
     /**
      * Store a newly created resource in storage.
      */
-    public function store(BillDto $data)
+    public function store(MoneyReceiptDto $data)
     {
         $dataArray = $data->toArray();
-        return $this->add($this->_model, $dataArray);
+
+
+        $dataResult = $this->add($this->_model, $dataArray);
+
+
+
+        return true;
     }
 
     /**
@@ -54,7 +60,7 @@ class BillRepository
     /**
      * Update the specified resource in storage.
      */
-    public function update($id, BillDto $data)
+    public function update($id, MoneyReceiptDto $data)
     {
         $result = $this->checkRecord($id);
 

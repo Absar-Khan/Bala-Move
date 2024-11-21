@@ -112,7 +112,7 @@
                     </a>
                     <ul id="users" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
                         <li class="sidebar-item">
-                            <a class="sidebar-link" href="{{ route('bills.index') }}">Money Receipt</a>
+                            <a class="sidebar-link" href="{{ route('moneyreceipts.index') }}">Money Receipt</a>
                         </li>
                         <li class="sidebar-item">
                             <a class="sidebar-link" href="{{ route('invoices.index') }}">Bill & Invoice</a>

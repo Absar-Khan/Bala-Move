@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\ResetPasswordController;
-use App\Http\Controllers\BillController;
+use App\Http\Controllers\MoneyReceiptController;
 use App\Http\Controllers\BiltyController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CarConditionController;
@@ -99,7 +99,7 @@ Route::group(
             Route::get('', 'index')->name('index');
         });
 
-        Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(function () {
+        Route::prefix('moneyreceipts')->as('moneyreceipts.')->controller(MoneyReceiptController::class)->group(function () {
             Route::get('', 'index')->name('index');
             // Route::post('store', 'store')->name('store');
             Route::get('create', 'create')->name('create');
@@ -124,7 +124,7 @@ Route::group(
             Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
             Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
         });
-        Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(function () {
+        Route::prefix('moneyreceipts')->as('moneyreceipts.')->controller(MoneyReceiptController::class)->group(function () {
             Route::get('', 'index')->name('index');
             Route::post('store', 'store')->name('store');
             Route::get('create', 'create')->name('create');
