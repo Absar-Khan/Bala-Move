@@ -64,6 +64,9 @@ class BiltyRequest extends FormRequest
             'gst_payable' => 'nullable|string',
             'st_charge' => 'nullable|string',
             'gst_charge' => 'nullable|string',
+            'invoice_number' => 'nullable|string',
+            'goods_value' => 'nullable|string',
+            'date' => 'nullable|string',
         ];
     }
 }

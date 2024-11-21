@@ -46,6 +46,9 @@ class BiltyDto
     public ?string $gst_payable;
     public ?string $st_charge;
     public ?string $gst_charge;
+    public ?string $invoice_number;
+    public ?string $goods_value;
+    public ?string $date;
 
     /**
      * Create a new DTO instance.
@@ -96,6 +99,9 @@ class BiltyDto
         $this->gst_payable = $request['gst_payable'] ?? null;
         $this->st_charge = $request['st_charge'] ?? null;
         $this->gst_charge = $request['gst_charge'] ?? null;
+        $this->invoice_number = $request['invoice_number'] ?? null;
+        $this->goods_value = $request['goods_value'] ?? null;
+        $this->date = $request['date'] ?? null;
     }
 
     /**
@@ -158,7 +164,9 @@ class BiltyDto
             'other_charges' => $this->other_charges,
             'gst_payable' => $this->gst_payable,
             'st_charge' => $this->st_charge,
-            'gst_charge' => $this->gst_charge,
+            'invoice_number' => $this->invoice_number,
+            'goods_value' => $this->goods_value,
+            'date' => $this->date,
         ];
     }
 }
