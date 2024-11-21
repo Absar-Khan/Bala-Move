@@ -1,7 +1,7 @@
 <x-layouts.auth page-title="Money Receipt" sub-title="Money Receipt">
     <x-auth.card>
 
-        <x-auth.form form-action="{{ route('bills.store') }}" enctype="true">
+        <x-auth.form form-action="{{ route('moneyreceipts.store') }}" enctype="true">
             <div class="row mb-3">
                 <div class="col-md-6">
                     <x-auth.booking-list label="Job Number" />

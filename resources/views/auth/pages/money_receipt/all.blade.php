@@ -82,7 +82,7 @@
     <x-auth.card>
         <div class="d-flex justify-content-between align-items-center">
             <h5>Money Details</h5>
-            <a href="{{ route('bills.create') }}" class="btn btn-primary">
+            <a href="{{ route('moneyreceipts.create') }}" class="btn btn-primary">
                 <i class="fa fa-plus"></i>
                 Create
             </a>
@@ -133,25 +133,25 @@
                                 <div class="modal-body">
                                     <div class="d-flex flex-wrap justify-content-center"
                                         style="background-color: #ffff; padding: 20px;">
-                                        <a href="{{ route('bills.edit', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('moneyreceipts.edit', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-edit"></i>
                                             Edit</a>
-                                        <a href="{{ route('bills.destroy', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('moneyreceipts.destroy', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
                                             DELETE</a>
-                                        <a href="{{ route('bills.show', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('moneyreceipts.show', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             Details</a>
 
-                                        <a href="{{ route('bills.receipt', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('moneyreceipts.receipt', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             view receipt</a>
 
-                                        <a href="{{ route('bills.viewPdf', $item->id) }}" target="_blank"
+                                        <a href="{{ route('moneyreceipts.viewPdf', $item->id) }}" target="_blank"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i> View PDF
                                         </a>
-                                        <a href="{{ route('bills.downloadPdf', $item->id) }}"
+                                        <a href="{{ route('moneyreceipts.downloadPdf', $item->id) }}"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-download"></i> Download PDF
                                         </a>
@@ -183,7 +183,7 @@
                                         aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form action="{{ route('bills.uploadSignature', $item->id) }}" method="POST"
+                                    <form action="{{ route('moneyreceipts.uploadSignature', $item->id) }}" method="POST"
                                         enctype="multipart/form-data">
                                         @csrf
                                         <label for="signature">Please Upload Signature<span>*</span></label><br><br>
@@ -246,7 +246,7 @@
 <script>
     function shareViaWhatsAppCustomer(receiptId) {
         const domain = '{{ env('APP_URL') }}';
-        const receiptUrl = `${domain}/bills/signature/${receiptId}`; // Dynamic receipt URL
+        const receiptUrl = `${domain}/moneyreceipts/signature/${receiptId}`; // Dynamic receipt URL
 
         // Custom message with the link clearly separated
         const message =

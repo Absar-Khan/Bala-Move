@@ -2,29 +2,29 @@
 
 namespace App\Http\Controllers;
 
-use App\Dto\BillDto;
+use App\Dto\MoneyReceiptDto;
 use App\Dto\SignatureDto;
-use Illuminate\Http\Request;
-use Barryvdh\DomPDF\Facade\Pdf;
-use App\Http\Requests\BillRequest;
-use Illuminate\Support\Facades\DB;
+use App\Repositories\MoneyReceiptRepository;
+use App\Http\Requests\MoneyReceiptRequest;
 use App\Http\Controllers\Controller;
-use App\Repositories\BillRepository;
 use App\Http\Requests\SignatureRequest;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-class BillController extends Controller
+class MoneyReceiptController extends Controller
 {
     private $_repo = null;
-    private $_directory = 'auth/pages/bills';
-    private $_route = 'bills';
+    private $_directory = 'auth/pages/money_receipt';
+    private $_route = 'moneyreceipts';
 
     /**
      * Create a new controller instance.
      *
      * @return $reauest, $modal
      */
-    public function __construct(BillRepository $repo)
+    public function __construct(MoneyReceiptRepository $repo)
     {
         $this->_repo = $repo;
     }
@@ -58,13 +58,13 @@ class BillController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(BillRequest $request)
+    public function store(MoneyReceiptRequest $request)
     {
-        // dd($request->all());
         try {
-            $this->_repo->store(BillDto::fromRequest($request->validated()));
+            $this->_repo->store(MoneyReceiptDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
+            dd($th);
             return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
         }
     }
@@ -94,6 +94,7 @@ class BillController extends Controller
 
         return view($this->_directory . '.view_receipt', compact('data'));
     }
+
     /**
      * Show the form for editing the specified resource.
      *
@@ -103,6 +104,7 @@ class BillController extends Controller
     public function edit($id)
     {
         $data = $this->_repo->show($id);
+
         if ($data == null) {
             abort(404);
         }
@@ -116,10 +118,10 @@ class BillController extends Controller
      * @param Request Validation $validation
      * @return \Illuminate\Http\Response
      */
-    public function update(BillRequest $request, $id)
+    public function update(MoneyReceiptRequest $request, $id)
     {
         try {
-            $this->_repo->update($id, BillDto::fromRequest($request->validated()));
+            $this->_repo->update($id, MoneyReceiptDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
@@ -151,7 +153,6 @@ class BillController extends Controller
             }
         }
     }
-
     public function uploadSignature(SignatureRequest $request, $id)
     {
         try {

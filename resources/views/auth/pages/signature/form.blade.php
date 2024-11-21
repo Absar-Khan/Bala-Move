@@ -30,7 +30,7 @@
 
     <!-- Form Section -->
     <div class="form-section">
-        <form action="{{ route('bills.uploadSignature', ['id' => $receiptId->id]) }}" method="POST"
+        <form action="{{ route('moneyreceipts.uploadSignature', ['id' => $receiptId->id]) }}" method="POST"
             enctype="multipart/form-data" id="signatureForm">
             @csrf
 

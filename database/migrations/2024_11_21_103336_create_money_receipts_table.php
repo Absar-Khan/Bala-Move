@@ -13,11 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('bills', function (Blueprint $table) {
+        Schema::create('money_receipts', function (Blueprint $table) {
             $table->UUID('id')->primary();
             $table->foreignUuid('booking_id')->references('id')->on('bookings')->onDelete('cascade')->onUpdate('cascade');
 
-          
+
             $table->string('sig_name')->nullable();
             $table->string('sig_email')->unique()->nullable();
             $table->string('sig_contact')->nullable();
@@ -34,6 +34,7 @@ return new class extends Migration
             $table->string('shifting_date')->nullable();
             $table->string('payment_mode')->nullable();
             $table->string('mobile_no')->nullable();
+            $table->string('status')->default(1);
 
             $table->timestamps();
         });
@@ -46,6 +47,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bills');
+        Schema::dropIfExists('money_receipts');
     }
 };

@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\BillController;
+use App\Http\Controllers\MoneyReceiptController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BookingForm\Tab10Controller;
 use App\Http\Controllers\BookingForm\Tab2Controller;
@@ -16,8 +16,10 @@ use App\Http\Controllers\BookingForm\Tab9Controller;
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DemoController;
+
 use App\Http\Controllers\RepresentativeController;
 use App\Http\Controllers\ReviewsController;
+use App\Models\MoneyReceipt;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 
@@ -137,15 +139,10 @@ Route::prefix('/account/')->group(function () {
 
 
 
-Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(
+Route::prefix('moneyreceipts')->as('moneyreceipts.')->controller(MoneyReceiptController::class)->group(
     function () {
-        Route::post('upload-signature/{id}', [BillController::class, 'uploadSignature'])->name('uploadSignature');
-        Route::get('/signature/{receiptId}', [BillController::class, 'getRecipt'])->name('send.receipt');
+        Route::post('upload-signature/{id}', [MoneyReceiptController::class, 'uploadSignature'])->name('uploadSignature');
+        Route::get('/signature/{receiptId}', [MoneyReceiptController::class, 'getRecipt'])->name('send.receipt');
     }
 );
-Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(
-    function () {
-        Route::post('upload-signature/{id}', [BillController::class, 'uploadSignatureBill'])->name('uploadSignature');
-        Route::get('/signature/{receiptId}', [BillController::class, 'getRecipt'])->name('send.receipt');
-    }
-);
+

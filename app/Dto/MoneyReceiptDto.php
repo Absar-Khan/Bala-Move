@@ -2,9 +2,8 @@
 
 namespace App\Dto;
 
-class BillDto
+class MoneyReceiptDto
 {
-
     public $booking_id;
     public $name;
     public $move_from;
@@ -16,6 +15,7 @@ class BillDto
     public $shifting_date;
     public $payment_mode;
     public $mobile_no;
+
     /**
      * Create a new controller instance.
      *
@@ -23,7 +23,6 @@ class BillDto
      */
     public function __construct($request)
     {
-        //dd($request);
         $this->booking_id = isset($request['booking_id']) ? $request['booking_id'] : null;
         $this->name = isset($request['name']) ? $request['name'] : null;
         $this->move_from = isset($request['move_from']) ? $request['move_from'] : null;
@@ -39,9 +38,7 @@ class BillDto
 
     public static function fromRequest($request)
     {
-
         return new self($request);
-        dd($request);
     }
 
     public function toArray()
