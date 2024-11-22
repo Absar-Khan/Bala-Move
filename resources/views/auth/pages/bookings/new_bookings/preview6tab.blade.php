@@ -1986,34 +1986,40 @@
                     </a>
                 </x-slot>
                 <div id="additional-services-wrapper">
-                    @foreach ($data->tab7['services'] ?? [] as $index => $service)
-                        <div class="row mb-3 additional-service">
-                            <div class="col">
-                                <label class="fw-bold" style="color: red;">{{ __('Service') }}</label>
-                                <p>{{ __('Remove and fitting of basic furniture') }}
-                                    <!-- Replace this with logic to display the selected service name, if needed -->
-                                </p>
+                   <div class="row">
+                @if (!empty($data?->tab7['services']))
+                    @foreach ($data?->tab7['services'] as $index => $service)
+                        <div class="row mb-2">
+                            <div class="col-md-3">
+                                <div class="text-muted">Service Type</div>
+                                <strong>
+                                    {{ ucfirst(str_replace('_', ' ', $service)) }}
+                                </strong>
                             </div>
-                            <div class="col">
-                                <label class="fw-bold" style="color: red;">{{ __('Amount') }}</label>
-                                <p>{{ $data?->tab7?->amounts[$index] ?? __('N/A') }}</p>
-                                <!-- Displaying the amount -->
+                            <div class="col-md-3 text-center">
+                                <div class="text-muted">Amount</div>
+                                <strong>
+                                    {{ $data?->tab7['amounts'][$index] ?? 'N/A' }}
+                                </strong>
                             </div>
-                            <div class="col">
-                                <label class="fw-bold" style="color: red;">{{ __('Quantity') }}</label>
-                                <p>{{ $data?->tab7?->quantities[$index] ?? __('N/A') }}</p>
-                                <!-- Displaying the quantity -->
+                            <div class="col-md-3 text-md-end">
+                                <div class="text-muted">Quantity</div>
+                                <strong>
+                                    {{ $data?->tab7['quantities'][$index] ?? 'N/A' }}
+                                </strong>
                             </div>
-                            <div class="col">
-                                <label class="fw-bold" style="color: red;">{{ __('Note') }}</label>
-                                <p>{{ $data?->tab7?->notes[$index] ?? __('N/A') }}</p> <!-- Displaying the note -->
-                            </div>
-                            <div class="col-auto pt-3">
-                                <!-- Remove the button or keep it as needed -->
-                                <!-- <button type="button" class="btn btn-success add-service-btn">+</button> -->
+                            <div class="col-md-3 text-md-end">
+                                <div class="text-muted">Notes</div>
+                                <strong>
+                                    {{ $data?->tab7['notes'][$index] ?? 'N/A' }}
+                                </strong>
                             </div>
                         </div>
                     @endforeach
+                @else
+                    <div class="text-muted">No additional services selected.</div>
+                @endif
+            </div>
                 </div>
 
 
