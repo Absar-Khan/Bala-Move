@@ -56,7 +56,7 @@
 
                             <div class="mb-3">
                                 <label for="billName" class="form-label">Name</label>
-                                <input type="text" class="form-control" id="billName" name="name">
+                                <input type="text" class="form-control"  name="name">
                             </div>
                             <div class="mb-3">
                                 <label for="billCo" class="form-label">C/o</label>
@@ -79,7 +79,7 @@
 
                             <div class="mb-3">
                                 <label for="movingDate" class="form-label">Moving date</label>
-                                <input type="date" class="form-control" id="movingDate"
+                                <input type="date" class="form-control" id="shifting_date"
                                     name="moving_date"onclick="this.showPicker()">
                             </div>
                         </div>
@@ -88,11 +88,11 @@
                         <div class="tab-pane fade" id="consignor" role="tabpanel" aria-labelledby="consignor-tab">
                             <div class="mb-3">
                                 <label for="fromName" class="form-label">Name</label>
-                                <input type="text" class="form-control" id="fromName" name="from[name">
+                                <input type="text" class="form-control" id="fromname" name="from_name">
                             </div>
                             <div class="mb-3">
-                                <label for="fromDetails" class="form-label">From Details</label>
-                                <textarea class="form-control" id="fromDetails" name="from[details"></textarea>
+                                <label for="fromDetails" class="form-label">From Address</label>
+                                <textarea class="form-control" id="fromDetails" name="from_details"></textarea>
                             </div>
                         </div>
 
@@ -100,11 +100,11 @@
                         <div class="tab-pane fade" id="consignee" role="tabpanel" aria-labelledby="consignee-tab">
                             <div class="mb-3">
                                 <label for="toName" class="form-label">Name</label>
-                                <input type="text" class="form-control" id="toName" name="to[name">
+                                <input type="text" class="form-control" id="toname" name="to_name">
                             </div>
                             <div class="mb-3">
-                                <label for="toDetails" class="form-label">To Details</label>
-                                <textarea class="form-control" id="toDetails" name="to[details"></textarea>
+                                <label for="toDetails" class="form-label">To Address</label>
+                                <textarea class="form-control" id="toDetails" name="to_details"></textarea>
                             </div>
                         </div>
 

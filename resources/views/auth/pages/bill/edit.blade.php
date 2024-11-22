@@ -91,11 +91,11 @@
                         <div class="mb-3">
                             <label for="fromName" class="form-label">Name</label>
                             <input type="text" value="{{ $data?->from_name }}" class="form-control"
-                                id="fromName" name="from[name]">
+                                id="fromName" name="from_name">
                         </div>
                         <div class="mb-3">
-                            <label for="fromDetails" class="form-label">From Details</label>
-                            <textarea class="form-control" id="fromDetails" name="from[details]">{{ $data?->from_details }}</textarea>
+                            <label for="fromDetails" class="form-label">From Address</label>
+                            <textarea class="form-control" id="fromDetails" name="from_details">{{ $data?->from_details }}</textarea>
                         </div>
                     </div>
 
@@ -104,11 +104,11 @@
                         <div class="mb-3">
                             <label for="toName" class="form-label">Name</label>
                             <input type="text" value="{{ $data?->to_name }}" class="form-control" id="toName"
-                                name="to[name]">
+                                name="to_name">
                         </div>
                         <div class="mb-3">
-                            <label for="toDetails" class="form-label">To Details</label>
-                            <textarea class="form-control" id="toDetails" name="to[details]">{{ $data?->to_details }}</textarea>
+                            <label for="toDetails" class="form-label">To Address</label>
+                            <textarea class="form-control" id="toDetails" name="to_details">{{ $data?->to_details }}</textarea>
                         </div>
                     </div>
 
