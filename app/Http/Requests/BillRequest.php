@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class InvoiceRequest extends FormRequest
+class BillRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -21,7 +21,6 @@ class InvoiceRequest extends FormRequest
      */
     public function rules(): array
     {
-        // dd(request()->all());
         return [
             'booking_id' => 'required|uuid|exists:bookings,id',
             'date' => 'nullable|date',

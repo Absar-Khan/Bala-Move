@@ -1,6 +1,6 @@
 <x-layouts.auth page-title="Edit Bill" sub-title="Edit Bill">
     <x-auth.card>
-        <x-auth.form form-action="{{ route('invoices.update', $data?->id) }}" enctype="true">
+        <x-auth.form form-action="{{ route('bills.update', $data?->id) }}" enctype="true">
             <div class="row mb-3">
                 <div class="col-md-6">
                     <x-auth.booking-list label="Job Number" existing="{{ $data?->booking_id }}" />

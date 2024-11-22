@@ -2,12 +2,12 @@
 
 namespace App\Repositories;
 
-use App\Dto\invoiceDto;
+use App\Dto\BillDto;
 use App\Helper\BaseQuery;
 use App\Helper\FileUpload;
-use App\Models\invoice;
+use App\Models\Bill;
 
-class InvoiceRepository
+class BillRepository
 {
     use BaseQuery, FileUpload;
 
@@ -19,7 +19,7 @@ class InvoiceRepository
      *
      * @return $reauest, $modal
      */
-    public function __construct(Invoice $model)
+    public function __construct(Bill $model)
     {
         $this->_model = $model;
     }
@@ -35,10 +35,11 @@ class InvoiceRepository
     /**
      * Store a newly created resource in storage.
      */
-    public function store(InvoiceDto $data)
+    public function store(BillDto $data)
     {
-
         $dataArray = $data->toArray();
+
+
         $dataResult = $this->add($this->_model, $dataArray);
 
 
@@ -57,7 +58,7 @@ class InvoiceRepository
     /**
      * Update the specified resource in storage.
      */
-    public function update($id, invoiceDto $data)
+    public function update($id, BillDto $data)
     {
         $result = $this->checkRecord($id);
 

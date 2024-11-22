@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\BillController;
 use App\Http\Controllers\MoneyReceiptController;
 use App\Http\Controllers\BiltyController;
 use App\Http\Controllers\BookingController;
@@ -8,7 +9,6 @@ use App\Http\Controllers\CarConditionController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SettingController;
@@ -111,7 +111,7 @@ Route::group(
             Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
             Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
         });
-        Route::prefix('invoices')->as('invoices.')->controller(InvoiceController::class)->group(function () {
+        Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(function () {
             Route::get('', 'index')->name('index');
             Route::post('store', 'store')->name('store');
             Route::get('create', 'create')->name('create');

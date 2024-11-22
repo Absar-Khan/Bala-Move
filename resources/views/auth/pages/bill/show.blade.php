@@ -14,9 +14,9 @@
                     <th>Vehicle Number</th>
                     <th>GST Number</th>
                     <th>Moving Date</th>
-
-                    <th>From Name</th>
                     <th>More Option</th>
+                    <th>From Name</th>
+
                     <th>From Details</th>
                     <th>To Name</th>
                     <th>To Details</th>
@@ -51,8 +51,6 @@
                     <td>{{ $data?->vehicle_number ?? 'N/A' }}</td>
                     <td>{{ $data?->gst_number ?? 'N/A' }}</td>
                     <td>{{ $data?->moving_date ?? 'N/A' }}</td>
-
-                    <td>{{ $data?->from_name ?? 'N/A' }}</td>
                     <td>
                         <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
                             data-bs-target="#moreOptionsModal__{{ $data->id }}">
@@ -60,6 +58,8 @@
                             MORE OPTIONS
                         </button>
                     </td>
+                    <td>{{ $data?->from_name ?? 'N/A' }}</td>
+
                     <td>{{ $data?->from_details ?? 'N/A' }}</td>
                     <td>{{ $data?->to_name ?? 'N/A' }}</td>
                     <td>{{ $data?->to_details ?? 'N/A' }}</td>
@@ -97,26 +97,26 @@
                             <div class="modal-body">
                                 <div class="d-flex flex-wrap justify-content-center"
                                     style="background-color: #ffff; padding: 20px;">
-                                    <a href="{{ route('invoices.edit', $data->id) }}" class="btn btn-light m-2">
+                                    <a href="{{ route('bills.edit', $data->id) }}" class="btn btn-light m-2">
                                         <i class="fa fa-edit"></i>
                                         Edit</a>
-                                    <a href="{{ route('invoices.destroy', $data->id) }}" class="btn btn-light m-2">
+                                    <a href="{{ route('bills.destroy', $data->id) }}" class="btn btn-light m-2">
                                         <i class="fa fa-trash"></i>
                                         DELETE</a>
-                                    <a href="{{ route('invoices.show', $data->id) }}" class="btn btn-light m-2">
+                                    <a href="{{ route('bills.show', $data->id) }}" class="btn btn-light m-2">
                                         <i class="fa fa-eye"></i>
                                         Details </a>
-                                    <a href="{{ route('invoices.viewPdf', $data->id) }}" target="_blank"
+                                    <a href="{{ route('bills.viewPdf', $data->id) }}" target="_blank"
                                         class="btn btn-light m-2">
                                         <i class="fa fa-eye"></i> View PDF
                                     </a>
-                                    <a href="{{ route('invoices.downloadPdf', $data->id) }}" class="btn btn-light m-2">
+                                    <a href="{{ route('bills.downloadPdf', $data->id) }}" class="btn btn-light m-2">
                                         <i class="fa fa-download"></i> Download PDF
                                     </a>
-                                    <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                    {{-- <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
                                         data-bs-target="#signatureModal__{{ $data->id }}">
                                         <i class="fa fa-signature"></i>
-                                        CUSTOMER SIGN</button>
+                                        CUSTOMER SIGN</button> --}}
                                 </div>
                             </div>
                         </div>
