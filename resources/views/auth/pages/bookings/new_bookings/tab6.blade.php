@@ -42,7 +42,6 @@
         </div>
 
     </x-auth.form>
-
     <script>
         function toggleDetails(show) {
             var additionalDetails = document.getElementById('additional-details');
@@ -52,5 +51,12 @@
                 additionalDetails.style.display = 'none';
             }
         }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var specialItemsYes = document.getElementById('special_items_yes');
+            if (specialItemsYes.checked) {
+                toggleDetails(true);
+            }
+        });
     </script>
 </x-new-bookings>

@@ -6,86 +6,176 @@
         <div id="stops-wrapper">
             <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
             <input type="hidden" name="company_id" value="{{ request()->company_id }}">
-
             <!-- Initial set of inputs for the form -->
-            <div class="stop-section">
-                <div class="row custom-inline-form">
-                    <!-- Full Address Input -->
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="moving_date">{{ __('Full Address') }}</label>
-                            <input type="text" name="full_address_to[]" id="full_address_from" class="form-control"
-                                placeholder="{{ __('Full Address') }}">
-                        </div>
-                    </div>
+            {{-- @dd($booking?->tab5?->full_address_to) --}}
+            @if(!empty($booking?->tab5?->full_address_to))
+                    @foreach ($booking?->tab5?->full_address_to as $index => $fullAddress)
+                            <div class="stop-section">
+                                <div class="row custom-inline-form">
 
-                    <!-- Size Dropdown -->
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="size">{{ __('Size') }}</label>
-                            <select name="size[]" id="size" class="form-control">
-                                <option value="" disabled selected>{{ __('Select Size') }}</option>
-                                <option value="1BHK">{{ __('1BHK') }}</option>
-                                <option value="2BHK">{{ __('2BHK') }}</option>
-                                <option value="3BHK">{{ __('3BHK') }}</option>
-                                <option value="4BHK">{{ __('4BHK') }}</option>
-                                <option value="4BHK+">{{ __('4BHK+') }}</option>
-                            </select>
+
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="full_address_to_{{ $index }}">{{ __('Full Address') }}</label>
+                                            <input type="text" name="full_address_to[]" id="full_address_to_{{ $index }}"
+                                                class="form-control" value="{{ $fullAddress }}" placeholder="{{ __('Full To Address') }}">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="size_{{ $index }}">{{ __('Size') }}</label>
+                                            <select name="size[]" id="size_{{ $index }}" class="form-control">
+                                                <option value="" {{ $booking?->tab5?->size[$index] ? 'selected' : '' }}>
+                                                    {{ __('Select Size') }}
+                                                </option>
+                                                @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+'] as $size)
+                                                    <option value="{{ $size }}" {{ $booking?->tab5?->size[$index] == $size ? 'selected' : '' }}>
+                                                        {{ $size }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+
+                                    <!-- Floor Dropdown -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="floor_to_{{ $index }}">{{ __('Floor') }}</label>
+                                            <select name="floor_to[]" id="floor_to_{{ $index }}" class="form-control">
+                                                <option value="" {{ is_null($booking?->tab5?->floor_to[$index]) ? 'selected' : '' }}>
+                                                    {{ __('Floor') }}
+                                                </option>
+                                                @foreach (range(1, 50) as $floor)
+                                                    <option value="{{ $floor }}" {{ $floor == $booking?->tab5?->floor_to[$index] ? 'selected' : '' }}>
+                                                        {{ $floor }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Lift Available Dropdown -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="lift_to">{{ __('Lift Available') }}</label>
+                                            <select name="lift_to[]" id="lift_to_{{ $index }}"
+                                                class="form-control">
+                                                <option value="" {{ $booking?->tab5?->lift_to[$index] ? 'selected' : '' }}>
+                                                    No Lift</option>
+                                                @foreach (['No Lift','All Items', 'Only Small Items', 'All item except all furniture', 'All item except 1 to 5 items', 'All item except 5 to 10 items'] as $liftOption)
+                                                    <option value="{{ $liftOption }}"
+                                                        {{ $booking?->tab5?->lift_to[$index] === $liftOption ? 'selected' : '' }}>
+                                                        {{ $liftOption }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Distance from Vehicle to Stairs Dropdown -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label
+                                                for="distance_to">{{ __('Distance from vehicle to stairs') }}</label>
+                                            <select name="distance_to[]" id="distance_to_{{ $index }}"
+                                                class="form-control">
+                                                <option value=""
+                                                    {{ $booking?->tab5?->distance_to[$index] ? 'selected' : '' }}>
+                                                    Very Close</option>
+                                                @foreach (['50MT', '100MT', '100MT+'] as $distanceOption)
+                                                    <option value="{{ $distanceOption }}"
+                                                        {{ $booking?->tab5?->distance_to[$index] === $distanceOption ? 'selected' : '' }}>
+                                                        {{ $distanceOption }}</option>
+                                                @endforeach
+
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <br>
+                    @endforeach
+                @else
+                <div class="stop-section">
+                    <div class="row custom-inline-form">
+
+                        <!-- Full Address Input -->
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="full_address_from_new">{{ __('Full Address') }}</label>
+                                <input type="text" name="full_address_to[]" id="full_address_from_new" class="form-control"
+                                    value="" placeholder="{{ __('Full Address') }}">
+                            </div>
+                        </div>
+
+                        <!-- Size Dropdown -->
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="size_new">{{ __('Size') }}</label>
+                                <select name="size[]" id="size_new" class="form-control">
+                                    <option value="" selected>{{ __('Select Size') }}</option>
+                                    @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+'] as $size)
+                                        <option value="{{ $size }}">{{ $size }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <!-- Floor Dropdown -->
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="floor_from">{{ __('Floor') }}</label>
+                                <select name="floor_to[]" id="floor_from" class="form-control">
+                                    <option value="">
+                                        {{ __('Floor') }}
+                                    </option>
+                                    @foreach (range(1, 50) as $floor)
+                                        <option value="{{ $floor }}">
+                                            {{ $floor }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <!-- Lift Available Dropdown -->
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="lift_to">{{ __('Lift Available') }}</label>
+                                <select name="lift_to[]" id="lift_to" class="form-control">
+                                    <option value="">
+                                        {{ __('No Lift') }}
+                                    </option>
+                                    @foreach (['All Items', 'Only Small Items', 'All item except all furniture', 'All item except 1 to 5 items', 'All item except 5 to 10 items'] as $liftOption)
+                                        <option value="{{ $liftOption }}">
+                                            {{ $liftOption }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                           <!-- Distance from Vehicle to Stairs Dropdown -->
+                           <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="distance_to">{{ __('Distance from vehicle to stairs') }}</label>
+                                <select name="distance_to[]" id="distance_to" class="form-control">
+                                    <option value="" >
+                                        {{ __('Very Close') }}
+                                    </option>
+                                    @foreach (['50MT', '100MT', '100MT+'] as $distanceOption)
+                                        <option value="{{ $distanceOption }}">
+                                            {{ $distanceOption }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="row custom-inline-form">
-                    <!-- Floor Dropdown with 1-50 Loop -->
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="floor">{{ __('Floor') }}</label>
-                            <select name="floor_to[]" id="floor_to" class="form-control">
-                                <option value="" disabled selected>{{ __('Floor') }}</option>
-                                @foreach (range(1, 50) as $floor)
-                                    <option value="{{ $floor }}">{{ $floor }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Lift Available Dropdown -->
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="lift">{{ __('Lift Available') }}</label>
-                            <select name="lift_to[]" id="lift_to" class="form-control">
-                                <option value="" disabled selected>{{ __('No Lift') }}</option>
-                                <option value="All Items">{{ __('All Items') }}</option>
-                                <option value="Only Small Items">{{ __('Only Small Items') }}</option>
-                                <option value="All item except all furniture">{{ __('All item except all furniture') }}
-                                </option>
-                                <option value="All item except 1 to 5 items">{{ __('All item except 1 to 5 items') }}
-                                </option>
-                                <option value="All item except 5 to 10 items">{{ __('All item except 5 to 10 items') }}
-                                </option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row custom-inline-form">
-                    <!-- Distance from Vehicle to Stairs -->
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="distance">{{ __('Distance from vehicle to stairs') }}</label>
-                            <select name="distance_to[]" id="distance_to" class="form-control">
-                                <option value="" disabled selected>{{ __('Very Close') }}</option>
-                                <option value="50MT">{{ __('50MT') }}</option>
-                                <option value="100MT">{{ __('100MT') }}</option>
-                                <option value="100MT+">{{ __('100MT+') }}</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            @endif
         </div>
-     
-      
+
+
 
         <div class="d-flex justify-content-start mb-4" style="gap: 10px;">
             <button type="button" class="btn btn-primary" id="add-stop">{{ __('Add Stop') }}</button>

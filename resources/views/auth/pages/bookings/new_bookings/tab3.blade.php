@@ -70,6 +70,7 @@
                                 href="#subtab-7" data-bs-target=".esubtab-p7, .etabi-img6"
                                 data-bs-toggle="tab">Others</a></li>
                     </ul>
+                    {{-- @dd($booking->sofa->single_seater_sofa) --}}
                     <div class="tab-content">
                         <div id="sofa-content"
                             class="tab-pane fade esubtab-p1 @if (session()->has('subtab') && session('subtab') == 1) active show @endif">
@@ -83,7 +84,7 @@
                                                 id="minusBtn_singleseatersofa">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="singleseatersofa" min="0" name="singleseatersofa"
-                                                value="{{ old('singleseatersofa') ?? ($booking->sofa->single_seater_sofa ?? '0') }}">
+                                                value="{{ old('singleseatersofa') ?? ($booking?->sofa?->single_seater_sofa ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_singleseatersofa">+</button></div>
@@ -101,7 +102,7 @@
                                                 id="minusBtn_2seatersofa">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="2seatersofa" min="0" name="twoseatersofa"
-                                                value="{{ old('twoseatersofa') ?? ($booking->sofa->twoseatersofa ?? '0') }}">
+                                                value="{{ old('twoseatersofa') ?? ($booking?->sofa?->twoseatersofa ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_2seatersofa">+</button></div>
@@ -119,7 +120,7 @@
                                                 id="minusBtn_3seatersofa">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="3seatersofa" min="0" name="threeseatersofa"
-                                                value="{{ old('threeseatersofa') ?? ($booking->sofa->threeseatersofa ?? '0') }}">
+                                                value="{{ old('threeseatersofa') ?? ($booking?->sofa?->threeseatersofa ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_3seatersofa">+</button></div>
@@ -137,7 +138,7 @@
                                                 id="minusBtn_4seatersofa">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="4seatersofa" min="0" name="fourseatersofa"
-                                                value="{{ old('fourseatersofa') ?? ($booking->sofa->fourseatersofa ?? '0') }}">
+                                                value="{{ old('fourseatersofa') ?? ($booking?->sofa?->fourseatersofa ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_4seatersofa">+</button></div>
@@ -155,7 +156,7 @@
                                                 id="minusBtn_5seatersofa">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="5seatersofa" min="0" name="fiveseatersofa"
-                                                value="{{ old('fiveseatersofa') ?? ($booking->sofa->fiveseatersofa ?? '0') }}">
+                                                value="{{ old('fiveseatersofa') ?? ($booking?->sofa?->fiveseatersofa ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_5seatersofa">+</button></div>
@@ -173,7 +174,7 @@
                                                 id="minusBtn_6seatersofa">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="6seatersofa" min="0" name="sixseatersofa"
-                                                value="{{ old('sixseatersofa') ?? ($booking->sofa->sixseatersofa ?? '0') }}">
+                                                value="{{ old('sixseatersofa') ?? ($booking?->sofa?->sixseatersofa ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_6seatersofa">+</button></div>
@@ -191,7 +192,7 @@
                                                 id="minusBtn_reclinesofa">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="reclinesofa" min="0" name="reclinesofa"
-                                                value="{{ old('reclinesofa') ?? ($booking->sofa->reclinersofa ?? '0') }}">
+                                                value="{{ old('reclinesofa') ?? ($booking?->sofa?->reclinersofa ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_reclinesofa">+</button></div>
@@ -209,7 +210,7 @@
                                                 id="minusBtn_sofacumbed">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="sofacumbed" min="0" name="sofacumbed"
-                                                value="{{ old('sofacumbed') ?? ($booking->sofa->sofa_cum_bed ?? '0') }}">
+                                                value="{{ old('sofacumbed') ?? ($booking?->sofa?->sofa_cum_bed ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_sofacumbed">+</button></div>
@@ -227,7 +228,7 @@
                                                 id="minusBtn_lshapesofa">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="lshapesofa" min="0" name="lshapesofa"
-                                                value="{{ old('lshapesofa') ?? ($booking->sofa->l_shape_sofa ?? '0') }}">
+                                                value="{{ old('lshapesofa') ?? ($booking?->sofa?->l_shape_sofa ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_lshapesofa">+</button></div>
@@ -245,7 +246,7 @@
                                                 id="minusBtn_puffy">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="puffy" min="0" name="puffy"
-                                                value="{{ old('puffy') ?? ($booking->sofa->puffy ?? '0') }}"></div>
+                                                value="{{ old('puffy') ?? ($booking?->sofa?->puffy ?? '0') }}"></div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_puffy">+</button></div>
                                     </div>
@@ -262,7 +263,7 @@
                                                 id="minusBtn_settee">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="settee" min="0" name="settee"
-                                                value="{{ old('settee') ?? ($booking->sofa->settee ?? '0') }}"></div>
+                                                value="{{ old('settee') ?? ($booking?->sofa?->settee ?? '0') }}"></div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_settee">+</button></div>
                                     </div>
@@ -284,7 +285,7 @@
                                                 id="minusBtn_doublebed_d">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="doublebed_d" min="0" name="doublebed_d"
-                                                value="{{ old('doublebed_d') ?? ($booking->bed->double_bed_dismantallable ?? '0') }}">
+                                                value="{{ old('doublebed_d') ?? ($booking?->bed?->double_bed_dismantallable ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_doublebed_d">+</button></div>
@@ -302,7 +303,7 @@
                                                 id="minusBtn_doublebed_n">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="doublebed_n"min="0" name="doublebed_n"
-                                                value="{{ old('doublebed_n') ?? ($booking->bed->double_bed_non_dismantallable ?? '0') }}">
+                                                value="{{ old('doublebed_n') ?? ($booking?->bed?->double_bed_non_dismantallable ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_doublebed_n">+</button></div>
@@ -320,7 +321,7 @@
                                                 id="minusBtn_singlebed_d">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="singlebed_d" min="0" name="singlebed_d"
-                                                value="{{ old('singlebed_d') ?? ($booking->bed->single_bed_dismantallable ?? '0') }}">
+                                                value="{{ old('singlebed_d') ?? ($booking?->bed?->single_bed_dismantallable ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_singlebed_d">+</button></div>
@@ -338,7 +339,7 @@
                                                 id="minusBtn_singlebed_n">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="singlebed_n" min="0" name="singlebed_n"
-                                                value="{{ old('singlebed_n') ?? ($booking->bed->single_bed_non_dismantallable ?? '0') }}">
+                                                value="{{ old('singlebed_n') ?? ($booking?->bed?->single_bed_non_dismantallable ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_singlebed_n">+</button></div>
@@ -356,7 +357,7 @@
                                                 id="minusBtn_bunkbed">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="bunkbed" min="0" name="bunkbed"
-                                                value="{{ old('bunkbed') ?? ($booking->bed->bunk_bed ?? '0') }}">
+                                                value="{{ old('bunkbed') ?? ($booking?->bed?->bunk_bed ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_bunkbed">+</button></div>
@@ -374,7 +375,7 @@
                                                 id="minusBtn_foldingcot">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="foldingcot" min="0" name="foldingcot"
-                                                value="{{ old('foldingcot') ?? ($booking->bed->folding_cot ?? '0') }}">
+                                                value="{{ old('foldingcot') ?? ($booking?->bed?->folding_cot ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_foldingcot">+</button></div>
@@ -393,7 +394,7 @@
                                                 id="minusBtn_diwan">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="diwan" min="0" name="diwan"
-                                                value="{{ old('diwan') ?? ($booking->bed->diwan ?? '0') }}"></div>
+                                                value="{{ old('diwan') ?? ($booking?->bed?->diwan ?? '0') }}"></div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_diwan">+</button></div>
                                     </div>
@@ -411,7 +412,7 @@
                                                 id="minusBtn_hospitalbed">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="hospitalbed" min="0" name="hospitalbed"
-                                                value="{{ old('hospitalbed') ?? ($booking->bed->hospital_bed ?? '0') }}">
+                                                value="{{ old('hospitalbed') ?? ($booking?->bed?->hospital_bed ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_hospitalbed">+</button></div>
@@ -429,7 +430,7 @@
                                                 id="minusBtn_deewancumbed">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="deewancumbed" min="0" name="deewancumbed"
-                                                value="{{ old('deewancumbed') ?? ($booking->bed->diwan_cum_bed ?? '0') }}">
+                                                value="{{ old('deewancumbed') ?? ($booking?->bed?->diwan_cum_bed ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_deewancumbed">+</button></div>
@@ -447,7 +448,7 @@
                                                 id="minusBtn_babybed">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="babybed" min="0" name="babybed"
-                                                value="{{ old('babybed') ?? ($booking->bed->baby_bed ?? '0') }}">
+                                                value="{{ old('babybed') ?? ($booking?->bed?->baby_bed ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_babybed">+</button></div>
@@ -465,7 +466,7 @@
                                                 id="minusBtn_cradle ">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="cradle" min="0" name="cradle"
-                                                value="{{ old('cradle') ?? ($booking->bed->cradle ?? '0') }}"></div>
+                                                value="{{ old('cradle') ?? ($booking?->bed?->cradle ?? '0') }}"></div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_cradle">+</button></div>
                                     </div>
@@ -486,7 +487,7 @@
                                                 id="minusBtn_singlemateress_f">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="singlemateress_f" min="0" name="singlemateress_f"
-                                                value="{{ old('singlemateress_f') ?? ($booking->materess->single_mattress_foldable ?? '0') }}">
+                                                value="{{ old('singlemateress_f') ?? ($booking?->materess?->single_mattress_foldable ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_singlemateress_f">+</button></div>
@@ -505,7 +506,7 @@
                                                 id="minusBtn_singlemateress_n">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="singlemateress_n" min="0" name="singlemateress_n"
-                                                value="{{ old('singlemateress_n') ?? ($booking->materess->single_mattress_non_foldable ?? '0') }}">
+                                                value="{{ old('singlemateress_n') ?? ($booking?->materess?->single_mattress_non_foldable ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_singlemateress_n">+</button></div>
@@ -524,7 +525,7 @@
                                                 id="minusBtn_doubleemateress_f">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="doubleemateress_f" min="0" name="doubleemateress_f"
-                                                value="{{ old('doubleemateress_f') ?? ($booking->materess->double_mattress_foldable ?? '0') }}">
+                                                value="{{ old('doubleemateress_f') ?? ($booking?->materess?->double_mattress_foldable ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_doubleemateress_f">+</button></div>
@@ -543,7 +544,7 @@
                                                 id="minusBtn_doubleemateress_n">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="doubleemateress_n" min="0" name="doubleemateress_n"
-                                                value="{{ old('doubleemateress_n') ?? ($booking->materess->double_mattress_non_foldable ?? '0') }}">
+                                                value="{{ old('doubleemateress_n') ?? ($booking?->materess?->double_mattress_non_foldable ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_doubleemateress_n">+</button></div>
@@ -564,7 +565,7 @@
                                                 id="minusBtn_halfsize_almirah">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="halfsize_almirah" min="0" name="halfsize_almirah"
-                                                value="{{ old('halfsize_almirah') ?? ($booking->almirah->half_size_almirah ?? '0') }}">
+                                                value="{{ old('halfsize_almirah') ?? ($booking?->almirah?->half_size_almirah ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_halfsize_almirah">+</button></div>
@@ -585,7 +586,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="doubledoor_almirah_metal" min="0"
                                                 name="doubledoor_almirah_metal"
-                                                value="{{ old('doubledoor_almirah_metal') ?? ($booking->almirah->double_door_metal_almirah ?? '0') }}">
+                                                value="{{ old('doubledoor_almirah_metal') ?? ($booking?->almirah?->double_door_metal_almirah ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_doubledoor_almirah_metal">+</button></div>
@@ -606,7 +607,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="doubledoor_almirah_wooden" min="0"
                                                 name="doubledoor_almirah_wooden"
-                                                value="{{ old('doubledoor_almirah_wooden') ?? ($booking->almirah->double_door_wooden_almirah ?? '0') }}">
+                                                value="{{ old('doubledoor_almirah_wooden') ?? ($booking?->almirah?->double_door_wooden_almirah ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_doubledoor_almirah_wooden">+</button></div>
@@ -627,7 +628,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="doubledoor_almirah_plastic" min="0"
                                                 name="doubledoor_almirah_plastic"
-                                                value="{{ old('doubledoor_almirah_plastic') ?? ($booking->almirah->double_door_plastic_almirah ?? '0') }}">
+                                                value="{{ old('doubledoor_almirah_plastic') ?? ($booking?->almirah?->double_door_plastic_almirah ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_doubledoor_almirah_plastic">+</button></div>
@@ -647,7 +648,7 @@
                                                 id="minusBtn_slidingdoor_almirah">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="slidingdoor_almirah" min="0" name="slidingdoor_almirah"
-                                                value="{{ old('slidingdoor_almirah') ?? ($booking->almirah->sliding_door_almirah ?? '0') }}">
+                                                value="{{ old('slidingdoor_almirah') ?? ($booking?->almirah?->sliding_door_almirah ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_slidingdoor_almirah">+</button></div>
@@ -667,7 +668,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="tripledoor_almirah_metal" min="0"
                                                 name="tripledoor_almirah_metal"
-                                                value="{{ old('tripledoor_almirah_metal') ?? ($booking->almirah->triple_door_metal_almirah ?? '0') }}">
+                                                value="{{ old('tripledoor_almirah_metal') ?? ($booking?->almirah?->triple_door_metal_almirah ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_tripledoor_almirah_metal">+</button></div>
@@ -687,7 +688,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="tripledoor_almirah_wooden" min="0"
                                                 name="tripledoor_almirah_wooden"
-                                                value="{{ old('tripledoor_almirah_wooden') ?? ($booking->almirah->triple_door_wooden_almirah ?? '0') }}">
+                                                value="{{ old('tripledoor_almirah_wooden') ?? ($booking?->almirah?->triple_door_wooden_almirah ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_tripledoor_almirah_wooden">+</button></div>
@@ -707,7 +708,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="fourdoor_almirah_metal" min="0"
                                                 name="fourdoor_almirah_metal"
-                                                value="{{ old('fourdoor_almirah_metal') ?? ($booking->almirah->four_door_metal_almirah ?? '0') }}">
+                                                value="{{ old('fourdoor_almirah_metal') ?? ($booking?->almirah?->four_door_metal_almirah ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_fourdoor_almirah_metal">+</button></div>
@@ -727,7 +728,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="fourdoor_almirah_wooden" min="0"
                                                 name="fourdoor_almirah_wooden"
-                                                value="{{ old('fourdoor_almirah_wooden') ?? ($booking->almirah->four_door_wooden_almirah ?? '0') }}">
+                                                value="{{ old('fourdoor_almirah_wooden') ?? ($booking?->almirah?->four_door_wooden_almirah ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_fourdoor_almirah_wooden">+</button></div>
@@ -747,7 +748,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="fivedoor_almirah_metal" min="0"
                                                 name="fivedoor_almirah_metal"
-                                                value="{{ old('fivedoor_almirah_metal') ?? ($booking->almirah->five_door_metal_almirah ?? '0') }}">
+                                                value="{{ old('fivedoor_almirah_metal') ?? ($booking?->almirah?->five_door_metal_almirah ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_fivedoor_almirah_metal">+</button></div>
@@ -767,7 +768,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="fivedoor_almirah_wooden" min="0"
                                                 name="fivedoor_almirah_wooden"
-                                                value="{{ old('fivedoor_almirah_wooden') ?? ($booking->almirah->five_door_wooden_almirah ?? '0') }}">
+                                                value="{{ old('fivedoor_almirah_wooden') ?? ($booking?->almirah?->five_door_wooden_almirah ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_fivedoor_almirah_wooden">+</button></div>
@@ -786,7 +787,7 @@
                                                 id="minusBtn_drawerchest_small">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="drawerchest_small" min="0" name="drawerchest_small"
-                                                value="{{ old('drawerchest_small') ?? ($booking->almirah->small_chest_of_drawer ?? '0') }}">
+                                                value="{{ old('drawerchest_small') ?? ($booking?->almirah?->small_chest_of_drawer ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_drawerchest_small">+</button></div>
@@ -805,7 +806,7 @@
                                                 id="minusBtn_drawerchest_medium">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="drawerchest_medium" min="0" name="drawerchest_medium"
-                                                value="{{ old('drawerchest_medium') ?? ($booking->almirah->medium_chest_of_drawer ?? '0') }}">
+                                                value="{{ old('drawerchest_medium') ?? ($booking?->almirah?->medium_chest_of_drawer ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_drawerchest_medium">+</button></div>
@@ -824,7 +825,7 @@
                                                 id="minusBtn_cloth_wardrobe">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="cloth_wardrobe" min="0" name="cloth_wardrobe"
-                                                value="{{ old('cloth_wardrobe') ?? ($booking->almirah->cloth_wardrobe ?? '0') }}">
+                                                value="{{ old('cloth_wardrobe') ?? ($booking?->almirah?->cloth_wardrobe ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_cloth_wardrobe">+</button></div>
@@ -843,7 +844,7 @@
                                                 id="minusBtn_sliding_wardrobe">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="sliding_wardrobe" min="0" name="sliding_wardrobe"
-                                                value="{{ old('sliding_wardrobe') ?? ($booking->almirah->sliding_door_wardrobe ?? '0') }}">
+                                                value="{{ old('sliding_wardrobe') ?? ($booking?->almirah?->sliding_door_wardrobe ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_sliding_wardrobe">+</button></div>
@@ -864,7 +865,7 @@
                                                 id="minusBtn_plastic_chair">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="plastic_chair" min="0" name="plastic_chair"
-                                                value="{{ old('plastic_chair') ?? ($booking->chair->plastic_chair ?? '0') }}">
+                                                value="{{ old('plastic_chair') ?? ($booking?->chair?->plastic_chair ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_plastic_chair">+</button></div>
@@ -883,7 +884,7 @@
                                                 id="minusBtn_dinning_chair">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="dinning_chair" min="0" name="dinning_chair"
-                                                value="{{ old('dinning_chair') ?? ($booking->chair->dinning_table_chair ?? '0') }}">
+                                                value="{{ old('dinning_chair') ?? ($booking?->chair?->dinning_table_chair ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_dinning_chair">+</button></div>
@@ -902,7 +903,7 @@
                                                 id="minusBtn_office_chair">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="office_chair" min="0" name="office_chair"
-                                                value="{{ old('office_chair') ?? ($booking->chair->office_chair ?? '0') }}">
+                                                value="{{ old('office_chair') ?? ($booking?->chair?->office_chair ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_office_chair">+</button></div>
@@ -921,7 +922,7 @@
                                                 id="minusBtn_computer_chair">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="computer_chair" min="0" name="computer_chair"
-                                                value="{{ old('computer_chair') ?? ($booking->chair->computer_chair ?? '0') }}">
+                                                value="{{ old('computer_chair') ?? ($booking?->chair?->computer_chair ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_computer_chair">+</button></div>
@@ -940,7 +941,7 @@
                                                 id="minusBtn_rocking_chair">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="rocking_chair" min="0" name="rocking_chair"
-                                                value="{{ old('rocking_chair') ?? ($booking->chair->rocking_chair ?? '0') }}">
+                                                value="{{ old('rocking_chair') ?? ($booking?->chair?->rocking_chair ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm" type="button"
                                                 id="plusBtn_rocking_chair">+</button></div>
@@ -959,7 +960,7 @@
                                                 id="minusBtn_bean_bag">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="bean_bag" min="0" name="bean_bag"
-                                                value="{{ old('bean_bag') ?? ($booking->chair->bean_bag ?? '0') }}">
+                                                value="{{ old('bean_bag') ?? ($booking?->chair?->bean_bag ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_bean_bag">+</button></div>
@@ -978,7 +979,7 @@
                                                 id="minusBtn_puffy_chair">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="puffy_chair" min="0" name="puffy_chair"
-                                                value="{{ old('puffy_chair') ?? ($booking->chair->puffy ?? '0') }}">
+                                                value="{{ old('puffy_chair') ?? ($booking?->chair?->puffy ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_puffy_chair">+</button></div>
@@ -997,7 +998,7 @@
                                                 id="minusBtn_folding_chair">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="folding_chair" min="0" name="folding_chair"
-                                                value="{{ old('folding_chair') ?? ($booking->chair->folding_chair ?? '0') }}">
+                                                value="{{ old('folding_chair') ?? ($booking?->chair?->folding_chair ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_folding_chair">+</button></div>
@@ -1016,7 +1017,7 @@
                                                 id="minusBtn_bench">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="bench" min="0" name="bench"
-                                                value="{{ old('bench') ?? ($booking->chair->bench ?? '0') }}"></div>
+                                                value="{{ old('bench') ?? ($booking?->chair?->bench ?? '0') }}"></div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_bench">+</button></div>
                                     </div>
@@ -1034,7 +1035,7 @@
                                                 id="minusBtn_wooden_chair">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="wooden_chair" min="0" name="wooden_chair"
-                                                value="{{ old('wooden_chair') ?? ($booking->chair->wooden_chair ?? '0') }}">
+                                                value="{{ old('wooden_chair') ?? ($booking?->chair?->wooden_chair ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_wooden_chair">+</button></div>
@@ -1053,7 +1054,7 @@
                                                 id="minusBtn_cane_chair">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="cane_chair" min="0" name="cane_chair"
-                                                value="{{ old('cane_chair') ?? ($booking->chair->cane_chair ?? '0') }}">
+                                                value="{{ old('cane_chair') ?? ($booking?->chair?->cane_chair ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_cane_chair">+</button></div>
@@ -1074,7 +1075,7 @@
                                                 id="minusBtn_office_table">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="office_table" min="0" name="office_table"
-                                                value="{{ old('office_table') ?? ($booking->table->office_table ?? '0') }}">
+                                                value="{{ old('office_table') ?? ($booking?->table?->office_table ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_office_table">+</button></div>
@@ -1093,7 +1094,7 @@
                                                 id="minusBtn_study_table">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="study_table" min="0" name="study_table"
-                                                value="{{ old('study_table') ?? ($booking->table->study_table ?? '0') }}">
+                                                value="{{ old('study_table') ?? ($booking?->table?->study_table ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_study_table">+</button></div>
@@ -1112,7 +1113,7 @@
                                                 id="minusBtn_computer_table">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="computer_table" min="0" name="computer_table"
-                                                value="{{ old('computer_table') ?? ($booking->table->computer_table ?? '0') }}">
+                                                value="{{ old('computer_table') ?? ($booking?->table?->computer_table ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_computer_table">+</button></div>
@@ -1131,7 +1132,7 @@
                                                 id="minusBtn_center_table">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="center_table" min="0" name="center_table"
-                                                value="{{ old('center_table') ?? ($booking->table->center_table ?? '0') }}">
+                                                value="{{ old('center_table') ?? ($booking?->table?->center_table ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_center_table">+</button></div>
@@ -1150,7 +1151,7 @@
                                                 id="minusBtn_teapoy_table">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="teapoy_table" min="0" name="teapoy_table"
-                                                value="{{ old('teapoy_table') ?? ($booking->table->teapoy_table ?? '0') }}">
+                                                value="{{ old('teapoy_table') ?? ($booking?->table?->teapoy_table ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_teapoy_table">+</button></div>
@@ -1169,7 +1170,7 @@
                                                 id="minusBtn_dinning_table">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="dinning_table" min="0" name="dinning_table"
-                                                value="{{ old('dinning_table') ?? ($booking->table->dinning_table ?? '0') }}">
+                                                value="{{ old('dinning_table') ?? ($booking?->table?->dinning_table ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_dinning_table">+</button></div>
@@ -1188,7 +1189,7 @@
                                                 id="minusBtn_bedside_table">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="bedside_table" min="0" name="bedside_table"
-                                                value="{{ old('bedside_table') ?? ($booking->table->bed_side_table ?? '0') }}">
+                                                value="{{ old('bedside_table') ?? ($booking?->table?->bed_side_table ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_bedside_table">+</button></div>
@@ -1207,7 +1208,7 @@
                                                 id="minusBtn_side_table">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="side_table" min="0" name="side_table"
-                                                value="{{ old('side_table') ?? ($booking->table->side_table ?? '0') }}">
+                                                value="{{ old('side_table') ?? ($booking?->table?->side_table ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_side_table">+</button></div>
@@ -1226,7 +1227,7 @@
                                                 id="minusBtn_corner_table">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="corner_table" min="0" name="corner_table"
-                                                value="{{ old('corner_table') ?? ($booking->table->corner_table ?? '0') }}">
+                                                value="{{ old('corner_table') ?? ($booking?->table?->corner_table ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_corner_table">+</button></div>
@@ -1245,7 +1246,7 @@
                                                 id="minusBtn_folding_table_small">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="folding_table_small" min="0" name="folding_table_small"
-                                                value="{{ old('folding_table_small') ?? ($booking->table->folding_table_small ?? '0') }}">
+                                                value="{{ old('folding_table_small') ?? ($booking?->table?->folding_table_small ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_folding_table_small">+</button></div>
@@ -1264,7 +1265,7 @@
                                                 id="minusBtn_folding_table_big">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="folding_table_big" min="0" name="folding_table_big"
-                                                value="{{ old('folding_table_big') ?? ($booking->table->folding_table_big ?? '0') }}">
+                                                value="{{ old('folding_table_big') ?? ($booking?->table?->folding_table_big ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_folding_table_big">+</button></div>
@@ -1283,7 +1284,7 @@
                                                 id="minusBtn_console_table">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="console_table" min="0" name="console_table"
-                                                value="{{ old('console_table') ?? ($booking->table->console_table ?? '0') }}">
+                                                value="{{ old('console_table') ?? ($booking?->table?->console_table ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_console_table">+</button></div>
@@ -1302,7 +1303,7 @@
                                                 id="minusBtn_plastic_table">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="plastic_table" min="0" name="plastic_table"
-                                                value="{{ old('plastic_table') ?? ($booking->table->plastic_table ?? '0') }}">
+                                                value="{{ old('plastic_table') ?? ($booking?->table?->plastic_table ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_plastic_table">+</button></div>
@@ -1324,7 +1325,7 @@
                                                 id="minusBtn_wall_unit">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="wall_unit" min="0" name="wall_unit"
-                                                value="{{ old('wall_unit') ?? ($booking->others->wall_unit ?? '0') }}">
+                                                value="{{ old('wall_unit') ?? ($booking?->others?->wall_unit ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_wall_unit">+</button></div>
@@ -1343,7 +1344,7 @@
                                                 id="minusBtn_tv_unit">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="tv_unit" min="0" name="tv_unit"
-                                                value="{{ old('tv_unit') ?? ($booking->others->tv_unit ?? '0') }}">
+                                                value="{{ old('tv_unit') ?? ($booking?->others?->tv_unit ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_tv_unit">+</button></div>
@@ -1362,7 +1363,7 @@
                                                 id="minusBtn_bookshelf_small">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="bookshelf_small" min="0" name="bookshelf_small"
-                                                value="{{ old('bookshelf_small') ?? ($booking->others->small_bookshelf ?? '0') }}">
+                                                value="{{ old('bookshelf_small') ?? ($booking?->others?->small_bookshelf ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_bookshelf_small">+</button></div>
@@ -1381,7 +1382,7 @@
                                                 id="minusBtn_bookshelf_big">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="bookshelf_big" min="0" name="bookshelf_big"
-                                                value="{{ old('bookshelf_big') ?? ($booking->others->big_bookshelf ?? '0') }}">
+                                                value="{{ old('bookshelf_big') ?? ($booking?->others?->big_bookshelf ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_bookshelf_big">+</button></div>
@@ -1400,7 +1401,7 @@
                                                 id="minusBtn_crockery_unit">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="crockery_unit" min="0" name="crockery_unit"
-                                                value="{{ old('crockery_unit') ?? ($booking->others->crockery_unit ?? '0') }}">
+                                                value="{{ old('crockery_unit') ?? ($booking?->others?->crockery_unit ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_crockery_unit">+</button></div>
@@ -1420,7 +1421,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="crockery_glass_showcase" min="0"
                                                 name="crockery_glass_showcase"
-                                                value="{{ old('crockery_glass_showcase') ?? ($booking->others->glass_showcase ?? '0') }}">
+                                                value="{{ old('crockery_glass_showcase') ?? ($booking?->others?->glass_showcase ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_crockery_glass_showcase">+</button>
@@ -1440,7 +1441,7 @@
                                                 id="minusBtn_showcase">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="showcase" min="0" name="showcase"
-                                                value="{{ old('showcase') ?? ($booking->others->showcase ?? '0') }}">
+                                                value="{{ old('showcase') ?? ($booking?->others?->showcase ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_showcase">+</button></div>
@@ -1459,7 +1460,7 @@
                                                 id="minusBtn_marble_mandir_big">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="marble_mandir_big" min="0" name="marble_mandir_big"
-                                                value="{{ old('marble_mandir_big') ?? ($booking->others->marble_mandir_big ?? '0') }}">
+                                                value="{{ old('marble_mandir_big') ?? ($booking?->others?->marble_mandir_big ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_marble_mandir_big">+</button></div>
@@ -1479,7 +1480,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="marble_mandir_medium" min="0"
                                                 name="marble_mandir_medium"
-                                                value="{{ old('marble_mandir_medium') ?? ($booking->others->marble_mandir_medium ?? '0') }}">
+                                                value="{{ old('marble_mandir_medium') ?? ($booking?->others?->marble_mandir_medium ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_marble_mandir_medium">+</button>
@@ -1499,7 +1500,7 @@
                                                 id="minusBtn_wooden_mandir">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="wooden_mandir" min="0" name="wooden_mandir"
-                                                value="{{ old('wooden_mandir') ?? ($booking->others->wooden_mandir ?? '0') }}">
+                                                value="{{ old('wooden_mandir') ?? ($booking?->others?->wooden_mandir ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_wooden_mandir">+</button></div>
@@ -1518,7 +1519,7 @@
                                                 id="minusBtn_dressing_table">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="dressing_table" min="0" name="dressing_table"
-                                                value="{{ old('dressing_table') ?? ($booking->others->dressing_table ?? '0') }}">
+                                                value="{{ old('dressing_table') ?? ($booking?->others?->dressing_table ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_dressing_table">+</button></div>
@@ -1537,7 +1538,7 @@
                                                 id="minusBtn_shoe_rack">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="shoe_rack" min="0" name="shoe_rack"
-                                                value="{{ old('shoe_rack') ?? ($booking->others->shoe_rack ?? '0') }}">
+                                                value="{{ old('shoe_rack') ?? ($booking?->others?->shoe_rack ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_shoe_rack">+</button></div>
@@ -1556,7 +1557,7 @@
                                                 id="minusBtn_bar_unit">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="bar_unit" min="0" name="bar_unit"
-                                                value="{{ old('bar_unit') ?? ($booking->others->bar_unit ?? '0') }}">
+                                                value="{{ old('bar_unit') ?? ($booking?->others?->bar_unit ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_bar_unit">+</button></div>
@@ -1575,7 +1576,7 @@
                                                 id="minusBtn_mirror">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="mirror" min="0" name="mirror"
-                                                value="{{ old('mirror') ?? ($booking->others->mirror ?? '0') }}">
+                                                value="{{ old('mirror') ?? ($booking?->others?->mirror ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_mirror">+</button></div>
@@ -1594,7 +1595,7 @@
                                                 id="minusBtn_corner_stand">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="corner_stand" min="0" name="corner_stand"
-                                                value="{{ old('corner_stand') ?? ($booking->others->corner_stand ?? '0') }}">
+                                                value="{{ old('corner_stand') ?? ($booking?->others?->corner_stand ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_corner_stand">+</button></div>
@@ -1613,7 +1614,7 @@
                                                 id="minusBtn_bar_trolley">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="bar_trolley" min="0" name="bar_trolley"
-                                                value="{{ old('bar_trolley') ?? ($booking->others->bar_trolley ?? '0') }}">
+                                                value="{{ old('bar_trolley') ?? ($booking?->others?->bar_trolley ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_bar_trolley">+</button></div>
@@ -1632,7 +1633,7 @@
                                                 id="minusBtn_file_rack">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="file_rack" min="0" name="file_rack"
-                                                value="{{ old('file_rack') ?? ($booking->others->file_rack ?? '0') }}">
+                                                value="{{ old('file_rack') ?? ($booking?->others?->file_rack ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_file_rack">+</button></div>
@@ -1678,7 +1679,7 @@
                                                 id="minusBtn_upto_28">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="upto_28" min="0" name="upto_28"
-                                                value="{{ old('upto_28') ?? ($booking->tv->up_to_28 ?? '0') }}">
+                                                value="{{ old('upto_28') ?? ($booking?->tv?->up_to_28 ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_upto_28">+</button></div>
@@ -1697,7 +1698,7 @@
                                                 id="minusBtn_29_43">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="29_43" min="0" name="from_29_43"
-                                                value="{{ old('from_29_43') ?? ($booking->tv->from_29_to_43 ?? '0') }}">
+                                                value="{{ old('from_29_43') ?? ($booking?->tv?->from_29_to_43 ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_29_43">+</button></div>
@@ -1716,7 +1717,7 @@
                                                 id="minusBtn_49_55">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="49_55" min="0" name="from_49_55"
-                                                value="{{ old('from_49_55') ?? ($booking->tv->from_49_to_55 ?? '0') }}">
+                                                value="{{ old('from_49_55') ?? ($booking?->tv?->from_49_to_55 ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_49_55">+</button></div>
@@ -1735,7 +1736,7 @@
                                                 id="minusBtn_above_55">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="above_55" min="0" name="above_55"
-                                                value="{{ old('above_55') ?? ($booking->tv->above_55 ?? '0') }}">
+                                                value="{{ old('above_55') ?? ($booking?->tv?->above_55 ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_above_55">+</button></div>
@@ -1754,7 +1755,7 @@
                                                 id="minusBtn_home_theater">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="home_theater" min="0" name="home_theater"
-                                                value="{{ old('home_theater') ?? ($booking->tv->home_theater ?? '0') }}">
+                                                value="{{ old('home_theater') ?? ($booking?->tv?->home_theater ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_home_theater">+</button></div>
@@ -1776,7 +1777,7 @@
                                                 id="minusBtn_mini_fridge">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="mini_fridge" min="0" name="mini_fridge"
-                                                value="{{ old('mini_fridge') ?? ($booking->fridge->mini_fridge ?? '0') }}">
+                                                value="{{ old('mini_fridge') ?? ($booking?->fridge?->mini_fridge ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_mini_fridge">+</button></div>
@@ -1795,7 +1796,7 @@
                                                 id="minusBtn_small_80_liter">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="small_80_liter" min="0" name="small_80_liter"
-                                                value="{{ old('small_80_liter') ?? ($booking->fridge->upto_80_ltrs ?? '0') }}">
+                                                value="{{ old('small_80_liter') ?? ($booking?->fridge?->upto_80_ltrs ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_small_80_liter">+</button></div>
@@ -1814,7 +1815,7 @@
                                                 id="minusBtn_medium_300_liter">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="medium_300_liter" min="0" name="medium_300_liter"
-                                                value="{{ old('medium_300_liter') ?? ($booking->fridge->medium_300_ltrs ?? '0') }}">
+                                                value="{{ old('medium_300_liter') ?? ($booking?->fridge?->medium_300_ltrs ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_medium_300_liter">+</button></div>
@@ -1833,7 +1834,7 @@
                                                 id="minusBtn_large_400_liter">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="large_400_liter" min="0" name="large_400_liter"
-                                                value="{{ old('large_400_liter') ?? ($booking->fridge->upto_400_ltrs ?? '0') }}">
+                                                value="{{ old('large_400_liter') ?? ($booking?->fridge?->upto_400_ltrs ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_large_400_liter">+</button></div>
@@ -1852,7 +1853,7 @@
                                                 id="minusBtn_large_450_liter">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="large_450_liter" min="0" name="large_450_liter"
-                                                value="{{ old('large_450_liter') ?? ($booking->fridge->above_450 ?? '0') }}">
+                                                value="{{ old('large_450_liter') ?? ($booking?->fridge?->above_450 ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_large_450_liter">+</button></div>
@@ -1874,7 +1875,7 @@
                                                 id="minusBtn_ac_split">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="ac_split" min="0" name="ac_split"
-                                                value="{{ old('ac_split') ?? ($booking->ac->ac_split ?? '0') }}">
+                                                value="{{ old('ac_split') ?? ($booking?->ac?->ac_split ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_ac_split">+</button></div>
@@ -1893,7 +1894,7 @@
                                                 id="minusBtn_ac_window">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="ac_window" min="0" name="ac_window"
-                                                value="{{ old('ac_window') ?? ($booking->ac->ac_window ?? '0') }}">
+                                                value="{{ old('ac_window') ?? ($booking?->ac?->ac_window ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_ac_window">+</button></div>
@@ -1912,7 +1913,7 @@
                                                 id="minusBtn_ac_tower">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="ac_tower" min="0" name="ac_tower"
-                                                value="{{ old('ac_tower') ?? ($booking->ac->ac_tower ?? '0') }}">
+                                                value="{{ old('ac_tower') ?? ($booking?->ac?->ac_tower ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_ac_tower">+</button></div>
@@ -1931,7 +1932,7 @@
                                                 id="minusBtn_cooler">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="cooler" min="0" name="cooler"
-                                                value="{{ old('cooler') ?? ($booking->ac->cooler ?? '0') }}"></div>
+                                                value="{{ old('cooler') ?? ($booking?->ac?->cooler ?? '0') }}"></div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_cooler">+</button></div>
                                     </div>
@@ -1949,7 +1950,7 @@
                                                 id="minusBtn_ceiling_fan">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="ceiling_fan" min="0" name="ceiling_fan"
-                                                value="{{ old('ceiling_fan') ?? ($booking->ac->ceiling_fan ?? '0') }}">
+                                                value="{{ old('ceiling_fan') ?? ($booking?->ac?->ceiling_fan ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_ceiling_fan">+</button></div>
@@ -1968,7 +1969,7 @@
                                                 id="minusBtn_table_fan">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="table_fan" min="0" name="table_fan"
-                                                value="{{ old('table_fan') ?? ($booking->ac->table_fan ?? '0') }}">
+                                                value="{{ old('table_fan') ?? ($booking?->ac?->table_fan ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_table_fan">+</button></div>
@@ -1990,7 +1991,7 @@
                                                 id="minusBtn_computer">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="computer" min="0" name="computer"
-                                                value="{{ old('computer') ?? ($booking->computer->computer ?? '0') }}">
+                                                value="{{ old('computer') ?? ($booking?->computer?->computer ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_computer">+</button></div>
@@ -2009,7 +2010,7 @@
                                                 id="minusBtn_printer">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="printer" min="0" name="printer"
-                                                value="{{ old('printer') ?? ($booking->computer->printer ?? '0') }}">
+                                                value="{{ old('printer') ?? ($booking?->computer?->printer ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_printer">+</button></div>
@@ -2028,7 +2029,7 @@
                                                 id="minusBtn_scanner">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="scanner" min="0" name="scanner"
-                                                value="{{ old('scanner') ?? ($booking->computer->scanner ?? '0') }}">
+                                                value="{{ old('scanner') ?? ($booking?->computer?->scanner ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_scanner">+</button></div>
@@ -2049,7 +2050,7 @@
                                                 id="minusBtn_swing_machine">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="swing_machine" min="0" name="swing_machine"
-                                                value="{{ old('swing_machine') ?? ($booking->homeutility->swing_machine ?? '0') }}">
+                                                value="{{ old('swing_machine') ?? ($booking?->homeutility?->swing_machine ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_swing_machine">+</button></div>
@@ -2068,7 +2069,7 @@
                                                 id="minusBtn_vaccum_cleaner">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="vaccum_cleaner" min="0" name="vaccum_cleaner"
-                                                value="{{ old('vaccum_cleaner') ?? ($booking->homeutility->vacuum_cleaner ?? '0') }}">
+                                                value="{{ old('vaccum_cleaner') ?? ($booking?->homeutility?->vacuum_cleaner ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_vaccum_cleaner">+</button></div>
@@ -2087,7 +2088,7 @@
                                                 id="minusBtn_lamp">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="lamp" min="0" name="lamp"
-                                                value="{{ old('lamp') ?? ($booking->homeutility->lamp ?? '0') }}">
+                                                value="{{ old('lamp') ?? ($booking?->homeutility?->lamp ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_lamp">+</button></div>
@@ -2106,7 +2107,7 @@
                                                 id="minusBtn_iron_board">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="iron_board" min="0" name="iron_board"
-                                                value="{{ old('iron_board') ?? ($booking->homeutility->iron_board ?? '0') }}">
+                                                value="{{ old('iron_board') ?? ($booking?->homeutility?->iron_board ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_iron_board">+</button></div>
@@ -2125,7 +2126,7 @@
                                                 id="minusBtn_dish_antenna">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="dish_antenna" min="0" name="dish_antenna"
-                                                value="{{ old('dish_antenna') ?? ($booking->homeutility->dish_antenna ?? '0') }}">
+                                                value="{{ old('dish_antenna') ?? ($booking?->homeutility?->dish_antenna ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_dish_antenna">+</button></div>
@@ -2144,7 +2145,7 @@
                                                 id="minusBtn_decorative_items">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="decorative_items" min="0" name="decorative_items"
-                                                value="{{ old('decorative_items') ?? ($booking->homeutility->decorative_items ?? '0') }}">
+                                                value="{{ old('decorative_items') ?? ($booking?->homeutility?->decorative_items ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_decorative_items">+</button></div>
@@ -2163,7 +2164,7 @@
                                                 id="minusBtn_mirror_big">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="mirror_big" min="0" name="mirror_big"
-                                                value="{{ old('mirror_big') ?? ($booking->homeutility->mirror_big ?? '0') }}">
+                                                value="{{ old('mirror_big') ?? ($booking?->homeutility?->mirror_big ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_mirror_big">+</button></div>
@@ -2182,7 +2183,7 @@
                                                 id="minusBtn_ladder">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="ladder" min="0" name="ladder"
-                                                value="{{ old('ladder') ?? ($booking->homeutility->ladder ?? '0') }}">
+                                                value="{{ old('ladder') ?? ($booking?->homeutility?->ladder ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_ladder">+</button></div>
@@ -2219,7 +2220,7 @@
                                                 id="minusBtn_washing_machine">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="washing_machine" min="0" name="washing_machine"
-                                                value="{{ old('washing_machine') ?? ($booking->bathroomutility->washing_machine ?? '0') }}">
+                                                value="{{ old('washing_machine') ?? ($booking?->bathroomutility?->washing_machine ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_washing_machine">+</button></div>
@@ -2238,7 +2239,7 @@
                                                 id="minusBtn_bucket">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="bucket" min="0" name="bucket"
-                                                value="{{ old('bucket') ?? ($booking->bathroomutility->bucket ?? '0') }}">
+                                                value="{{ old('bucket') ?? ($booking?->bathroomutility?->bucket ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_bucket">+</button></div>
@@ -2257,7 +2258,7 @@
                                                 id="minusBtn_tub">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="tub" min="0" name="tub"
-                                                value="{{ old('tub') ?? ($booking->bathroomutility->tub ?? '0') }}">
+                                                value="{{ old('tub') ?? ($booking?->bathroomutility?->tub ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_tub">+</button></div>
@@ -2276,7 +2277,7 @@
                                                 id="minusBtn_geyser">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="geyser" min="0" name="geyser"
-                                                value="{{ old('geyser') ?? ($booking->bathroomutility->geyser ?? '0') }}">
+                                                value="{{ old('geyser') ?? ($booking?->bathroomutility?->geyser ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_geyser">+</button></div>
@@ -2295,7 +2296,7 @@
                                                 id="minusBtn_bathtub">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="bathtub" min="0" name="bathtub"
-                                                value="{{ old('bathtub') ?? ($booking->bathroomutility->bathtub ?? '0') }}">
+                                                value="{{ old('bathtub') ?? ($booking?->bathroomutility?->bathtub ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_bathtub">+</button></div>
@@ -2314,7 +2315,7 @@
                                                 id="minusBtn_water_drum">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="water_drum" min="0" name="water_drum"
-                                                value="{{ old('water_drum') ?? ($booking->bathroomutility->water_drum ?? '0') }}">
+                                                value="{{ old('water_drum') ?? ($booking?->bathroomutility?->water_drum ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_water_drum">+</button></div>
@@ -2336,7 +2337,7 @@
                                                 id="minusBtn_kitchen_trolly">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="kitchen_trolly" min="0" name="kitchen_trolly"
-                                                value="{{ old('kitchen_trolly') ?? ($booking->kithchenutility->kitchen_trolley ?? '0') }}">
+                                                value="{{ old('kitchen_trolly') ?? ($booking?->kithchenutility?->kitchen_trolley ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_kitchen_trolly">+</button></div>
@@ -2355,7 +2356,7 @@
                                                 id="minusBtn_kitchen_wall_unit">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="kitchen_wall_unit" min="0" name="kitchen_wall_unit"
-                                                value="{{ old('kitchen_wall_unit') ?? ($booking->kithchenutility->kitchen_wall_unit ?? '0') }}">
+                                                value="{{ old('kitchen_wall_unit') ?? ($booking?->kithchenutility?->kitchen_wall_unit ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_kitchen_wall_unit">+</button></div>
@@ -2374,7 +2375,7 @@
                                                 id="minusBtn_gas_stove">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="gas_stove" min="0" name="gas_stove"
-                                                value="{{ old('gas_stove') ?? ($booking->kithchenutility->gas_stove ?? '0') }}">
+                                                value="{{ old('gas_stove') ?? ($booking?->kithchenutility?->gas_stove ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_gas_stove">+</button></div>
@@ -2393,7 +2394,7 @@
                                                 id="minusBtn_kitchen_rack">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="kitchen_rack" min="0" name="kitchen_rack"
-                                                value="{{ old('kitchen_rack') ?? ($booking->kithchenutility->kitchen_rack ?? '0') }}">
+                                                value="{{ old('kitchen_rack') ?? ($booking?->kithchenutility?->kitchen_rack ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_kitchen_rack">+</button></div>
@@ -2412,7 +2413,7 @@
                                                 id="minusBtn_cooking_range">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="cooking_range" min="0" name="cooking_range"
-                                                value="{{ old('cooking_range') ?? ($booking->kithchenutility->cooking_range ?? '0') }}">
+                                                value="{{ old('cooking_range') ?? ($booking?->kithchenutility?->cooking_range ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_cooking_range">+</button></div>
@@ -2431,7 +2432,7 @@
                                                 id="minusBtn_gas_cylinder">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="gas_cylinder" min="0" name="gas_cylinder"
-                                                value="{{ old('gas_cylinder') ?? ($booking->kithchenutility->gas_cylinder ?? '0') }}">
+                                                value="{{ old('gas_cylinder') ?? ($booking?->kithchenutility?->gas_cylinder ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_gas_cylinder">+</button></div>
@@ -2451,7 +2452,7 @@
                                                 id="minusBtn_microwave">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="microwave" min="0" name="microwave"
-                                                value="{{ old('microwave') ?? ($booking->kithchenutility->microwave_otg ?? '0') }}">
+                                                value="{{ old('microwave') ?? ($booking?->kithchenutility?->microwave_otg ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_microwave">+</button></div>
@@ -2471,7 +2472,7 @@
                                                 id="minusBtn_water_purifier">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="water_purifier" min="0" name="water_purifier"
-                                                value="{{ old('water_purifier') ?? ($booking->kithchenutility->water_purifier ?? '0') }}">
+                                                value="{{ old('water_purifier') ?? ($booking?->kithchenutility?->water_purifier ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_water_purifier">+</button></div>
@@ -2490,7 +2491,7 @@
                                                 id="minusBtn_dish_washer">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="dish_washer" min="0" name="dish_washer"
-                                                value="{{ old('dish_washer') ?? ($booking->kithchenutility->dishwasher ?? '0') }}">
+                                                value="{{ old('dish_washer') ?? ($booking?->kithchenutility?->dishwasher ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_dish_washer">+</button></div>
@@ -2509,7 +2510,7 @@
                                                 id="minusBtn_exhaust_fan">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="exhaust_fan" min="0" name="exhaust_fan"
-                                                value="{{ old('exhaust_fan') ?? ($booking->kithchenutility->exhaust_fan ?? '0') }}">
+                                                value="{{ old('exhaust_fan') ?? ($booking?->kithchenutility?->exhaust_fan ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_exhaust_fan">+</button></div>
@@ -2528,7 +2529,7 @@
                                                 id="minusBtn_chimney">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="chimney" min="0" name="chimney"
-                                                value="{{ old('chimney') ?? ($booking->kithchenutility->chimney ?? '0') }}">
+                                                value="{{ old('chimney') ?? ($booking?->kithchenutility?->chimney ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_chimney">+</button></div>
@@ -2565,7 +2566,7 @@
                                                 id="minusBtn_self_packed_box">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="self_packed_box" min="0" name="self_packed_box"
-                                                value="{{ old('self_packed_box') ?? ($booking->cartoon->self_packed_boxes ?? '0') }}">
+                                                value="{{ old('self_packed_box') ?? ($booking?->cartoon?->self_packed_boxes ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_self_packed_box">+</button></div>
@@ -2584,7 +2585,7 @@
                                                 id="minusBtn_company_packed_box">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="company_packed_box" min="0" name="company_packed_box"
-                                                value="{{ old('company_packed_box') ?? ($booking->cartoon->company_carton_boxes ?? '0') }}">
+                                                value="{{ old('company_packed_box') ?? ($booking?->cartoon?->company_carton_boxes ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_company_packed_box">+</button></div>
@@ -2605,7 +2606,7 @@
                                                 id="minusBtn_self_packed_bag">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="self_packed_bag" min="0" name="self_packed_bag"
-                                                value="{{ old('self_packed_bag') ?? ($booking->gunnybag->self_packed_bags ?? '0') }}">
+                                                value="{{ old('self_packed_bag') ?? ($booking?->gunnybag?->self_packed_bags ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_self_packed_bag">+</button></div>
@@ -2624,7 +2625,7 @@
                                                 id="minusBtn_company_packed_bag">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="company_packed_bag" min="0" name="company_packed_bag"
-                                                value="{{ old('company_packed_bag') ?? ($booking->gunnybag->company_gunny_bags ?? '0') }}">
+                                                value="{{ old('company_packed_bag') ?? ($booking?->gunnybag?->company_gunny_bags ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_company_packed_bag">+</button></div>
@@ -2644,7 +2645,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="self_packed_jumboo_bag" min="0"
                                                 name="self_packed_jumboo_bag"
-                                                value="{{ old('self_packed_jumboo_bag') ?? ($booking->gunnybag->self_packed_jumbo_plastic_bags ?? '0') }}">
+                                                value="{{ old('self_packed_jumboo_bag') ?? ($booking?->gunnybag?->self_packed_jumbo_plastic_bags ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_self_packed_jumboo_bag">+</button>
@@ -2666,7 +2667,7 @@
                                                 id="minusBtn_small_suitcase">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="small_suitcase" min="0" name="small_suitcase"
-                                                value="{{ old('small_suitcase') ?? ($booking->suitcase->small_suitcase_bags ?? '0') }}">
+                                                value="{{ old('small_suitcase') ?? ($booking?->suitcase?->small_suitcase_bags ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_small_suitcase">+</button></div>
@@ -2685,7 +2686,7 @@
                                                 id="minusBtn_medium_suitcase">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="medium_suitcase" min="0" name="medium_suitcase"
-                                                value="{{ old('medium_suitcase') ?? ($booking->suitcase->medium_suitcase_bags ?? '0') }}">
+                                                value="{{ old('medium_suitcase') ?? ($booking?->suitcase?->medium_suitcase_bags ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_medium_suitcase">+</button></div>
@@ -2704,7 +2705,7 @@
                                                 id="minusBtn_large_suitcase">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="large_suitcase" min="0" name="large_suitcase"
-                                                value="{{ old('large_suitcase') ?? ($booking->suitcase->large_suitcase_bags ?? '0') }}">
+                                                value="{{ old('large_suitcase') ?? ($booking?->suitcase?->large_suitcase_bags ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_large_suitcase">+</button></div>
@@ -2726,7 +2727,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="iron_wooden_trunk_small" min="0"
                                                 name="iron_wooden_trunk_small"
-                                                value="{{ old('iron_wooden_trunk_small') ?? ($booking->trunk->iron_wooden_trunk_small ?? '0') }}">
+                                                value="{{ old('iron_wooden_trunk_small') ?? ($booking?->trunk?->iron_wooden_trunk_small ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_iron_wooden_trunk_small">+</button>
@@ -2747,7 +2748,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="iron_wooden_trunk_medium" min="0"
                                                 name="iron_wooden_trunk_medium"
-                                                value="{{ old('iron_wooden_trunk_medium') ?? ($booking->trunk->iron_wooden_trunk_medium ?? '0') }}">
+                                                value="{{ old('iron_wooden_trunk_medium') ?? ($booking?->trunk?->iron_wooden_trunk_medium ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_iron_wooden_trunk_medium">+</button>
@@ -2768,7 +2769,7 @@
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="iron_wooden_trunk_big" min="0"
                                                 name="iron_wooden_trunk_big"
-                                                value="{{ old('iron_wooden_trunk_big') ?? ($booking->trunk->iron_wooden_trunk_big ?? '0') }}">
+                                                value="{{ old('iron_wooden_trunk_big') ?? ($booking?->trunk?->iron_wooden_trunk_big ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_iron_wooden_trunk_big">+</button>
@@ -2813,7 +2814,7 @@
                                                 id="minusBtn_cycle">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="cycle" min="0" name="cycle"
-                                                value="{{ old('cycle') ?? ($booking->vehicle->cycle ?? '0') }}">
+                                                value="{{ old('cycle') ?? ($booking?->vehicle?->cycle ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_cycle">+</button></div>
@@ -2832,7 +2833,7 @@
                                                 id="minusBtn_scooty">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="scooty" min="0" name="scooty"
-                                                value="{{ old('scooty') ?? ($booking->vehicle->scooty ?? '0') }}">
+                                                value="{{ old('scooty') ?? ($booking?->vehicle?->scooty ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_scooty">+</button></div>
@@ -2851,7 +2852,7 @@
                                                 id="minusBtn_bike">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="bike" min="0" name="bike"
-                                                value="{{ old('bike') ?? ($booking->vehicle->bike ?? '0') }}">
+                                                value="{{ old('bike') ?? ($booking?->vehicle?->bike ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_bike">+</button></div>
@@ -2870,7 +2871,7 @@
                                                 id="minusBtn_car">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="car" min="0" name="car"
-                                                value="{{ old('car') ?? ($booking->vehicle->car ?? '0') }}"></div>
+                                                value="{{ old('car') ?? ($booking?->vehicle?->car ?? '0') }}"></div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_car">+</button></div>
                                     </div>
@@ -2890,7 +2891,7 @@
                                                 id="minusBtn_exercise_cycle">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="exercise_cycle" min="0" name="exercise_cycle"
-                                                value="{{ old('exercise_cycle') ?? ($booking->gym_equipment->exercise_cycle ?? '0') }}">
+                                                value="{{ old('exercise_cycle') ?? ($booking?->gym_equipment?->exercise_cycle ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_exercise_cycle">+</button></div>
@@ -2909,7 +2910,7 @@
                                                 id="minusBtn_treadmil">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="treadmil" min="0" name="treadmil"
-                                                value="{{ old('treadmil') ?? ($booking->gym_equipment->treadmill ?? '0') }}">
+                                                value="{{ old('treadmil') ?? ($booking?->gym_equipment?->treadmill ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_treadmil">+</button></div>
@@ -2928,7 +2929,7 @@
                                                 id="minusBtn_dumbbells">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="dumbbells" min="0" name="dumbbells"
-                                                value="{{ old('dumbbells') ?? ($booking->gym_equipment->weights_dumbbells ?? '0') }}">
+                                                value="{{ old('dumbbells') ?? ($booking?->gym_equipment?->weights_dumbbells ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_dumbbells">+</button></div>
@@ -2949,7 +2950,7 @@
                                                 id="minusBtn_piano">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="piano" min="0" name="piano"
-                                                value="{{ old('piano') ?? ($booking->musical_instrument->piano ?? '0') }}">
+                                                value="{{ old('piano') ?? ($booking?->musical_instrument?->piano ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_piano">+</button></div>
@@ -2968,7 +2969,7 @@
                                                 id="minusBtn_guitar">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="guitar" min="0" name="guitar"
-                                                value="{{ old('guitar') ?? ($booking->musical_instrument->guitar ?? '0') }}">
+                                                value="{{ old('guitar') ?? ($booking?->musical_instrument?->guitar ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_guitar">+</button></div>
@@ -2987,7 +2988,7 @@
                                                 id="minusBtn_veena">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="veena" min="0" name="veena"
-                                                value="{{ old('veena') ?? ($booking->musical_instrument->veena ?? '0') }}">
+                                                value="{{ old('veena') ?? ($booking?->musical_instrument?->veena ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_veena">+</button></div>
@@ -3006,7 +3007,7 @@
                                                 id="minusBtn_tabla">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="tabla" min="0" name="tabla"
-                                                value="{{ old('tabla') ?? ($booking->musical_instrument->tabla ?? '0') }}">
+                                                value="{{ old('tabla') ?? ($booking?->musical_instrument?->tabla ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_tabla">+</button></div>
@@ -3025,7 +3026,7 @@
                                                 id="minusBtn_drums">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="drums" min="0" name="drums"
-                                                value="{{ old('drums') ?? ($booking->musical_instrument->drums ?? '0') }}">
+                                                value="{{ old('drums') ?? ($booking?->musical_instrument?->drums ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_drums">+</button></div>
@@ -3046,7 +3047,7 @@
                                                 id="minusBtn_small_plants">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="small_plants" min="0" name="small_plants"
-                                                value="{{ old('small_plants') ?? ($booking->plant->small_plants ?? '0') }}">
+                                                value="{{ old('small_plants') ?? ($booking?->plant?->small_plants ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_small_plants">+</button></div>
@@ -3065,7 +3066,7 @@
                                                 id="minusBtn_medium_plants">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="medium_plants" min="0" name="medium_plants"
-                                                value="{{ old('medium_plants') ?? ($booking->plant->medium_plants ?? '0') }}">
+                                                value="{{ old('medium_plants') ?? ($booking?->plant?->medium_plants ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_medium_plants">+</button></div>
@@ -3084,7 +3085,7 @@
                                                 id="minusBtn_big_plants">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="big_plants" min="0" name="big_plants"
-                                                value="{{ old('big_plants') ?? ($booking->plant->big_plants ?? '0') }}">
+                                                value="{{ old('big_plants') ?? ($booking?->plant?->big_plants ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_big_plants">+</button></div>
@@ -3105,7 +3106,7 @@
                                                 id="minusBtn_invertor">-</button></div>
                                         <div class="col-md-6"><input type="number" class="form-control"
                                                 id="invertor" min="0" name="invertor"
-                                                value="{{ old('invertor') ?? ($booking->invertor->invertor ?? '0') }}">
+                                                value="{{ old('invertor') ?? ($booking?->invertor?->invertor ?? '0') }}">
                                         </div>
                                         <div class="col-md-3"><button class="btn btn-success btn-sm"
                                                 type="button" id="plusBtn_invertor">+</button></div>
