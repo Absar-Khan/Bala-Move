@@ -5,6 +5,7 @@ namespace App\Dto;
 class BillDto
 {
     public ?string $booking_id;
+    public ?string $type;
     public ?string $date;
     public ?string $number;
     public ?string $name;
@@ -35,6 +36,8 @@ class BillDto
     public ?float $storage_value;
     public ?string $gst_visibility;
     public ?string $gst_percentage;
+    public ?string $remarks;
+    public ?string $payment_type;
     public ?string $status;
 
     /**
@@ -46,6 +49,7 @@ class BillDto
     {
         $this->booking_id = $request['booking_id'] ?? null;
         $this->date = $request['date'] ?? null;
+        $this->type = $request['type'] ?? null;
         $this->number = $request['number'] ?? null;
         $this->name = $request['name'] ?? null;
         $this->co = $request['co'] ?? null;
@@ -75,6 +79,8 @@ class BillDto
         $this->storage_value = $request['storage_value'] ?? null;
         $this->gst_visibility = $request['gst_visibility'] ?? null;
         $this->gst_percentage = $request['gst_percentage'] ?? null;
+        $this->remarks = $request['remarks'] ?? null;
+        $this->payment_type = $request['payment_type'] ?? null;
     }
 
     public static function fromRequest($request)
@@ -86,6 +92,7 @@ class BillDto
     {
         return [
             'booking_id' => $this->booking_id,
+            'type' => $this->type,
             'date' => $this->date,
             'number' => $this->number,
             'name' => $this->name,
@@ -116,6 +123,8 @@ class BillDto
             'storage_value' => $this->storage_value,
             'gst_visibility' => $this->gst_visibility,
             'gst_percentage' => $this->gst_percentage,
+            'remarks' => $this->remarks,
+            'payment_type' => $this->payment_type,
         ];
     }
 }

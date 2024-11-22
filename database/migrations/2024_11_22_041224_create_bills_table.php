@@ -16,9 +16,9 @@ return new class extends Migration
         Schema::create('bills', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('booking_id')->references('id')->on('bookings')->onDelete('cascade')->onUpdate('cascade');
-            $table->date('date');
-            $table->string('number');
-            $table->string('name');
+            $table->date('date')->nullable();
+            $table->string('number')->nullable();
+            $table->string('name')->nullable();
             $table->string('co')->nullable();
             $table->string('mobile')->nullable();
             $table->string('vehicle_number')->nullable();
@@ -28,30 +28,33 @@ return new class extends Migration
             $table->text('from_details')->nullable();
             $table->string('to_name')->nullable();
             $table->text('to_details')->nullable();
-            $table->enum('freight_visibility', ['include', 'exclude', 'hide']);
+            $table->text('remarks')->nullable();
+            $table->string('payment_type')->nullable();
+            $table->string('type')->nullable();
+            $table->enum('freight_visibility', ['include', 'exclude', 'hide'])->nullable();
             $table->decimal('freight_value', 10, 2)->nullable();
 
-            $table->enum('packing_visibility', ['include', 'exclude', 'hide']);
+            $table->enum('packing_visibility', ['include', 'exclude', 'hide'])->nullable();
             $table->decimal('packing_value', 10, 2)->nullable();
 
-            $table->enum('loading_visibility', ['include', 'exclude', 'hide']);
+            $table->enum('loading_visibility', ['include', 'exclude', 'hide'])->nullable();
             $table->decimal('loading_value', 10, 2)->nullable();
 
-            $table->enum('unloading_visibility', ['include', 'exclude', 'hide']);
+            $table->enum('unloading_visibility', ['include', 'exclude', 'hide'])->nullable();
             $table->decimal('unloading_value', 10, 2)->nullable();
 
-            $table->enum('unpacking_visibility', ['include', 'exclude', 'hide']);
+            $table->enum('unpacking_visibility', ['include', 'exclude', 'hide'])->nullable();
             $table->decimal('unpacking_value', 10, 2)->nullable();
 
-            $table->enum('insurance_visibility', ['include', 'exclude', 'hide']);
+            $table->enum('insurance_visibility', ['include', 'exclude', 'hide'])->nullable();
             $table->decimal('insurance_value', 10, 2)->nullable();
 
-            $table->enum('car_visibility', ['include', 'exclude', 'hide']);
+            $table->enum('car_visibility', ['include', 'exclude', 'hide'])->nullable();
             $table->decimal('car_value', 10, 2)->nullable();
 
-            $table->enum('storage_visibility', ['include', 'exclude', 'hide']);
+            $table->enum('storage_visibility', ['include', 'exclude', 'hide'])->nullable();
             $table->decimal('storage_value', 10, 2)->nullable();
-            $table->enum('gst_visibility', ['include', 'exclude']);
+            $table->enum('gst_visibility', ['include', 'exclude'])->nullable();
             $table->enum('gst_percentage', ['0', '5', '12', '18'])->default('0')->nullable();
             $table->string('status')->default(1);
 

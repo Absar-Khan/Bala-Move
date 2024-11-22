@@ -26,6 +26,7 @@ class Bill extends Model
      */
     protected $fillable = [
         'booking_id',
+        'type',
         'date',
         'number',
         'name',
@@ -56,5 +57,7 @@ class Bill extends Model
         'storage_value',
         'gst_visibility',
         'gst_percentage',
+        'remarks',
+        'payment_type',
     ];
 }

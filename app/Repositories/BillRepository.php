@@ -27,9 +27,12 @@ class BillRepository
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index($type)
     {
-        return $this->get_all($this->_model);
+        if ($type) {
+            return $this->_model->where('type', $type)->get();
+        }
+
     }
 
     /**
@@ -44,7 +47,7 @@ class BillRepository
 
 
 
-        return true;
+        return $dataResult;
     }
 
     /**
