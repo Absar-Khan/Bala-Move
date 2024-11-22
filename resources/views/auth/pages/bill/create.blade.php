@@ -1,4 +1,4 @@
-<x-layouts.auth page-title="Create Bill" sub-title="Create Bill">
+<x-layouts.auth page-title="Create {{ ucfirst($type) }}" sub-title="Create {{ ucfirst($type) }}">
     <x-auth.card>
         <x-auth.form form-action="{{ route('bills.store') }}" enctype="true">
             <div class="row mb-3">
@@ -38,10 +38,22 @@
                                 <input type="date" class="form-control" id="date"
                                     name="date"onclick="this.showPicker()">
                             </div>
+                            <input type="hidden" class="form-control" id="type" name="type"
+                                value="{{ $type }}">
+
                             <div class="mb-3">
                                 <label for="billNumber" class="form-label">Bill Number</label>
-                                <input type="text" class="form-control" id="billNumber" name="number">
+
+
+
+                                @if ($type == 'bill')
+                                    <input type="text" class="form-control" id="billNumber" name="number">
+                                @else
+                                    <input type="text" class="form-control" id="billNumber" name="number" disabled>
+                                @endif
+
                             </div>
+
                             <div class="mb-3">
                                 <label for="billName" class="form-label">Name</label>
                                 <input type="text" class="form-control" id="billName" name="name">
@@ -58,10 +70,13 @@
                                 <label for="vehicleNumber" class="form-label">Vehicle number</label>
                                 <input type="text" class="form-control" id="vehicleNumber" name="vehicle_number">
                             </div>
-                            <div class="mb-3">
-                                <label for="gstNumber" class="form-label">GST number</label>
-                                <input type="text" class="form-control" id="gstNumber" name="gst_number">
-                            </div>
+                            @if ($type == 'invoice')
+                                <div class="mb-3">
+                                    <label for="gstNumber" class="form-label">GST number</label>
+                                    <input type="text" class="form-control" id="gstNumber" name="gst_number">
+                                </div>
+                            @endif
+
                             <div class="mb-3">
                                 <label for="movingDate" class="form-label">Moving date</label>
                                 <input type="date" class="form-control" id="movingDate"
@@ -272,46 +287,62 @@
                                         </div>
                                     </div>
                                 </div>
+                                @if ($type == 'invoice')
+                                    <!-- GST Section -->
+                                    <div class="col-md-6 mb-3">
+                                        <div class="mb-3">
+                                            <label class="form-label">GST</label>
+                                            <div class="d-flex">
 
-                                <!-- GST Section -->
-                                <div class="col-md-6 mb-3">
-                                    <div class="mb-3">
-                                        <label class="form-label">GST (%)</label>
-                                        <div class="d-flex">
-                                            <!-- GST Include/Exclude Dropdown -->
-                                            <div class="col-md-6 me-3">
-                                                <label class="form-label">Include/Exclude</label>
-                                                <select class="form-select gst-visibility" name="gst_visibility">
-                                                    <option value="include">Include</option>
-                                                    <option value="exclude">Exclude</option>
-                                                </select>
-                                            </div>
+                                                <div class="col-md-6 me-3">
+                                                    <label class="form-label">Include/Exclude</label>
+                                                    <select class="form-select gst-visibility" name="gst_visibility">
+                                                        <option value="include">Include</option>
+                                                        <option value="exclude">Exclude</option>
+                                                    </select>
+                                                </div>
 
-                                            <!-- GST Percentage Dropdown -->
-                                            <div class="col-md-6">
-                                                <label class="form-label">Percentage</label>
-                                                <select class="form-select gst-percentage" name="storage_gst"
-                                                    >
-                                                    <option value="0">0%</option>
-                                                    <option value="5">5%</option>
-                                                    <option value="12">12%</option>
-                                                    <option value="18">18%</option>
-                                                </select>
+
+                                                <div class="col-md-6">
+                                                    <label class="form-label">GST (%)</label>
+                                                    <select class="form-select gst-percentage" name="storage_gst">
+                                                        <option value="0">0%</option>
+                                                        <option value="5">5%</option>
+                                                        <option value="12">12%</option>
+                                                        <option value="18">18%</option>
+                                                    </select>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
 
-                                <div class="col-md-6 mb-3">
-                                    <div class="mb-3">
-                                        <label class="form-label">Type</label>
-                                        <select class="form-select freight-visibility" name="storage_gst_type">
-                                            <option value="cgst_sgst">CGST/SGST</option>
-                                            <option value="cgst_ugst">CGST/UGST</option>
-                                            <option value="igst">IGST</option>
+
+
+                                    <div class="col-md-6 mb-3">
+                                        <div class="mb-3">
+                                            <label class="form-label">GST Type</label>
+                                            <select class="form-select freight-visibility" name="storage_gst_type">
+                                                <option value="cgst_sgst">CGST/SGST</option>
+                                                <option value="cgst_ugst">CGST/UGST</option>
+                                                <option value="igst">IGST</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="name" class="form-label">Payment Type</label>
+                                        <select name="payment_type" class="form-control form-select">
+                                            <option value="" selected disabled>Select Payment Type</option>
+                                            <option value="bank">Bank Transfer</option>
+                                            <option value="upi">Upi</option>
+                                            <option value="cash">Cash</option>
                                         </select>
                                     </div>
+                                @endif
+                                <div class="mb-3">
+                                    <label for="toDetails" class="form-label">Remarks</label>
+                                    <textarea class="form-control" id="remarks" name="remarks"></textarea>
                                 </div>
+
                             </div>
                         </div>
 
@@ -340,5 +371,4 @@
             defaultInput.disabled = true;
         }
     });
-
 </script>

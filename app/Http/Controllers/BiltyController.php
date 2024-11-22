@@ -82,6 +82,15 @@ class BiltyController extends Controller
 
         return view($this->_directory . '.show', compact('data'));
     }
+    public function receipt($id, $type = null)
+    {
+        $data = $this->_repo->show($id);
+
+        if ($data == null) {
+            abort(404);
+        }
+        return view($this->_directory . '.view_bilty_receipt', compact('data', 'type'));
+    }
 
     /**
      * Show the form for editing the specified resource.

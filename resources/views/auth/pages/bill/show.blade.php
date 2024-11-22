@@ -1,4 +1,4 @@
-<x-layouts.auth page-title="Bill" sub-title="Bill">
+<x-layouts.auth page-title="{{ ucfirst($data->type) }}" sub-title="{{ ucfirst($data->type) }}">
     <x-auth.card>
         <p class="text-center mt-4">Phone: {{ auth()->user()->company->ph_no ?? 'N/A' }} | Email:
             {{ auth()->user()->company->email ?? 'N/A' }}</p>
@@ -12,12 +12,15 @@
                     <th>C/O</th>
                     <th>Mobile Number</th>
                     <th>Vehicle Number</th>
-                    <th>GST Number</th>
+                    @if ($type == 'invoice')
+                        <th>GST Number</th>
+                    @endif
                     <th>Moving Date</th>
-                    <th>More Option</th>
+
                     <th>From Name</th>
 
                     <th>From Details</th>
+                      <th>More Option</th>
                     <th>To Name</th>
                     <th>To Details</th>
                     <th>Freight Visibility</th>
@@ -36,8 +39,11 @@
                     <th>Car Value</th>
                     <th>Storage Visibility</th>
                     <th>Storage Value</th>
-                    <th>GST Visibility</th>
-                    <th>GST Percentage</th>
+                    @if ($type == 'invoice')
+                        <th>GST Visibility</th>
+                        <th>GST Percentage</th>
+                        <th>Payment Type</th>
+                    @endif
 
                 </tr>
             </thead>
@@ -49,18 +55,21 @@
                     <td>{{ $data?->co ?? 'N/A' }}</td>
                     <td>{{ $data?->mobile ?? 'N/A' }}</td>
                     <td>{{ $data?->vehicle_number ?? 'N/A' }}</td>
-                    <td>{{ $data?->gst_number ?? 'N/A' }}</td>
+                    @if ($type == 'invoice')
+                        <td>{{ $data?->gst_number ?? 'N/A' }}</td>
+                    @endif
                     <td>{{ $data?->moving_date ?? 'N/A' }}</td>
-                    <td>
+
+                    <td>{{ $data?->from_name ?? 'N/A' }}</td>
+
+                    <td>{{ $data?->from_details ?? 'N/A' }}</td>
+                      <td>
                         <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
                             data-bs-target="#moreOptionsModal__{{ $data->id }}">
                             <i class="fa fa-plus"></i>
                             MORE OPTIONS
                         </button>
                     </td>
-                    <td>{{ $data?->from_name ?? 'N/A' }}</td>
-
-                    <td>{{ $data?->from_details ?? 'N/A' }}</td>
                     <td>{{ $data?->to_name ?? 'N/A' }}</td>
                     <td>{{ $data?->to_details ?? 'N/A' }}</td>
                     <td>{{ $data?->freight_visibility ?? 'N/A' }}</td>
@@ -79,8 +88,12 @@
                     <td>{{ $data?->car_value ?? 'N/A' }}</td>
                     <td>{{ $data?->storage_visibility ?? 'N/A' }}</td>
                     <td>{{ $data?->storage_value ?? 'N/A' }}</td>
-                    <td>{{ $data?->gst_visibility ?? 'N/A' }}</td>
-                    <td>{{ $data?->gst_percentage ?? 'N/A' }}</td>
+                    @if ($type == 'invoice')
+                        <td>{{ $data?->gst_visibility ?? 'N/A' }}</td>
+                        <td>{{ $data?->gst_percentage ?? 'N/A' }}</td>
+                        <td>{{ $data?->payment_type ?? 'N/A' }}</td>
+                    @endif
+
 
                 </tr>
 
@@ -97,20 +110,24 @@
                             <div class="modal-body">
                                 <div class="d-flex flex-wrap justify-content-center"
                                     style="background-color: #ffff; padding: 20px;">
-                                    <a href="{{ route('bills.edit', $data->id) }}" class="btn btn-light m-2">
+                                    <a href="{{ route('bills.edit', ['id' => $data->id, 'type' => $type]) }}"
+                                        class="btn btn-light m-2">
                                         <i class="fa fa-edit"></i>
                                         Edit</a>
-                                    <a href="{{ route('bills.destroy', $data->id) }}" class="btn btn-light m-2">
+                                    <a href="{{ route('bills.destroy', ['id' => $data->id, 'type' => $type]) }}"
+                                        class="btn btn-light m-2">
                                         <i class="fa fa-trash"></i>
                                         DELETE</a>
-                                    <a href="{{ route('bills.show', $data->id) }}" class="btn btn-light m-2">
+                                    <a href="{{ route('bills.show', ['id' => $data->id, 'type' => $type]) }}"
+                                        class="btn btn-light m-2">
                                         <i class="fa fa-eye"></i>
                                         Details </a>
-                                    <a href="{{ route('bills.viewPdf', $data->id) }}" target="_blank"
-                                        class="btn btn-light m-2">
+                                    <a href="{{ route('bills.viewPdf', ['id' => $data->id, 'type' => $type]) }}"
+                                        target="_blank" class="btn btn-light m-2">
                                         <i class="fa fa-eye"></i> View PDF
                                     </a>
-                                    <a href="{{ route('bills.downloadPdf', $data->id) }}" class="btn btn-light m-2">
+                                    <a href="{{ route('bills.downloadPdf', ['id' => $data->id, 'type' => $type]) }}"
+                                        class="btn btn-light m-2">
                                         <i class="fa fa-download"></i> Download PDF
                                     </a>
                                     {{-- <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"

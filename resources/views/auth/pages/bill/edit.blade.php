@@ -1,6 +1,6 @@
-<x-layouts.auth page-title="Edit Bill" sub-title="Edit Bill">
+<x-layouts.auth page-title="Edit {{ ucfirst($type) }}" sub-title="Edit {{ ucfirst($type) }}">
     <x-auth.card>
-        <x-auth.form form-action="{{ route('bills.update', $data?->id) }}" enctype="true">
+        <x-auth.form form-action="{{ route('bills.update', ['id' => $data->id, 'type' => $type]) }}" enctype="true">
             <div class="row mb-3">
                 <div class="col-md-6">
                     <x-auth.booking-list label="Job Number" existing="{{ $data?->booking_id }}" />
@@ -31,6 +31,8 @@
                     </li>
                 </ul>
                 <div class="tab-content mt-3" id="billTabsContent">
+                    <input type="hidden" class="form-control" id="type" name="type"
+                        value="{{ $type }}">
                     <!-- Bill Details Tab -->
                     <div class="tab-pane fade show active" id="bilty" role="tabpanel" aria-labelledby="bilty-tab">
                         <div class="mb-3">
@@ -40,8 +42,14 @@
                         </div>
                         <div class="mb-3">
                             <label for="billNumber" class="form-label">Bill Number</label>
-                            <input type="text" value="{{ $data?->number }}" class="form-control" id="billNumber"
-                                name="number">
+                            @if ($type == 'bill')
+                                <input type="text" value="{{ $data?->number }}" class="form-control" id="billNumber"
+                                    name="number">
+                            @else
+                                <input type="text" value="{{ $data?->number }}" class="form-control" id="billNumber"
+                                    name="number" disabled>
+                            @endif
+
                         </div>
                         <div class="mb-3">
                             <label for="billName" class="form-label">Name</label>
@@ -63,11 +71,14 @@
                             <input type="text" value="{{ $data?->vehicle_number }}" class="form-control"
                                 id="vehicleNumber" name="vehicle_number">
                         </div>
-                        <div class="mb-3">
-                            <label for="gstNumber" class="form-label">GST number</label>
-                            <input type="text" value="{{ $data?->gst_number }}" class="form-control"
-                                id="gstNumber" name="gst_number">
-                        </div>
+                        @if ($type == 'invoice')
+                            <div class="mb-3">
+                                <label for="gstNumber" class="form-label">GST number</label>
+                                <input type="text" value="{{ $data?->gst_number }}" class="form-control"
+                                    id="gstNumber" name="gst_number">
+                            </div>
+                        @endif
+
                         <div class="mb-3">
                             <label for="movingDate" class="form-label">Moving date</label>
                             <input type="date" value="{{ $data?->moving_date }}" class="form-control"
@@ -359,47 +370,75 @@
                             </div>
 
                             <!-- GST Section -->
-                            <div class="col-md-6 mb-3">
-                                <div class="mb-3">
-                                    <label class="form-label">GST (%)</label>
-                                    <div class="d-flex">
-                                        <!-- GST Include/Exclude Dropdown -->
-                                        <div class="col-md-6 me-3">
-                                            <label class="form-label">Include/Exclude</label>
-                                            <select class="form-select freight-visibility" name="gst_visibility">
-                                                <option value="" disabled
-                                                    {{ !$data?->freight_visibility ? 'selected' : '' }}>
-                                                    {{ __('Select Option') }}</option>
-                                                <option value="include"
-                                                    {{ $data?->gst_visibility == 'include' ? 'selected' : '' }}>Include
-                                                </option>
-                                                <option value="exclude"
-                                                    {{ $data?->gst_visibility == 'exclude' ? 'selected' : '' }}>Exclude
-                                                </option>
-                                            </select>
-                                        </div>
+                            @if ($type == 'invoice')
+                                <div class="col-md-6 mb-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">GST (%)</label>
+                                        <div class="d-flex">
+                                            <!-- GST Include/Exclude -->
+                                            <div class="col-md-6 me-3">
+                                                <label class="form-label">Include/Exclude</label>
+                                                <select class="form-select freight-visibility" name="gst_visibility">
+                                                    <option value="" disabled
+                                                        {{ !$data?->freight_visibility ? 'selected' : '' }}>
+                                                        {{ __('Select Option') }}</option>
+                                                    <option value="include"
+                                                        {{ $data?->gst_visibility == 'include' ? 'selected' : '' }}>
+                                                        Include
+                                                    </option>
+                                                    <option value="exclude"
+                                                        {{ $data?->gst_visibility == 'exclude' ? 'selected' : '' }}>
+                                                        Exclude
+                                                    </option>
+                                                </select>
+                                            </div>
 
-                                        <!-- GST Percentage Dropdown -->
-                                        <div class="col-md-6">
-                                            <label class="form-label">Percentage</label>
-                                            <select class="form-select freight-visibility" name="storage_gst">
-                                                <option value="" disabled
-                                                    {{ !$data?->freight_visibility ? 'selected' : '' }}>
-                                                    {{ __('Select Option') }}</option>
-                                                <option value="0"
-                                                    {{ $data?->storage_gst == '0' ? 'selected' : '' }}>0%</option>
-                                                <option value="5"
-                                                    {{ $data?->storage_gst == '5' ? 'selected' : '' }}>5%</option>
-                                                <option value="12"
-                                                    {{ $data?->storage_gst == '12' ? 'selected' : '' }}>12%</option>
-                                                <option value="18"
-                                                    {{ $data?->storage_gst == '18' ? 'selected' : '' }}>18%</option>
-                                                <option value="28"
-                                                    {{ $data?->storage_gst == '28' ? 'selected' : '' }}>28%</option>
-                                            </select>
+                                            <!-- GST Percentage -->
+                                            <div class="col-md-6">
+                                                <label class="form-label">Percentage</label>
+                                                <select class="form-select freight-visibility" name="storage_gst">
+                                                    <option value="" disabled
+                                                        {{ !$data?->freight_visibility ? 'selected' : '' }}>
+                                                        {{ __('Select Option') }}</option>
+                                                    <option value="0"
+                                                        {{ $data?->storage_gst == '0' ? 'selected' : '' }}>0%</option>
+                                                    <option value="5"
+                                                        {{ $data?->storage_gst == '5' ? 'selected' : '' }}>5%</option>
+                                                    <option value="12"
+                                                        {{ $data?->storage_gst == '12' ? 'selected' : '' }}>12%
+                                                    </option>
+                                                    <option value="18"
+                                                        {{ $data?->storage_gst == '18' ? 'selected' : '' }}>18%
+                                                    </option>
+                                                    <option value="28"
+                                                        {{ $data?->storage_gst == '28' ? 'selected' : '' }}>28%
+                                                    </option>
+                                                </select>
+                                            </div>
+                                            {{-- Payment Type --}}
+                                            <div class="col-md-6 mb-3">
+                                                <label for="name" class="form-label">Payment Type</label>
+                                                <select name="payment_type" class="form-control form-select">
+                                                    <option value="" selected disabled>Select Payment Type
+                                                    </option>
+                                                    <option value="bank"
+                                                        {{ $data?->payment_type == 'bank' ? 'selected' : '' }}>Bank
+                                                        Transfer</option>
+                                                    <option value="upi"
+                                                        {{ $data?->payment_type == 'upi' ? 'selected' : '' }}>UPI
+                                                    </option>
+                                                    <option value="cash"
+                                                        {{ $data?->payment_type == 'cash' ? 'selected' : '' }}>Cash
+                                                    </option>
+                                                </select>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
+                            @endif
+                            <div class="mb-3">
+                                <label for="toDetails" class="form-label">Remarks</label>
+                                <textarea class="form-control" id="remarks" name="remarks">{{ $data?->remarks }}</textarea>
                             </div>
 
                         </div>

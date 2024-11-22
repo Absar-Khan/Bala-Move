@@ -26,19 +26,26 @@ class CreatedByScope
     public static function billnumberCreatedBy(Model $model)
     {
 
-        $defaultvalue=DefaultValue::where('user_id',auth()->user()->id)->first();
-        if($defaultvalue)
-        {
-            $nextnumber=$defaultvalue->start_value+1;
-            $defaultvalue->start_value=$nextnumber;
+        $defaultvalue = DefaultValue::where('user_id', auth()->user()->id)->first();
+        if ($defaultvalue) {
+            $nextnumber = $defaultvalue->start_value + 1;
+            $defaultvalue->start_value = $nextnumber;
             $defaultvalue->save();
             $model->number = $nextnumber;
-        }
-        else
-        {
-            $model->number = rand(10, 99);
+        } else {
+
+            $lastNumber = DefaultValue::max('start_value');
+            $nextNumber = $lastNumber ? $lastNumber + 1 : 1;
+
+            DefaultValue::create([
+                'user_id' => auth()->user()->id,
+                'start_value' => $nextNumber,
+            ]);
+
+            $model->number = $nextNumber;
         }
     }
+
 
     public static function lrnumberCreatedBy(Model $model)
     {
@@ -47,7 +54,7 @@ class CreatedByScope
 
     public static function receiptnumberCreatedBy(Model $model)
     {
-        $model->receipt_number = 'REC-' .time();
+        $model->receipt_number = 'REC-' . time();
     }
 
     public static function setSlug(Model $model)

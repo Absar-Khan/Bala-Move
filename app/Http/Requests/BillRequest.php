@@ -23,6 +23,7 @@ class BillRequest extends FormRequest
     {
         return [
             'booking_id' => 'required|uuid|exists:bookings,id',
+            'type' =>  'nullable|string|max:255',
             'date' => 'nullable|date',
             'number' => 'nullable|string|max:255',
             'name' => 'nullable|string|max:255',
@@ -35,6 +36,8 @@ class BillRequest extends FormRequest
             'from_details' => 'nullable|string',
             'to_name' => 'nullable|string|max:255',
             'to_details' => 'nullable|string',
+            'remarks' => 'nullable|string',
+            'payment_type' => 'nullable|string|in:cash,bank,upi',
             'freight_visibility' => 'nullable|in:include,exclude,hide',
             'freight_value' => 'nullable|numeric|min:0',
 

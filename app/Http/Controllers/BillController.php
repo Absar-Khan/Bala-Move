@@ -31,10 +31,10 @@ class BillController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index($type = null)
     {
-        $data['all'] = $this->_repo->index();
-        return view($this->_directory . '.all', compact('data'));
+        $data['all'] = $this->_repo->index($type);
+        return view($this->_directory . '.all', compact('data','type'));
     }
 
     /**
@@ -42,9 +42,9 @@ class BillController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create($type)
     {
-        return view($this->_directory . '.create');
+        return view($this->_directory . '.create',compact('type'));
     }
 
     /**
@@ -56,10 +56,10 @@ class BillController extends Controller
     public function store(BillRequest $request)
     {
         try {
-            $this->_repo->store(BillDto::fromRequest($request->validated()));
-            return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');
+            $dataResult=$this->_repo->store(BillDto::fromRequest($request->validated()));
+            return redirect()->route($this->_route . '.index',['type'=> $request->type])->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
-            return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+            return redirect()->route($this->_route . '.index', ['type' => $request->type])->with('error', 'Something went wrong..');
         }
     }
 
@@ -68,7 +68,7 @@ class BillController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id,$type= null)
     {
         $data = $this->_repo->show($id);
 
@@ -76,17 +76,16 @@ class BillController extends Controller
             abort(404);
         }
 
-        return view($this->_directory . '.show', compact('data'));
+        return view($this->_directory . '.show', compact('data','type'));
     }
-    public function receipt($id)
+    public function receipt($id,$type=null)
     {
         $data = $this->_repo->show($id);
 
         if ($data == null) {
             abort(404);
         }
-
-        return view($this->_directory . '.view_receipt', compact('data'));
+        return view($this->_directory . '.view_receipt', compact('data','type'));
     }
 
     /**
@@ -95,7 +94,7 @@ class BillController extends Controller
      * @param $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id,$type = null)
     {
         $data = $this->_repo->show($id);
 
@@ -103,7 +102,7 @@ class BillController extends Controller
             abort(404);
         }
 
-        return view($this->_directory . '.edit', compact('data'));
+        return view($this->_directory . '.edit', compact('data','type'));
     }
 
     /**
@@ -112,17 +111,18 @@ class BillController extends Controller
      * @param Request Validation $validation
      * @return \Illuminate\Http\Response
      */
-    public function update(BillRequest $request, $id)
+    public function update(BillRequest $request, $id, $type)
     {
         try {
             $this->_repo->update($id, BillDto::fromRequest($request->validated()));
-            return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
+            return redirect()->route($this->_route . '.index', ['type' => $request->type])->with('success', 'Updated succesfully');
         } catch (\Throwable $th) {
+
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage(); // Get the exception message
-                return redirect()->route($this->_route . '.index')->with('error', $message);
+                return redirect()->route($this->_route . '.index', ['type' => $request->type])->with('error', $message);
             } else {
-                return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+                return redirect()->route($this->_route . '.index', ['type' => $request->type])->with('error', 'Something went wrong..');
             }
         }
     }
@@ -133,21 +133,21 @@ class BillController extends Controller
      * @param  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy($id,$type=null)
     {
         try {
             $this->_repo->destroy($id);
-            return redirect()->route($this->_route . '.index')->with('success', 'Deleted succesfully');
+            return redirect()->route($this->_route . '.index', ['type' => $type])->with('success', 'Deleted succesfully');
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
-                $message = $th->getMessage(); // Get the exception message
-                return redirect()->route($this->_route . '.index')->with('error', $message);
+                $message = $th->getMessage();
+                return redirect()->route($this->_route . '.index', ['type' => $type])->with('error', $message);
             } else {
-                return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+                return redirect()->route($this->_route . '.index', ['type' => $type])->with('error', 'Something went wrong..');
             }
         }
     }
-    public function downloadPdf($id)
+    public function downloadPdf($id, $type = null)
     {
         $data = $this->_repo->show($id);
 
@@ -158,7 +158,7 @@ class BillController extends Controller
         $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
         return $pdf->download('bill_' . $id . '.pdf');
     }
-    public function viewPdf($id)
+    public function viewPdf($id, $type = null)
     {
         $data = $this->_repo->show($id);
 

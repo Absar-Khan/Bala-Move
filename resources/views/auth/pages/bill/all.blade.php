@@ -1,11 +1,13 @@
-<x-layouts.auth page-title="Bill & Invoice" sub-title="Bill & Invoice">
+<x-layouts.auth page-title="{{ ucfirst($type) }}" sub-title="{{ ucfirst($type) }}">
     <x-auth.card>
         <div class="d-flex justify-content-between align-items-center">
-            <h5>Bill Details</h5>
-            <a href="{{ route('bills.create') }}" class="btn btn-primary">
+
+            <h5>{{ ucfirst($type) }} Details</h5>
+            <a href="{{ route('bills.create', ['type' => $type]) }}" class="btn btn-primary">
                 <i class="fa fa-plus"></i>
-                Create
+                Create {{ ucfirst($type) }}
             </a>
+
         </div>
         <x-auth.datatable>
             <thead>
@@ -16,7 +18,9 @@
                     <th>C/O</th>
                     <th>Mobile Number</th>
                     <th>Vehicle Number</th>
-                    <th>GST Number</th>
+                    @if ($type == 'invoice')
+                        <th>GST Number</th>
+                    @endif
                     <th>Moving Date</th>
                     <th>Bill Detail</th>
 
@@ -32,14 +36,16 @@
                         <td>{{ $item?->co }}</td>
                         <td>{{ $item?->mobile }}</td>
                         <td>{{ $item?->vehicle_number }}</td>
-                        <td>{{ $item?->gst_number }}</td>
+                        @if ($type == 'invoice')
+                            <td>{{ $item?->gst_number }}</td>
+                        @endif
                         <td>{{ $item?->moving_date }}</td>
 
                         <td>
                             <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
                                 data-bs-target="#moreOptionsModal__{{ $item->id }}">
                                 <i class="fa fa-plus"></i>
-                                Bill
+                                {{ ucfirst($type) }}
                             </button>
                         </td>
 
@@ -57,30 +63,34 @@
                                 <div class="modal-body">
                                     <div class="d-flex flex-wrap justify-content-center"
                                         style="background-color: #ffff; padding: 20px;">
-                                        <a href="{{ route('bills.edit', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('bills.edit', ['id' => $item->id, 'type' => $type]) }}"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-edit"></i>
                                             Edit</a>
-                                        <a href="{{ route('bills.destroy', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('bills.destroy', ['id' => $item->id, 'type' => $type]) }}"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
                                             DELETE</a>
-                                        <a href="{{ route('bills.show', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('bills.show', ['id' => $item->id, 'type' => $type]) }}"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             Details </a>
-                                        <a href="{{ route('bills.receipt', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('bills.receipt', ['id' => $item->id, 'type' => $type]) }}"target="_blank"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             view receipt</a>
-                                        <a href="{{ route('bills.viewPdf', $item->id) }}"target="_blank"
+                                        <a href="{{ route('bills.viewPdf', ['id' => $item->id, 'type' => $type]) }}"target="_blank"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i> View PDF
                                         </a>
-                                        <a href="{{ route('bills.downloadPdf', $item->id) }}"
+                                        <a href="{{ route('bills.downloadPdf', ['id' => $item->id, 'type' => $type]) }}"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-download"></i> Download PDF
                                         </a>
-                                        <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                        {{-- <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
                                             data-bs-target="#signatureModal__{{ $item->id }}">
                                             <i class="fa fa-signature"></i>
-                                            CUSTOMER SIGN</button>
+                                            CUSTOMER SIGN</button> --}}
 
                                     </div>
                                 </div>
