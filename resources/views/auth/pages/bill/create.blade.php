@@ -1,6 +1,6 @@
 <x-layouts.auth page-title="Create Bill" sub-title="Create Bill">
     <x-auth.card>
-        <x-auth.form form-action="{{ route('invoices.store') }}" enctype="true">
+        <x-auth.form form-action="{{ route('bills.store') }}" enctype="true">
             <div class="row mb-3">
                 <div class="col-md-6">
                     <x-auth.booking-list label="Job Number" />

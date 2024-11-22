@@ -2,7 +2,7 @@
 
 namespace App\Dto;
 
-class InvoiceDto
+class BillDto
 {
     public ?string $booking_id;
     public ?string $date;
@@ -38,14 +38,14 @@ class InvoiceDto
     public ?string $status;
 
     /**
-     * Create a new DTO instance.
+     * Create a new controller instance.
      *
-     * @param $request
+     * @return $reauest, $modal
      */
     public function __construct($request)
     {
         $this->booking_id = $request['booking_id'] ?? null;
-        $this->date = $request['date']?? null;
+        $this->date = $request['date'] ?? null;
         $this->number = $request['number'] ?? null;
         $this->name = $request['name'] ?? null;
         $this->co = $request['co'] ?? null;
@@ -77,12 +77,12 @@ class InvoiceDto
         $this->gst_percentage = $request['gst_percentage'] ?? null;
     }
 
-    public static function fromRequest($request): self
+    public static function fromRequest($request)
     {
         return new self($request);
     }
 
-    public function toArray(): array
+    public function toArray()
     {
         return [
             'booking_id' => $this->booking_id,

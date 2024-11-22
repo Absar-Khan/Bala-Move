@@ -2,26 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Dto\invoiceDto;
-use App\Repositories\InvoiceRepository;
-use App\Http\Requests\InvoiceRequest;
+use App\Dto\BillDto;
+use App\Repositories\BillRepository;
+use App\Http\Requests\BillRequest;
 use App\Http\Controllers\Controller;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-class InvoiceController extends Controller
+class BillController extends Controller
 {
     private $_repo = null;
-    private $_directory = 'auth/pages/bill_invoice';
-    private $_route = 'invoices';
+        private $_directory = 'auth/pages/bill';
+    private $_route = 'bills';
 
     /**
      * Create a new controller instance.
      *
      * @return $reauest, $modal
      */
-    public function __construct(InvoiceRepository $repo)
+    public function __construct(BillRepository $repo)
     {
         $this->_repo = $repo;
     }
@@ -33,7 +33,6 @@ class InvoiceController extends Controller
      */
     public function index()
     {
-
         $data['all'] = $this->_repo->index();
         return view($this->_directory . '.all', compact('data'));
     }
@@ -54,13 +53,12 @@ class InvoiceController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(InvoiceRequest $request)
+    public function store(BillRequest $request)
     {
         try {
-            $this->_repo->store(invoiceDto::fromRequest($request->validated()));
+            $this->_repo->store(BillDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
-
             return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
         }
     }
@@ -90,6 +88,7 @@ class InvoiceController extends Controller
 
         return view($this->_directory . '.view_receipt', compact('data'));
     }
+
     /**
      * Show the form for editing the specified resource.
      *
@@ -113,10 +112,10 @@ class InvoiceController extends Controller
      * @param Request Validation $validation
      * @return \Illuminate\Http\Response
      */
-    public function update(InvoiceRequest $request, $id)
+    public function update(BillRequest $request, $id)
     {
         try {
-            $this->_repo->update($id, invoiceDto::fromRequest($request->validated()));
+            $this->_repo->update($id, BillDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
