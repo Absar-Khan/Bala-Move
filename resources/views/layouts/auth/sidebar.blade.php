@@ -115,7 +115,7 @@
                             <a class="sidebar-link" href="{{ route('moneyreceipts.index') }}">Money Receipt</a>
                         </li>
                         <li class="sidebar-item">
-                            <a class="sidebar-link" href="{{ route('bills.index') }}">Bill & Invoice</a>
+                            <a class="sidebar-link" href="{{ route('bills.index') }}">Bill</a>
                         </li>
                         <li class="sidebar-item">
                             <a class="sidebar-link" href="{{ route('bilties.index') }}">Bilty</a>
