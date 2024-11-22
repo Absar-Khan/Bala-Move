@@ -16,6 +16,8 @@
                     $('#move_from').val(data.move_from);
                     $('#move_to').val(data.move_to);
                     $('#shifting_date').val(data.shifting_date);
+                      $('#fromname').val(data.name);
+                      $('#toname').val(data.name);
                 },
                 error: function(xhr, status, error) {
                     let errorMessage =
