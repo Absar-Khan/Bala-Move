@@ -10,43 +10,64 @@
                         <div class="col ">
                             <label class="fw-bold" style="color: red;">{{ __('Service') }}</label>
                             <select name="services[]" class="form-control">
-                                <option value="">{{ __('Select Service') }}</option>
-                                <option value="furniture_removal_fitting"
-                                    {{ $service == 'furniture_removal_fitting' ? 'selected' : '' }}>
-                                    {{ __('Remove and fitting of basic furniture') }}
+                                <option value="" disabled>Select Service</option>
+                                <option value="remove-fitting-basic-furniture"
+                                    {{ $service == 'remove-fitting-basic-furniture' ? 'selected' : '' }}>Remove
+                                    and fitting of basic furniture</option>
+                                <option value="ac-remove-only"
+                                    {{ $service == 'ac-remove-only' ? 'selected' : '' }}>AC remove only</option>
+                                <option value="ac-fitting-only"
+                                    {{ $service == 'ac-fitting-only' ? 'selected' : '' }}>AC fitting only</option>
+                                <option value="ac-remove-fitting"
+                                    {{ $service == 'ac-remove-fitting' ? 'selected' : '' }}>AC remove and fitting
                                 </option>
-                                <option value="ac_remove_only" {{ $service == 'ac_remove_only' ? 'selected' : '' }}>
-                                    {{ __('AC remove only') }}
+                                <option value="tv-remove" {{ $service == 'tv-remove' ? 'selected' : '' }}>TV
+                                    remove</option>
+                                <option value="tv-fitting" {{ $service == 'tv-fitting' ? 'selected' : '' }}>TV
+                                    fitting</option>
+                                <option value="tv-remove-fitting"
+                                    {{ $service == 'tv-remove-fitting' ? 'selected' : '' }}>TV remove and fitting
                                 </option>
-                                <option value="ac_fitting_only" {{ $service == 'ac_fitting_only' ? 'selected' : '' }}>
-                                    {{ __('AC fitting only') }}
+                                <option value="fan-remove" {{ $service == 'fan-remove' ? 'selected' : '' }}>Fan
+                                    remove</option>
+                                <option value="fan-fitting" {{ $service == 'fan-fitting' ? 'selected' : '' }}>Fan
+                                    fitting</option>
+                                <option value="fan-remove-fitting"
+                                    {{ $service == 'fan-remove-fitting' ? 'selected' : '' }}>Fan remove and
+                                    fitting</option>
+                                <option value="geaser-remove"
+                                    {{ $service == 'geaser-remove' ? 'selected' : '' }}>Geaser remove</option>
+                                <option value="geaser-fitting"
+                                    {{ $service == 'geaser-fitting' ? 'selected' : '' }}>Geaser fitting</option>
+                                <option value="geaser-remove-fitting"
+                                    {{ $service == 'geaser-remove-fitting' ? 'selected' : '' }}>Geaser remove and
+                                    fitting</option>
+                                <option value="ro-remove" {{ $service == 'ro-remove' ? 'selected' : '' }}>RO
+                                    remove</option>
+                                <option value="ro-remove-fitting"
+                                    {{ $service == 'ro-remove-fitting' ? 'selected' : '' }}>RO remove and fitting
                                 </option>
-                                <option value="ac_remove_fitting"
-                                    {{ $service == 'ac_remove_fitting' ? 'selected' : '' }}>
-                                    {{ __('AC remove and fitting') }}
+                                <option value="bed-remove" {{ $service == 'bed-remove' ? 'selected' : '' }}>Bed
+                                    remove</option>
+                                <option value="bed-fitting" {{ $service == 'bed-fitting' ? 'selected' : '' }}>Bed
+                                    fitting</option>
+                                <option value="bed-remove-fitting"
+                                    {{ $service == 'bed-remove-fitting' ? 'selected' : '' }}>Bed remove and
+                                    fitting</option>
+                                <option value="wardrobe-remove"
+                                    {{ $service == 'wardrobe-remove' ? 'selected' : '' }}>Wardrobe remove
                                 </option>
-                                <option value="tv_remove" {{ $service == 'tv_remove' ? 'selected' : '' }}>
-                                    {{ __('TV remove') }}
+                                <option value="wardrobe-fitting"
+                                    {{ $service == 'wardrobe-fitting' ? 'selected' : '' }}>Wardrobe fitting
                                 </option>
-                                <option value="tv_fitting" {{ $service == 'tv_fitting' ? 'selected' : '' }}>
-                                    {{ __('TV fitting') }}
-                                </option>
-                                <option value="tv_remove_fitting"
-                                    {{ $service == 'tv_remove_fitting' ? 'selected' : '' }}>
-                                    {{ __('TV remove and fitting') }}
-                                </option>
-                                <option value="fan_remove" {{ $service == 'fan_remove' ? 'selected' : '' }}>
-                                    {{ __('Fan remove') }}
-                                </option>
-                                <option value="fan_fitting" {{ $service == 'fan_fitting' ? 'selected' : '' }}>
-                                    {{ __('Fan fitting') }}
-                                </option>
-                                <option value="fan_remove_fitting"
-                                    {{ $service == 'fan_remove_fitting' ? 'selected' : '' }}>
-                                    {{ __('Fan remove and fitting') }}
-                                </option>
-                                <option value="geaser_remove" {{ $service == 'geaser_remove' ? 'selected' : '' }}>
-                                    {{ __('Geaser remove') }}
+                                <option value="wardrobe-remove-fitting"
+                                    {{ $service == 'wardrobe-remove-fitting' ? 'selected' : '' }}>Wardrobe remove
+                                    and fitting</option>
+                                <option value="carpenter" {{ $service == 'carpenter' ? 'selected' : '' }}>
+                                    Carpenter</option>
+                                <option value="electrician" {{ $service == 'electrician' ? 'selected' : '' }}>
+                                    Electrician</option>
+                                <option value="others" {{ $service == 'others' ? 'selected' : '' }}>Others
                                 </option>
                             </select>
                         </div>
