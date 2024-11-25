@@ -365,17 +365,9 @@
                                                         8765432109
                                                     </div>
                                                 </div>
-
-
                                             </div>
-
-
-
-
                                         </td>
-
                                     </tr>
-
                                 </tbody>
                             </table>
                         </td>
@@ -401,58 +393,37 @@
                                                     <label for="demoCheckbox">Consignor</label>
                                                 </div>
                                                 <div style="border-bottom: none;">
-                                                    <input type="checkbox" id="demoCheckbox" name="checkbox" value="1">
+                                                    <input type="checkbox" id="demoCheckbox" name="checkbox"
+                                                        value="1">
                                                     <label for="demoCheckbox"> Consignee
                                                     </label>
                                                 </div>
-
-
                                             </div>
-
-
-
-
-
                                         </td>
-
                                     </tr>
-
                                 </tbody>
                             </table>
                         </td>
-
-
                     </tr>
                 </table>
             </td>
         </tr>
-
         <!-- congignees start  -->
-
         <tr>
             <td>
                 <table>
-
-
                     <tr class="double-row">
-
-
                         <td style="width: 70%;  ">
-
                             <table class="innertable " style="height: 100% !important;">
-
                                 <tbody>
                                     <tr>
                                         <td colspan="2">
-
-
                                             <div class="breakheight" style="padding-top: 10px;">
                                                 <strong> Consignee's Name:</strong>
                                                 <div>
                                                     Jane Smith
                                                 </div>
                                             </div>
-
                                             <div class="breakheight" style="padding-top: 10px;">
                                                 <strong>Address:</strong>
 
@@ -460,8 +431,6 @@
                                                     123 Street, City
                                                 </div>
                                             </div>
-
-
                                             <div
                                                 style="display: flex;  justify-content: space-between; padding-top: 10px;">
                                                 <div class="breakheight" style="width: 50%;">
@@ -470,25 +439,15 @@
                                                         33BBBBB1111B2Z6
                                                     </div>
                                                 </div>
-
                                                 <div class="breakheight" style="width: 50%;">
                                                     <strong>Mobile:</strong>
-
                                                     <div>
                                                         8765432109
                                                     </div>
                                                 </div>
-
-
                                             </div>
-
-
-
-
                                         </td>
-
                                     </tr>
-
                                 </tbody>
                             </table>
                         </td>
@@ -498,9 +457,7 @@
                                     <tr class="numberlines">
                                         <th>Schedule of Demurrage Charges:
                                         </th>
-
                                     </tr>
-
                                 </thead>
                                 <tbody>
                                     <tr>
@@ -517,88 +474,54 @@
                                                     Local transportation & handling charges extra.
                                                 </div>
                                             </div>
-
-
-
-
-
-
-
-
-
                                         </td>
-
                                     </tr>
-
                                 </tbody>
                             </table>
-
                             <table class="innertable" style="height: 100%;">
                                 <thead>
                                     <tr class="numberlines">
                                         <th>Freight
                                         </th>
-
                                     </tr>
-
                                 </thead>
                                 <tbody>
                                     <tr>
                                         <td colspan="2">
-
-
                                             <div class="breakheight">
                                                 <div style="border-bottom: none;">
 
                                                     <label for="demoCheckbox">To Pay</label>
                                                     <input type="checkbox" id="demoCheckbox" checked name="checkbox"
                                                         value="1">
-
                                                 </div>
                                                 <div style="border-bottom: none;">
-                                                    <input type="checkbox" id="demoCheckbox" name="checkbox" value="1">
+                                                    <input type="checkbox" id="demoCheckbox" name="checkbox"
+                                                        value="1">
                                                     <label for="demoCheckbox"> To be Paid
                                                     </label>
                                                 </div>
                                                 <div style="border-bottom: none;">
-                                                    <input type="checkbox" id="demoCheckbox" name="checkbox" value="1">
+                                                    <input type="checkbox" id="demoCheckbox" name="checkbox"
+                                                        value="1">
                                                     <label for="demoCheckbox">Paid
                                                     </label>
                                                 </div>
-
-
                                             </div>
-
-
-
-
-
                                         </td>
-
                                     </tr>
-
                                 </tbody>
                             </table>
                         </td>
-
-
                     </tr>
                 </table>
             </td>
         </tr>
         <!-- congignees End  -->
-
-
-
-
         <tr>
             <td>
                 <table>
-
-
                     <tr class="double-row">
-
-
                         <td style="width: 45%;  ">
                             <table class="innertable" style="height: 114px">
                                 <thead>
@@ -664,9 +587,7 @@
                                             Freight:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-
                                         </td>
-
                                     </tr>
                                     <tr>
                                         <td style="border-right: 1px solid black !important; ">
@@ -675,7 +596,6 @@
                                         <td style="border-right: 1px solid black !important; ">
 
                                         </td>
-
                                     </tr>
                                     <tr>
                                         <td style="border-right: 1px solid black !important; ">
@@ -684,9 +604,7 @@
                                         <td style="border-right: 1px solid black !important; ">
 
                                         </td>
-
                                     </tr>
-
                                     <tr>
                                         <td style="border-right: 1px solid black !important; ">
                                             Packing:
@@ -694,48 +612,32 @@
                                         <td style="border-right: 1px solid black !important; ">
 
                                         </td>
-
                                     </tr>
                                     <tr>
                                         <td style="border-right: 1px solid black !important; ">
                                             GST:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-
                                         </td>
-
                                     </tr>
                                     <tr>
                                         <td style="border-right: 1px solid black !important; ">
                                             Others:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-
                                         </td>
-
                                     </tr>
-
-
                                 </tbody>
                             </table>
                         </td>
-
-
                     </tr>
-
-
-
                 </table>
             </td>
         </tr>
         <tr>
             <td>
                 <table>
-
-
                     <tr class="double-row">
-
-
                         <td style="width: 45%;  ">
                             <table class="innertable" style="height: 100%; border-bottom: none !important; ">
                                 <thead>
@@ -756,10 +658,7 @@
                                         <td class="center" style="border-bottom: none !important; ">
                                             04-03-2000
                                         </td>
-
-
                                     </tr>
-
                                 </tbody>
                             </table>
                         </td>
@@ -768,7 +667,6 @@
                                 <thead>
                                     <tr class="numberlines" style="text-align: left ;  border: none  !important;">
                                         <th style=" border: none  !important;">Total</th>
-
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -776,39 +674,25 @@
                                         <td style=" border: none  !important;">
                                             340282
                                         </td>
-
-
                                     </tr>
-
-
-
-
-
-
-
                                 </tbody>
                             </table>
                         </td>
-
-
-
                     </tr>
-
-
-
                 </table>
             </td>
         </tr>
-
-
-
-
-
-
     </table>
 
-<h4>
-    Note :</h4> <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Vel, autem in? Quia ullam molestiae unde illum harum nostrum laborum cupiditate soluta voluptate adipisci consequuntur eveniet explicabo, iure ducimus ex natus quis numquam doloribus? Expedita, dolore ullam quisquam ut provident incidunt ducimus. Doloribus molestiae incidunt maxime! Praesentium minima ex laboriosam eos. Necessitatibus, rerum aperiam libero voluptatem numquam dolor eum possimus quasi sequi dolorum tempora sunt ullam? Deleniti velit nobis doloremque labore accusantium nihil ut facilis iusto dolorem provident, necessitatibus molestias doloribus! Dolorum recusandae porro qui vitae quibusdam quasi sit quod sapiente eius. Odit reiciendis optio modi fugiat fuga ipsum ducimus sunt!</p>
+    <h4>
+        Note :</h4>
+    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Vel, autem in? Quia ullam molestiae unde illum harum
+        nostrum laborum cupiditate soluta voluptate adipisci consequuntur eveniet explicabo, iure ducimus ex natus quis
+        numquam doloribus? Expedita, dolore ullam quisquam ut provident incidunt ducimus. Doloribus molestiae incidunt
+        maxime! Praesentium minima ex laboriosam eos. Necessitatibus, rerum aperiam libero voluptatem numquam dolor eum
+        possimus quasi sequi dolorum tempora sunt ullam? Deleniti velit nobis doloremque labore accusantium nihil ut
+        facilis iusto dolorem provident, necessitatibus molestias doloribus! Dolorum recusandae porro qui vitae
+        quibusdam quasi sit quod sapiente eius. Odit reiciendis optio modi fugiat fuga ipsum ducimus sunt!</p>
 </body>
 
 </html>
