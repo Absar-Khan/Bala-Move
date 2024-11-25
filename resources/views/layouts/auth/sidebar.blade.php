@@ -128,6 +128,12 @@
                         <li class="sidebar-item">
                             <a class="sidebar-link" href="{{ route('carconditions.index') }}">Car Condition</a>
                         </li>
+                        <li class="sidebar-item {{ request()->route()->getName() == 'quotations.index' ? 'active' : '' }}">
+                        <a class="sidebar-link" href="{{ route('quotations.index', BookingStatus::ALL) }}">
+                            <span
+                                class="align-middle">Quotation</span>
+                        </a>
+                    </li>
                     </ul>
                 </li>
             @endif
