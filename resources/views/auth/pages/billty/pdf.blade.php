@@ -117,6 +117,23 @@
                 <td>9876543210</td>
             </tr>
         </table>
+         <!-- Notice and Caution Section -->
+        <table class="no-border">
+            <tr>
+                <td class="highlight">Notice:</td>
+                <td>
+                    <p>All claims must be submitted within 15 days of delivery.</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="highlight">Caution:</td>
+                <td>
+                    <p>
+                        Ensure proper loading and unloading to avoid damages. The transporter will not be held responsible for breakage or leakage.
+                    </p>
+                </td>
+            </tr>
+        </table>
 
         <!-- Consignor and Consignee Details -->
         <table>
@@ -176,23 +193,7 @@
             </tr>
         </table>
 
-        <!-- Notice and Caution Section -->
-        <table class="no-border">
-            <tr>
-                <td class="highlight">Notice:</td>
-                <td>
-                    <p>All claims must be submitted within 15 days of delivery.</p>
-                </td>
-            </tr>
-            <tr>
-                <td class="highlight">Caution:</td>
-                <td>
-                    <p>
-                        Ensure proper loading and unloading to avoid damages. The transporter will not be held responsible for breakage or leakage.
-                    </p>
-                </td>
-            </tr>
-        </table>
+
 
         <!-- Schedule of Demurrage Charges -->
         <table>
