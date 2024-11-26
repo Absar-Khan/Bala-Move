@@ -59,7 +59,6 @@ class EmployeeController extends Controller
             $this->_repo->employee_store($request->validated());
             return redirect()->route($this->_route . '.index')->with('success', 'User successfully created.');
         } catch (\Throwable $th) {
-            dd($th->getMessage());
             return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
         }
     }
@@ -110,7 +109,6 @@ class EmployeeController extends Controller
             return redirect()->route($this->_route . '.index')->with('success', 'User updated succesfully');
         } catch (\Throwable $th) {
             $message = $th->getMessage();
-            dd($message);
             if ($th instanceof NotFoundHttpException) {
                 return redirect()->route($this->_route . '.index')->with('error', $message);
             } else {
@@ -127,6 +125,7 @@ class EmployeeController extends Controller
      */
     public function destroy($id)
     {
+
         try {
             $this->_repo->destroy($id);
             return redirect()->route($this->_route . '.index')->with('success', 'User deleted succesfully');
