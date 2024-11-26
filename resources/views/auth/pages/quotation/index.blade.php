@@ -26,7 +26,12 @@
                     <tbody>
                         @foreach ($data['all'] as $key => $item)
                             <tr>
-                                <td><span class="badge bg-primary">{{ $item->user?->defaultvalue?->quotation_value ? $item->user?->defaultvalue?->quotation_value : $loop->iteration}}</span></td>
+                                <td>
+                                    <span class="badge bg-primary">
+                                        {{ 'Quot-' . ($item->user?->defaultvalue?->quotation_value ?? $loop->iteration) }}
+                                    </span>
+                                </td>
+
                                 <td><a href="{{ route('bookings.show', $item->id) }}">{{ $item->job_no }}</a></td>
                                 <td>{{ $item->created_date }}</td>
                                 <td>{{ $item->from }}</td>

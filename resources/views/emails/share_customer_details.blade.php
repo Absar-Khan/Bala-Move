@@ -32,40 +32,40 @@ Thank you for choosing **{{ $booking?->company?->name }}**.
 ### Inventory Detail
 
 @if (
-                    $booking?->sofa?->twoseatersofa > 0 ||
-                        $booking?->sofa?->threeseatersofa > 0 ||
-                        $booking?->sofa?->fourseatersofa > 0 ||
-                        $booking?->sofa?->fiveseatersofa > 0 ||
-                        $booking?->sofa?->sixseatersofa > 0 ||
-                        $booking?->sofa?->reclinersofa > 0 ||
-                        $booking?->sofa?->sofa_cum_bed > 0 ||
-                        $booking?->sofa?->l_shape_sofa > 0 ||
-                        $booking?->sofa?->puffy > 0 ||
-                        $booking?->sofa?->settee > 0 ||
-                        ($booking?->bed?->double_bed_dismantallable > 0 ||
-                            $booking?->bed?->double_bed_non_dismantallable > 0 ||
-                            $booking?->bed?->single_bed_dismantallable > 0 ||
-                            $booking?->bed?->single_bed_non_dismantallable > 0 ||
-                            $booking?->bed?->bunk_bed > 0 ||
-                            $booking?->bed?->folding_cot > 0 ||
-                            $booking?->bed?->diwan > 0 ||
-                            $booking?->bed?->hospital_bed > 0 ||
-                            $booking?->bed?->diwan_cum_bed > 0 ||
-                            $booking?->bed?->baby_bed > 0 ||
-                            $booking?->bed?->cradle > 0) ||
-                        ($booking?->materess?->single_mattress_foldable > 0 ||
-                            $booking?->materess?->single_mattress_non_foldable > 0 ||
-                            $booking?->materess?->double_mattress_foldable > 0 ||
-                            $booking?->materess?->double_mattress_non_foldable > 0) ||
-                        ($booking?->almirah?->half_size_almirah > 0 ||
-                            $booking?->almirah?->double_door_metal_almirah > 0 ||
-                            $booking?->almirah?->double_door_wooden_almirah > 0 ||
-                            $booking?->almirah?->double_door_plastic_almirah > 0 ||
-                            $booking?->almirah?->three_door_wooden_almirah > 0 ||
-                            $booking?->almirah?->three_door_metal_almirah > 0 ||
-                            $booking?->almirah?->three_door_plastic_almirah > 0 ||
-                            $booking?->almirah?->four_door_wooden_almirah > 0 ||
-                            $booking?->almirah?->four_door_metal_almirah > 0))
+$booking?->sofa?->twoseatersofa > 0 ||
+$booking?->sofa?->threeseatersofa > 0 ||
+$booking?->sofa?->fourseatersofa > 0 ||
+$booking?->sofa?->fiveseatersofa > 0 ||
+$booking?->sofa?->sixseatersofa > 0 ||
+$booking?->sofa?->reclinersofa > 0 ||
+$booking?->sofa?->sofa_cum_bed > 0 ||
+$booking?->sofa?->l_shape_sofa > 0 ||
+$booking?->sofa?->puffy > 0 ||
+$booking?->sofa?->settee > 0 ||
+($booking?->bed?->double_bed_dismantallable > 0 ||
+$booking?->bed?->double_bed_non_dismantallable > 0 ||
+$booking?->bed?->single_bed_dismantallable > 0 ||
+$booking?->bed?->single_bed_non_dismantallable > 0 ||
+$booking?->bed?->bunk_bed > 0 ||
+$booking?->bed?->folding_cot > 0 ||
+$booking?->bed?->diwan > 0 ||
+$booking?->bed?->hospital_bed > 0 ||
+$booking?->bed?->diwan_cum_bed > 0 ||
+$booking?->bed?->baby_bed > 0 ||
+$booking?->bed?->cradle > 0) ||
+($booking?->materess?->single_mattress_foldable > 0 ||
+$booking?->materess?->single_mattress_non_foldable > 0 ||
+$booking?->materess?->double_mattress_foldable > 0 ||
+$booking?->materess?->double_mattress_non_foldable > 0) ||
+($booking?->almirah?->half_size_almirah > 0 ||
+$booking?->almirah?->double_door_metal_almirah > 0 ||
+$booking?->almirah?->double_door_wooden_almirah > 0 ||
+$booking?->almirah?->double_door_plastic_almirah > 0 ||
+$booking?->almirah?->three_door_wooden_almirah > 0 ||
+$booking?->almirah?->three_door_metal_almirah > 0 ||
+$booking?->almirah?->three_door_plastic_almirah > 0 ||
+$booking?->almirah?->four_door_wooden_almirah > 0 ||
+$booking?->almirah?->four_door_metal_almirah > 0))
 
 ### Furniture
 

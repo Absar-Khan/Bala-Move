@@ -363,7 +363,7 @@ class BookingController extends Controller
                 return redirect()->back()->with('success', 'Booking shared successfully via WhatsApp');
             }
         } catch (\Throwable $th) {
-            // dd($th);
+            dd($th);
             return redirect()->back()->with('error', 'Something went wrong');
         }
     }
