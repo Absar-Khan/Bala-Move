@@ -28,18 +28,18 @@ class CreatedByScope
 
         $defaultvalue = DefaultValue::where('user_id', auth()->user()->id)->first();
         if ($defaultvalue) {
-            $nextnumber = $defaultvalue->start_value + 1;
-            $defaultvalue->start_value = $nextnumber;
+            $nextnumber = $defaultvalue->bill_value + 1;
+            $defaultvalue->bill_value = $nextnumber;
             $defaultvalue->save();
             $model->number = $nextnumber;
         } else {
 
-            $lastNumber = DefaultValue::max('start_value');
+            $lastNumber = DefaultValue::max('bill_value');
             $nextNumber = $lastNumber ? $lastNumber + 1 : 1;
 
             DefaultValue::create([
                 'user_id' => auth()->user()->id,
-                'start_value' => $nextNumber,
+                'bill_value' => $nextNumber,
             ]);
 
             $model->number = $nextNumber;
@@ -49,12 +49,47 @@ class CreatedByScope
 
     public static function lrnumberCreatedBy(Model $model)
     {
-        $model->lr_number = 'LR-' . time();
+        $defaultvalue = DefaultValue::where('user_id', auth()->user()->id)->first();
+        if ($defaultvalue) {
+            $nextnumber = $defaultvalue->bilty_value + 1;
+            $defaultvalue->bilty_value = $nextnumber;
+            $defaultvalue->save();
+            $model->lr_number ='LR-'. $nextnumber;
+        }
+        else {
+
+            $lastNumber = DefaultValue::max('bilty_value');
+            $nextNumber = $lastNumber ? $lastNumber + 1 : 1;
+
+            DefaultValue::create([
+                'user_id' => auth()->user()->id,
+                'bilty_value' => $nextNumber,
+            ]);
+
+            $model->lr_number ='LR-'. $nextNumber;
+        }
     }
 
     public static function receiptnumberCreatedBy(Model $model)
     {
-        $model->receipt_number = 'REC-' . time();
+        $defaultvalue = DefaultValue::where('user_id', auth()->user()->id)->first();
+        if ($defaultvalue) {
+            $nextnumber = $defaultvalue->money_receipt_value + 1;
+            $defaultvalue->money_receipt_value = $nextnumber;
+            $defaultvalue->save();
+            $model->receipt_number ='REC-'. $nextnumber;
+        } else {
+
+            $lastNumber = DefaultValue::max('money_receipt_value');
+            $nextNumber = $lastNumber ? $lastNumber + 1 : 1;
+
+            DefaultValue::create([
+                'user_id' => auth()->user()->id,
+                'money_receipt_value' => $nextNumber,
+            ]);
+
+            $model->receipt_number = 'REC-'.$nextNumber;
+        }
     }
 
     public static function setSlug(Model $model)

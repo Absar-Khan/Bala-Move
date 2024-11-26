@@ -17,7 +17,10 @@ return new class extends Migration
             $table->UUID('id')->primary();
             $table->unsignedBigInteger('user_id')->nullable();
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-            $table->string('start_value')->default(1);
+            $table->string('bill_value')->default(0)->nullable();
+            $table->string('money_receipt_value')->default(0)->nullable();
+            $table->string('bilty_value')->default(0)->nullable();
+            $table->string('quotation_value')->default(0)->nullable();
             $table->timestamps();
         });
     }
