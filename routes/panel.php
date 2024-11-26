@@ -9,6 +9,7 @@ use App\Http\Controllers\CarConditionController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SettingController;
@@ -160,6 +161,14 @@ Route::group(
             Route::post('update/{id}', 'update')->name('update');
             Route::get('destroy/{id}', 'destroy')->name('destroy');
             Route::get('show/{id}', 'show')->name('show');
+        });
+        Route::prefix('quotation')->as('quotations.')->controller(QuotationController::class)->group(function () {
+            Route::middleware(['booking_status'])->group(function () {
+                Route::get('{booking}', 'index')->name('index')->middleware('can:all_bookings');
+            });
+            // Route::get('', 'index')->name('index');
+            Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
+            Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
         });
 
         Route::prefix('roles')->as('roles.')->controller(RoleController::class)->group(function () {
