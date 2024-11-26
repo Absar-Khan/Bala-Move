@@ -42,7 +42,7 @@ Route::controller(FrontendController::class)->group(function () {
     Route::get('booking/team/details/{booking_id}', 'team_details')->name('team_details');
     Route::get('booking/{tab}/{company_id}/{booking_id?}', 'create_booking')->middleware('check_booking_tab')->name('create_booking');
     Route::post('booking/preview/{booking_id}', 'preview')->name('booking.success');
-    Route::post('booking/success', 'success')->name('booking.success');
+    Route::any('booking/success', 'success')->name('booking.success');
     Route::post('booking-search/{search}', 'booking_search')->name('booking_search');
 });
 
