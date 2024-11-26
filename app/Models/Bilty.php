@@ -72,28 +72,28 @@ class Bilty extends Model
     {
         return $this->belongsTo(Booking::class, 'booking_id');
     }
-    // protected static function boot()
-    // {
-    //     parent::boot();
-
-    //     static::creating(function ($model) {
-    //         CreatedByScope::lrnumberCreatedBy($model);
-    //     });
-    // }
     protected static function boot()
     {
         parent::boot();
-        static::creating(function ($model) {
-            if (!$model->lr_number) {
-                $model->lr_number = 'LR-' . strtoupper(uniqid());
-            }
 
+        static::creating(function ($model) {
             CreatedByScope::lrnumberCreatedBy($model);
         });
-        static::updating(function ($model) {
-            if (!$model->lr_number) {
-                $model->lr_number = 'LR-' . strtoupper(uniqid());
-            }
-        });
     }
+    // protected static function boot()
+    // {
+    //     parent::boot();
+    //     static::creating(function ($model) {
+    //         if (!$model->lr_number) {
+    //             $model->lr_number = 'LR-' . strtoupper(uniqid());
+    //         }
+
+    //         CreatedByScope::lrnumberCreatedBy($model);
+    //     });
+    //     static::updating(function ($model) {
+    //         if (!$model->lr_number) {
+    //             $model->lr_number = 'LR-' . strtoupper(uniqid());
+    //         }
+    //     });
+    // }
 }

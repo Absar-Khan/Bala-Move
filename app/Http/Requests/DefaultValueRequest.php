@@ -21,10 +21,12 @@ class DefaultValueRequest extends FormRequest
      */
     public function rules(): array
     {
-        // dd(request()->all());
         return [
             'user_id' => 'required|string|max:255|exists:users,id',
-            'startvalue' => 'required|numeric',
+            'billvalue' => 'nullable|numeric',
+            'moneyreceiptvalue' => 'nullable|numeric',
+            'biltyvalue' => 'nullable|numeric',
+            'quotationvalue' => 'nullable|numeric',
         ];
     }
 }
