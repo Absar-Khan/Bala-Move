@@ -12,7 +12,7 @@
         <x-auth.datatable>
             <thead>
                 <tr>
-                    <th>Bill Number</th>
+                    <th>{{ ucfirst($type) }} Number</th>
                     <th>Date</th>
                     <th>Name</th>
                     <th>C/O</th>
@@ -29,7 +29,11 @@
             <tbody>
                 @foreach ($data['all'] as $key => $item)
                     <tr>
-                        <td><span class="badge bg-warning text-dark">{{ $item?->number }}</span></td>
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                {{ ($type) . '-' . $item?->number }}
+                            </span>
+                        </td>
                         <td><span class="badge bg-primary">{{ $item?->date }}</span></td>
 
                         <td>{{ $item?->name }}</td>
