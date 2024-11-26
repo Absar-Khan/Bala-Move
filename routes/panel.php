@@ -61,7 +61,7 @@ Route::group(
             Route::post('store', 'store')->name('store')->middleware('can:add_employee');
             Route::get('{employee}/edit', 'edit')->name('edit')->middleware('can:edit_employee');
             Route::put('update/{employee}', 'update')->name('update')->middleware('can:edit_employee');
-            Route::delete('delete/{employee}', 'delete')->name('destroy')->middleware('can:delete_employee');
+            Route::delete('delete/{employee}', 'destroy')->name('destroy')->middleware('can:delete_employee');
         });
 
         Route::controller(BookingController::class)->as('bookings.')->group(function () {
