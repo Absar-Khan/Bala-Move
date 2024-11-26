@@ -19,7 +19,7 @@
                             <th>To</th>
                             <th>Moving Date</th>
                             <th>Status</th>
-                            <th>View</th>
+                            <th>PreView</th>
                             <th>Download</th>
                         </tr>
                     </thead>
@@ -39,7 +39,7 @@
                                 </td>
                                 <td>
                                     <a href="{{ route('quotations.viewPdf', $item->id) }}" target="_blank"
-                                        class="btn btn-info">View</a>
+                                        class="btn btn-info">PreView</a>
                                 </td>
                                 <td>
                                     <a href="{{ route('quotations.downloadPdf', $item->id) }}" target="_blank"
