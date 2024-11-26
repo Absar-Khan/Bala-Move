@@ -29,6 +29,22 @@ Thank you for choosing **{{ $booking?->company?->name }}**.
 
 ---
 
+### Inventory Detail:
+### Furniture Sofa:
+- **single_seater_sofa**:{{$booking?->sofa?->single_seater_sofa}}
+- **twoseatersofa**:{{$booking?->sofa?->twoseatersofa}}
+- **threeseatersofa**:{{$booking?->sofa?->threeseatersofa}}
+- **fourseatersofa**:{{$booking?->sofa?->fourseatersofa}}
+- **fiveseatersofa**:{{$booking?->sofa?->fiveseatersofa}}
+- **sixseatersofa**:{{$booking?->sofa?->sixseatersofa}}
+- **reclinersofa**:{{$booking?->sofa?->reclinersofa}}
+- **sofa_cum_bed**:{{$booking?->sofa?->sofa_cum_bed}}
+- **l_shape_sofa**:{{$booking?->sofa?->l_shape_sofa}}
+- **puffy**:{{$booking?->sofa?->puffy}}
+- **settee**:{{$booking?->sofa?->settee}}
+
+
+---
 ### From Address :
 - **Full Address**: {{ is_array($booking->tab4->full_address_from) ? implode(', ', $booking->tab4->full_address_from) : $booking->tab4->full_address_from }}
 - **Size**: {{ is_array($booking->tab4->size) ? implode(', ', $booking->tab4->size) : $booking->tab4->size }}
