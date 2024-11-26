@@ -15,5 +15,5 @@ class DefaultValue extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['user_id', 'start_value'];
+    protected $fillable = ['user_id', 'bill_value','money_receipt_value','bilty_value','quotation_value'];
 }
