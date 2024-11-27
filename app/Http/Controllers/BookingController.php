@@ -353,8 +353,11 @@ class BookingController extends Controller
             $shareOption = $request->share_option_customer;
             if ($shareOption == 'email') {
                 if ($request->type === 'team') {
+
                     event(new ShareWithTeam($booking));
                 } else {
+                    // dd('dfg');
+                    // dd($booking);
                     event(new ShareWithCustomer($booking));
                 }
                 return redirect()->back()->with('success', 'Booking shared successfully via email');
@@ -363,7 +366,6 @@ class BookingController extends Controller
                 return redirect()->back()->with('success', 'Booking shared successfully via WhatsApp');
             }
         } catch (\Throwable $th) {
-            // dd($th);
             return redirect()->back()->with('error', 'Something went wrong');
         }
     }

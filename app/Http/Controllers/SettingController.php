@@ -10,11 +10,13 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\SiteSettings\BasicInfoRequest;
 use App\Http\Requests\SiteSettings\SmtpRequest;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class SettingController extends Controller
 {
     private $_repo = null;
     private $_directory = 'auth.pages.settings';
+    private $_route = 'settings';
 
     /**
      * Create a new controller instance.
@@ -76,6 +78,51 @@ class SettingController extends Controller
             return redirect()->back()->with('success', 'All cache cleared for your website.');
         } catch (\Throwable $th) {
             return Exception::handle($th);
+        }
+    }
+
+
+    public function edit_privacy()
+    {
+        $data = $this->_repo->getSingleColumn('privacy');
+        return view($this->_directory . '.privacy', compact('data'));
+    }
+
+    public function update_privacy(SmtpRequest $request)
+    {
+
+        try {
+            $this->_repo->updateContent($request->validated(), 'privacy');
+            return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
+        } catch (\Throwable $th) {
+            if ($th instanceof NotFoundHttpException) {
+                $message = $th->getMessage(); // Get the exception message
+                return redirect()->route($this->_route . '.index')->with('error', $message);
+            } else {
+                return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+            }
+        }
+    }
+
+    public function edit_terms()
+    {
+        dd('d');
+        $data = $this->_repo->getSingleColumn('terms');
+        return view($this->_directory . '.terms', compact('data'));
+    }
+
+    public function update_terms(SmtpRequest $request)
+    {
+        try {
+            $this->_repo->updateContent($request->validated(), 'terms');
+            return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
+        } catch (\Throwable $th) {
+            if ($th instanceof NotFoundHttpException) {
+                $message = $th->getMessage(); // Get the exception message
+                return redirect()->route($this->_route . '.index')->with('error', $message);
+            } else {
+                return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+            }
         }
     }
 }

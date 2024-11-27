@@ -29,7 +29,7 @@ Thank you for choosing **{{ $booking?->company?->name }}**.
 
 ---
 
-### Inventory Detail
+### Inventory Detail:
 
 @if (
 $booking?->sofa?->twoseatersofa > 0 ||
@@ -238,7 +238,7 @@ $booking?->chair?->cane_chair > 0)
 @endif
 
 @if (
-$booking?->almirah?->half_size_almirah
+$booking?->almirah?->half_size_almirah >0||
 $booking?->almirah?->half_size_almirah > 0 ||
 $booking?->almirah?->double_door_metal_almirah > 0 ||
 $booking?->almirah?->double_door_wooden_almirah > 0 ||
@@ -628,7 +628,7 @@ $booking?->kithchenutility?->dishwasher > 0 ||
 $booking?->kithchenutility?->exhaust_fan > 0 ||
 $booking?->kithchenutility?->chimney > 0)
 
-###Kitchen\Btahroom
+### Kitchen\Btahroom
 @if ($booking?->bathroomutility?->washing_machine > 0 ||
 $booking?->bathroomutility?->bucket > 0 ||
 $booking?->bathroomutility?->tub > 0 ||
@@ -801,7 +801,7 @@ $booking?->invertor?->invertor > 0)
 $booking?->vehicle?->cycle > 0 ||
 $booking?->vehicle?->scooty > 0 ||
 $booking?->vehicle?->bike > 0 ||
-$booking?->vehicle?->car > 0 ||)
+$booking?->vehicle?->car > 0)
 ### Vehicle
 @if ($booking?->vehicle?->cycle > 0)
 - **Cycle**:{{$booking?->vehicle?->cycle }}
@@ -880,26 +880,26 @@ $booking?->plant?->big_plants > 0)
 @endif
 ---
 ### From Address :
-- **Full Address**: {{ is_array($booking->tab4->full_address_from) ? implode(', ', $booking->tab4->full_address_from) : $booking->tab4->full_address_from }}
-- **Size**: {{ is_array($booking->tab4->size) ? implode(', ', $booking->tab4->size) : $booking->tab4->size }}
-- **Floor**: {{ is_array($booking->tab4->floor_from) ? implode(', ', $booking->tab4->floor_from) : $booking->tab4->floor_from }}
-- **Lift Available**: {{ is_array($booking->tab4->lift_from) ? implode(', ', $booking->tab4->lift_from) : $booking->tab4->lift_from }}
-- **Distance from Vehicle to Stairs**: {{ is_array($booking->tab4->distance_from) ? implode(', ', $booking->tab4->distance_from) : $booking->tab4->distance_from }}
+- **Full Address**: {{ is_array($booking?->tab4?->full_address_from) ? implode(', ', $booking?->tab4?->full_address_from) : $booking?->tab4?->full_address_from }}
+- **Size**: {{ is_array($booking?->tab4?->size) ? implode(', ', $booking?->tab4?->size) : $booking?->tab4?->size }}
+- **Floor**: {{ is_array($booking?->tab4?->floor_from) ? implode(', ', $booking?->tab4?->floor_from) : $booking?->tab4?->floor_from }}
+- **Lift Available**: {{ is_array($booking?->tab4?->lift_from) ? implode(', ', $booking?->tab4?->lift_from) : $booking?->tab4?->lift_from }}
+- **Distance from Vehicle to Stairs**: {{ is_array($booking?->tab4?->distance_from) ? implode(', ', $booking?->tab4?->distance_from) : $booking?->tab4?->distance_from }}
 
 ---
 
 ### To Address :
-- **Full Address**: {{ is_array($booking->tab5->full_address_to) ? implode(', ', $booking->tab5->full_address_to) : $booking->tab5->full_address_to }}
-- **Size**: {{ is_array($booking->tab5->size) ? implode(', ', $booking->tab5->size) : $booking->tab5->size }}
-- **Floor**: {{ is_array($booking->tab5->floor_from) ? implode(', ', $booking->tab5->floor_from) : $booking->tab5->floor_from }}
-- **Lift Available**: {{ is_array($booking->tab5->lift_from) ? implode(', ', $booking->tab5->lift_from) : $booking->tab5->lift_from }}
-- **Distance from Vehicle to Stairs**: {{ is_array($booking->tab5->distance_from) ? implode(', ', $booking->tab5->distance_from) : $booking->tab5->distance_from }}
+- **Full Address**: {{ is_array($booking?->tab5?->full_address_to) ? implode(', ', $booking?->tab5?->full_address_to) : $booking?->tab5?->full_address_to }}
+- **Size**: {{ is_array($booking?->tab5?->size) ? implode(', ', $booking?->tab5?->size) : $booking?->tab5?->size }}
+- **Floor**: {{ is_array($booking?->tab5?->floor_from) ? implode(', ', $booking?->tab5?->floor_from) : $booking?->tab5?->floor_from }}
+- **Lift Available**: {{ is_array($booking?->tab5?->lift_from) ? implode(', ', $booking?->tab5?->lift_from) : $booking?->tab5?->lift_from }}
+- **Distance from Vehicle to Stairs**: {{ is_array($booking?->tab5?->distance_from) ? implode(', ', $booking?->tab5?->distance_from) : $booking?->tab5?->distance_from }}
 
 ---
 
 ### Additional Details :
-@if ($booking->tab6->special_items === 'yes' && !is_null($booking->tab6->special_item_details))
-- **Special Handling/Storage Required**: {{ is_array($booking->tab6->special_item_details) ? implode(', ', $booking->tab6->special_item_details) : $booking->tab6->special_item_details }}
+@if ($booking?->tab6?->special_items === 'yes' && !is_null($booking?->tab6?->special_item_details))
+- **Special Handling/Storage Required**: {{ is_array($booking?->tab6?->special_item_details) ? implode(', ', $booking?->tab6?->special_item_details) : $booking?->tab6?->special_item_details }}
 @else
 - **Special Handling/Storage Required**: No special handling or storage requirements.
 @endif
@@ -908,10 +908,10 @@ $booking?->plant?->big_plants > 0)
 
 ### Additional Services :
 @php
-    $services = is_string($booking->tab7->services) ? json_decode($booking->tab7->services, true) : $booking->tab7->services;
-    $amounts = is_string($booking->tab7->amounts) ? json_decode($booking->tab7->amounts, true) : $booking->tab7->amounts;
-    $quantities = is_string($booking->tab7->quantities) ? json_decode($booking->tab7->quantities, true) : $booking->tab7->quantities;
-    $notes = is_string($booking->tab7->notes) ? json_decode($booking->tab7->notes, true) : $booking->tab7->notes;
+    $services = is_string($booking?->tab7?->services) ? json_decode($booking?->tab7?->services, true) : $booking?->tab7?->services;
+    $amounts = is_string($booking?->tab7?->amounts) ? json_decode($booking?->tab7?->amounts, true) : $booking?->tab7?->amounts;
+    $quantities = is_string($booking?->tab7?->quantities) ? json_decode($booking?->tab7?->quantities, true) : $booking?->tab7?->quantities;
+    $notes = is_string($booking?->tab7?->notes) ? json_decode($booking?->tab7?->notes, true) : $booking?->tab7?->notes;
 @endphp
 
 @if (is_array($services) && is_array($amounts) && is_array($quantities) && is_array($notes))
@@ -922,33 +922,33 @@ $booking?->plant?->big_plants > 0)
 - **Note**: {{ $notes[$index]}}
 @endforeach
 @else
-- **Service**: {{ $booking->tab7->services }}
-- **Amount**: {{ $booking->tab7->amounts }}
-- **Quantity**: {{ $booking->tab7->quantities }}
-- **Note**: {{ $booking->tab7->notes }}
+- **Service**: {{ $booking?->tab7?->services }}
+- **Amount**: {{ $booking?->tab7?->amounts }}
+- **Quantity**: {{ $booking?->tab7?->quantities }}
+- **Note**: {{ $booking?->tab7?->notes }}
 @endif
 
 ---
 
 ### Notes :
-- **Note for Customer**: {{ $booking->tab8->note_for_customer }}
-- **Note for Company**: {{ $booking->tab8->note_for_company }}
+- **Note for Customer**: {{ $booking?->tab8?->note_for_customer }}
+- **Note for Company**: {{ $booking?->tab8?->note_for_company }}
 
 ---
 
 ### Insurance Details :
-- **Amount**: {{ $booking->tab9->amount }}
-- **Premium**: {{ $booking->tab9->premium }}
-- **Type**: {{ $booking->tab9->type }}
+- **Amount**: {{ $booking?->tab9?->amount }}
+- **Premium**: {{ $booking?->tab9?->premium }}
+- **Type**: {{ $booking?->tab9?->type }}
 
 ---
 
 ### Shifting Quote :
-@if ($booking->tab10->save_or_quote === 'quote')
+@if ($booking?->tab10?->save_or_quote === 'quote')
     @php
-        $particulars = is_string($booking->tab10->particulars) ? json_decode($booking->tab10->particulars, true) : $booking->tab10->particulars;
-        $units = is_string($booking->tab10->units) ? json_decode($booking->tab10->units, true) : $booking->tab10->units;
-        $amounts = is_string($booking->tab10->amounts) ? json_decode($booking->tab10->amounts, true) : $booking->tab10->amounts;
+        $particulars = is_string($booking?->tab10?->particulars) ? json_decode($booking?->tab10?->particulars, true) : $booking?->tab10?->particulars;
+        $units = is_string($booking?->tab10?->units) ? json_decode($booking?->tab10?->units, true) : $booking?->tab10?->units;
+        $amounts = is_string($booking?->tab10?->amounts) ? json_decode($booking?->tab10?->amounts, true) : $booking?->tab10?->amounts;
     @endphp
 
 | SR# | Particular | Unit | Amount |
