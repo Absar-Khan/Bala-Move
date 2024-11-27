@@ -7,6 +7,7 @@ use App\Http\Controllers\BiltyController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CarConditionController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\CompanyPolicyController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\QuotationController;
@@ -186,6 +187,12 @@ Route::group(
             Route::put('basic_info/update', 'basic_info')->name('basic_info');
             Route::put('smtp/update', 'smtp_update')->name('smtp_update');
             Route::post('clear-cache', 'clear_cache')->name('clear_cache');
+        });
+        Route::middleware(['auth', 'role:company'])->controller(CompanyPolicyController::class)->group(function () {
+            Route::get('terms-conditions', 'edit_terms')->name('edit_terms');
+            Route::put('update_terms', 'update_terms')->name('update_terms');
+            Route::get('privacy-policy', 'edit_privacy')->name('edit_privacy');
+            Route::put('update_privacy', 'update_privacy')->name('update_privacy');
         });
     }
 );

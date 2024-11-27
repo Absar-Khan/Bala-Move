@@ -121,4 +121,13 @@ class SettingRepository
 
         return true;
     }
+    public function getSingleColumn($column)
+    {
+        return $this->_model->pluck($column)->first();
+    }
+    public function updateContent(array $data, $column)
+    {
+        $result = $this->index();
+        return $result->update([$column => $data['content']]);
+    }
 }
