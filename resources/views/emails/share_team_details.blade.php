@@ -18,25 +18,25 @@
 
 {{-- additional details --}}
 ### Additional Details:
-    @if ($booking?->tab6?->special_items === 'yes' && !is_null($booking?->tab6?->special_item_details))
+@if ($booking?->tab6?->special_items === 'yes' && !is_null($booking?->tab6?->special_item_details))
 - **Special Handling/Storage Required**:
-        {{ is_array($booking?->tab6?->special_item_details) ? implode(', ', $booking?->tab6?->special_item_details) : $booking?->tab6?->special_item_details }}
-    @else
+{{ is_array($booking?->tab6?->special_item_details) ? implode(', ', $booking?->tab6?->special_item_details) : $booking?->tab6?->special_item_details }}
+@else
 - **Special Handling/Storage Required**: No special handling or storage requirements.
-    @endif
+@endif
 
-    @php
+@php
         $permissionData = json_decode($permissions['permissions'] ?? '[]', true);
-    @endphp
+@endphp
 
-    @if (is_array($permissionData) && in_array('address', $permissionData))
+@if (is_array($permissionData) && in_array('address', $permissionData))
 - **To Address**:
         {{ is_array($booking?->tab5?->full_address_to) ? implode(', ', $booking?->tab5?->full_address_to) : $booking?->tab5?->full_address_to }}
-    @endif
+@endif
 
-    @if (is_array($permissionData) && in_array('stop', $permissionData))
+@if (is_array($permissionData) && in_array('stop', $permissionData))
 -**Add Stop TO** : {{ $booking?->tab5?->full_address_to_add_stop }}
-    @endif
+@endif
 
 {{--List Of Items  --}}
 
