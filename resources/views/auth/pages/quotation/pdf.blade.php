@@ -5,6 +5,466 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quotation</title>
     <style>
+         body {
+            font-family: Arial, sans-serif;
+            /* margin: 20px; */
+        }
+
+        .container {
+            width: 100%;
+            display: table;
+            table-layout: fixed;
+        }
+
+        .left, .right, .center {
+            display: table-cell;
+            vertical-align: top;
+        }
+
+        .left {
+            width: 20%; /* Adjust width for the logo */
+            padding-right: 20px;
+        }
+
+        .right {
+            width: 20%; /* Adjust width for the quotation info */
+            text-align: right;
+        }
+
+        .center {
+            width: 60%; /* Adjust width for the center content */
+            text-align: center;
+        }
+
+        /* Style for the logo */
+        .logo img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Style for the Quotation Info (right section) */
+        .quotation-info {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* Style for the central content */
+        .central-text {
+            font-size: 14px;
+            font-weight: bold;
+            color: black;
+        }
+
+        .company-name {
+            color: red;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .address {
+            color: black;
+            font-size: 10px;
+        }
+
+        .contact-info {
+            color: red;
+            font-size: 12px;
+        }
+
+        .email-info {
+            color: red;
+            font-size: 10px;
+        }
+
+        .gst-info {
+            color: red;
+            font-size: 10px;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 5px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        td strong {
+            font-weight: bold;
+        }
+
+        /* Second Row Background Color */
+        tr:nth-child(2) td {
+            background-color: #f2f2f2;
+        }
+
+        .header {
+            text-align: center;
+            font-size: 18px;
+            color: #E60000;
+            margin-bottom: 10px;
+        }
+
+        .sub-header {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 0;
+        }
+
+        .quotation-info {
+            text-align: right;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .customer-details, .charges {
+            margin-top: 20px;
+        }
+
+        .blank-line {
+            display: inline-block;
+            width: 200px;
+            border-bottom: 1px solid black;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* New Section Styles: Customer Details and Quotation No. */
+        .details-container {
+            width: 100%;
+            display: table;
+            margin-top: 20px;
+        }
+
+        .details-left, .details-right {
+            display: table-cell;
+            vertical-align: top;
+        }
+
+        .details-left {
+            width: 50%;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .details-right {
+            width: 50%;
+            text-align: right;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .term-text {
+    color: gray;
+    font-weight: normal;
+    text-decoration: none; /* No underline */
+    font-size: 14px; /* Font size 14px */
+}
+
+/* Styling the 'Terms and Conditions' text in bold and black color */
+.bold-black-term-text {
+    color: black;
+    font-weight: bold;
+    font-size: 14px; /* Font size 14px */
+}
+
+        
+    </style>
+</head>
+<body>
+
+    <!-- Main Container -->
+    <div class="container" style="margin-bottom: 12px;">
+        
+        <!-- Left Section: Logo -->
+        <div class="left">
+            <div class="logo">
+                <img src="logo.png" alt=" Logo"> <!-- Replace logo.png with the actual logo image -->
+            </div>
+        </div>
+
+        <!-- Center Section: Quotation Text and Company Details -->
+        <div class="center">
+            <div class="central-text">Quotation</div>
+            <div class="company-name">SAI PACKERS & MOVERS</div>
+            <div class="address">E-1/7/C-9, Nandanvan Apt, Sec-10, Nerul(W), Navi Mumbai-400706</div>
+            <div class="contact-info">Nerul: 27721717, Seawood: 27731111, Vashi: 27706800, Panvel: 27461212, Thane: 25898555</div>
+            <div class="email-info">Email: saipackers.1995@gmail.com, website: www.saipackers.in</div>
+            <div class="gst-info">GST NO: 27BDEPK1758D1ZP</div>
+        </div>
+
+        <!-- Right Section: Date and Time Information -->
+        <div class="right">
+            <div class="quotation-info">
+                Date: 2023-07-19<br>
+                Time: 06:58:18<br>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- New Row for Customer Details and Quotation No. -->
+    <div class="details-container" style="margin-bottom: 12px;">
+        <!-- Left: Customer Details -->
+        <div class="details-left">
+            Customer Details
+        </div>
+        <!-- Right: Quotation No. -->
+        <div class="details-right">
+            Quotation No.: SAIPM13
+        </div>
+    </div>
+
+    <table class="firsttt-tablee">
+        <!-- First Row: Name and Contact No. -->
+        <tr>
+            <td><strong>Name:</strong></td>
+            <td>R Srinivas</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <!-- Second Row: From, To, Date of Shifting, and Contact No. -->
+        <tr style="background-color: #f2f2f2;">
+            <td><strong>From:</strong></td>
+            <td>CBD Belapur</td>
+            <td><strong>To:</strong></td>
+            <td>Krishnagiri, Tamil Nadu</td>
+        </tr>
+
+        <!-- Third Row: Date of Shifting, Contact No., and other details -->
+        <tr>
+            <td><strong>Date of Shifting:</strong></td>
+            <td>2023-07-28</td>
+            <td><strong>Contact No.:</strong></td>
+            <td>9820172885</td>
+        </tr>
+    </table>
+
+    <div class="sub-header" style="font-size: 12px; margin-bottom: 12px; margin-top: 12px; text-align: left;" >We Thank You For Your Enquiry for Packing & Moving of Your Belongings. We Have Pleasure in Quotating Our Charges As Follow</div>
+
+    <table>
+        <tr>
+            <th>SR. NO.</th>
+            <th>Particular</th>
+            <th>Unit</th>
+            <th>Charges</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Packing Charges</td>
+            <td>0</td>
+            <td>40000</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Freight</td>
+            <td>0</td>
+            <td>Inc</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Loading</td>
+            <td>0</td>
+            <td>Inc</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Unloading</td>
+            <td>0</td>
+            <td>Inc</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Unpacking</td>
+            <td>0</td>
+            <td>Inc</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Insurance</td>
+            <td>0</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>Car</td>
+            <td>0</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>Storage</td>
+            <td>Upto 4 days</td>
+            <td>Included</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>GST</td>
+            <td>Extra</td>
+            <td>5%</td>
+        </tr>
+    </table>
+
+    <table class="firsttt-tablee" style=" margin-bottom: 12px; margin-top: 12px;">
+        <!-- First Row: Name and Contact No. -->
+        <tr>
+            <td style="width: 25%;"><strong>Advance:</strong></td>
+            <td style="width: 25%;">0</td>
+            <td style="width: 25%;"><strong>Total Amount : </strong></td>
+            <td style="width: 25%;"><strong>Rs. 40000</strong></td>
+        </tr>      
+    </table>
+
+    <div class="details-container" style="margin-bottom: 12px;">
+        <!-- Left: Customer Details -->
+        <div class="details-left">
+            Other Services
+        </div>
+        <!-- Right: Quotation No. -->
+        <!-- <div class="details-right">
+            Quotation No.: SAIPM13
+        </div> -->
+    </div>
+
+    <table class="firsttt-tablee" style=" margin-bottom: 12px; margin-top: 12px;">
+        <!-- First Row: Name and Contact No. -->
+        <tr>
+            <td style="width: 50%;">0</td>
+            <td style="width: 25%;"><strong>0</strong></td>
+            <td style="width: 25%;"><strong>0</strong></td>
+        </tr>      
+    </table>
+
+    <div class="footer" style="text-align: left;">
+        <strong>Yours Sincerely,</strong><br>
+        Manoj Kothari<br>
+        Contact: 9820350504<br>
+        <strong>SAI PACKERS & MOVERS</strong>
+    </div>
+
+    <div class="footer">
+        <p><strong>If you have any questions concerning this quotation, Please feel free to contact us.</strong></p>
+        <p> <span class="term-text">* Please Read</span> <a href="#"><span class="bold-black-term-text ">Terms and Conditions</span></a></p>
+    </div>
+
+    <div class="page-break"></div>
+    
+    <div class="container" style="margin-bottom: 12px;">
+        
+        <!-- Left Section: Logo -->
+        <div class="left">
+            <div class="logo">
+                <img src="logo.png" alt=" Logo"> <!-- Replace logo.png with the actual logo image -->
+            </div>
+        </div>
+
+        <!-- Center Section: Quotation Text and Company Details -->
+        <div class="center">
+            <div class="central-text">Quotation</div>
+            <div class="company-name">SAI PACKERS & MOVERS</div>
+            <div class="address">E-1/7/C-9, Nandanvan Apt, Sec-10, Nerul(W), Navi Mumbai-400706</div>
+            <div class="contact-info">Nerul: 27721717, Seawood: 27731111, Vashi: 27706800, Panvel: 27461212, Thane: 25898555</div>
+            <div class="email-info">Email: saipackers.1995@gmail.com, website: www.saipackers.in</div>
+            <div class="gst-info">GST NO: 27BDEPK1758D1ZP</div>
+        </div>
+
+        <!-- Right Section: Date and Time Information -->
+        <div class="right">
+            <div class="quotation-info">
+                <!-- Date: 2023-07-19<br>
+                Time: 06:58:18<br> -->
+            </div>
+        </div>
+
+    </div>
+
+     <!-- New Row for Customer Details and Quotation No. -->
+    <div class="details-container" style="margin-bottom: 12px;">
+        <!-- Left: Customer Details -->
+        <div class="details-left">
+            From Details
+        </div>
+        <!-- Right: Quotation No. -->
+        <div class="details-right">
+        </div>
+    </div>
+
+    <table class="firsttt-tablee">
+        <!-- First Row: Name and Contact No. -->
+        <tr style="background-color: #f2f2f2;">
+            <td style="width: 20%;"><strong>Name:</strong></td>
+            <td style="width: 50%;">R Srinivas</td>
+            <td style="width: 10%;">Vehicle </td>
+            <td style="width: 20%;">407 truck load</td>
+        </tr>
+
+        <!-- Second Row: From, To, Date of Shifting, and Contact No. -->
+        <tr style="background-color: transparent">
+            <td><strong>From</strong></td>
+            <td>CBD Belapur</td>
+            <td style="width: 30%;"><strong>-0</strong></td>
+            <td></td>
+            
+        </tr>
+
+        <!-- Third Row: Date of Shifting, Contact No., and other details -->
+        <tr style="background-color: #f2f2f2;">
+            <td><strong>Lift</strong></td>
+            <td>No Lift</td>
+            <td><strong>-</strong></td>
+            <td></td>
+        </tr>
+
+        <tr style="background-color: transparent">
+            <td><strong>To</strong></td>
+            <td>Krishnagiri Tamil nadu - Ground Floor</td>
+            <td style="width: 30%;"><strong>-0</strong></td>
+            <td></td>
+            
+        </tr>
+
+        <tr style="background-color: #f2f2f2;">
+            <td><strong>Lift</strong></td>
+            <td>No Lift</td>
+            <td><strong>-</strong></td>
+            <td></td>
+        </tr>
+
+    </table>
+
+
+
+</body>
+</html>
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotation</title>
+    <style>
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -45,7 +505,7 @@
 
         .page {
             page-break-after: always;
-            padding-top: 120px; /* To avoid overlapping header content */
+            padding-top: 120px; 
         }
 
         table {
@@ -70,14 +530,12 @@
     </style>
 </head>
 <body>
-    <!-- Fixed Header -->
     <div class="header">
         <h1>SAI PACKERS & MOVERS</h1>
         <p>E-1/7/C-9, Nandanvan Apt, Sec-10, Nerul(W), Navi Mumbai-400706</p>
         <p>Contact: saipackers.1995@gmail.com | GST NO: 27BDEPK1758D1ZP</p>
     </div>
 
-    <!-- Content -->
     <div class="page">
         <table>
             <thead>
@@ -89,7 +547,6 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- Dynamic Rows -->
                 <tr>
                     <td>1</td>
                     <td>Packing Charges</td>
@@ -102,14 +559,12 @@
                     <td>0</td>
                     <td>Inc</td>
                 </tr>
-                <!-- Add more rows to trigger page breaks -->
             </tbody>
         </table>
     </div>
 
-    <!-- Footer -->
     <div class="footer">
         <p>Page {PAGE_NUM} of {PAGE_COUNT}</p>
     </div>
 </body>
-</html>
+</html> -->

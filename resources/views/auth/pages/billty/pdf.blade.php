@@ -1,212 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Document</title>
+    <title>Form Design (Updated)</title>
     <style>
         body {
             font-family: Arial, sans-serif;
             font-size: 12px;
-            margin: 0;
-            padding: 0;
-        }
-
-        .container {
-            width: 100%;
-            margin: 0 auto;
-            padding: 10px;
-            box-sizing: border-box;
+            margin: 20px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 10px;
         }
 
-        table, th, td {
+        table,
+        th,
+        td {
             border: 1px solid black;
         }
 
-        th, td {
+        .header {
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .spacer {
+            height: 10px;
+        }
+
+        .breakheight strong {
+            display: inline-block;
+            width: 18%;
+        }
+
+        .breakheight div {
+            display: inline-block;
+            width: 70%;
+            border-bottom: 1px solid black;
+        }
+
+        td {
             padding: 5px;
-            text-align: left;
+            vertical-align: top;
         }
 
-        .header, .footer {
+        .checkbox-group td {
             text-align: center;
+            vertical-align: middle;
         }
 
-        .small-text {
-            font-size: 10px;
-        }
-
-        .section-title {
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        .logo {
-            width: 50px;
-            height: auto;
-        }
-
-        .text-right {
-            text-align: right;
-        }
-
-        .text-center {
+        .footer {
             text-align: center;
+            padding: 10px 0;
+        }
+
+        .bordered-cell {
+            border-top: 1px solid black;
+            border-bottom: 1px solid black;
         }
 
         .no-border {
-            border: none;
+            border-bottom: none !important;
+            border-right: none !important;
         }
 
-        .bold {
-            font-weight: bold;
+        .blank-line {
+            display: inline-block;
+            width: 50%;
+            border-bottom: 1px solid black;
+            margin-left: 5px;
         }
 
-        .details-table td {
-            padding: 8px;
-        }
+        tr:nth-child(3) td, /* Target row with "Name:" */
+    tr:nth-child(4) td, /* Target row with "Mobile No:" and "GST:" */
+    tr:nth-child(5) td { /* Target row with "Vehicle No:" and "Moving Date:" */
+        border: none;
+    }
 
-        .highlight {
-            background-color: #f5f5f5;
-            font-weight: bold;
-        }
+    .blank-line {
+    display: inline-block; /* Makes the line an inline element */
+    width: 50%; /* Adjust the width of the blank line */
+    border-bottom: 1px solid black; /* Draws the blank line */
+    margin-left: 5px; /* Adds spacing from the label */
+}
+
+table {
+        border-collapse: collapse; /* Ensures borders collapse */
+        border: 1px solid black; /* Default border for tables */
+    }
+
+    .no-border11-table {
+        border: none; /* Removes the table's main borders */
+    }
+
+    .no-border11-table td {
+        border: none; /* Ensures no inner borders in the specific table */
+    }
     </style>
 </head>
+
 <body>
-    <div class="container">
-        <!-- Header Section -->
-        <table class="no-border">
-            <tr>
-                <td class="no-border">
-                    <img src="{{ public_path('path-to-logo.png') }}" alt="Logo" class="logo">
-                </td>
-                <td class="no-border text-right">
-                    <p><strong>Name:</strong> XYZ</p>
-                    <p><strong>Address:</strong> Location A</p>
-                    <p><strong>Contact No:</strong> 9876543210</p>
-                    <p><strong>Email:</strong> info@example.com</p>
-                    <p><strong>Website:</strong> www.example.com</p>
-                </td>
-            </tr>
-        </table>
 
-        <!-- L.R. Section -->
-        <table>
-            <tr>
-                <td class="bold">L.R. No:</td>
-                <td>3482</td>
-                <td class="bold">L.R. Date:</td>
-                <td>03-04-2024</td>
-            </tr>
-            <tr>
-                <td class="bold">From:</td>
-                <td>Location A</td>
-                <td class="bold">To:</td>
-                <td>Location B</td>
-            </tr>
-            <tr>
-                <td class="bold">Vehicle No:</td>
-                <td>AB-123-CD</td>
-                <td class="bold">Mobile No:</td>
-                <td>9876543210</td>
-            </tr>
-        </table>
-         <!-- Notice and Caution Section -->
-        <table class="no-border">
-            <tr>
-                <td class="highlight">Notice:</td>
-                <td>
-                    <p>All claims must be submitted within 15 days of delivery.</p>
-                </td>
-            </tr>
-            <tr>
-                <td class="highlight">Caution:</td>
-                <td>
-                    <p>
-                        Ensure proper loading and unloading to avoid damages. The transporter will not be held responsible for breakage or leakage.
-                    </p>
-                </td>
-            </tr>
-        </table>
+    <table>
+    <tr>
+        <td>
+            <table class="">
+                <tr>
+                    <td colspan="2" class="header">Invoice</td>
+                </tr>
+                <tr>
+                    <td><strong>Bill No:</strong>&nbsp;3462</td>
+                    <td><strong>Date:</strong>&nbsp;03-4-2024</td>
+                </tr>
+                <tr>
+                    <td class="no-border11">
+                        <strong>Name:</strong>
+                        <span class="blank-line"></span>
+                    </td>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr>
+                    <td class="no-border11">
+                        <strong>Mobile No:</strong>
+                        <span class="blank-line"></span>
+                    </td>
 
-        <!-- Consignor and Consignee Details -->
-        <table>
-            <tr>
-                <th colspan="2">Consignor's Details</th>
-                <th colspan="2">Consignee's Details</th>
-            </tr>
-            <tr>
-                <td class="bold">Name:</td>
-                <td>Jane Smith</td>
-                <td class="bold">Name:</td>
-                <td>John Doe</td>
-            </tr>
-            <tr>
-                <td class="bold">Address:</td>
-                <td>123 Street, City</td>
-                <td class="bold">Address:</td>
-                <td>456 Avenue, City</td>
-            </tr>
-            <tr>
-                <td class="bold">GST:</td>
-                <td>33BBBB1111B22G</td>
-                <td class="bold">GST:</td>
-                <td>33CCCC2222C33H</td>
-            </tr>
-            <tr>
-                <td class="bold">Mobile:</td>
-                <td>9876543210</td>
-                <td class="bold">Mobile:</td>
-                <td>9876543211</td>
-            </tr>
-        </table>
+                    <td class="no-border11">
+                        <strong>GST:</strong>
+                        <span class="blank-line"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="no-border">
+                        <strong>Vehicle No:</strong>
+                        <span class="blank-line"></span>
+                    </td>
+                    <td class="no-border">
+                        <strong>Moving Date:</strong>
+                        <span class="blank-line"></span>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
 
-        <!-- Goods Description -->
-        <table>
-            <tr>
-                <th>No of Pockets</th>
-                <th>Goods Description (Said to Contain)</th>
-                <th>Weight (Actual)</th>
-                <th>Weight (Charged)</th>
-            </tr>
-            <tr>
-                <td>5</td>
-                <td>Textiles and Garments</td>
-                <td>20kg</td>
-                <td>22kg</td>
-            </tr>
-        </table>
+        <tr>
+            <td>
+                <table>
+                    <tr>
+                        <td style="width: 50%; vertical-align: top;">
+                            <table>
+                                <tr >
+                                    <td><strong>From:</strong></td>
+                                    <td>
+                                        <div class="breakheight">
+                                            <strong>Name:</strong>
+                                            <div>XYZ Insurance</div>
+                                        </div>
+                                        <div class="breakheight">
+                                            <strong>Address:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
+                                            <div> &nbsp;&nbsp;&nbsp;Location A</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>To:</strong></td>
+                                    <td>
+                                        <div class="breakheight">
+                                            <strong>Name:</strong>
+                                            <div>ABC Transport</div>
+                                        </div>
+                                        <div class="breakheight">
+                                            <strong>Address:</strong>
+                                            <div>&nbsp;&nbsp;&nbsp;Location B</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td style="width: 50%; vertical-align: top;">
+                            <table>
+                                <tr>
+                                    <td>FREIGHT</td>
+                                </tr>
+                                <tr>
+                                    <td>PACKING</td>
+                                </tr>
+                                <tr>
+                                    <td>LOADING</td>
+                                </tr>
+                                <tr>
+                                    <td>UNLOADING</td>
+                                </tr>
+                                <tr>
+                                    <td>STORAGE</td>
+                                </tr>
+                                <tr>
+                                    <td>CAR</td>
+                                </tr>
+                                <tr>
+                                    <td>$ Total</td>
+                                </tr>
+                                <tr>
+                                    <td>GST</td>
+                                </tr>
+                                <tr>
+                                    <td>%</td>
+                                </tr>
+                                <tr>
+                                    <td>Total</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tr>
+                        <td colspan="3" class="header">Payment Methods</td>
+                    </tr>
+                    <tr class="checkbox-group">
+                        <td><label for="cash">CASH</label><input type="checkbox" id="cash"></td>
+                        <td><label for="bank">BANK TRANSFER</label><input type="checkbox" id="bank"></td>
+                        <td><label for="online">ONLINE UPI</label><input type="checkbox" id="online"></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <tr>
+                        <td style="width: 70%;">&nbsp;</td>
+                        <td style="width: 30%; text-align: center;">
+                            <strong>Stamp & Sign</strong>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td class="footer">
+                <strong>Company Name:</strong>&nbsp;XYZ<br>
+                <strong>Contact No:</strong>&nbsp;9876543210<br>
+                <strong>Address:</strong>&nbsp;Location A<br>
+                <strong>GST No:</strong>&nbsp;123456789<br>
+            </td>
+        </tr>
+    </table>
 
-        <!-- Freight and GST Payable Section -->
-        <table>
-            <tr>
-                <td class="bold">Freight Amount:</td>
-                <td>₹3,000</td>
-                <td class="bold">GST Payable By:</td>
-                <td>Consignor</td>
-            </tr>
-        </table>
-
-
-
-        <!-- Schedule of Demurrage Charges -->
-        <table>
-            <tr>
-                <td class="bold">Schedule of Demurrage Charges:</td>
-                <td>
-                    <p>₹500 per day will be charged for delay in unloading after the first 24 hours.</p>
-                </td>
-            </tr>
-        </table>
-
-        <!-- Footer Note -->
-        <p class="small-text">Note: All transactions are subject to XYZ Transport Company terms and conditions.</p>
-    </div>
 </body>
+
 </html>
