@@ -90,4 +90,25 @@ class CompanyPolicyRepository
 
         return $result;
     }
+    public function getSingleColumn($column)
+    {
+        return $this->_model->pluck($column)->first();
+    }
+    public function updateContent(array $data, $column)
+    {
+
+        $record = $this->_model->where('company_id', $data['company_id'])->first();
+
+        if ($record) {
+            $record->update([$column => $data['content']]);
+        } else {
+            $this->_model->create([
+                'company_id' => $data['company_id'],
+                'user_id' => $data['user_id'],
+                $column => $data['content']
+            ]);
+        }
+
+        return true;
+    }
 }

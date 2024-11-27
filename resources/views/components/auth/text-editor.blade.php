@@ -49,9 +49,7 @@
                     }
                 ]
             },
-            ckfinder: {
-                uploadUrl: "{{ route('uploadPostImage') . '?_token=' . csrf_token() }}"
-            }
+
         })
         .catch(error => {
             console.error(error);

@@ -19,12 +19,12 @@
                         href="{{ route('discount_setting') }}">
                         <i class="align-middle me-1 fas fa-fw fa-shield-alt"></i> Set starting values
                     </a>
-                    <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'discount_setting' ? 'activee' : '' }}"
-                        href="{{ route('settings.edit_terms') }}">
+                    <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'companypolicies.edit_terms' ? 'active' : '' }}"
+                        href="{{ route('companypolicies.edit_terms') }}">
                         <i class="align-middle me-1 fas fa-fw fa-shield-alt"></i> Terms & Conditions
                     </a>
-                    <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'discount_setting' ? 'activee' : '' }}"
-                        href="{{ route('settings.edit_privacy') }}">
+                    <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'companypolicies.edit_privacy' ? 'active' : '' }}"
+                        href="{{ route('companypolicies.edit_privacy') }}">
                         <i class="align-middle me-1 fas fa-fw fa-shield-alt"></i> Privacy & Policy
                     </a>
                 </div>

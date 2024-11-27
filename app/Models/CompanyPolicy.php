@@ -15,5 +15,10 @@ class CompanyPolicy extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['name', 'status'];
+    protected $fillable = ['user_id', 'company_id','terms', 'privacy'];
+    public function company()
+    {
+        return $this->belongsTo(Company::class, 'company_id');
+    }
+
 }

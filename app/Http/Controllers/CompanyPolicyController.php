@@ -12,7 +12,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 class CompanyPolicyController extends Controller
 {
     private $_repo = null;
-    private $_directory = '{{directory_name}}';
+    private $_directory = 'auth/pages/profile';
     private $_route = 'companypolicies';
 
     /**
@@ -133,6 +133,41 @@ class CompanyPolicyController extends Controller
                 return redirect()->route($this->_route . '.index')->with('error', $message);
             } else {
                 return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+            }
+        }
+    }
+    public function edit_terms()
+    {
+        $data = $this->_repo->getSingleColumn('terms');
+        return view($this->_directory . '.terms', compact('data'));
+    }
+    public function update_terms(CompanyPolicyRequest $request)
+    {
+        try {
+            $this->_repo->updateContent($request->validated(), 'terms');
+            return redirect()->back()->with('success', 'Updated successfully');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', $th->getMessage() ?: 'Something went wrong.');
+        }
+    }
+
+    public function edit_privacy()
+    {
+        $data = $this->_repo->getSingleColumn('privacy');
+        return view($this->_directory . '.privacy', compact('data'));
+    }
+    public function update_privacy(CompanyPolicyRequest $request)
+    {
+
+        try {
+            $this->_repo->updateContent($request->validated(), 'privacy');
+            return redirect()->back()->with('success', 'Updated succesfully');
+        } catch (\Throwable $th) {
+            if ($th instanceof NotFoundHttpException) {
+                $message = $th->getMessage();
+                return redirect()->back()->with('error', $message);
+            } else {
+                return redirect()->back()->with('error', 'Something went wrong..');
             }
         }
     }

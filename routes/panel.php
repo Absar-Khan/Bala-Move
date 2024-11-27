@@ -188,7 +188,7 @@ Route::group(
             Route::put('smtp/update', 'smtp_update')->name('smtp_update');
             Route::post('clear-cache', 'clear_cache')->name('clear_cache');
         });
-        Route::middleware(['auth', 'role:company'])->controller(CompanyPolicyController::class)->group(function () {
+        Route::prefix('company-policies')->as('companypolicies.')->middleware(['auth', 'role:company'])->controller(CompanyPolicyController::class)->group(function () {
             Route::get('terms-conditions', 'edit_terms')->name('edit_terms');
             Route::put('update_terms', 'update_terms')->name('update_terms');
             Route::get('privacy-policy', 'edit_privacy')->name('edit_privacy');

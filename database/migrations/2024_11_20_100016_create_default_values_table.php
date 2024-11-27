@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('bill_value')->default(0)->nullable();
             $table->string('money_receipt_value')->default(0)->nullable();
             $table->string('bilty_value')->default(0)->nullable();
-            $table->string('quotation_value')->default(0)->nullable();
+            $table->string('quotation_value')->default(1)->nullable();
             $table->timestamps();
         });
     }
