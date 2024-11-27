@@ -298,13 +298,24 @@ class BookingRepository
     public function store_permission($data)
     {
         $this->checkRecord($data['booking_id']);
+
         $permissions = !empty($data['permissions']) ? json_encode($data['permissions']) : null;
 
-        BookingPermission::create([
+        $existingRecord = BookingPermission::where('booking_id', $data['booking_id'])->first();
+
+        if ($existingRecord) {
+            $existingRecord->update([
+                'permissions' => $permissions,
+            ]);
+
+            return $existingRecord;
+        }
+        return BookingPermission::create([
             'booking_id' => $data['booking_id'],
             'permissions' => $permissions,
         ]);
     }
+
 
     public function change_date($data)
     {

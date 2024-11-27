@@ -29,7 +29,7 @@ Thank you for choosing **{{ $booking?->company?->name }}**.
 
 ---
 
-### Inventory Detail:
+### Inventory Detail
 
 @if (
 $booking?->sofa?->twoseatersofa > 0 ||
