@@ -37,12 +37,12 @@
                     <div class="row">
                         <div class="col-md-6">
                             <x-auth.input-field type="text" name="owner_name" id="owner_name" required="true"
-                                place="{{ __('Owner Name') }}" val="{{ $data?->company->owner_name }}"
+                                place="{{ __('Owner Name') }}" val="{{ $data?->company?->owner_name }}"
                                 extraclasses="mb-3" label="{{ __('Owner Name') }}" />
                         </div>
                         <div class="col-md-6">
                             <x-auth.input-field type="text" name="company_name" id="company_name" required="true"
-                                place="{{ __('Company Name') }}" val="{{ $data?->company->name }}" extraclasses="mb-3"
+                                place="{{ __('Company Name') }}" val="{{ $data?->company?->name }}" extraclasses="mb-3"
                                 label="{{ __('Company Name') }}" />
                         </div>
                     </div>
@@ -50,7 +50,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <x-auth.input-field type="text" name="tag_line" id="tag_line" required="true"
-                                place="{{ __('Enter Your Tagline Here') }}" val="{{ $data?->company->tag_line }}"
+                                place="{{ __('Enter Your Tagline Here') }}" val="{{ $data?->company?->tag_line }}"
                                 extraclasses="mb-3" label="{{ __('Tag Line') }}" />
                         </div>
                     </div>
@@ -58,12 +58,12 @@
                     <div class="row">
                         <div class="col-md-6">
                             <x-auth.input-field type="email" name="email" id="email" required="true"
-                                place="{{ __('e-Mail') }}" val="{{ $data?->company->email }}" extraclasses="mb-3"
+                                place="{{ __('e-Mail') }}" val="{{ $data?->company?->email }}" extraclasses="mb-3"
                                 label="{{ __('Contact e-Mail') }}" />
                         </div>
                         <div class="col-md-6">
                             <x-auth.input-field type="text" name="contact_number" id="contact_number" required="true"
-                                place="{{ __('Contact Number') }}" val="{{ $data?->company->ph_no }}"
+                                place="{{ __('Contact Number') }}" val="{{ $data?->company?->ph_no }}"
                                 extraclasses="mb-3" label="{{ __('Contact Number') }}" />
                         </div>
                     </div>
@@ -71,7 +71,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <x-auth.text-area name="address" id="address" required="true" place="{{ __('Address') }}"
-                                val="{{ $data?->company->address }}" extraclasses="mb-3"
+                                val="{{ $data?->company?->address }}" extraclasses="mb-3"
                                 label="{{ __('Address') }}" />
                         </div>
                     </div>
@@ -79,7 +79,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <x-auth.input-field type="url" name="domain" id="domain" required="true"
-                                place="{{ __('Domain') }}" val="{{ $data?->company->domain }}" extraclasses="mb-3"
+                                place="{{ __('Domain') }}" val="{{ $data?->company?->domain }}" extraclasses="mb-3"
                                 label="{{ __('Domain') }}" />
                         </div>
                     </div>

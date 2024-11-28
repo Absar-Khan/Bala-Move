@@ -44,7 +44,7 @@
                         </td>
                     </tr>
                     {{-- ------------ More Option Modal --------------------- --}}
-                    <div class="modal fade" id="moreOptionsModal__{{ $item->id }}" tabindex="-1"
+                    <div class="modal fade" id="moreOptionsModal__{{ $item?->id }}" tabindex="-1"
                         aria-labelledby="moreOptionsLabel" aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
@@ -56,15 +56,15 @@
                                 <div class="modal-body">
                                     <div class="d-flex flex-wrap justify-content-center"
                                         style="background-color: #ffff; padding: 20px;">
-                                        <a href="{{ route('carconditions.edit', $item->id) }}"
+                                        <a href="{{ route('carconditions.edit', $item?->id) }}"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-edit"></i>
                                             Edit</a>
-                                        <a href="{{ route('carconditions.destroy', $item->id) }}"
+                                        <a href="{{ route('carconditions.destroy', $item?->id) }}"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
                                             DELETE</a>
-                                        <a href="{{ route('carconditions.show', $item->id) }}"
+                                        <a href="{{ route('carconditions.show', $item?->id) }}"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             VIEW </a>

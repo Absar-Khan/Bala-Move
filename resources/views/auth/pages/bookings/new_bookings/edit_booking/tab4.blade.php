@@ -8,7 +8,7 @@
     <x-auth.card card-header="From">
 
         <div id="stops-wrapper">
-            @foreach ($data->full_address_from as $index => $fullAddress)
+            @foreach ($data?->full_address_from as $index => $fullAddress)
                 <div class="stop-section">
                     <div class="row custom-inline-form">
 
@@ -27,12 +27,12 @@
                             <div class="mb-3">
                                 <label for="size">{{ __('Size') }}</label>
                                 <select name="size[]" id="size_{{ $index }}" class="form-control">
-                                    <option value="" {{ $data->size[$index] ? 'selected' : '' }}>
+                                    <option value="" {{ $data?->size[$index] ? 'selected' : '' }}>
                                         {{ __('Select Size') }}
                                     </option>
                                     @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+'] as $size)
                                         <option value="{{ $size }}"
-                                            {{ $data->size[$index] == $size ? 'selected' : '' }}>
+                                            {{ $data?->size[$index] == $size ? 'selected' : '' }}>
                                             {{ $size }}</option>
                                     @endforeach
                                 </select>
@@ -45,11 +45,11 @@
                                 <label for="floor_from">{{ __('Floor') }}</label>
                                 <select name="floor_from[]" id="floor_from_{{ $index }}" class="form-control">
                                     <option value=""
-                                        {{ is_null(($data->floor_from)[$index]) ? 'selected' : '' }}>Floor
+                                        {{ is_null(($data?->floor_from)[$index]) ? 'selected' : '' }}>Floor
                                     </option>
                                     @foreach (range(1, 50) as $floor)
                                         <option value="{{ $floor }}"
-                                            {{ $floor == ($data->floor_from)[$index] ? 'selected' : '' }}>
+                                            {{ $floor == ($data?->floor_from)[$index] ? 'selected' : '' }}>
                                             {{ $floor }}
                                         </option>
                                     @endforeach
@@ -63,11 +63,11 @@
                                 <label for="lift_from">{{ __('Lift Available') }}</label>
                                 <select name="lift_from[]" id="lift_from_{{ $index }}" class="form-control">
                                     <option value=""
-                                        {{ is_null(($data->lift_from)[$index]) ? 'selected' : '' }}>No Lift
+                                        {{ is_null(($data?->lift_from)[$index]) ? 'selected' : '' }}>No Lift
                                     </option>
                                     @foreach (['All Items', 'Only Small Items', 'All item except all furniture', 'All item except 1 to 5 items', 'All item except 5 to 10 items'] as $liftOption)
                                         <option value="{{ $liftOption }}"
-                                            {{ ($data->lift_from)[$index] === $liftOption ? 'selected' : '' }}>
+                                            {{ ($data?->lift_from)[$index] === $liftOption ? 'selected' : '' }}>
                                             {{ $liftOption }}</option>
                                     @endforeach
                                 </select>
@@ -81,11 +81,11 @@
                                 <select name="distance_from[]" id="distance_from_{{ $index }}"
                                     class="form-control">
                                     <option value=""
-                                        {{ is_null(($data->distance_from)[$index]) ? 'selected' : '' }}>Very
+                                        {{ is_null(($data?->distance_from)[$index]) ? 'selected' : '' }}>Very
                                         Close</option>
                                     @foreach (['50MT', '100MT', '100MT+'] as $distanceOption)
                                         <option value="{{ $distanceOption }}"
-                                            {{($data->distance_from)[$index] === $distanceOption ? 'selected' : '' }}>
+                                            {{($data?->distance_from)[$index] === $distanceOption ? 'selected' : '' }}>
                                             {{ $distanceOption }}</option>
                                     @endforeach
 

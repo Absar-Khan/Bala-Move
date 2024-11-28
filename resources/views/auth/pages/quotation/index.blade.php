@@ -28,26 +28,26 @@
                             <tr>
                                 <td>
                                     <span class="badge bg-primary">
-                                        {{ 'Quot-' . ($item->user?->defaultvalue?->quotation_value ?? $loop->iteration) }}
+                                        {{ 'Quot-' . ($item?->user?->defaultvalue?->quotation_value ?? $loop->iteration) }}
                                     </span>
                                 </td>
 
-                                <td><a href="{{ route('bookings.show', $item->id) }}">{{ $item->job_no }}</a></td>
-                                <td>{{ $item->created_date }}</td>
-                                <td>{{ $item->from }}</td>
-                                <td>{{ $item->to }}</td>
-                                <td>{{ $item->tab2?->moving }}</td>
+                                <td><a href="{{ route('bookings.show', $item?->id) }}">{{ $item?->job_no }}</a></td>
+                                <td>{{ $item?->created_date }}</td>
+                                <td>{{ $item?->from }}</td>
+                                <td>{{ $item?->to }}</td>
+                                <td>{{ $item?->tab2?->moving }}</td>
                                 <td>
                                     <button type="button" class="btn btn-primary">
-                                        {{ $item->status }}
+                                        {{ $item?->status }}
                                     </button>
                                 </td>
                                 <td>
-                                    <a href="{{ route('quotations.viewPdf', $item->id) }}" target="_blank"
+                                    <a href="{{ route('quotations.viewPdf', $item?->id) }}" target="_blank"
                                         class="btn btn-info">PreView</a>
                                 </td>
                                 <td>
-                                    <a href="{{ route('quotations.downloadPdf', $item->id) }}" target="_blank"
+                                    <a href="{{ route('quotations.downloadPdf', $item?->id) }}" target="_blank"
                                         class="btn btn-secondary">Download</a>
                                 </td>
                             </tr>

@@ -8,7 +8,7 @@
                 @method('POST')
                 <x-auth.card card-header="To">
                     <div id="stops-wrapper">
-                        @foreach ($data->full_address_to as $index => $fullAddress)
+                        @foreach ($data?->full_address_to as $index => $fullAddress)
                             <div class="stop-section">
                                 <div class="row custom-inline-form">
 
@@ -46,7 +46,7 @@
                                             <label for="floor_to">{{ __('Floor') }}</label>
                                             <select name="floor_to[]" id="floor_to_{{ $index }}"
                                                 class="form-control">
-                                                <option value="" {{ $data->floor_to[$index] ? 'selected' : '' }}>
+                                                <option value="" {{ $data?->floor_to[$index] ? 'selected' : '' }}>
                                                     Floor</option>
                                                 @foreach (range(1, 50) as $floor)
                                                     <option value="{{ $floor }}"
@@ -97,11 +97,11 @@
                                             <select name="distance_to[]" id="distance_to_{{ $index }}"
                                                 class="form-control">
                                                 <option value=""
-                                                    {{ $data->distance_to[$index] ? 'selected' : '' }}>
+                                                    {{ $data?->distance_to[$index] ? 'selected' : '' }}>
                                                     Very Close</option>
                                                 @foreach (['50MT', '100MT', '100MT+'] as $distanceOption)
                                                     <option value="{{ $distanceOption }}"
-                                                        {{ $data->distance_to[$index] === $distanceOption ? 'selected' : '' }}>
+                                                        {{ $data?->distance_to[$index] === $distanceOption ? 'selected' : '' }}>
                                                         {{ $distanceOption }}</option>
                                                 @endforeach
 
