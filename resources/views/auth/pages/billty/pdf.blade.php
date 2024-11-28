@@ -12,14 +12,14 @@
 }
 .form-row {
     text-align: center;
-    margin: 0; 
-    padding: 0; 
+    margin: 0;
+    padding: 0;
 }
 .form-label2,
 .underline {
     font-size: 10px;
     margin: 0;
-    padding: 0; 
+    padding: 0;
 }
 
 
@@ -163,8 +163,8 @@ td {
 .form-label1 {
     /* float: left; */
     width: 60px;
-    font-size: 10px; 
-    font-weight: bold; 
+    font-size: 10px;
+    font-weight: bold;
     /* margin-right: 5px; */
     margin-top:5px;
     /* margin:0;
@@ -286,7 +286,7 @@ td span {
         .checkbox-group input,
         .checkbox-group label {
             display: inline-block;
-            vertical-align: middle; 
+            vertical-align: middle;
             /* margin: 0 10px;  */
         }
 
@@ -294,7 +294,7 @@ td span {
             /* margin-left: 5px; */
             font-size: 10px;
         }
-       
+
 
     /* General styling for the outer table */
     .custom-table-pockets {
@@ -409,7 +409,7 @@ td span {
         /* Keep the last column with a border */
         .custom-table-invoices td:nth-child(4),
         .custom-table-invoices th:nth-child(4) {
-            border: 1px solid black; 
+            border: 1px solid black;
             border-bottom: none;
         }
     </style>
@@ -555,7 +555,7 @@ td span {
 </div>
 
             </td>
-            
+
             <td class="right-side-col">
                 <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: 9px;"> &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GST Payable By &nbsp;&nbsp;&nbsp;</div>
                 <div class="insurance-details">
@@ -610,7 +610,7 @@ td span {
                 </span>
             </div>
             </td>
-            
+
             <td class="right-side-col">
                 <!-- schedule -->
                 <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: 9px;"> &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  Schedule of Demurrage Charges:  &nbsp;&nbsp;&nbsp;</div>
@@ -629,8 +629,8 @@ td span {
                         <span class="" style="font-size: 10px; font-weight: normal;">/day. Local transportation & handling charges extra.
                         </span>
                     </div>
-                    
-                    
+
+
                 </div>
                 <!-- schedule -->
                 <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: px;"> &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Freight&nbsp;&nbsp;&nbsp;</div>
@@ -660,10 +660,10 @@ td span {
             <th class="col-details">Details</th>
             <th class="col-amount">Amount</th>
         </tr>
-        
+
         <tr>
             <td style="font-size: 10.5px;">5</td>
-            <td style="font-size: 10.5px;">This consignment will not be detained, diverted, re-routed, or re-booked without consignee 
+            <td style="font-size: 10.5px;">This consignment will not be detained, diverted, re-routed, or re-booked without consignee
                 bank's written permission. Will be delivered at the destination.
             </td>
             <td>
@@ -716,7 +716,7 @@ td span {
         border: 1px solid black;
         padding: 8px;
         font-weight: bold;
-        font-size: 12px; 
+        font-size: 12px;
         width: 10rem;
 
     }
