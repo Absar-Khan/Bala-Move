@@ -169,7 +169,6 @@
                 if (data.status === 'success') {
                     const pdfUrl = data.url;
 
-                    // Open WhatsApp with the selected value in the message
                     const whatsappUrl =
                         `https://wa.me/?text=Download%20the%20Bilty%20(${selectedValue})%20PDF%20at%20${encodeURIComponent(pdfUrl)}`;
 
