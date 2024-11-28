@@ -188,20 +188,83 @@ class BiltyController extends Controller
         $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
         return $pdf->stream('bill_' . $id . '.pdf');
     }
-    public function share_bilty($id){
-        // dd($id);
-        try {
-            $bilty = $this->_repo->show($id);
-            if (!$bilty) {
-                return redirect()->back()->with('error', 'Bilty not found.');
-            }
-            event(new ShareBilty($bilty));
-                return redirect()->back()->with('success', 'Bilty shared successfully via email');
 
-        } catch (\Throwable $th) {
-            dd($th);
-            return redirect()->back()->with('error', 'Something went wrong');
+
+    public function generateBiltyPDF($id)
+    {
+        $data = $this->_repo->show($id);
+
+        if (!$data) {
+            throw new \Exception('Booking not found');
+        }
+        try {
+            $pdf = Pdf::loadView($this->_directory . '.bilty_pdf', compact('data'));
+        } catch (\Exception $e) {
+            throw new \Exception('Error loading PDF view: ' . $e->getMessage());
+        }
+
+        $fileName = 'bilty_' . $id . '.pdf';
+        $filePath = storage_path('app/public/bilties/' . $fileName);
+        if (!is_writable(storage_path('app/public/bilties'))) {
+            throw new \Exception('Directory is not writable: ' . storage_path('app/public/bilties'));
+        }
+
+        try {
+            $pdf->save($filePath);
+        } catch (\Exception $e) {
+            throw new \Exception('Error saving PDF file: ' . $e->getMessage());
+        }
+
+        return $filePath;
+    }
+
+
+    public function shareBiltyViaWhatsApp($id,$option = null)
+    {
+        try {
+            $filePath = $this->generateBiltyPDF($id);
+            $url = env('APP_URL') . '/storage/bilties/' . basename($filePath);
+
+            return response()->json([
+                'status' => 'success',
+                'url' => $url,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Failed to generate PDF',
+            ]);
         }
     }
+    // public function bilty_details()
+    // {
+    //     dd('dfdg');
+    //     try {
+    //         $data = $this->_repo->show($id);
+    //         dd($data);
+    //         if (!$data) {
+    //             return redirect()->route('welcome')->with('error', 'Bilty not found');
+    //         }
+    //         return view('auth.pages.bookings.team_details', compact('data'));
+    //     } catch (\Throwable $th) {
+    //         return redirect()->route('welcome')->with('error', 'Something went wrong..');
+    //     }
+    // }
+
+    // public function share_bilty($id){
+    //     // dd($id);
+    //     try {
+    //         $bilty = $this->_repo->show($id);
+    //         if (!$bilty) {
+    //             return redirect()->back()->with('error', 'Bilty not found.');
+    //         }
+    //         event(new share_bilty($bilty));
+    //             return redirect()->back()->with('success', 'Bilty shared successfully via email');
+
+    //     } catch (\Throwable $th) {
+    //         dd($th);
+    //         return redirect()->back()->with('error', 'Something went wrong');
+    //     }
+    // }
 
 }

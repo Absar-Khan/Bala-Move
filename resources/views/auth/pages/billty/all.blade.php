@@ -93,11 +93,13 @@
                     <div class="modal-body">
                         <p>Share the bilty details via the following options:</p>
 
-                        <x-auth.form form-action="{{ route('bilties.share',$item->id) }}" enctype="true">
+                        <x-auth.form form-action="{{ route('bilties.bilty_details', ['bilty_id' => $item->id]) }}"
+                            enctype="true">
+
                             @csrf
 
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="options[]" value="transporter"
+                                <input class="form-check-input" type="radio" name="options" value="transporter"
                                     id="transporter{{ $item->id }}">
                                 <label class="form-check-label" for="transporter{{ $item->id }}">
                                     Transporter Copy
@@ -105,7 +107,7 @@
                             </div>
 
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="options[]" value="driver"
+                                <input class="form-check-input" type="radio" name="options" value="driver"
                                     id="driver{{ $item->id }}">
                                 <label class="form-check-label" for="driver{{ $item->id }}">
                                     Driver Copy
@@ -113,7 +115,7 @@
                             </div>
 
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="options[]" value="consignee"
+                                <input class="form-check-input" type="radio" name="options" value="consignee"
                                     id="consignee{{ $item->id }}">
                                 <label class="form-check-label" for="consignee{{ $item->id }}">
                                     Consignee Copy
@@ -121,17 +123,18 @@
                             </div>
 
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="options[]" value="consigner"
+                                <input class="form-check-input" type="radio" name="options" value="consigner"
                                     id="consigner{{ $item->id }}">
                                 <label class="form-check-label" for="consigner{{ $item->id }}">
                                     Consigner Copy
                                 </label>
                             </div>
 
+
                             <div class="d-flex justify-content-end">
-                                <button type="submit" class="btn btn-primary mb-2 mx-2">
+                                {{-- <button type="submit" class="btn btn-primary mb-2 mx-2">
                                     <i class="fas fa-envelope"></i> Email
-                                </button>
+                                </button> --}}
                                 <button type="button" class="btn btn-success mb-2"
                                     onclick="shareViaWhatsApp('{{ $item->id }}')">
                                     <i class="fab fa-whatsapp"></i> WhatsApp
@@ -149,10 +152,35 @@
 <script>
     function shareViaWhatsApp(bookingId) {
         const domain = '{{ env('APP_URL') }}';
-        const bookingUrl = `${domain}/booking/team/details/{{ $item->id }}`;
 
-        const whatsappUrl = `https://wa.me/?text=Check%20Out%20Booking%20Details%20${encodeURIComponent(bookingUrl)}`;
+        const selectedOption = document.querySelector(`#shareModal__${bookingId} input[name="options"]:checked`);
 
-        window.open(whatsappUrl, '_blank');
+        if (!selectedOption) {
+            alert('Please select an option before sharing.');
+            return;
+        }
+
+        const selectedValue = selectedOption.value;
+
+
+        fetch(`${domain}/billty/bilty/share/${bookingId}/${selectedValue}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    const pdfUrl = data.url;
+
+                    // Open WhatsApp with the selected value in the message
+                    const whatsappUrl =
+                        `https://wa.me/?text=Download%20the%20Bilty%20(${selectedValue})%20PDF%20at%20${encodeURIComponent(pdfUrl)}`;
+
+                    window.open(whatsappUrl, '_blank');
+                } else {
+                    alert('Failed to generate PDF');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while sharing via WhatsApp');
+            });
     }
 </script>

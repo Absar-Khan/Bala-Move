@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\BiltyController;
 use App\Http\Controllers\MoneyReceiptController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BookingForm\Tab10Controller;
@@ -145,3 +146,6 @@ Route::prefix('moneyreceipts')->as('moneyreceipts.')->controller(MoneyReceiptCon
         Route::get('/signature/{receiptId}', [MoneyReceiptController::class, 'getRecipt'])->name('send.receipt');
     }
 );
+Route::prefix('billty')->as('bilties.')->controller(BiltyController::class)->group(function () {
+    Route::get('bilty/share/{id}/{option?}', 'shareBiltyViaWhatsApp')->name('bilty.share_whatsapp');
+});

@@ -145,6 +145,7 @@ Route::group(
             Route::post('update/{id}', 'update')->name('update');
             Route::get('destroy/{id}', 'destroy')->name('destroy');
             Route::get('show/{id}', 'show')->name('show');
+            Route::get('bilty/details/{bilty_id}', 'bilty_details')->name('bilty_details');
             Route::post('share/{id}', 'share_bilty')->name('share');
 
 
