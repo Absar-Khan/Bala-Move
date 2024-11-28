@@ -15,17 +15,21 @@
                         href="{{ route('change_password') }}">
                         <i class="align-middle me-1 fas fa-fw fa-lock"></i> Password
                     </a>
+                    <a class="list-group-item list-group-item-action"
+                        href="{{ route('discount_setting') }}">
+                        <i class="align-middle me-2 fas fa-fw fa-calendar-alt"></i> Date of Discount
+                    </a>
                     <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'discount_setting' ? 'active' : '' }}"
                         href="{{ route('discount_setting') }}">
-                        <i class="align-middle me-1 fas fa-fw fa-shield-alt"></i> Set starting values
+                        <i class="align-middle me-2 fas fa-fw fa-cogs"></i> Set starting values
                     </a>
                     <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'companypolicies.edit_terms' ? 'active' : '' }}"
                         href="{{ route('companypolicies.edit_terms') }}">
-                        <i class="align-middle me-1 fas fa-fw fa-shield-alt"></i> Terms & Conditions
+                        <i class="align-middle me-2 fas fa-fw fa-file-contract"></i> Terms & Conditions
                     </a>
                     <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'companypolicies.edit_privacy' ? 'active' : '' }}"
                         href="{{ route('companypolicies.edit_privacy') }}">
-                        <i class="align-middle me-1 fas fa-fw fa-shield-alt"></i> Privacy & Policy
+                        <i class="align-middle me-2 fas fa-fw fa-shield-alt"></i> Privacy & Policy
                     </a>
                 </div>
             </x-auth.card>
