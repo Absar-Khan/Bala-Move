@@ -35,10 +35,10 @@
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td><a
-                                                        href="{{ route('bookings.show', $item->id) }}">{{ $item->job_no }}</a>
+                                                        href="{{ route('bookings.show', $item?->id) }}">{{ $item?->job_no }}</a>
                                                 </td>
-                                                <td>{{ $item->from }}</td>
-                                                <td>{{ $item->to }}</td>
+                                                <td>{{ $item?->from }}</td>
+                                                <td>{{ $item?->to }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -75,10 +75,10 @@
                                         @foreach ($bookings['onsite'] as $onsite)
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $onsite->job_no }}</td>
-                                                <td>{{ $onsite->representative_name() }}</td>
-                                                <td>{{ $onsite->from }}</td>
-                                                <td>{{ $onsite->to }}</td>
+                                                <td>{{ $onsite?->job_no }}</td>
+                                                <td>{{ $onsite?->representative_name() }}</td>
+                                                <td>{{ $onsite?->from }}</td>
+                                                <td>{{ $onsite?->to }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -118,12 +118,12 @@
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>
                                                     <a
-                                                        href="{{ route('bookings.show', $alert->booking->id) }}">{{ $alert->booking->job_no }}</a>
+                                                        href="{{ route('bookings.show', $alert?->booking?->id) }}">{{ $alert->booking->job_no }}</a>
                                                 </td>
-                                                <td>{{ $alert->booking->representative_name() }}</td>
-                                                <td>{{ $alert->note }}</td>
-                                                <td>{{ $alert->date }}</td>
-                                                <td>{{ $alert->time }}</td>
+                                                <td>{{ $alert?->booking->representative_name() }}</td>
+                                                <td>{{ $alert?->note }}</td>
+                                                <td>{{ $alert?->date }}</td>
+                                                <td>{{ $alert?->time }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>

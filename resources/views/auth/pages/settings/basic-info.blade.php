@@ -8,19 +8,19 @@
                     <div class="row">
                         <div class="col-md-6">
                             <x-auth.input-field type="text" name="site_name" id="site_name" required="true"
-                                place="{{ __('login.site_name_placeholder') }}" val="{{ $data->name }}"
+                                place="{{ __('login.site_name_placeholder') }}" val="{{ $data?->name }}"
                                 extraclasses="mb-3" label="{{ __('login.site_name_label') }}" />
                         </div>
 
                         <div class="col-md-6">
                             <x-auth.input-field type="text" name="site_url" id="site_url" required="true"
-                                place="{{ __('login.site_url_placeholder') }}" val="{{ $data->url }}"
+                                place="{{ __('login.site_url_placeholder') }}" val="{{ $data?->url }}"
                                 extraclasses="mb-3" label="{{ __('login.site_url_label') }}" />
                         </div>
 
                         <div class="col-md-6">
                             <x-auth.input-field type="text" name="site_email" id="site_email" required="true"
-                                place="{{ __('login.site_email_placeholder') }}" val="{{ $data->email }}"
+                                place="{{ __('login.site_email_placeholder') }}" val="{{ $data?->email }}"
                                 extraclasses="mb-3" label="{{ __('login.site_email_label') }}" />
                         </div>
 
@@ -32,7 +32,7 @@
                 </div>
 
                 <div class="col-md-4">
-                    <x-auth.upload-file image="{{ $data->logo() }}" />
+                    <x-auth.upload-file image="{{ $data?->logo() }}" />
                 </div>
             </div>
         </x-auth.form>

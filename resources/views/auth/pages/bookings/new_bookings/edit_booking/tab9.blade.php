@@ -12,19 +12,19 @@
                     <div class="col">
                         <label class="fw-bold" style="color: red;">{{ __('Amount') }}</label>
                         <x-auth.input-field type="number" name="amount" id="amount[]" required=""
-                            place="{{ __('Amount') }}" val="{{ $data->amount }}" extraclasses="mb-3" />
+                            place="{{ __('Amount') }}" val="{{ $data?->amount }}" extraclasses="mb-3" />
                     </div>
                     <div class="col">
                         <label class="fw-bold"
                             style="color: red;">{{ __('
                                                                                                     Premium') }}</label>
                         <x-auth.input-field type="number" name="premium" id="premium[]" required=""
-                            place="{{ __('Premium') }}" val="{{ $data->premium }}" extraclasses="mb-3" />
+                            place="{{ __('Premium') }}" val="{{ $data?->premium }}" extraclasses="mb-3" />
                     </div>
                     <div class="col">
                         <label class="fw-bold" style="color: red;">{{ __('Type') }}</label>
                         <x-auth.input-field type="text" name="type" id="type[]" required=""
-                            place="{{ __('Type') }}" val="{{ $data->type }}" extraclasses="mb-3" />
+                            place="{{ __('Type') }}" val="{{ $data?->type }}" extraclasses="mb-3" />
                     </div>
 
                 </div>

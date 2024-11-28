@@ -36,7 +36,7 @@
                                 <td><a
                                         href="{{ route('bookings.show', $alert?->booking?->id) }}">{{ $alert?->booking?->job_no }}</a>
                                 </td>
-                                <td>{{ $alert->booking->representative_name() }}</td>
+                                <td>{{ $alert?->booking?->representative_name() }}</td>
                                 <td>{{ $alert?->note }}</td>
                                 <td>{{ $alert?->date }}</td>
                                 <td>{{ $alert?->time }}</td>

@@ -18,19 +18,19 @@
     <div class="mb-4">
         <h3 class="mb-2">Receipt Information</h3>
         <div class="mb-2">
-            <strong>Receipt ID:</strong> {{ $receiptId->receipt_number }}
+            <strong>Receipt ID:</strong> {{ $receiptId?->receipt_number }}
         </div>
         <div class="mb-2">
-            <strong>Name:</strong> {{ $receiptId->name }}
+            <strong>Name:</strong> {{ $receiptId?->name }}
         </div>
         <div class="mb-2">
-            <strong>Total Amount:</strong> {{ $receiptId->total }}
+            <strong>Total Amount:</strong> {{ $receiptId?->total }}
         </div>
     </div>
 
     <!-- Form Section -->
     <div class="form-section">
-        <form action="{{ route('moneyreceipts.uploadSignature', ['id' => $receiptId->id]) }}" method="POST"
+        <form action="{{ route('moneyreceipts.uploadSignature', ['id' => $receiptId?->id]) }}" method="POST"
             enctype="multipart/form-data" id="signatureForm">
             @csrf
 

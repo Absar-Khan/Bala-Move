@@ -18,9 +18,9 @@
                         @foreach ($data['all'] as $key => $item)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
-                                <td>{{ $item?->company->name }}</td>
-                                <td>{{ $item?->company->owner_name }}</td>
-                                <td>{{ $item?->company->ph_no }}</td>
+                                <td>{{ $item?->company?->name }}</td>
+                                <td>{{ $item?->company?->owner_name }}</td>
+                                <td>{{ $item?->company?->ph_no }}</td>
                                 <td>{{ $item?->email }}</td>
                                 <td>
                                     <!-- View Icon -->

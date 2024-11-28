@@ -15,18 +15,18 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>
-                            <a href="{{ route('bookings.show', $item?->booking_id) }}">{{ $item?->booking->job_no }}</a>
+                            <a href="{{ route('bookings.show', $item?->booking_id) }}">{{ $item?->booking?->job_no }}</a>
                         </td>
                         <td>
                             @for ($i = 1; $i <= 5; $i++)
-                                @if ($i <= $item->star)
+                                @if ($i <= $item?->star)
                                     <i class="bi bi-star-fill" style="color: gold;"></i>
                                 @else
                                     <i class="bi bi-star text-muted"></i>
                                 @endif
                             @endfor
                         </td>
-                        <td>{{ $item->message }}</td>
+                        <td>{{ $item?->message }}</td>
                     </tr>
                 @endforeach
             </tbody>
