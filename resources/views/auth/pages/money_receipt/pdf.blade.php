@@ -1,119 +1,119 @@
-<!DOCTYPE html>
-<html lang="en">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+    }
 
-<head>
-    <meta charset="UTF-8">
-    <title>Money Receipt PDF</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-        }
+    .receipt {
+        width: 100%;
+        /* max-width: 800px;
+        margin: 20px auto; */
+        /* padding: 20px; */
+        border: 1px solid #000;
+        background-color: #fff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 5px;
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
+    .receipt-header {
+        text-align: center;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #000;
+    }
 
-        th,
-        td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            text-align: left;
-        }
+    .receipt-header h2 {
+        margin: 0;
+        font-size: 24px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #333;
+    }
 
-        th {
-            background-color: #f2f2f2;
-            width: 30%;
-        }
+    /* .row {
+        overflow: hidden; Clearfix for floats
+    } */
+    .col-half {
+        width: 50%; /* Make each column half the width */
+        float: left; /* Float the columns next to each other */
+        box-sizing: border-box; /* Include padding and border in width */
+    }
+    .company-info {
+        padding: 10px;
+    }
+    .signature-box {
+        padding: 10px;
+        border-left: 1px solid #ccc; /* Optional: Visual separation */
+    }
+    .signature-box img {
+        display: block; /* Ensures images behave well inside floats */
+    }
+    .info{
+        margin: 10px
+    }
+    .company-info {
+        margin-top: 20px;
+        border-top: 1px solid #000;
+        padding-top: 10px;
+    }
 
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
+    .underline {
+        border-bottom: 1px solid #000;
+        display: inline-block;
+        padding-bottom: 2px;
+    }
+</style>
 
-        .footer {
-            text-align: right;
-            margin-top: 20px;
-            font-weight: bold;
-        }
-    </style>
-</head>
-
-<body>
-
-    @php
-        if ($data && $data->file) {
-            $path = 'public/' . $data->file->path;
-            if (Storage::exists($path)) {
-                $imageContents = Storage::get($path);
-                $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
-            } else {
-                $placeholderPath = public_path('assets/img/signature/download.png');
-                $imageContents = file_get_contents($placeholderPath);
-                $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
-            }
-        } else {
-            $placeholderPath = public_path('assets/img/signature/download.png');
-            $imageContents = file_get_contents($placeholderPath);
-            $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
-        }
-    @endphp
-
-    <div class="header">
-        <h1>Money Receipt</h1>
-        <p>Phone: {{ auth()->user()->company->ph_no }} | Email: {{ auth()->user()->company->email }}</p>
+<div class="receipt">
+    <div class="receipt-header">
+        <h2  style="text-transform: capitalize;">{{$data?->payment_type}} Receipt</h2>
+    </div>
+    <div class="row info">
+        <div class="col-half">
+            <p><span class="label">Receipt No:</span>{{ $data?->receipt_number }}</p>
+        </div>
+        <div class="col-half text-right" style="margin-left:14rem;">
+            <p><span class="label">Date:</span> {{ $data?->created_at?->format('Y-m-d') }}</p>
+        </div>
+    </div>
+    <div class="info">
+        <p><span class="label">Name:</span> {{ $data?->name }}</p>
     </div>
 
-    <table>
-        <tr>
-            <th>Receipt Number</th>
-            <td>{{ $data->receipt_number }}</td>
-        </tr>
-        <tr>
-            <th>Received From</th>
-            <td>N/A</td>
-        </tr>
-        <tr>
-            <th>Receipt Against</th>
-            <td>N/A</td>
-        </tr>
-        <tr>
-            <th>From</th>
-            <td>{{ $data->move_from }}</td>
-        </tr>
-        <tr>
-            <th>To</th>
-            <td>{{ $data->move_to }}</td>
-        </tr>
-        <tr>
-            <th>Payment Type</th>
-            <td>{{ $data->payment_type }}</td>
-        </tr>
-        <tr>
-            <th>Paid By</th>
-            <td>{{ $data->payment_mode }}</td>
-        </tr>
-        <tr>
-            <th>Phone Number</th>
-            <td>{{ auth()->user()->company->ph_no }}</td>
-        </tr>
-        <tr>
-            <th>Total</th>
-            <td>{{ $data->total }}</td>
-        </tr>
-        <tr>
-            <th>Signature</th>
-            <td>
-                @if (!empty($data->signature))
-                    <img src="{{ $data->signature }}" alt="Signature" style="width: 100px;">
-                @else
-                    <span>No Signature</span>
-                @endif
-            </td>
+    <div class="info">
+        <p><span class="label">Amount:</span> {{ $data?->payment_amount }}</p>
+    </div>
+    <div class="row info">
+        <div class="col-half">
+            <p><span class="label">From:</span> {{ $data?->move_from }}</p>
+        </div>
+        <div class="col-half">
+            <p><span class="label">To:</span> {{ $data?->move_to }}</p>
+        </div>
+    </div>
 
-        </tr>
-    </table>
-</body>
+    <div class="info">
+        <p><span class="label">Shifting Date:</span> {{ $data?->shifting_date }}</p>
+    </div>
 
-</html>
+    <div class="info">
+        <p><span class="label">Mobile No:</span> {{ $data?->mobile_no }}</p>
+    </div>
+    <div class="col-half company-info">
+        <p><span class="label">Company Name:</span> {{ auth()->user()?->company?->name }}</p>
+        <p><span class="label">Mobile No:</span> {{ auth()->user()?->company?->ph_no }}</p>
+        <p><span class="label">Address:</span> {{ auth()->user()?->company?->address }}</p>
+    </div>
+    <div class="col-half" style="margin-top: 1rem;">
+        <div class="signature-box" style="border: 1px solid black ; border-radius:10px; margin-right:17px;">
+            <p>Signature:</p>
+            @if (!empty($data?->signature))
+                <img src="/{{ $data?->signature }}" alt="Signature" style="max-width: 100px; max-height: 80px;">
+            @else
+                <p>No Signature</p>
+            @endif
+            <hr>
+            <p>Stamp & Seal</p>
+        </div>
+    </div>
+</div>
