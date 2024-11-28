@@ -145,6 +145,7 @@ Route::group(
             Route::post('update/{id}', 'update')->name('update');
             Route::get('destroy/{id}', 'destroy')->name('destroy');
             Route::get('show/{id}', 'show')->name('show');
+            Route::post('share/{id}', 'share_bilty')->name('share');
 
 
             Route::post('{bilty}/upload-signature', 'uploadSignature')->name('uploadSignature');

@@ -15,8 +15,6 @@
                     <th>From</th>
                     <th>To</th>
                     <th>Vehicle Number</th>
-
-
                     <th>More Option</th>
                 </tr>
             </thead>
@@ -25,11 +23,9 @@
                     <tr>
                         <td><span class="badge bg-warning text-dark">{{ $item?->lr_number }}</span></td>
                         <td><span class="badge bg-primary">{{ $item?->lr_date }}</span></td>
-
                         <td>{{ $item?->from_location }}</td>
                         <td>{{ $item?->to_location }}</td>
                         <td>{{ $item?->vehicle_number }}</td>
-
                         <td>
                             <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
                                 data-bs-target="#moreOptionsModal__{{ $item->id }}">
@@ -38,7 +34,7 @@
                             </button>
                         </td>
                     </tr>
-                    {{-- ------------ More Option Modal --------------------- --}}
+                    {{-- More Option Modal --}}
                     <div class="modal fade" id="moreOptionsModal__{{ $item->id }}" tabindex="-1"
                         aria-labelledby="moreOptionsLabel" aria-hidden="true">
                         <div class="modal-dialog">
@@ -57,11 +53,11 @@
                                         <a href="{{ route('bilties.destroy', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
                                             DELETE</a>
-                                     <a href="{{ route('bilties.receipt', $item->id) }}"target="_blank"
+                                        <a href="{{ route('bilties.receipt', $item->id) }}" target="_blank"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             View Bill</a>
-                                        <a href="{{ route('bilties.viewPdf', $item->id) }}"target="_blank"
+                                        <a href="{{ route('bilties.viewPdf', $item->id) }}" target="_blank"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i> View PDF
                                         </a>
@@ -69,47 +65,94 @@
                                             class="btn btn-light m-2">
                                             <i class="fa fa-download"></i> Download PDF
                                         </a>
+                                        <!-- Share Button Triggering Modal -->
                                         <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
-                                            data-bs-target="#signatureModal__{{ $item->id }}">
-                                            <i class="fa fa-signature"></i>
-                                            CUSTOMER SIGN</button>
-
+                                            data-bs-target="#shareModal__{{ $item->id }}">
+                                            <i class="bi bi-share"></i> Share
+                                        </button>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {{-- signature modal --}}
-                    <div class="modal fade" id="signatureModal__{{ $item->id }}" tabindex="-1"
-                        aria-labelledby="exampleModalLabel" aria-hidden="true">
-                        <div class="modal-dialog">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="exampleModalLabel">Upload Stamp with Signature</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                        aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <form action="{{ route('bilties.uploadSignature', $item->id) }}" method="POST"
-                                        enctype="multipart/form-data">
-                                        @csrf
-                                        <label for="signature">Please Upload Signature<span>*</span></label><br><br>
-                                        <input type="file" name="file" id="file" required>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary"
-                                        data-bs-dismiss="modal">Close</button>
-                                    <button type="submit" class="btn btn-primary">Submit</button>
-                                    </form>
                                 </div>
                             </div>
                         </div>
                     </div>
                 @endforeach
             </tbody>
-
-
         </x-auth.datatable>
     </x-auth.card>
 
+    {{-- Share Modal --}}
+    @foreach ($data['all'] as $item)
+        <div class="modal fade" id="shareModal__{{ $item->id }}" tabindex="-1" aria-labelledby="shareModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="shareModalLabel">Share Bilty</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Share the bilty details via the following options:</p>
+
+                        <x-auth.form form-action="{{ route('bilties.share',$item->id) }}" enctype="true">
+                            @csrf
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="options[]" value="transporter"
+                                    id="transporter{{ $item->id }}">
+                                <label class="form-check-label" for="transporter{{ $item->id }}">
+                                    Transporter Copy
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="options[]" value="driver"
+                                    id="driver{{ $item->id }}">
+                                <label class="form-check-label" for="driver{{ $item->id }}">
+                                    Driver Copy
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="options[]" value="consignee"
+                                    id="consignee{{ $item->id }}">
+                                <label class="form-check-label" for="consignee{{ $item->id }}">
+                                    Consignee Copy
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="options[]" value="consigner"
+                                    id="consigner{{ $item->id }}">
+                                <label class="form-check-label" for="consigner{{ $item->id }}">
+                                    Consigner Copy
+                                </label>
+                            </div>
+
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary mb-2 mx-2">
+                                    <i class="fas fa-envelope"></i> Email
+                                </button>
+                                <button type="button" class="btn btn-success mb-2"
+                                    onclick="shareViaWhatsApp('{{ $item->id }}')">
+                                    <i class="fab fa-whatsapp"></i> WhatsApp
+                                </button>
+                            </div>
+                        </x-auth.form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endforeach
+
+
 </x-layouts.auth>
+<script>
+    function shareViaWhatsApp(bookingId) {
+        const domain = '{{ env('APP_URL') }}';
+        const bookingUrl = `${domain}/booking/team/details/{{ $item->id }}`;
+
+        const whatsappUrl = `https://wa.me/?text=Check%20Out%20Booking%20Details%20${encodeURIComponent(bookingUrl)}`;
+
+        window.open(whatsappUrl, '_blank');
+    }
+</script>

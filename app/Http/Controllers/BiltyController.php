@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Dto\BiltyDto;
 use App\Dto\SignatureDto;
+use App\Events\ShareBilty;
 use App\Repositories\BiltyRepository;
 use App\Http\Requests\BiltyRequest;
 use App\Http\Controllers\Controller;
@@ -186,6 +187,21 @@ class BiltyController extends Controller
         }
         $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
         return $pdf->stream('bill_' . $id . '.pdf');
+    }
+    public function share_bilty($id){
+        // dd($id);
+        try {
+            $bilty = $this->_repo->show($id);
+            if (!$bilty) {
+                return redirect()->back()->with('error', 'Bilty not found.');
+            }
+            event(new ShareBilty($bilty));
+                return redirect()->back()->with('success', 'Bilty shared successfully via email');
+
+        } catch (\Throwable $th) {
+            dd($th);
+            return redirect()->back()->with('error', 'Something went wrong');
+        }
     }
 
 }
