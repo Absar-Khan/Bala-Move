@@ -10,10 +10,26 @@
     margin: 0;
     padding: 0;
 }
+.form-row {
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+.form-label2,
+.underline {
+    font-size: 10px;
+    margin: 0;
+    padding: 0;
+}
 
+
+
+.underline {
+    font-weight: normal;
+}
 .container {
     width: 100%;
-    margin: 20px auto;
+    margin: 0px auto;
     text-align: center;
 }
 
@@ -112,6 +128,7 @@ td {
     font-size: 10px; /* Labels 14px */
     font-weight: bold; /* Make the label bold */
     margin-right: 10px;
+    margin-top:5px;
 }
 
 
@@ -144,23 +161,25 @@ td {
 }
 
 .form-label1 {
-    float: left;
-    width: 50px;
-    font-size: 10px; /* Labels 14px */
-    font-weight: bold; /* Make the label bold */
-    margin-right: 10px;
+    /* float: left; */
+    width: 60px;
+    font-size: 10px;
+    font-weight: bold;
+    /* margin-right: 5px; */
+    margin-top:5px;
+    /* margin:0;
+    padding:0; */
 }
 .form-label2 {
-    float: left;
+    /* float: left; */
     /* width: 50px; */
     font-size: 10px; /* Labels 14px */
     font-weight: bold; /* Make the label bold */
-    margin-right: 25px;
+    /* margin-right: 25px; */
 }
 
 .form-details {
     font-size: 10px; /* Details 12px */
-    font-weight: normal; /* Details are not bold */
 }
 
 .underline {
@@ -259,21 +278,23 @@ td span {
         }
 
         .checkbox-group {
-            margin-top: 5px;
+            /* margin-top: 5px; */
+            text-align:center;
+            padding:0;
+            margin:0;
+        }
+        .checkbox-group input,
+        .checkbox-group label {
+            display: inline-block;
+            vertical-align: middle;
+            /* margin: 0 10px;  */
         }
 
         .checkbox-label {
-            margin-left: 10px;
-            font-size: 12px;
-        }
-        .checkbox-group {
-            margin-top: 5px;
+            /* margin-left: 5px; */
+            font-size: 10px;
         }
 
-        .checkbox-label {
-            margin-left: 10px;
-            font-size: 12px;
-        }
 
     /* General styling for the outer table */
     .custom-table-pockets {
@@ -394,7 +415,7 @@ td span {
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="container" style="margin-bottom:15px;">
         <div class="row">
             <!-- Logo -->
             <div class="logo">
@@ -435,7 +456,7 @@ td span {
                     <span class="lr-right">L.R.Date : <span class="lr-date"><u>03-4-2024</u></span></span>
                 </div>
 
-                <div class="form-row">
+                <div class="form-row" >
                     <span class="form-label">From:</span>
                     <span class="form-details">Location A</span>
                 </div>
@@ -458,22 +479,39 @@ td span {
                     <!-- <div class="header" style="font-size: 11px; font-weight: normal;">Insurance</div> -->
                     <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: 9px;"> &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Insurance &nbsp;&nbsp;</div>
 
-                    <div class="form-row">
-                        <span class="form-label1" style="font-size: 10px; font-weight: bold;">Company:</span>
-                        <span class="underline" style="font-size: 10px; font-weight: normal;">XYZ Insurance</span>
-                    </div>
-                    <div class="form-row">
-                        <span class="form-label1" style="font-size: 10px; font-weight: bold;">Policy No:</span>
-                        <span class="underline" style="font-size: 10px; font-weight: normal;">INS-98765</span>
-                    </div>
-                    <div class="form-row">
-                        <span class="form-label1" style="font-size: 10px; font-weight: bold;">Date:</span>
-                        <span class="underline" style="font-size: 10px; font-weight: normal;">15-Nov-2024</span>
-                    </div>
-                    <div class="form-row">
-                        <span class="form-label1" style="font-size: 10px; font-weight: bold;">Amount:</span>
-                        <span class="underline" style="font-size: 10px; font-weight: normal;">₹5,000</span>
-                    </div>
+                    <div class="form-row" style="overflow: hidden; width: 100%;">
+                    <span class="form-label1" style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                        Company:
+                    </span>
+                    <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 60px);">
+                        XYZ Insurance
+                    </span>
+                </div>
+                <div class="form-row" style="overflow: hidden; width: 100%;">
+                    <span class="form-label1" style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                        Policy No:
+                    </span>
+                    <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 70px);">
+                        INS-98765
+                    </span>
+                </div>
+                <div class="form-row" style="overflow: hidden; width: 100%;">
+                    <span class="form-label1" style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                        Date:
+                    </span>
+                    <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 40px);">
+                        15-Nov-2024
+                    </span>
+                </div>
+                <div class="form-row" style="overflow: hidden; width: 100%;">
+                    <span class="form-label1" style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                        Amount:
+                    </span>
+                    <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 50px);">
+                        ₹5,000
+                    </span>
+                </div>
+
                 </div>
             </td>
 
@@ -482,22 +520,40 @@ td span {
     <table class="second-row">
         <tr>
             <td class="left-side-col">
-                    <div class="form-row">
-                        <span class="form-label2" style="font-size: 10px; font-weight: bold;">Consignor's Name:</span>
-                        <span class="underline" style="font-size: 10px; font-weight: normal;">XYZ Insurance</span>
-                    </div>
-                    <div class="form-row">
-                        <span class="form-label2" style="font-size: 10px; font-weight: bold;">Address:</span>
-                        <span class="underline" style="font-size: 10px; font-weight: normal;">INS-98765</span>
-                    </div>
-                    <div class="form-row">
-                        <span class="form-label2" style="font-size: 10px; font-weight: bold;">GST:</span>
-                        <span class="underline" style="font-size: 10px; font-weight: normal;">15-Nov-2024</span>
-                    </div>
-                    <div class="form-row">
-                        <span class="form-label2" style="font-size: 10px; font-weight: bold;">Mobile:</span>
-                        <span class="underline" style="font-size: 10px; font-weight: normal;">₹5,000</span>
-                    </div>
+            <div class="form-row" style="overflow: hidden; width: 100%;">
+                <span class="form-label2" style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                    Consignor's Name:
+                </span>
+                <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 80px);">
+                    XYZ Insurance
+                </span>
+            </div>
+
+            <div class="form-row" style="overflow: hidden; width: 100%;">
+                <span class="form-label2" style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                    Address:
+                </span>
+                <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 60px);">
+                    INS-98765
+                </span>
+            </div>
+            <div class="form-row" style="overflow: hidden; width: 100%;">
+                <span class="form-label2" style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                    GST:
+                </span>
+                <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 40px);">
+                    15-Nov-2024
+                </span>
+            </div>
+            <div class="form-row" style="overflow: hidden; width: 100%;">
+                <span class="form-label2" style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                    Mobile:
+                </span>
+                <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 50px);">
+                    ₹5,000
+                </span>
+</div>
+
             </td>
 
             <td class="right-side-col">
@@ -520,22 +576,39 @@ td span {
     <table class="second-row">
         <tr>
             <td class="left-side-col">
-                    <div class="form-row">
-                        <span class="form-label2" style="font-size: 10px; font-weight: bold;">Consignee's Name:</span>
-                        <span class="underline" style="font-size: 10px; font-weight: normal;">XYZ Insurance</span>
-                    </div>
-                    <div class="form-row">
-                        <span class="form-label2" style="font-size: 10px; font-weight: bold;">Address:</span>
-                        <span class="underline" style="font-size: 10px; font-weight: normal;">INS-98765</span>
-                    </div>
-                    <div class="form-row">
-                        <span class="form-label2" style="font-size: 10px; font-weight: bold;">GST:</span>
-                        <span class="underline" style="font-size: 10px; font-weight: normal;">15-Nov-2024</span>
-                    </div>
-                    <div class="form-row">
-                        <span class="form-label2" style="font-size: 10px; font-weight: bold;">Mobile:</span>
-                        <span class="underline" style="font-size: 10px; font-weight: normal;">₹5,000</span>
-                    </div>
+            <div class="form-row" style="overflow: hidden; width: 100%; margin-top:1.3rem;">
+                <span class="form-label2" style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                    Consignee's Name:
+                </span>
+                <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 80px);">
+                    XYZ Insurance
+                </span>
+            </div>
+
+            <div class="form-row" style="overflow: hidden; width: 100%;">
+                <span class="form-label2" style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                    Address:
+                </span>
+                <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 60px);">
+                    INS-98765
+                </span>
+            </div>
+            <div class="form-row" style="overflow: hidden; width: 100%;">
+                <span class="form-label2" style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                    GST:
+                </span>
+                <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 40px);">
+                    15-Nov-2024
+                </span>
+            </div>
+            <div class="form-row" style="overflow: hidden; width: 100%;">
+                <span class="form-label2" style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                    Mobile:
+                </span>
+                <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 50px);">
+                    ₹5,000
+                </span>
+            </div>
             </td>
 
             <td class="right-side-col">
@@ -560,15 +633,17 @@ td span {
 
                 </div>
                 <!-- schedule -->
-                <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: px;"> &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GST Payable By &nbsp;&nbsp;&nbsp;</div>
+                <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: px;"> &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Freight&nbsp;&nbsp;&nbsp;</div>
                 <div class="insurance-details">
                     <!-- <div class="header" style="font-size: 11px; font-weight: normal;">Insurance</div> -->
 
-                    <div class="checkbox-group">
+                    <div class="checkbox-group" >
                         <input type="checkbox" id="consignor" name="gst_payable" checked>
-                        <label class="checkbox-label" for="consignor">Consignor</label>
+                        <label class="checkbox-label" for="consignor">To Pay</label>
                         <input type="checkbox" id="consignee" name="gst_payable">
-                        <label class="checkbox-label" for="consignee">Consignee</label>
+                        <label class="checkbox-label" for="consignee">To be Paid</label>
+                        <input type="checkbox" id="consignee" name="gst_payable">
+                        <label class="checkbox-label" for="consignee">Paid</label>
                     </div>
                 </div>
             </td>
@@ -577,8 +652,7 @@ td span {
     </table>
 
 
-    <table class="custom-table-pockets">
-        <!-- Header Row -->
+    <!-- <table class="custom-table-pockets">
         <tr>
             <th class="col-no-of-pockets">No of Pockets</th>
             <th class="col-goods-description">Goods Description (Said to Contain)</th>
@@ -587,52 +661,150 @@ td span {
             <th class="col-amount">Amount</th>
         </tr>
 
-        <!-- Content Row -->
         <tr>
             <td style="font-size: 10.5px;">5</td>
             <td style="font-size: 10.5px;">This consignment will not be detained, diverted, re-routed, or re-booked without consignee
                 bank's written permission. Will be delivered at the destination.
             </td>
-            <!-- Third Column with Nested Table -->
             <td>
-            <table class="nested-table-pockets" style="border-collapse: collapse; width: 100%;">
-                <!-- Nested Table Header -->
-                <tr style="border-bottom: 1px solid lightgray;">
-                    <th style="border-right: 1px solid black; padding: 5px;">Actual</th>
-                    <th style="padding: 5px;">Charged</th>
-                </tr>
-                <!-- Nested Table Content Row -->
-                <tr>
-                    <td style="border-right: 1px solid black; padding: 5px; font-size: 10.5px;">20</td>
-                    <td style="padding: 5px; font-size: 10.5px;">20</td>
-                </tr>
-            </table>
+        <table class="nested-table-pockets" style="border-collapse: collapse; width: 100%;">
+            <tr style="border-bottom: 1px solid lightgray;">
+                <th style="border-right: 1px solid lightgray; padding: 5px;">Actual</th>
+                <th style="padding: 5px;">Charged</th>
+            </tr>
+            <tr>
+                <td style="border-right: 1px solid lightgray; padding: 5px; font-size: 10.5px;">20</td>
+                <td style="padding: 5px; font-size: 10.5px;">20</td>
+            </tr>
+        </table>
+    </td>
+
+            <td>
+                <table class="details-table-pockets">
+                    <tr><td style="font-size: 10.5px;">Freight:</td></tr>
+                    <tr><td style="font-size: 10.5px;">Loading:</td></tr>
+                    <tr><td style="font-size: 10.5px;">Unloading:</td></tr>
+                    <tr><td style="font-size: 10.5px;">Packing:</td></tr>
+                    <tr><td style="font-size: 10.5px;">GST:</td></tr>
+                    <tr><td style="font-size: 10.5px;">Others:</td></tr>
+                </table>
+            </td>
+            <td>
+                <table class="details-table-pockets">
+                    <tr><td></td></tr>
+                    <tr><td></td></tr>
+                    <tr><td></td></tr>
+                    <tr><td></td></tr>
+                    <tr><td></td></tr>
+                    <tr><td></td></tr>
+                </table>
+            </td>
         </tr>
+    </table> -->
 
 
-            <!-- "Details" Column with 6 Rows -->
-            <td>
-    <table class="" style="width: 100%; border-collapse: collapse;">
-        <tr><td style="font-size: 10.5px; border: 1px solid black; padding: 5px;">Freight:</td></tr>
-        <tr><td style="font-size: 10.5px; border: 1px solid black; padding: 5px;">Loading:</td></tr>
-        <tr><td style="font-size: 10.5px; border: 1px solid black; padding: 5px;">Unloading:</td></tr>
-        <tr><td style="font-size: 10.5px; border: 1px solid black; padding: 5px;">Packing:</td></tr>
-        <tr><td style="font-size: 10.5px; border: 1px solid black; padding: 5px;">GST:</td></tr>
-        <tr><td style="font-size: 10.5px; border: 1px solid black; padding: 5px;">Others:</td></tr>
-    </table>
-</td>
-<td>
-    <table class="" style="width: 100%; border-collapse: collapse;">
-        <tr><td style="border: 1px solid black; padding: 5px;"></td></tr>
-        <tr><td style="border: 1px solid black; padding: 5px;"></td></tr>
-        <tr><td style="border: 1px solid black; padding: 5px;"></td></tr>
-        <tr><td style="border: 1px solid black; padding: 5px;"></td></tr>
-        <tr><td style="border: 1px solid black; padding: 5px;"></td></tr>
-        <tr><td style="border: 1px solid black; padding: 5px;"></td></tr>
-    </table>
-</td>
-        </tr>
-    </table>
+    <!-- newww -->
+    <style>
+    .dobl_table {
+        border-collapse: collapse;
+        width: 100%;
+        font-family: Arial;
+        height: fit-content;
+    }
+
+    .dobl_header_cell {
+        border: 1px solid black;
+        padding: 8px;
+        font-weight: bold;
+        font-size: 12px;
+        width: 10rem;
+
+    }
+
+    .dobl_pockets_cell,
+    .dobl_description_cell,
+    .dobl_weight_subcell,
+    .dobl_details_row,
+    .dobl_amount_cell {
+        font-size: 10px; /* Same font size for specific header-related cells */
+    }
+
+    .dobl_table_cell {
+        border: 1px solid black;
+        padding: 5px;
+        font-size: 10px; /* Apply 10px font size to regular table cells */
+    }
+
+    .dobl_weight_container {
+        border: 1px solid black;
+    }
+
+    .dobl_weight_subcell {
+        border: 1px solid black;
+        padding: 8px;
+        width: 50%;
+        text-align: center;
+    }
+
+    .dobl_details_cell {
+        width: 25%;
+    }
+
+    .dobl_amount_cell {
+        width: 15%;
+    }
+
+    .dobl_details_row {
+        border: 1px solid black;
+        padding: 4px 8px;
+    }
+</style>
+
+<table class="dobl_table">
+    <tr>
+        <td class="dobl_header_cell dobl_pockets_cell" style="width: 5rem;">No of Pockets</td>
+        <td class="dobl_header_cell dobl_description_cell" style="width:15rem;">Goods Description (Said to Contain)</td>
+        <td class="dobl_header_cell" colspan="2">Weight</td>
+        <td class="dobl_header_cell dobl_details_cell" style="width:7rem;">Details</td>
+        <td class="dobl_header_cell dobl_amount_cell" style="width:5rem;">Amount</td>
+    </tr>
+    <tr>
+        <td class="dobl_table_cell" rowspan="5">5</td>
+        <td class="dobl_table_cell" rowspan="4">This consignment will not be detained, diverted, re-routed or re-booked without consignee banks written permission Will be delivered at the destination</td>
+        <td class="dobl_weight_subcell" style="width:3rem;">Actual</td>
+        <td class="dobl_weight_subcell">Charged</td>
+        <td class="dobl_details_row">Freight:</td>
+        <td class="dobl_table_cell"></td>
+    </tr>
+    <tr>
+        <td class="dobl_weight_subcell">20</td>
+        <td class="dobl_weight_subcell">20</td>
+        <td class="dobl_details_row">Loading:</td>
+        <td class="dobl_table_cell"></td>
+    </tr>
+    <tr>
+        <td class="dobl_table_cell" colspan="2"></td>
+        <td class="dobl_details_row">Unloading:</td>
+        <td class="dobl_table_cell"></td>
+    </tr>
+    <tr>
+        <td class="dobl_table_cell" colspan="2"></td>
+        <td class="dobl_details_row">Packing:</td>
+        <td class="dobl_table_cell"></td>
+    </tr>
+    <tr>
+        <td class="dobl_table_cell" colspan="3"></td>
+        <td class="dobl_details_row">GST:</td>
+        <td class="dobl_table_cell"></td>
+    </tr>
+    <tr>
+        <td class="dobl_table_cell" colspan="4"></td>
+        <td class="dobl_details_row">Others:</td>
+        <td class="dobl_table_cell"></td>
+    </tr>
+</table>
+
+    <!-- newww -->
 
     <table class="custom-table-invoices">
         <tr>
@@ -647,8 +819,11 @@ td span {
             <td class="col-datee">04-03-2000</td>
             <td class="col-totall" style="text-align: left;">340282</td>
         </tr>
+
     </table>
-
-
+    <div class="table-end-content" style="margin-top:12px;">
+        <h5 style="margin:0; padding:0; ">Note :</h5>
+        <p style="font-size: 12px; padding:0; margin:0; margin-top:8px;">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Vel, autem in? Quia ullam molestiae unde illum harum nostrum laborum cupiditate soluta voluptate adipisci consequuntur eveniet explicabo, iure ducimus ex natus quis numquam doloribus? Expedita, dolore ullam quisquam ut provident incidunt ducimus. Doloribus molestiae incidunt maxime! Praesentium minima ex laboriosam eos. Necessitatibus, rerum aperiam libero voluptatem numquam dolor eum possimus quasi sequi dolorum tempora sunt ullam? Deleniti velit nobis doloremque labore accusantium nihil ut facilis iusto dolorem provident, necessitatibus molestias doloribus! Dolorum recusandae porro qui vitae sunt!</p>
+    </div>
 </body>
 </html>
