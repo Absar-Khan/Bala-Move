@@ -25,9 +25,9 @@
         </div>
 
         <!-- Service Type & Options Section -->
-        <div class="card mb-4">
+        {{-- <div class="card mb-4">
             <div class="card-header bg-secondary  text-white">
-                <h5 class="mb-0 text-white">Service & Options</h5>
+                <h5 class="mb-0 text-white">Additional Services</h5>
             </div>
             <div class="card-body">
                 @if (is_array($data?->service_type))
@@ -41,7 +41,6 @@
                     </p>
                 @endif
 
-                {{-- Display selected options --}}
                 @if ($data?->tab2?->flexible_date)
                     <p><strong>Selected date is flexible</strong></p>
                 @endif
@@ -57,7 +56,7 @@
                 <p><strong>Discount:</strong> {{ $data->discount ?? 'No discount' }}</p>
                 <p><strong>Status:</strong> {{ ucfirst($data?->status) }}</p>
             </div>
-        </div>
+        </div> --}}
 
 
         {{-- inventory --}}
@@ -1566,25 +1565,24 @@
                             <div class="col">
                                 <label class="fw-bold" style="color: red;">{{ __('Service') }}</label>
                                 <p>{{ __('Remove and fitting of basic furniture') }}
-                                    <!-- Replace this with logic to display the selected service name, if needed -->
+
                                 </p>
                             </div>
                             <div class="col">
                                 <label class="fw-bold" style="color: red;">{{ __('Amount') }}</label>
-                                <p>{{ $data->tab7->amounts[$index] ?? __('N/A') }}</p> <!-- Displaying the amount -->
+                                <p>{{ $data->tab7->amounts[$index] ?? __('N/A') }}</p>
                             </div>
                             <div class="col">
                                 <label class="fw-bold" style="color: red;">{{ __('Quantity') }}</label>
                                 <p>{{ $data->tab7->quantities[$index] ?? __('N/A') }}</p>
-                                <!-- Displaying the quantity -->
+
                             </div>
                             <div class="col">
                                 <label class="fw-bold" style="color: red;">{{ __('Note') }}</label>
-                                <p>{{ $data->tab7->notes[$index] ?? __('N/A') }}</p> <!-- Displaying the note -->
+                                <p>{{ $data->tab7->notes[$index] ?? __('N/A') }}</p>
                             </div>
                             <div class="col-auto pt-3">
-                                <!-- Remove the button or keep it as needed -->
-                                <!-- <button type="button" class="btn btn-success add-service-btn">+</button> -->
+
                             </div>
                         </div>
                     @endforeach
@@ -1603,18 +1601,18 @@
                     <div class="mb-3">
                         <label class="fw-bold text-dark">{{ __('Note for Customer') }}</label>
                         <p>{{ $data->tab8->note_for_customer ?? __('N/A') }}</p>
-                        <!-- Displaying the note for customer -->
+
                     </div>
 
                     <div class="mb-3">
                         <label class="fw-bold text-dark">{{ __('Note for Company') }}</label>
                         <p>{{ $data->tab8->note_for_company ?? __('N/A') }}</p>
-                        <!-- Displaying the note for company -->
+
                     </div>
                 </div>
             </div>
         @endif
-
+{{--
         <div class="card mb-4">
             <div class="card-header bg-secondary text-white">
                 <h5 class="mb-0 text-white">Insurance Details</h5>
@@ -1635,10 +1633,10 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
 
-        <div class="card mb-4">
+        {{-- <div class="card mb-4">
             <div class="card-header bg-secondary text-white">
                 <h5 class="mb-0 text-white">Save or Quote Details</h5>
             </div>
@@ -1669,10 +1667,10 @@
                             <label><strong>{{ __('Particular') }}</strong></label>
                         </div>
                         <div class="col text-center">
-                            <label><strong>{{ __('Unit') }}</strong></label>
+                            <label><strong>{{ __('Amount') }}</strong></label>
                         </div>
                         <div class="col text-center">
-                            <label><strong>{{ __('Amount') }}</strong></label>
+                            <label><strong>{{ __('Unit') }}</strong></label>
                         </div>
                     </div>
 
@@ -1686,10 +1684,10 @@
                                     <p>{{ $particular ?? __('N/A') }}</p>
                                 </div>
                                 <div class="col text-center">
-                                    <p>{{ $data?->tab10?->units[$index] ?? __('N/A') }}</p>
+                                    <p>{{ $data?->tab10?->units[$index] ?? __('-') }}</p>
                                 </div>
                                 <div class="col text-center">
-                                    <p>{{ $data?->tab10?->amounts[$index] ?? __('N/A') }}</p>
+                                    <p>{{ $data?->tab10?->amounts[$index] ?? __('-') }}</p>
                                 </div>
                             </div>
                         @endforeach
@@ -1702,7 +1700,7 @@
                     @endif
                 </div>
             </div>
-        </div>
+        </div> --}}
 
 
 

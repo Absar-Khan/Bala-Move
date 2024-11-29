@@ -92,21 +92,13 @@ class Tab10Controller extends Controller
         $company = Company::whereId($company_id)->first();
         $data = $this->_repo->show($id);
 
-        if ( $booking_id) {
-            $booking = Booking::with('tab10')->findOrFail($booking_id);
-            $bookingDataTab10 = $booking->tab10;
-        } else {
-            $bookingDataTab10 = null;
-        }
-    //    dd($bookingDataTab10);
-
 
         if ($data == null) {
             abort(404);
         }
-
+// dd($data);
         // return view($this->_directory . '.edit', compact('data'));
-        return view('auth.pages.bookings.new_bookings.edit_booking.tab10', compact('data', 'company','booking_id','bookingDataTab10'));
+        return view('auth.pages.bookings.new_bookings.edit_booking.tab10', compact('data', 'company','data'));
     }
 
     /**

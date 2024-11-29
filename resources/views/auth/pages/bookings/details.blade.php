@@ -1587,14 +1587,14 @@
                             <label><strong>{{ __('Particular') }}</strong></label>
                         </div>
                         <div class="col text-center">
-                            <label><strong>{{ __('Unit') }}</strong></label>
+                            <label><strong>{{ __('Amount') }}</strong></label>
                         </div>
                         <div class="col text-center">
-                            <label><strong>{{ __('Amount') }}</strong></label>
+                            <label><strong>{{ __('Unit') }}</strong></label>
                         </div>
                     </div>
 
-                    @foreach ($data->tab10->particulars as $index => $particular)
+                    @foreach ($data?->tab10?->particulars as $index => $particular)
                         <div class="row mb-3">
                             <div class="col text-center">
                                 <p>{{ $index + 1 }}</p>
@@ -1603,10 +1603,10 @@
                                 <p>{{ $particular }}</p>
                             </div>
                             <div class="col text-center">
-                                <p>{{ $data->tab10->units[$index] ?? '' }}</p>
+                                <p>{{ $data?->tab10?->units[$index] ?? '-' }}</p>
                             </div>
                             <div class="col text-center">
-                                <p>{{ $data->tab10->amounts[$index] ?? '' }}</p>
+                                <p>{{ $data->tab10?->amounts[$index] ?? '-' }}</p>
                             </div>
                         </div>
                     @endforeach
