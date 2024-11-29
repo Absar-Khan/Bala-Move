@@ -18,10 +18,10 @@
                                 <option value="remove-fitting-basic-furniture"
                                     {{ $service == 'remove-fitting-basic-furniture' ? 'selected' : '' }}>Remove
                                     and fitting of basic furniture</option>
-                                <option value="ac-remove-only"
-                                    {{ $service == 'ac-remove-only' ? 'selected' : '' }}>AC remove only</option>
-                                <option value="ac-fitting-only"
-                                    {{ $service == 'ac-fitting-only' ? 'selected' : '' }}>AC fitting only</option>
+                                <option value="ac-remove-only" {{ $service == 'ac-remove-only' ? 'selected' : '' }}>AC
+                                    remove only</option>
+                                <option value="ac-fitting-only" {{ $service == 'ac-fitting-only' ? 'selected' : '' }}>AC
+                                    fitting only</option>
                                 <option value="ac-remove-fitting"
                                     {{ $service == 'ac-remove-fitting' ? 'selected' : '' }}>AC remove and fitting
                                 </option>
@@ -39,10 +39,10 @@
                                 <option value="fan-remove-fitting"
                                     {{ $service == 'fan-remove-fitting' ? 'selected' : '' }}>Fan remove and
                                     fitting</option>
-                                <option value="geaser-remove"
-                                    {{ $service == 'geaser-remove' ? 'selected' : '' }}>Geaser remove</option>
-                                <option value="geaser-fitting"
-                                    {{ $service == 'geaser-fitting' ? 'selected' : '' }}>Geaser fitting</option>
+                                <option value="geaser-remove" {{ $service == 'geaser-remove' ? 'selected' : '' }}>
+                                    Geaser remove</option>
+                                <option value="geaser-fitting" {{ $service == 'geaser-fitting' ? 'selected' : '' }}>
+                                    Geaser fitting</option>
                                 <option value="geaser-remove-fitting"
                                     {{ $service == 'geaser-remove-fitting' ? 'selected' : '' }}>Geaser remove and
                                     fitting</option>
@@ -58,8 +58,8 @@
                                 <option value="bed-remove-fitting"
                                     {{ $service == 'bed-remove-fitting' ? 'selected' : '' }}>Bed remove and
                                     fitting</option>
-                                <option value="wardrobe-remove"
-                                    {{ $service == 'wardrobe-remove' ? 'selected' : '' }}>Wardrobe remove
+                                <option value="wardrobe-remove" {{ $service == 'wardrobe-remove' ? 'selected' : '' }}>
+                                    Wardrobe remove
                                 </option>
                                 <option value="wardrobe-fitting"
                                     {{ $service == 'wardrobe-fitting' ? 'selected' : '' }}>Wardrobe fitting
@@ -105,18 +105,31 @@
                         <label class="fw-bold" style="color: red;">{{ __('Service') }}</label>
                         <select name="services[]" class="form-control">
                             <option value="">{{ __('Select Service') }}</option>
-                            <option value="furniture_removal_fitting">{{ __('Remove and fitting of basic furniture') }}
+                            <option value="remove-fitting-basic-furniture">Remove and fitting of basic furniture
                             </option>
-                            <option value="ac_remove_only">{{ __('AC remove only') }}</option>
-                            <option value="ac_fitting_only">{{ __('AC fitting only') }}</option>
-                            <option value="ac_remove_fitting">{{ __('AC remove and fitting') }}</option>
-                            <option value="tv_remove">{{ __('TV remove') }}</option>
-                            <option value="tv_fitting">{{ __('TV fitting') }}</option>
-                            <option value="tv_remove_fitting">{{ __('TV remove and fitting') }}</option>
-                            <option value="fan_remove">{{ __('Fan remove') }}</option>
-                            <option value="fan_fitting">{{ __('Fan fitting') }}</option>
-                            <option value="fan_remove_fitting">{{ __('Fan remove and fitting') }}</option>
-                            <option value="geaser_remove">{{ __('Geaser remove') }}</option>
+                            <option value="ac-remove-only">AC remove only</option>
+                            <option value="ac-fitting-only">AC fitting only</option>
+                            <option value="ac-remove-fitting">AC remove and fitting</option>
+                            <option value="tv-remove">TV remove</option>
+                            <option value="tv-fitting">TV fitting</option>
+                            <option value="tv-remove-fitting">TV remove and fitting</option>
+                            <option value="fan-remove">Fan remove</option>
+                            <option value="fan-fitting">Fan fitting</option>
+                            <option value="fan-remove-fitting">Fan remove and fitting</option>
+                            <option value="geaser-remove">Geaser remove</option>
+                            <option value="geaser-fitting">Geaser fitting</option>
+                            <option value="geaser-remove-fitting">Geaser remove and fitting</option>
+                            <option value="ro-remove">RO remove</option>
+                            <option value="ro-remove-fitting">RO remove and fitting</option>
+                            <option value="bed-remove">Bed remove</option>
+                            <option value="bed-fitting">Bed fitting</option>
+                            <option value="bed-remove-fitting">Bed remove and fitting</option>
+                            <option value="wardrobe-remove">Wardrobe remove</option>
+                            <option value="wardrobe-fitting">Wardrobe fitting</option>
+                            <option value="wardrobe-remove-fitting">Wardrobe remove and fitting</option>
+                            <option value="carpenter">Carpenter</option>
+                            <option value="electrician">Electrician</option>
+                            <option value="others">Others</option>
                         </select>
                     </div>
                     <div class="col">

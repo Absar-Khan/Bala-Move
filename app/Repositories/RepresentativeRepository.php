@@ -48,7 +48,7 @@ class RepresentativeRepository
             $this->add($this->_model, $tagArray);
         }
 
-        return true;
+        return $tagArray;
 
     }
 
