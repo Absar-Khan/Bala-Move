@@ -1,14 +1,17 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Dto\BookingDto;
 use App\Helper\BookingStatus;
 use App\Repositories\BookingRepository;
 use App\Http\Requests\BookingRequest;
 use App\Http\Controllers\Controller;
+use App\PDF\MyPdf;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+
 class QuotationController extends Controller
 {
     private $_repo = null;
@@ -33,9 +36,7 @@ class QuotationController extends Controller
     public function index($booking)
     {
         try {
-
             $data['all'] = $this->_repo->index($booking);
-
             return view($this->_directory . '.index', compact('data'));
         } catch (\Throwable $th) {
             return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
@@ -53,6 +54,7 @@ class QuotationController extends Controller
         $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
         return $pdf->download('bill_' . $id . '.pdf');
     }
+
     public function viewPdf($id)
     {
         $data = $this->_repo->show($id);
@@ -60,8 +62,31 @@ class QuotationController extends Controller
         if (!$data) {
             abort(404, 'Quotation not found');
         }
-        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
-        return $pdf->stream('bill_' . $id . '.pdf');
+
+        $pdf = new MyPdf($data);
+
+        $pdf->setHeaderText(['logo' => $data->company->logo(), 'name' => $data->company->name, 'address' => 'E-1/7/C-9,Nandanvan Apt,Sec-10,Nerul(W),Navi Mumbai-400706', 'gst' => '27BDEPK1758D1ZP', 'website' =>  $data->company->website, 'email' =>  $data->company->name, 'phone' =>  $data->company->name]);
+
+        $pdf->SetCreator(config('app.name'));
+        $pdf->SetAuthor(config('app.name'));
+        $pdf->SetTitle('Quotation Report');
+        $pdf->SetSubject($data->company->name);
+        $pdf->SetMargins(12, 70, 12);
+        $pdf->AddPage();
+
+        $html = View($this->_directory . '.pdf', compact('data'))->render();
+
+        $pdf->writeHTML($html);
+
+        $totalPages = $pdf->getNumPages();
+
+        for ($i = 1; $i <= $totalPages; $i++) {
+            if ($i == $totalPages) {
+                $pdf->setTermsCondition(true, "These are the terms and conditions for the document. Please read them carefully.");
+            }
+        }
+
+        $pdf->Output('example_001.pdf', 'I');
     }
 
     /**
@@ -177,7 +202,4 @@ class QuotationController extends Controller
             }
         }
     }
-
-
-
 }

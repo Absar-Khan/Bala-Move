@@ -26,7 +26,7 @@ class Company extends Model
 
     public function logo()
     {
-        return $this->fileUrl(Constants::PROFILETYPE);
+        return $this->fileUrl(Constants::LOGOTYPE);
     }
 
     public function stamp()
