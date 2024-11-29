@@ -1514,10 +1514,10 @@
                                 <label><strong>{{ __('Particular') }}</strong></label>
                             </div>
                             <div class="col text-center">
-                                <label><strong>{{ __('Unit') }}</strong></label>
+                                <label><strong>{{ __('Amount') }}</strong></label>
                             </div>
                             <div class="col text-center">
-                                <label><strong>{{ __('Amount') }}</strong></label>
+                                <label><strong>{{ __('Unit') }}</strong></label>
                             </div>
                         </div>
 
@@ -1530,10 +1530,10 @@
                                     <p>{{ $particular }}</p>
                                 </div>
                                 <div class="col text-center">
-                                    <p>{{ $data->tab10->units[$index] ?? '' }}</p>
+                                    <p>{{ $data->tab10->units[$index] ?? '-' }}</p>
                                 </div>
                                 <div class="col text-center">
-                                    <p>{{ $data->tab10->amounts[$index] ?? '' }}</p>
+                                    <p>{{ $data->tab10->amounts[$index] ?? '-' }}</p>
                                 </div>
                             </div>
                         @endforeach

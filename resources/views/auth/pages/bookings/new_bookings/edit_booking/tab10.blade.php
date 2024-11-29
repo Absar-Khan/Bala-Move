@@ -31,55 +31,48 @@
                 </div>
             </div>
 
-            @if (isset($bookingDataTab10))
-                @foreach ($bookingDataTab10?->particulars as $key => $particular)
-                    <div class="row mb-3">
-                        {{-- SR# --}}
-                        <div class="col">
-                            <input type="text" class="form-control" value="{{ $key + 1 }}" readonly>
-                        </div>
-
-                        {{-- Particular --}}
-                        <div class="col">
-                            <input type="text" class="form-control" name="particulars[]" value="{{ $particular }}" readonly>
-                        </div>
-
-                        {{-- Amount --}}
-                        <div class="col">
-                            @if ($particular == 'Insurance')
-                                <input type="text" class="form-control" name="amounts[]"
-                                       value="{{ $bookingDataTab10?->amounts[$key] ?? '' }}" readonly>
-                            @else
-                                <input type="number" class="form-control" name="amounts[]"
-                                       value="{{ $bookingDataTab10?->amounts[$key] ?? '' }}" placeholder="Amount">
-                            @endif
-                        </div>
-
-                        {{-- Unit --}}
-                        <div class="col">
-                            @if ($particular == 'Insurance')
-                                <input type="text" class="form-control" name="units[]"
-                                       value="{{ $bookingDataTab10?->units[$key] ?? '' }}" readonly>
-                            @else
-                                <input type="text" class="form-control" name="units[]"
-                                       value="{{ $bookingDataTab10?->units[$key] ?? '' }}" placeholder="Unit">
-                            @endif
-                        </div>
+            {{-- Loop through particulars --}}
+            @foreach ($data?->particulars as $key => $particular)
+                <div class="row mb-3">
+                    <div class="col">
+                        <input type="text" class="form-control" value="{{ $key + 1 }}" readonly>
                     </div>
-                @endforeach
-            @else
-                <p>{{ __('No data available') }}</p>
-            @endif
+                    <div class="col">
+                        <input type="text" class="form-control" name="particulars[]" value="{{ $particular }}"
+                            readonly>
+                    </div>
+                    <div class="col">
+                        @if ($particular == 'Insurance')
+                            <input type="number" class="form-control" name="amounts[]"
+                                value="{{ $data->amounts[$key] }}" readonly>
+                        @elseif ($particular == 'Total')
+
+                            <input type="number" class="form-control" id="total_amount" name="amounts[]"
+                                value="{{ $data->amounts[$key] }}" readonly>
+                        @else
+                            <input type="number" class="form-control amount-field" name="amounts[]" placeholder="Unit" value="{{ $data->amounts[$key] }}">
+                        @endif
+                    </div>
+                    <div class="col">
+                        @if ($particular == 'Insurance')
+                            <input type="number" class="form-control" name="units[]"
+                                value="{{ $data->units[$key] ?? '' }}" readonly>
+                        @elseif ($particular == 'Total')
+
+                            <input type="number" class="form-control" id="total_units" name="units[]"
+                                value="{{ $data->units[$key] }}" readonly>
+                        @else
+                            <input type="number" class="form-control" name="units[]" placeholder="Amount"  value="{{ $data->units[$key] }}">
+                        @endif
+                    </div>
+                </div>
+            @endforeach
         </div>
-
-
 
         <x-auth.input-button btn-class=" mt-3mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Update') }}" />
-
-        </div>
-
     </x-auth.form>
 </x-new-bookings>
+
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -87,7 +80,20 @@
         const quoteOption = document.getElementById('quote_option');
         const quoteForm = document.getElementById('quote_form');
         const dynamicButton = document.getElementById('dynamic_button');
+        const amountFields = document.querySelectorAll('input[name="amounts[]"]');
+        const unitFields = document.querySelectorAll('input[name="units[]"]');
+        const totalAmountField = document.getElementById('total_amount');
+        const totalUnitsField = document.getElementById('total_units');
+        const totalAmountInput = document.querySelector(
+            'input[name="amounts[]"][value="{{ $data->amounts[$key] }}"]');
+        const totalUnitsInput = document.querySelector(
+            'input[name="units[]"][value="{{ $data->units[$key] }}"]');
+
         toggleFormAndButton();
+        calculateTotalAmounts();
+        calculateTotalUnits();
+        setTotalRowValues();
+
 
         function toggleFormAndButton() {
             if (saveOption.checked) {
@@ -101,13 +107,56 @@
             }
         }
 
+
+        function calculateTotalAmounts() {
+            let total = 0;
+            amountFields.forEach(field => {
+                if (field.id !== 'total_amount') {
+                    const value = parseFloat(field.value) || 0;
+                    total += value;
+                }
+            });
+            totalAmountField.value = total.toFixed(2);
+        }
+
+
+        function calculateTotalUnits() {
+            let total = 0;
+            unitFields.forEach(field => {
+                if (field.id !== 'total_units') {
+                    const value = parseFloat(field.value) || 0;
+                    total += value;
+                }
+            });
+            totalUnitsField.value = total.toFixed(2);
+        }
+
+
+        function setTotalRowValues() {
+            if (totalAmountInput) {
+                totalAmountInput.value = "{{ $data->amounts[$key] }}";
+            }
+            if (totalUnitsInput) {
+                totalUnitsInput.value = "{{ $data->units[$key] }}";
+            }
+        }
+
+
+        amountFields.forEach(field => {
+            field.addEventListener('input', calculateTotalAmounts);
+        });
+
+        unitFields.forEach(field => {
+            field.addEventListener('input', calculateTotalUnits);
+        });
+
+
         const savedChoice = localStorage.getItem('saveOrQuote');
         if (savedChoice === 'save') {
             saveOption.checked = true;
         } else {
             quoteOption.checked = true;
         }
-
 
         saveOption.addEventListener('change', toggleFormAndButton);
         quoteOption.addEventListener('change', toggleFormAndButton);

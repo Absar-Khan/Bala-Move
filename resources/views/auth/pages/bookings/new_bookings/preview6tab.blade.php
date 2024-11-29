@@ -1816,7 +1816,7 @@
                                     <div class="mb-3">
                                         <label class="fw-bold" for="distance">{{ __('Distance from vehicle to stairs') }}</label>
                                         <p>
-                                            {{$data?->tab4?->distance_from[$index] ?? __('N/A') }}
+                                            {{ $data?->tab4?->distance_from[$index] ?? __('N/A') }}
                                             <!-- Displaying distance -->
                                         </p>
                                     </div>
@@ -1881,7 +1881,9 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Size') }}</label> <!-- Bold label -->
+
                                         <p>{{ $data?->tab5?->size[$index] ?? __('N/A') }}</p> <!-- Displaying size -->
+
                                     </div>
                                 </div>
 
@@ -1889,7 +1891,9 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Floor') }}</label> <!-- Bold label -->
+
                                         <p>{{ $data?->tab5?->floor_to[$index] ?? __('N/A') }}</p> <!-- Displaying floor -->
+
                                     </div>
                                 </div>
 
@@ -1998,40 +2002,40 @@
                     </a>
                 </x-slot>
                 <div id="additional-services-wrapper">
-                   <div class="row">
-                @if (!empty($data?->tab7['services']))
-                    @foreach ($data?->tab7['services'] as $index => $service)
-                        <div class="row mb-2">
-                            <div class="col-md-3">
-                                <div class="text-muted">Service Type</div>
-                                <strong>
-                                    {{ ucfirst(str_replace('_', ' ', $service)) }}
-                                </strong>
-                            </div>
-                            <div class="col-md-3 text-center">
-                                <div class="text-muted">Amount</div>
-                                <strong>
-                                    {{ $data?->tab7['amounts'][$index] ?? 'N/A' }}
-                                </strong>
-                            </div>
-                            <div class="col-md-3 text-md-end">
-                                <div class="text-muted">Quantity</div>
-                                <strong>
-                                    {{ $data?->tab7['quantities'][$index] ?? 'N/A' }}
-                                </strong>
-                            </div>
-                            <div class="col-md-3 text-md-end">
-                                <div class="text-muted">Notes</div>
-                                <strong>
-                                    {{ $data?->tab7['notes'][$index] ?? 'N/A' }}
-                                </strong>
-                            </div>
-                        </div>
-                    @endforeach
-                @else
-                    <div class="text-muted">No additional services selected.</div>
-                @endif
-            </div>
+                    <div class="row">
+                        @if (!empty($data?->tab7['services']))
+                            @foreach ($data?->tab7['services'] as $index => $service)
+                                <div class="row mb-2">
+                                    <div class="col-md-3">
+                                        <div class="text-muted">Service Type</div>
+                                        <strong>
+                                            {{ ucfirst(str_replace('_', ' ', $service)) }}
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-3 text-center">
+                                        <div class="text-muted">Amount</div>
+                                        <strong>
+                                            {{ $data?->tab7['amounts'][$index] ?? 'N/A' }}
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-3 text-md-end">
+                                        <div class="text-muted">Quantity</div>
+                                        <strong>
+                                            {{ $data?->tab7['quantities'][$index] ?? 'N/A' }}
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-3 text-md-end">
+                                        <div class="text-muted">Notes</div>
+                                        <strong>
+                                            {{ $data?->tab7['notes'][$index] ?? 'N/A' }}
+                                        </strong>
+                                    </div>
+                                </div>
+                            @endforeach
+                        @else
+                            <div class="text-muted">No additional services selected.</div>
+                        @endif
+                    </div>
                 </div>
 
 
@@ -2172,14 +2176,14 @@
                             <label class="label-bold-black">{{ __('Particular') }}</label>
                         </div>
                         <div class="col text-center">
-                            <label class="label-bold-black">{{ __('Unit') }}</label>
+                            <label class="label-bold-black">{{ __('Amount') }}</label>
                         </div>
                         <div class="col text-center">
-                            <label class="label-bold-black">{{ __('Amount') }}</label>
+                            <label class="label-bold-black">{{ __('Unit') }}</label>
                         </div>
                     </div>
 
-                    @foreach ($data->tab10->particulars as $index => $particular)
+                    @foreach ($data?->tab10?->particulars as $index => $particular)
                         <div class="row mb-3">
                             <div class="col text-center">
                                 <p class="form-control" style="border: none; background: transparent;">
@@ -2191,11 +2195,11 @@
                             </div>
                             <div class="col text-center">
                                 <p class="form-control" style="border: none; background: transparent;">
-                                    {{ $data?->tab10?->units[$index] ?? 'N/A' }}</p>
+                                    {{ $data?->tab10?->units[$index] ?? '-' }}</p>
                             </div>
                             <div class="col text-center">
                                 <p class="form-control" style="border: none; background: transparent;">
-                                    {{ $data?->tab10?->amounts[$index] ?? 'N/A' }}</p>
+                                    {{ $data?->tab10?->amounts[$index] ?? '-' }}</p>
                             </div>
                         </div>
                     @endforeach
@@ -2207,12 +2211,12 @@
             @endif
         </div>
         <div class="d-flex justify-content-end">
-            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '10','booking_id' => request()->booking_id]) }}"
+            <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '10', 'booking_id' => request()->booking_id]) }}"
                 class="mb-3 mx-2 btn btn-secondary">
                 {{ __('Previous') }}
             </a>
-        <x-auth.input-button btn-class="mb-3 mx-2 btn-primary w-20" btn-type="submit"
-            btn-value="{{ __('Submit') }}" />
+            <x-auth.input-button btn-class="mb-3 mx-2 btn-primary w-20" btn-type="submit"
+                btn-value="{{ __('Submit') }}" />
         </div>
     </x-auth.form>
 </x-new-bookings>
