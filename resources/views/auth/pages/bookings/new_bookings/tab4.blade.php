@@ -200,12 +200,13 @@
         </div>
 
     </x-auth.form>
+    {{-- @dd($booking?->tab4?->full_address_from) --}}
     <script>
         // Reference DOM elements
         const stopsWrapper = document.getElementById('stops-wrapper');
         const addStopButton = document.getElementById('add-stop');
         const hideStopButton = document.getElementById('hide-stop');
-        let stopCount = 0;
+        let stopCount = @if (isset($booking?->tab4?->full_address_from[1]))  1  @else 0 @endif;
 
         addStopButton.addEventListener('click', function () {
             if (stopCount === 0) {

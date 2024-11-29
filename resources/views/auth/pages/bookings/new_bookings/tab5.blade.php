@@ -198,8 +198,8 @@
 
 
     <script>
-        let stopCount = 0;
 
+        let stopCount = @if (isset($booking?->tab5?->full_address_to[1]))  1  @else 0 @endif;
         function handleAddStopClick() {
             let stopsWrapper = document.getElementById('stops-wrapper');
             const hideStopButton = document.getElementById('hide-stop');

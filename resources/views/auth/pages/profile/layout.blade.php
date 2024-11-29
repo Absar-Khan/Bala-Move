@@ -15,8 +15,8 @@
                         href="{{ route('change_password') }}">
                         <i class="align-middle me-1 fas fa-fw fa-lock"></i> Password
                     </a>
-                    <a class="list-group-item list-group-item-action"
-                        href="{{ route('discount_setting') }}">
+                    <a class="list-group-item list-group-item-action {{request()->route()->getName() == 'discountdates.create' ? 'active' : '' }}"
+                        href="{{ route('discountdates.create') }}">
                         <i class="align-middle me-2 fas fa-fw fa-calendar-alt"></i> Date of Discount
                     </a>
                     <a class="list-group-item list-group-item-action {{ request()->route()->getName() == 'discount_setting' ? 'active' : '' }}"

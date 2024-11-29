@@ -2210,7 +2210,7 @@
             </x-auth.card>
             @endif
         </div>
-        <div class="d-flex justify-content-end">
+        <div class="d-flex justify-content-end" style="margin-top: 20px;">
             <a href="{{ route('create_booking', ['company_id' => request()->company_id, 'tab' => '10', 'booking_id' => request()->booking_id]) }}"
                 class="mb-3 mx-2 btn btn-secondary">
                 {{ __('Previous') }}
