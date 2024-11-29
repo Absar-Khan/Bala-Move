@@ -114,6 +114,7 @@ Route::prefix('reviews')->as('reviews.')->controller(ReviewsController::class)->
 });
 Route::prefix('representatives')->as('representatives.')->controller(RepresentativeController::class)->group(function () {
     Route::post('store', 'store')->name('store');
+    Route::delete('representative/{id}', 'destroy')->name('destroy');
 });
 
 Route::post('/bookdemo', [DemoController::class, 'bookdemo'])->name('savedemorequest');

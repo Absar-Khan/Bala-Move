@@ -55,13 +55,22 @@ class RepresentativeController extends Controller
     public function store(RepresentativeRequest $request)
     {
         try {
-            $this->_repo->store(RepresentativeDto::fromRequest($request->validated()));
-            return redirect()->back()->with('success', 'User assigned');
+           $data= $this->_repo->store(RepresentativeDto::fromRequest($request->validated()));
+
+           return response()->json([
+    'success' => true,
+    'message' => 'User assigned successfully.',
+    'data' => $data,
+], 200, ['Content-Type' => 'application/json']);
+
         } catch (\Throwable $th) {
-            dd($th);
-            return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+            return response()->json([
+                'success' => false,
+                'message' => 'Something went wrong.',
+            ], 500);
         }
     }
+
 
     /**
      * Display the specified resource.
@@ -127,13 +136,22 @@ class RepresentativeController extends Controller
     {
         try {
             $this->_repo->destroy($id);
-            return redirect()->route($this->_route . '.index')->with('success', 'Deleted succesfully');
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Deleted successfully.',
+            ]);
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
-                $message = $th->getMessage(); // Get the exception message
-                return redirect()->route($this->_route . '.index')->with('error', $message);
+                return response()->json([
+                    'success' => false,
+                    'message' => $th->getMessage(),
+                ], 404);
             } else {
-                return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Something went wrong.',
+                ], 500);
             }
         }
     }
