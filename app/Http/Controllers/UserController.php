@@ -72,6 +72,11 @@ class UserController extends Controller
         return view($this->_directory . '.discount_setting',compact('value'));
     }
 
+    public function date_discount_setting()
+    {
+        return view($this->_directory . '.discount_date');
+    }
+
     public function schedule($date = null)
     {
         $bookingRepo = app(BookingRepository::class);

@@ -35,6 +35,7 @@
                                                 <option value="3BHK" {{$booking?->tab5?->size[0]=='3BHK'?'selected':''}}>{{ __('3BHK') }}></option>
                                                 <option value="4BHK" {{$booking?->tab5?->size[0]=='4BHK'?'selected':''}}>{{ __('4BHK') }}></option>
                                                 <option value="4BHK+" {{$booking?->tab5?->size[0]=='4BHK+'?'selected':''}}>{{ __('4BHK+') }}></option>
+                                                <option value="N/A" {{$booking?->tab5?->size[0]=='N/A'?'selected':''}}>{{ __('N/A') }}></option>
                                             </select>
                                         </div>
                                     </div>

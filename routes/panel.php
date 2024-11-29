@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\BillController;
+use App\Http\Controllers\DiscountDateController;
 use App\Http\Controllers\MoneyReceiptController;
 use App\Http\Controllers\BiltyController;
 use App\Http\Controllers\BookingController;
@@ -29,8 +30,14 @@ Route::group(
             Route::get('profile', 'editprofile')->name('myprofile');
             Route::put('edit-my-profile', 'updatemyprofile')->name('updatemyprofile');
             Route::get('discount', 'discount_setting')->name('discount_setting');
+            Route::get('discount-date', 'date_discount_setting')->name('date_discount_setting');
             Route::post('startvalue', 'start_value')->name('start_value');
             Route::get('schedule/{date?}', 'schedule')->name('schedule');
+        });
+
+        Route::prefix('discountdates')->as('discountdates.')->controller(DiscountDateController::class)->group(function () {
+            Route::get('create', 'create')->name('create');
+            Route::get('store', 'store')->name('store');
         });
 
         Route::prefix('reminder')->as('reminder.')->controller(ReminderController::class)->group(function () {
