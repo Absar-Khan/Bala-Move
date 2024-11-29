@@ -1471,11 +1471,11 @@
 
                                     </div>
                                     <div class="col-md-3 text-center">
-                                        <div class="text-muted">{{ __('Unit') }}</div>
+                                        <div class="text-muted">{{ __('Amount') }}</div>
 
                                     </div>
                                     <div class="col-md-3 text-center">
-                                        <div class="text-muted">{{ __('Amount') }}</div>
+                                        <div class="text-muted">{{ __('Unit') }}</div>
 
                                     </div>
                                 </div>
@@ -1489,11 +1489,11 @@
                                         </div>
                                         <div class="col-md-3 text-center">
 
-                                            <strong>{{ $data?->tab10?->units[$index] ?? 'N/A' }}</strong>
+                                            <strong>{{ $data?->tab10?->units[$index] ?? '-' }}</strong>
                                         </div>
                                         <div class="col-md-3 text-center">
 
-                                            <strong>{{ $data?->tab10?->amounts[$index] ?? 'N/A' }}</strong>
+                                            <strong>{{ $data?->tab10?->amounts[$index] ?? '-' }}</strong>
                                         </div>
                                     </div>
                                 @endforeach
