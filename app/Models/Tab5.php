@@ -22,6 +22,7 @@ class Tab5 extends TabBaseModel
         'floor_to',
         'lift_to',
         'distance_to',
+        'note',
         'status',
     ];
     protected $casts = [

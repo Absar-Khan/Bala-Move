@@ -22,6 +22,7 @@ class Tab4 extends TabBaseModel
         'floor_from',
         'lift_from',
         'distance_from',
+        'note',
         'status',
     ];
 

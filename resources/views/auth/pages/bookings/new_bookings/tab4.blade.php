@@ -37,7 +37,7 @@
                                     <option value="" {{ $booking?->tab4?->size[$index] ? 'selected' : '' }}>
                                         {{ __('Select Size') }}
                                     </option>
-                                    @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+'] as $size)
+                                    @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+','N/A'] as $size)
                                         <option value="{{ $size }}" {{ $booking?->tab4?->size[$index] == $size ? 'selected' : '' }}>
                                             {{ $size }}
                                         </option>
@@ -121,7 +121,7 @@
                                 <label for="size_new">{{ __('Size') }}</label>
                                 <select name="size[]" id="size_new" class="form-control">
                                     <option value="" selected>{{ __('Select Size') }}</option>
-                                    @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+'] as $size)
+                                    @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+','N/A'] as $size)
                                         <option value="{{ $size }}">{{ $size }}</option>
                                     @endforeach
                                 </select>
@@ -160,7 +160,7 @@
                             </div>
                         </div>
                            <!-- Distance from Vehicle to Stairs Dropdown -->
-                           <div class="col-md-6">
+                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="distance_from">{{ __('Distance from vehicle to stairs') }}</label>
                                 <select name="distance_from[]" id="distance_from" class="form-control">
@@ -205,50 +205,45 @@
         const stopsWrapper = document.getElementById('stops-wrapper');
         const addStopButton = document.getElementById('add-stop');
         const hideStopButton = document.getElementById('hide-stop');
-        let stopCount = 0; // Track the number of stops added
+        let stopCount = 0;
 
-        // Handle Add Stop button click
         addStopButton.addEventListener('click', function () {
             if (stopCount === 0) {
-                // Clone the initial stop section
                 const newStop = stopsWrapper.querySelector('.stop-section').cloneNode(true);
 
-                // Clear input and dropdown values
                 newStop.querySelectorAll('input, select').forEach(input => {
                     input.value = '';
-                    input.selectedIndex = 0; // Reset dropdown
+                    input.selectedIndex = 0;
                 });
 
-                // Add a visible Note field in the cloned section
+                const sizeField = newStop.querySelector('[name="size[]"]').closest('.col-md-6');
+                if (sizeField) {
+                    sizeField.classList.add('d-none');
+                }
                 const noteField = document.createElement('div');
                 noteField.classList.add('mb-3');
                 noteField.innerHTML = `
                     <label for="note">{{ __('Note') }}</label>
-                    <input type="text" name="note[]" class="form-control" placeholder="{{ __('Enter a note') }}">
+                    <textarea name="note" class="form-control" placeholder="{{ __('Enter a note') }}" rows="4"></textarea>
                 `;
                 newStop.querySelector('.row').appendChild(noteField);
 
-                // Append the new stop section to the wrapper
                 stopsWrapper.appendChild(newStop);
 
-                // Show the Hide button
                 hideStopButton.classList.remove('d-none');
 
-                // Increment the stop count
                 stopCount++;
             } else {
                 alert("You can only add 1 additional stop.");
             }
         });
 
-        // Handle Hide Stop button click
         hideStopButton.addEventListener('click', function () {
-            // Remove the last added stop section
             const addedStop = stopsWrapper.lastElementChild;
             if (addedStop) {
                 stopsWrapper.removeChild(addedStop);
                 stopCount--;
-                hideStopButton.classList.add('d-none'); // Hide the button
+                hideStopButton.classList.add('d-none');
             }
         });
     </script>

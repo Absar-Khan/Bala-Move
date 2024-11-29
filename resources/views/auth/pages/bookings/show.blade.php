@@ -1,7 +1,6 @@
 @php
     use App\Helper\BookingStatus;
 @endphp
-
 <x-layouts.auth page-title="Booking Details" sub-title="This is the booking details of Mr./Miss {{ $data?->name }}">
     <x-auth.card card-header="{{ $data?->company->name }}">
         <x-slot:header-custom>
@@ -1311,27 +1310,26 @@
                 </div>
             @endif
         </x-auth.card>
-
-
-        <x-auth.card card-header="From">
+        <x-auth.card card-header="">
             <div class="row">
                 @if ($data->tab4 !== null)
                     @if (is_array($data?->tab4?->full_address_from))
                         @foreach ($data?->tab4?->full_address_from as $index => $fullAddressFrom)
                             <div class="col-5">
+                                @if ($loop->first)
+                                    <h5 class="heading text-danger">From</h5>
+                                @elseif ($loop->iteration == 2)
+                                    <h5 class="heading text-danger">Add Stop</h5>
+                                @endif
+
                                 <div><strong>Full Address: </strong>{{ $fullAddressFrom }}</div>
-
-                                <div><strong>Size: </strong>
-                                    {{-- Directly access the array value for size --}}
-                                    {{ $data?->tab4?->size[$index] ?? 'N/A' }}
-                                </div>
-
+                                <div><strong>Size: </strong>{{ $data?->tab4?->size[$index] ?? 'N/A' }}</div>
                                 <div><strong>Floor: </strong>{{ $data?->tab4?->floor_from[$index] ?? 'N/A' }}</div>
-
                                 <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? 'N/A' }}</div>
-
-                                <div class="mb-2"><strong>Distance:
-                                    </strong>{{ $data?->tab4?->distance_from[$index] ?? 'N/A' }}</div>
+                                <div class="mb-2"><strong>Distance: </strong>{{ $data?->tab4?->distance_from[$index] ?? 'N/A' }}</div>
+                                @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
+                                    <div class="mb-2"><strong>Note: </strong>{{ $data?->tab4?->note ?? 'N/A' }}</div>
+                                @endif
                             </div>
                         @endforeach
                     @endif
@@ -1339,29 +1337,32 @@
             </div>
         </x-auth.card>
 
-        <x-auth.card card-header="To">
-            <div class="row">
-                @if ($data->tab5 !== null)
-                    @if (is_array($data?->tab5?->full_address_to))
+        <x-auth.card card-header="">
+            @if ($data->tab5 !== null)
+                @if (is_array($data?->tab5?->full_address_to))
+                    <div class="row">
                         @foreach ($data?->tab5?->full_address_to ?? [] as $index => $fullAddressTo)
                             <div class="col-5">
+                                @if ($loop->first)
+                                    <h5 class="heading text-danger">To</h5>
+                                @elseif ($loop->iteration == 2)
+                                    <h5 class="heading text-danger">Add Stop</h5>
+                                @endif
+
                                 <div><strong>Full Address: </strong>{{ $fullAddressTo }}</div>
-
-                                <div><strong>Size: </strong>
-                                    {{ $data?->tab5?->size_to[$index] ?? 'N/A' }}
-                                </div>
-
+                                <div><strong>Size: </strong>{{ $data?->tab5?->size_to[$index] ?? 'N/A' }}</div>
                                 <div><strong>Floor: </strong>{{ $data?->tab5?->floor_to[$index] ?? 'N/A' }}</div>
-
                                 <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? 'N/A' }}</div>
+                                <div class="mb-2"><strong>Distance: </strong>{{ $data?->tab5?->distance_to[$index] ?? 'N/A' }}</div>
 
-                                <div class="mb-2"><strong>Distance:
-                                    </strong>{{ $data?->tab5?->distance_to[$index] ?? 'N/A' }}</div>
+                                @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
+                                    <div class="mb-2"><strong>Note: </strong>{{ $data?->tab5?->note ?? 'N/A' }}</div>
+                                @endif
                             </div>
                         @endforeach
-                    @endif
+                    </div>
                 @endif
-            </div>
+            @endif
         </x-auth.card>
 
         <x-auth.card card-header="Additional Details">
