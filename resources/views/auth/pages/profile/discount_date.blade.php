@@ -13,6 +13,13 @@
                     placeholder="Enter Discount Date"
                 />
             </div>
+                <div>
+                <x-auth.input-button
+                    btn-class="btn btn-primary w-100 mb-3 mt-2"
+                    btn-type="submit"
+                    btn-value="{{ __('Save') }}"
+                />
+            </div>
         </x-auth.form>
     </x-auth.card>
 </x-my-profile>

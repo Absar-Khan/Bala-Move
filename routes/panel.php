@@ -37,7 +37,7 @@ Route::group(
 
         Route::prefix('discountdates')->as('discountdates.')->controller(DiscountDateController::class)->group(function () {
             Route::get('create', 'create')->name('create');
-            Route::get('store', 'store')->name('store');
+            Route::post('store', 'store')->name('store');
         });
 
         Route::prefix('reminder')->as('reminder.')->controller(ReminderController::class)->group(function () {

@@ -58,6 +58,7 @@ class DiscountDateController extends Controller
             $this->_repo->store(DiscountDateDto::fromRequest($request->validated()));
             return back()->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
+            dd($th);
             return back()->with('error', 'Something went wrong..');
         }
     }
