@@ -10,6 +10,7 @@ class Tab5Dto
     public readonly ?array $floor_to;
     public readonly ?array $lift_to;
     public readonly ?array $distance_to;
+    public readonly ?string $note;
 
     public function __construct($request)
     {
@@ -20,6 +21,7 @@ class Tab5Dto
         $this->floor_to = $request['floor_to'] ?? null;
         $this->lift_to = $request['lift_to'] ?? null;
         $this->distance_to = $request['distance_to'] ?? null;
+        $this->note = $request['note'] ?? null;
     }
 
 
@@ -37,6 +39,7 @@ class Tab5Dto
             'floor_to' => $this->floor_to,
             'lift_to' => $this->lift_to,
             'distance_to' => $this->distance_to,
+            'note' => $this->note,
         ];
     }
 }

@@ -1284,12 +1284,12 @@
                 <!-- Full Address -->
                 <div class="mb-3">
                     <strong>Full Address:</strong>
-                    @if (is_array($data->tab4->full_address_from))
-                        @foreach ($data->tab4->full_address_from as $fullAddress)
+                    @if (is_array($data?->tab4?->full_address_from))
+                        @foreach ($data?->tab4?->full_address_from as $fullAddress)
                             <p>{{ $fullAddress }}</p>
                         @endforeach
                     @else
-                        @foreach (json_decode($data->tab4->full_address_from) as $fullAddress)
+                        @foreach (json_decode($data?->tab4?->full_address_from) as $fullAddress)
                             <p>{{ $fullAddress }}</p>
                         @endforeach
                     @endif
@@ -1298,12 +1298,12 @@
                 <!-- Size -->
                 <div class="mb-3">
                     <strong>Size:</strong>
-                    @if (is_array($data->tab4->size))
-                        @foreach ($data->tab4->size as $size)
+                    @if (is_array($data?->tab4?->size))
+                        @foreach ($data?->tab4?->size as $size)
                             <p>{{ $size ?? 'Select Size' }}</p>
                         @endforeach
                     @else
-                        @foreach (json_decode($data->tab4->size) as $size)
+                        @foreach (json_decode($data?->tab4?->size) as $size)
                             <p>{{ $size ?? 'Select Size' }}</p>
                         @endforeach
                     @endif
@@ -1312,12 +1312,12 @@
                 <!-- Floor -->
                 <div class="mb-3">
                     <strong>Floor:</strong>
-                    @if (is_array($data->tab4->floor_from))
-                        @foreach ($data->tab4->floor_from as $floor)
+                    @if (is_array($data?->tab4?->floor_from))
+                        @foreach ($data?->tab4?->floor_from as $floor)
                             <p>{{ $floor ?? 'N/A' }}</p>
                         @endforeach
                     @else
-                        @foreach (json_decode($data->tab4->floor_from) as $floor)
+                        @foreach (json_decode($data?->tab4?->floor_from) as $floor)
                             <p>{{ $floor ?? 'N/A' }}</p>
                         @endforeach
                     @endif
@@ -1326,12 +1326,12 @@
                 <!-- Lift Available -->
                 <div class="mb-3">
                     <strong>Lift Available:</strong>
-                    @if (is_array($data->tab4->lift_from))
-                        @foreach ($data->tab4->lift_from as $lift)
+                    @if (is_array($data?->tab4?->lift_from))
+                        @foreach ($data?->tab4?->lift_from as $lift)
                             <p>{{ $lift ?? 'N/A' }}</p>
                         @endforeach
                     @else
-                        @foreach (json_decode($data->tab4->lift_from) as $lift)
+                        @foreach (json_decode($data?->tab4?->lift_from) as $lift)
                             <p>{{ $lift ?? 'N/A' }}</p>
                         @endforeach
                     @endif
@@ -1340,12 +1340,12 @@
                 <!-- Distance from Vehicle to Stairs -->
                 <div class="mb-3">
                     <strong>Distance from Vehicle to Stairs:</strong>
-                    @if (is_array($data->tab4->distance_from))
-                        @foreach ($data->tab4->distance_from as $distance)
+                    @if (is_array($data?->tab4?->distance_from))
+                        @foreach ($data?->tab4?->distance_from as $distance)
                             <p>{{ $distance ?? 'N/A' }}</p>
                         @endforeach
                     @else
-                        @foreach (json_decode($data->tab4->distance_from) as $distance)
+                        @foreach (json_decode($data?->tab4?->distance_from) as $distance)
                             <p>{{ $distance ?? 'N/A' }}</p>
                         @endforeach
                     @endif
@@ -1354,7 +1354,7 @@
         </div>
         <!-- Stops Section -->
         <div id="stops-wrapper">
-            @foreach ($data->tab5->full_address_to as $index => $fullAddress)
+            @foreach ($data?->tab5?->full_address_to as $index => $fullAddress)
                 <div class="card mb-4">
                     <div class="card-header bg-secondary  text-white">
                         <h5 class="mb-0 text-white">To Details</h5>
@@ -1373,9 +1373,9 @@
                                     <label class="fw-bold">{{ __('Size') }}</label>
                                     <p>
                                         @php
-                                            $size = is_array($data->tab5->size)
-                                                ? $data->tab5->size[$index]
-                                                : json_decode($data->tab5->size)[$index];
+                                            $size = is_array($data?->tab5?->size)
+                                                ? $data?->tab5?->size[$index]
+                                                : json_decode($data?->tab5?->size)[$index];
                                         @endphp
                                         {{ $size ?? __('N/A') }}
                                     </p>
@@ -1388,9 +1388,9 @@
                                     <label class="fw-bold">{{ __('Floor') }}</label>
                                     <p>
                                         @php
-                                            $floor = is_array($data->tab5->floor_to)
-                                                ? $data->tab5->floor_to[$index]
-                                                : json_decode($data->tab5->floor_to)[$index];
+                                            $floor = is_array($data?->tab5?->floor_to)
+                                                ? $data?->tab5?->floor_to[$index]
+                                                : json_decode($data?->tab5?->floor_to)[$index];
                                         @endphp
                                         {{ $floor ?? __('N/A') }}
                                     </p>
@@ -1403,9 +1403,9 @@
                                     <label class="fw-bold">{{ __('Lift Available') }}</label>
                                     <p>
                                         @php
-                                            $lift = is_array($data->tab5->lift_to)
-                                                ? $data->tab5->lift_to[$index]
-                                                : json_decode($data->tab5->lift_to)[$index];
+                                            $lift = is_array($data?->tab5?->lift_to)
+                                                ? $data?->tab5?->lift_to[$index]
+                                                : json_decode($data?->tab5?->lift_to)[$index];
                                         @endphp
                                         {{ $lift ?? __('N/A') }}
                                     </p>
@@ -1418,9 +1418,9 @@
                                     <label class="fw-bold">{{ __('Distance from vehicle to stairs') }}</label>
                                     <p>
                                         @php
-                                            $distance = is_array($data->tab5->distance_to)
-                                                ? $data->tab5->distance_to[$index]
-                                                : json_decode($data->tab5->distance_to)[$index];
+                                            $distance = is_array($data?->tab5?->distance_to)
+                                                ? $data?->tab5?->distance_to[$index]
+                                                : json_decode($data?->tab5?->distance_to)[$index];
                                         @endphp
                                         {{ $distance ?? __('N/A') }}
                                     </p>

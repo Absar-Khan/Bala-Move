@@ -1756,8 +1756,14 @@
                 </x-slot>
                 {{-- @dd($data->tab4->full_address_from) --}}
                 <div id="stops-wrapper">
-                    @foreach ($data->tab4->full_address_from as $index => $fullAddress)
+                    @foreach ($data?->tab4?->full_address_from as $index => $fullAddress)
                         <div class="stop-section">
+
+                            @if ($loop->iteration == 2)
+                            <hr>
+                                <h5 class="heading text-danger">Add Stop</h5>
+                            @endif
+
                             <div class="row custom-inline-form">
 
                                 <div class="col-md-6">
@@ -1774,7 +1780,7 @@
                                         <p>
                                             @php
                                                 $sizes = is_string($data?->tab4?->size)
-                                                    ? json_decode($data->tab4->size)
+                                                    ? json_decode($data?->tab4?->size)
                                                     : $data->tab4->size;
                                             @endphp
                                             {{ $sizes[$index] ?? __('Select Size') }}
@@ -1808,21 +1814,27 @@
                                 <!-- Distance from Vehicle to Stairs Dropdown -->
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="fw-bold"
-                                            for="distance">{{ __('Distance from vehicle to stairs') }}</label>
+                                        <label class="fw-bold" for="distance">{{ __('Distance from vehicle to stairs') }}</label>
                                         <p>
                                             {{ $data?->tab4?->distance_from[$index] ?? __('N/A') }}
                                             <!-- Displaying distance -->
                                         </p>
                                     </div>
                                 </div>
-
+                                @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="fw-bold">{{ __('Note') }}</label>
+                                            <p>{{ $data?->tab4?->note ?? __('N/A') }}</p>
+                                        </div>
+                                    </div>
+                                 @endif
                             </div>
                         </div>
-                        <br>
-                        <br>
+                        <br><br>
                     @endforeach
                 </div>
+
 
             </x-auth.card>
         </div>
@@ -1849,10 +1861,16 @@
                 </x-slot>
 
                 <div id="stops-wrapper">
-                    @foreach ($data->tab5->full_address_to as $index => $fullAddress)
+                    @foreach ($data?->tab5?->full_address_to as $index => $fullAddress)
                         <div class="stop-section">
-                            <div class="row custom-inline-form">
 
+
+                            @if ($loop->iteration == 2)
+                                <hr>
+                                <h5 class="heading text-danger">Add Stop</h5>
+                            @endif
+
+                            <div class="row custom-inline-form">
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Full Address') }}</label> <!-- Bold label -->
@@ -1863,10 +1881,9 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Size') }}</label> <!-- Bold label -->
-                                        <p>
-                                            {{ $data?->tab5?->size[$index] ?? __('N/A') }}
-                                            <!-- Displaying size -->
-                                        </p>
+
+                                        <p>{{ $data?->tab5?->size[$index] ?? __('N/A') }}</p> <!-- Displaying size -->
+
                                     </div>
                                 </div>
 
@@ -1874,43 +1891,42 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Floor') }}</label> <!-- Bold label -->
-                                        <p>
-                                            {{ $data?->tab5?->floor_to[$index] ?? __('N/A') }}
-                                            <!-- Displaying floor -->
-                                        </p>
+
+                                        <p>{{ $data?->tab5?->floor_to[$index] ?? __('N/A') }}</p> <!-- Displaying floor -->
+
                                     </div>
                                 </div>
 
                                 <!-- Lift Available Display -->
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="fw-bold">{{ __('Lift Available') }}</label>
-                                        <!-- Bold label -->
-                                        <p>
-                                            {{ $data?->tab5?->lift_to[$index] ?? __('N/A') }}
-                                            <!-- Displaying lift option -->
-                                        </p>
+                                        <label class="fw-bold">{{ __('Lift Available') }}</label> <!-- Bold label -->
+                                        <p>{{ $data?->tab5?->lift_to[$index] ?? __('N/A') }}</p> <!-- Displaying lift option -->
                                     </div>
                                 </div>
 
                                 <!-- Distance from Vehicle to Stairs Display -->
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="fw-bold">{{ __('Distance from vehicle to stairs') }}</label>
-                                        <!-- Bold label -->
-                                        <p>
-                                            {{ $data?->tab5?->distance_to[$index] ?? __('N/A') }}
-                                            <!-- Displaying distance -->
-                                        </p>
+                                        <label class="fw-bold">{{ __('Distance from vehicle to stairs') }}</label> <!-- Bold label -->
+                                        <p>{{ $data?->tab5?->distance_to[$index] ?? __('N/A') }}</p> <!-- Displaying distance -->
                                     </div>
                                 </div>
 
+                                @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="fw-bold">{{ __('Note') }}</label>
+                                            <p>{{ $data?->tab5?->note ?? __('N/A') }}</p>
+                                        </div>
+                                    </div>
+                                @endif
                             </div>
                         </div>
-                        <br>
-                        <br>
+                        <br><br>
                     @endforeach
                 </div>
+
 
 
             </x-auth.card>

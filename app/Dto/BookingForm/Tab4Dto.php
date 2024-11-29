@@ -10,6 +10,7 @@ class Tab4Dto
     public readonly ?array $floor_from;
     public readonly ?array $lift_from;
     public readonly ?array $distance_from;
+    public readonly ?string $note;
     public function __construct($request)
     {
         $this->booking_id = $request['booking_id'];
@@ -19,6 +20,7 @@ class Tab4Dto
         $this->floor_from =$request['floor_from'] ?? null;
         $this->lift_from = $request['lift_from'] ?? null;
         $this->distance_from = $request['distance_from'] ?? null;
+        $this->note = $request['note'] ?? null;
     }
 
     public static function fromRequest($request)
@@ -35,6 +37,7 @@ class Tab4Dto
             'floor_from' => $this->floor_from,
             'lift_from' => $this->lift_from,
             'distance_from' => $this->distance_from,
+            'note' => $this->note,
         ];
     }
 }

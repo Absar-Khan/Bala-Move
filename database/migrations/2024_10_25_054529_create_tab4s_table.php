@@ -22,6 +22,7 @@ return new class extends Migration
             $table->json('floor_from')->nullable();
             $table->json('lift_from')->nullable();
             $table->json('distance_from')->nullable();
+            $table->text('note')->nullable();
           $table->json('status')->nullable();
 
 

@@ -29,7 +29,7 @@
                                                 <option value="" {{ $booking?->tab5?->size[$index] ? 'selected' : '' }}>
                                                     {{ __('Select Size') }}
                                                 </option>
-                                                @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+'] as $size)
+                                                @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+','N/A'] as $size)
                                                     <option value="{{ $size }}" {{ $booking?->tab5?->size[$index] == $size ? 'selected' : '' }}>
                                                         {{ $size }}
                                                     </option>
@@ -116,7 +116,7 @@
                                 <label for="size_new">{{ __('Size') }}</label>
                                 <select name="size[]" id="size_new" class="form-control">
                                     <option value="" selected>{{ __('Select Size') }}</option>
-                                    @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+'] as $size)
+                                    @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+','N/A'] as $size)
                                         <option value="{{ $size }}">{{ $size }}</option>
                                     @endforeach
                                 </select>
@@ -204,44 +204,42 @@
             let stopsWrapper = document.getElementById('stops-wrapper');
             const hideStopButton = document.getElementById('hide-stop');
 
-            if (stopCount === 0) { // This allows only one new stop
+            if (stopCount === 0) {
                 let newStop = stopsWrapper.querySelector('.stop-section').cloneNode(true);
 
-                // Clear the values of the cloned stop to make it ready for new input
                 newStop.querySelectorAll('input[type="text"], select').forEach(input => {
                     input.value = '';
-                    input.selectedIndex = 0; // Reset select dropdowns
+                    input.selectedIndex = 0;
                 });
 
-                // Add a unique ID or data-attribute to the cloned stop for removal reference
-                newStop.setAttribute('data-stop-id', stopCount); // Add a unique identifier for each stop
+                const sizeField = newStop.querySelector('[name="size[]"]').closest('.col-md-6');
+                if (sizeField) {
+                    sizeField.classList.add('d-none');
+                }
+
+                newStop.setAttribute('data-stop-id', stopCount);
 
                 // Create a border element
                 // let borderDiv = document.createElement('div');
                 // borderDiv.style.borderBottom = '2px solid #ccc'; // Adjust thickness and color
                 // borderDiv.style.marginBottom = '5px'; // Optional margin below the border
 
-                // Add a visible Note field in the cloned section (at the end)
+
                 const noteField = document.createElement('div');
                 noteField.classList.add('mb-3');
                 noteField.innerHTML = `
-            <label for="note">{{ __('Note') }}</label>
-            <input type="text" name="note[]" class="form-control" placeholder="{{ __('Enter a note') }}">
-        `;
+                        <label for="note">{{ __('Note') }}</label>
+                        <textarea name="note" class="form-control" placeholder="{{ __('Enter a note') }}" rows="4"></textarea>
+                    `;
 
-                // Append the border and the new stop section first
                 stopsWrapper.appendChild(newStop);
-                // stopsWrapper.appendChild(borderDiv);
 
-                // Append the Note field at the end of the stop section
                 newStop.appendChild(noteField);
 
-                // Show the "Hide Stop" button when a stop is added
                 hideStopButton.classList.remove('d-none');
 
-                stopCount++; // Increment the stop count
+                stopCount++;
             } else {
-                // If button is clicked again, show alert message
                 alert("You can only add 1 stop.");
             }
         }
