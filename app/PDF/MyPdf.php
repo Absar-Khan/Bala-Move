@@ -17,6 +17,8 @@ class MyPdf extends TCPDF
     protected $font = 'helvetica';
     protected $headFontSize = 20;
     protected $smallFontSize = 10;
+    protected $logoSize = 30;
+    protected $baseHeader = 10;
 
     protected $logo = '';
     protected $name = '';
@@ -39,12 +41,12 @@ class MyPdf extends TCPDF
 
     protected function setCustomHeader()
     {
-        $this->SetFont($this->font, 'B', 20);
+        $this->SetFont($this->font, 'B', $this->headFontSize);
 
         // Set the desired width for the logo
-        $desired_width = 30; // Adjust this value for the desired size
+        $desired_width = $this->logoSize; // Adjust this value for the desired size
         $x_position = $this->getMargins()['left']; // Position at the left margin
-        $y_position = 10; // Position at the top of the page
+        $y_position = 7; // Position at the top of the page
 
         // Get the logo image size
         $image_info = getimagesize($this->logo);
@@ -55,7 +57,7 @@ class MyPdf extends TCPDF
         $proportional_height = $desired_width * $image_height / $image_width;
 
         // Display the image
-        $this->Image($this->logo, $x_position, $y_position, $desired_width, $proportional_height, 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        $this->Image($this->logo, $x_position, 15, $desired_width, $proportional_height, 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
 
         $this->SetFont($this->font, 'B', $this->smallFontSize);
 
@@ -79,7 +81,7 @@ class MyPdf extends TCPDF
         $this->Cell(100, 10, $this->address, 0, 0, 'C');
 
         // Set the font and alignment for additional details
-        $this->SetFont($this->font, '', 10); // Small font for details
+        $this->SetFont($this->font, '', $this->smallFontSize); // Small font for details
 
         $this->SetTextColor(255, 0, 0);
         // Add details below the subject
@@ -115,7 +117,8 @@ class MyPdf extends TCPDF
 
         // Add the date on the right side of the page
         $this->SetXY($right_x_position, $date_y_position);
-        $this->MultiCell(30, 10, "Date: 11-29-2024 06:58:18", 0, 'R');
+        $currentDate = date('Y-m-d H:i:s');
+        $this->MultiCell(30, 10, "Date: $currentDate", 0, 'R');
     }
 
     private function setOtherPageHeadDetail()
@@ -123,11 +126,10 @@ class MyPdf extends TCPDF
         $this->setCustomHeader();
     }
 
-
     public function Header()
     {
         if ($this->PageNo() === 1) {
-            $this->setFirstPageHeadDetail(); // Increased spacing for the first page
+            $this->setFirstPageHeadDetail();
         } else {
             $this->setOtherPageHeadDetail();
         }
@@ -135,31 +137,41 @@ class MyPdf extends TCPDF
 
     public function Footer()
     {
-        $this->SetFont($this->font, $this->smallFontSize);
+        $this->SetFont($this->font, '', $this->smallFontSize);
 
-        $this->SetY(-15);
-
-        $this->SetLineWidth(0.1);
         $this->Line($this->getMargins()['left'], $this->GetY(), $this->getPageWidth() - $this->getMargins()['right'], $this->GetY());
 
-        $this->Cell(208, 10, 'Page ' . $this->getAliasNumPage() . '/' . $this->getAliasNbPages(), 0, false, 'R');
-
-        if ($this->lastPage == 1) {
-            $this->SetTextColor(255, 0, 0);
-            $this->SetFont($this->font, 'B', $this->headFontSize);
-            $this->SetY(-35);
-            $this->Cell(0, 10, $this->lastPageTitle, 0, false, 'C');
-
-            $this->SetTextColor(0, 0, 0);
-            $this->SetY(-25);
-            $this->SetFont($this->font, '', $this->smallFontSize);
-            $this->MultiCell(0, 5, $this->terms, 0, 'C');
-        }
+        $this->Cell(0, 10, 'Page ' . $this->getAliasNumPage() . '/' . $this->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
     }
+
 
     public function setTermsCondition($last = null, $terms)
     {
         $this->lastPage = $last;
         $this->terms = $terms;
+    }
+
+    public function calculateHeaderHeight()
+    {
+        $header_height = $this->baseHeader; // Base padding
+
+        // Logo height
+        $desired_logo_width = $this->logoSize;
+        $image_info = getimagesize($this->logo);
+        $image_width = $image_info[0];
+        $image_height = $image_info[1];
+        $logo_height = $desired_logo_width * $image_height / $image_width;
+        $header_height += $logo_height;
+
+        // Add height for details (phone, email, website, GST)
+        $details = [
+            "Phone: " . $this->phone,
+            "Email: " . $this->email,
+            "Website: " . $this->website,
+            "GST NO: " . $this->gst
+        ];
+        $header_height += count($details) * 5;
+
+        return $header_height + 5;
     }
 }

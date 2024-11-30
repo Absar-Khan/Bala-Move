@@ -53,4 +53,9 @@ class Company extends Model
     {
         return $this->hasMany(OnsiteVisit::class, 'company_id');
     }
+
+    public function terms()
+    {
+        return $this->hasOne(CompanyPolicy::class);
+    }
 }

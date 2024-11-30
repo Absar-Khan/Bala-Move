@@ -2,7 +2,7 @@
 
 namespace App\Repositories;
 
-use App\Constants\Constants;
+use App\PDF\MyPdf;
 use App\Dto\AddCrew;
 use App\Dto\BookingDto;
 use App\Dto\BookingForm\Tab2Dto;
@@ -25,7 +25,6 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use App\Helper\InvalidStageException;
 use App\Models\Reminder;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\DB;
 
 class BookingRepository
 {
@@ -128,15 +127,13 @@ class BookingRepository
     {
         $dataArray = $data->toArray();
 
-        $existingRecord =$this->_model->where('id', $dataArray['booking_id'])->first();
+        $existingRecord = $this->_model->where('id', $dataArray['booking_id'])->first();
 
         if ($existingRecord) {
             $existingRecord->update($dataArray);
             return $existingRecord;
-        }
-        else
-        {
-        return $this->add($this->_model, $dataArray);
+        } else {
+            return $this->add($this->_model, $dataArray);
         }
     }
 
@@ -346,5 +343,45 @@ class BookingRepository
         }
 
         return $result;
+    }
+
+    public function convertPdf($id, $pdfDirectory)
+    {
+        $data = $this->checkRecord($id);
+
+        $pdf = new MyPdf($data);
+
+        $pdf->setHeaderText(['logo' => $data->company->logo(), 'name' => $data->company->name, 'address' => 'E-1/7/C-9,Nandanvan Apt,Sec-10,Nerul(W),Navi Mumbai-400706', 'gst' => '27BDEPK1758D1ZP', 'website' =>  $data->company->website, 'email' =>  $data->company->name, 'phone' =>  $data->company->name]);
+
+        $pdf->SetCreator(config('app.name'));
+        $pdf->SetAuthor(config('app.name'));
+        $pdf->SetTitle('Quotation Report');
+        $pdf->SetSubject($data->company->name);
+
+        // set auto page breaks
+        $pdf->SetAutoPageBreak(TRUE, PDF_MARGIN_BOTTOM);
+
+        // set image scale factor
+        $pdf->setImageScale(PDF_IMAGE_SCALE_RATIO);
+
+        $header_height = $pdf->calculateHeaderHeight();
+        $pdf->SetMargins(7, $header_height);
+        $pdf->SetFooterMargin(12);
+
+        $totalPages = $pdf->getNumPages();
+
+        for ($i = 1; $i <= $totalPages; $i++) {
+            if ($i == $totalPages) {
+                $pdf->setTermsCondition(true, "These are the terms and conditions for the document. Please read them carefully.");
+            }
+        }
+
+        $pdf->AddPage();
+
+        $html = View($pdfDirectory . '.pdf', compact('data'))->render();
+
+        $pdf->WriteHTML($html);
+
+        return $pdf;
     }
 }
