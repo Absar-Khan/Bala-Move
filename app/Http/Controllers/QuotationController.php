@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Dto\BookingDto;
 use App\Helper\BookingStatus;
 use App\Repositories\BookingRepository;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Controller;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+
 class QuotationController extends Controller
 {
     private $_repo = null;
@@ -33,9 +35,7 @@ class QuotationController extends Controller
     public function index($booking)
     {
         try {
-
             $data['all'] = $this->_repo->index($booking);
-
             return view($this->_directory . '.index', compact('data'));
         } catch (\Throwable $th) {
             return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
@@ -44,24 +44,14 @@ class QuotationController extends Controller
 
     public function downloadPdf($id)
     {
-        $data = $this->_repo->show($id);
-
-        if (!$data) {
-            abort(404, 'Bill not found');
-        }
-
-        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
-        return $pdf->download('bill_' . $id . '.pdf');
+        $pdf = $this->_repo->convertPdf($id, $this->_directory);
+        $pdf->Output('bill_' . $id, 'I');
     }
+
     public function viewPdf($id)
     {
-        $data = $this->_repo->show($id);
-
-        if (!$data) {
-            abort(404, 'Quotation not found');
-        }
-        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
-        return $pdf->stream('bill_' . $id . '.pdf');
+        $data = $this->_repo->convertPdf($id, $this->_directory);
+        $data->Output('bill_' . $id, 'I');
     }
 
     /**
@@ -177,7 +167,4 @@ class QuotationController extends Controller
             }
         }
     }
-
-
-
 }

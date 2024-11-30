@@ -26,7 +26,7 @@ class Company extends Model
 
     public function logo()
     {
-        return $this->fileUrl(Constants::PROFILETYPE);
+        return $this->fileUrl(Constants::LOGOTYPE);
     }
 
     public function stamp()
@@ -52,5 +52,10 @@ class Company extends Model
     public function visit()
     {
         return $this->hasMany(OnsiteVisit::class, 'company_id');
+    }
+
+    public function terms()
+    {
+        return $this->hasOne(CompanyPolicy::class);
     }
 }
