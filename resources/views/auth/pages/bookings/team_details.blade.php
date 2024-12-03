@@ -1298,218 +1298,83 @@
             </div>
         @endif
         <!-- From Details Section -->
-        @if (in_array('address', $permissions))
-            <div class="card mb-4">
-                <div class="card-header bg-secondary  text-white">
-                    <h5 class="mb-0 text-white">From Details</h5>
-                </div>
-                <div class="card-body">
-                    <!-- Full Address -->
-                    <!-- Full Address -->
-                    <div class="mb-3">
-                        <strong>Full Address:</strong>
-                        @if (!empty($data?->tab4?->full_address_from))
-                            @if (is_array($data?->tab4?->full_address_from))
-                                @foreach ($data?->tab4?->full_address_from as $fullAddress)
-                                    <p>{{ $fullAddress }}</p>
-                                @endforeach
-                            @elseif (is_string($data?->tab4?->full_address_from) && is_array(json_decode($data?->tab4?->full_address_from, true)))
-                                @foreach (json_decode($data?->tab4?->full_address_from) as $fullAddress)
-                                    <p>{{ $fullAddress }}</p>
-                                @endforeach
-                            @else
-                                <p>No valid address data found.</p>
-                            @endif
-                        @else
-                            <p>No address data available.</p>
-                        @endif
-                    </div>
-
-                    <!-- Size -->
-                    <div class="mb-3">
-                        <strong>Size:</strong>
-                        @if (!empty($data?->tab4?->size))
-                            @if (is_array($data?->tab4?->size))
-                                @foreach ($data?->tab4?->size as $size)
-                                    <p>{{ $size ?? 'Select Size' }}</p>
-                                @endforeach
-                            @elseif (is_string($data?->tab4?->size) && is_array(json_decode($data?->tab4?->size, true)))
-                                @foreach (json_decode($data?->tab4?->size, true) as $size)
-                                    <p>{{ $size ?? 'Select Size' }}</p>
-                                @endforeach
-                            @else
-                                <p>No valid size data found.</p>
-                            @endif
-                        @else
-                            <p>No size data available.</p>
-                        @endif
-                    </div>
-
-                    <!-- Floor -->
-                    <div class="mb-3">
-                        <strong>Floor:</strong>
-                        @if (!empty($data?->tab4?->floor_from))
-                            @if (is_array($data?->tab4?->floor_from))
-                                @foreach ($data?->tab4?->floor_from as $floor)
-                                    <p>{{ $floor ?? 'N/A' }}</p>
-                                @endforeach
-                            @elseif (is_string($data?->tab4?->floor_from) && is_array(json_decode($data?->tab4?->floor_from, true)))
-                                @foreach (json_decode($data?->tab4?->floor_from, true) as $floor)
-                                    <p>{{ $floor ?? 'N/A' }}</p>
-                                @endforeach
-                            @else
-                                <p>N/A</p>
-                            @endif
-                        @else
-                            <p>N/A</p>
-                        @endif
-                    </div>
-
-                    <!-- Lift Available -->
-                    <div class="mb-3">
-                        <strong>Lift Available:</strong>
-                        @if (!empty($data?->tab4?->lift_from))
-                            @if (is_array($data?->tab4?->lift_from))
-                                @foreach ($data?->tab4?->lift_from as $lift)
-                                    <p>{{ $lift ?? 'N/A' }}</p>
-                                @endforeach
-                            @elseif (is_string($data?->tab4?->lift_from) && is_array(json_decode($data?->tab4?->lift_from, true)))
-                                @foreach (json_decode($data?->tab4?->lift_from, true) as $lift)
-                                    <p>{{ $lift ?? 'N/A' }}</p>
-                                @endforeach
-                            @else
-                                <p>N/A</p>
-                            @endif
-                        @else
-                            <p>N/A</p>
-                        @endif
-                    </div>
-
-                    <!-- Distance from Vehicle to Stairs -->
-                    <div class="mb-3">
-                        <strong>Distance from Vehicle to Stairs:</strong>
-                        @if (!empty($data?->tab4?->distance_from))
-                            @if (is_array($data?->tab4?->distance_from))
-                                @foreach ($data?->tab4?->distance_from as $distance)
-                                    <p>{{ $distance ?? 'N/A' }}</p>
-                                @endforeach
-                            @elseif (is_string($data?->tab4?->distance_from) && is_array(json_decode($data?->tab4?->distance_from, true)))
-                                @foreach (json_decode($data?->tab4?->distance_from, true) as $distance)
-                                    <p>{{ $distance ?? 'N/A' }}</p>
-                                @endforeach
-                            @else
-                                <p>N/A</p>
-                            @endif
-                        @else
-                            <p>N/A</p>
-                        @endif
-                    </div>
-
-                </div>
-            </div>
-        @endif
-        <!-- Stops Section -->
-        @if (in_array('address', $permissions))
-            <div id="stops-wrapper">
-                @if (!empty($data?->tab5?->full_address_to) && is_array($data->tab5->full_address_to))
-                    @foreach ($data->tab5->full_address_to as $index => $fullAddress)
-                        <div class="card mb-4">
-                            <div class="card-header bg-secondary text-white">
-                                <h5 class="mb-0 text-white">To Details</h5>
-                            </div>
-                            <div class="card-body">
-                                <div class="row custom-inline-form">
-
-                                    <!-- Full Address -->
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="fw-bold">{{ __('Full Address') }}</label>
-                                            <p>{{ $fullAddress ?? __('N/A') }}</p>
-                                        </div>
-                                    </div>
-
-                                    <!-- Size -->
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="fw-bold">{{ __('Size') }}</label>
-                                            <p>
-                                                @php
-                                                    $size = is_array($data?->tab5->size)
-                                                        ? $data->tab5->size[$index] ?? null
-                                                        : (is_string($data?->tab5?->size)
-                                                            ? json_decode($data->tab5->size, true)[$index] ?? null
-                                                            : null);
-                                                @endphp
-                                                {{ $size ?? __('N/A') }}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <!-- Floor -->
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="fw-bold">{{ __('Floor') }}</label>
-                                            <p>
-                                                @php
-                                                    $floor = is_array($data?->tab5->floor_to)
-                                                        ? $data->tab5->floor_to[$index] ?? null
-                                                        : (is_string($data?->tab5?->floor_to)
-                                                            ? json_decode($data->tab5->floor_to, true)[$index] ?? null
-                                                            : null);
-                                                @endphp
-                                                {{ $floor ?? __('N/A') }}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <!-- Lift Available -->
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="fw-bold">{{ __('Lift Available') }}</label>
-                                            <p>
-                                                @php
-                                                    $lift = is_array($data?->tab5?->lift_to)
-                                                        ? $data->tab5->lift_to[$index] ?? null
-                                                        : (is_string($data?->tab5?->lift_to)
-                                                            ? json_decode($data->tab5->lift_to, true)[$index] ?? null
-                                                            : null);
-                                                @endphp
-                                                {{ $lift ?? __('N/A') }}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <!-- Distance from Vehicle to Stairs -->
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label
-                                                class="fw-bold">{{ __('Distance from vehicle to stairs') }}</label>
-                                            <p>
-                                                @php
-                                                    $distance = is_array($data?->tab5?->distance_to)
-                                                        ? $data->tab5->distance_to[$index] ?? null
-                                                        : (is_string($data?->tab5?->distance_to)
-                                                            ? json_decode($data->tab5->distance_to, true)[$index] ??
-                                                                null
-                                                            : null);
-                                                @endphp
-                                                {{ $distance ?? __('N/A') }}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                @else
-                    <p>{{ __('No stops available.') }}</p>
-                @endif
-            </div>
-        @endif
-
-
+        @if (in_array('address', $permissions) || in_array('stop', $permissions))
         <div class="card mb-4">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0 text-white">From Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    @if ($data->tab4 !== null)
+                        @if (is_array($data?->tab4?->full_address_from))
+                            @foreach ($data?->tab4?->full_address_from as $index => $fullAddressFrom)
+                                <div class="col-5">
+                                    @if ($loop->first && in_array('address', $permissions))
+                                        <h5 class="heading text-danger">From</h5>
+                                        <div><strong>Full Address: </strong>{{ $fullAddressFrom }}</div>
+                                        <div><strong>Size: </strong>{{ $data?->tab4?->size[$index] ?? 'N/A' }}</div>
+                                        <div><strong>Floor: </strong>{{ $data?->tab4?->floor_from[$index] ?? 'N/A' }}</div>
+                                        <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? 'N/A' }}</div>
+                                        <div class="mb-2"><strong>Distance:</strong>{{ $data?->tab4?->distance_from[$index] ?? 'N/A' }}</div>
+                                    @elseif ($loop->iteration == 2 && in_array('stop', $permissions))
+                                        <h5 class="heading text-danger">Add Stop</h5>
+                                        <div><strong>Full Address: </strong>{{ $fullAddressFrom }}</div>
+                                        <div><strong>Size: </strong>{{ $data?->tab4?->size[$index] ?? 'N/A' }}</div>
+                                        <div><strong>Floor: </strong>{{ $data?->tab4?->floor_from[$index] ?? 'N/A' }}</div>
+                                        <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? 'N/A' }}</div>
+                                        <div class="mb-2"><strong>Distance:</strong>{{ $data?->tab4?->distance_from[$index] ?? 'N/A' }}</div>
+                                        <div class="mb-2"><strong>Note: </strong>{{ $data?->tab4?->note ?? 'N/A' }}</div>
+                                    @endif
+                                </div>
+                            @endforeach
+                        @endif
+                    @endif
+                </div>
+            </div>
+        </div>
+    @endif
+
+        <!-- Stops Section -->
+        @if (in_array('address', $permissions) || in_array('stop', $permissions))
+        <div class="card mb-4">
+            <div class="card-header bg-secondary  text-white">
+                <h5 class="mb-0 text-white">To Details</h5>
+            </div>
+            <div class="card-body">
+                @if ($data->tab5 !== null)
+                @if (is_array($data?->tab5?->full_address_to))
+                    <div class="row">
+                        @foreach ($data?->tab5?->full_address_to ?? [] as $index => $fullAddressTo)
+                        <div class="col-5">
+                             @if ($loop->first && in_array('address', $permissions))
+                                <h5 class="heading text-danger">To</h5>
+                                <div><strong>Full Address: </strong>{{ $fullAddressTo }}</div>
+                                <div><strong>Size: </strong>{{ $data?->tab5?->size_to[$index] ?? 'N/A' }}</div>
+                                <div><strong>Floor: </strong>{{ $data?->tab5?->floor_to[$index] ?? 'N/A' }}</div>
+                                <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? 'N/A' }}</div>
+                                <div class="mb-2"><strong>Distance:</strong>{{ $data?->tab5?->distance_to[$index] ?? 'N/A' }}</div>
+                            @elseif ($loop->iteration == 2 && in_array('stop', $permissions))
+                                <h5 class="heading text-danger">Add Stop</h5>
+                                <div><strong>Full Address: </strong>{{ $fullAddressTo }}</div>
+                                <div><strong>Size: </strong>{{ $data?->tab5?->size_to[$index] ?? 'N/A' }}</div>
+                                <div><strong>Floor: </strong>{{ $data?->tab5?->floor_to[$index] ?? 'N/A' }}</div>
+                                <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? 'N/A' }}</div>
+                                <div class="mb-2"><strong>Distance:</strong>{{ $data?->tab5?->distance_to[$index] ?? 'N/A' }}</div>
+                                <div class="mb-2"><strong>Note: </strong>{{ $data?->tab5?->note ?? 'N/A' }}</div>
+                            @endif
+                        </div>
+
+                        @endforeach
+                    </div>
+                @endif
+            @endif
+
+            </div>
+        </div>
+        @endif
+
+
+        {{-- <div class="card mb-4">
             <div class="card-header bg-secondary text-white">
                 <h5 class="mb-0 text-white">Additional Details</h5>
             </div>
@@ -1552,7 +1417,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
         @if (in_array('additional_services', $permissions))
             <div class="card mb-4">

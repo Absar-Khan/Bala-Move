@@ -31,16 +31,18 @@
 
                     <div class="row">
                         <div class="col-md-6">
+                            <x-auth.input-field type="text" name="from" id="from" required="true"
+                                place="{{ __('From') }}" val="" extraclasses="mb-3"
+                                label="{{ __('From') }}" />
+                        </div>
+
+                        <div class="col-md-6">
                             <x-auth.input-field type="text" name="to" id="to" required="true"
                                 place="{{ __('To') }}" val="" extraclasses="mb-3"
                                 label="{{ __('To') }}" />
                         </div>
 
-                        <div class="col-md-6">
-                            <x-auth.input-field type="text" name="from" id="from" required="true"
-                                place="{{ __('From') }}" val="" extraclasses="mb-3"
-                                label="{{ __('From') }}" />
-                        </div>
+
                     </div>
 
                     <div class="row">
@@ -69,7 +71,7 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            <x-auth.text-area name="note" id="note" required="true"
+                            <x-auth.text-area name="note" id="note" required=""
                                 place="{{ __('Note') }}" val="" extraclasses="mb-3"
                                 label="{{ __('Note') }}" />
                         </div>

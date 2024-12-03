@@ -31,12 +31,12 @@ class ReminderDto
 
     public function toArray()
     {
+        $data=[];
         $this->booking_id == null ?: $data['booking_id'] = $this->booking_id;
         $this->reminder_date == null ?: $data['date'] = $this->reminder_date;
         $this->action == null ?: $data['status'] = $this->action;
         $this->reminder_note == null ?: $data['note'] = $this->reminder_note;
         $this->time == null ?: $data['time'] = $this->time;
-
         return $data;
     }
 }

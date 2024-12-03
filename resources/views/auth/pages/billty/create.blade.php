@@ -242,7 +242,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="payableAt" class="form-label">To Be Paid At</label>
-                                <input type="text" class="form-control" id="payableAt" name="payable_at">
+                                <input type="number" class="form-control" id="payableAt" name="payable_at">
                             </div>
                             <div class="mb-3">
                                 <label for="payableAt" class="form-label">Paid</label>
@@ -250,15 +250,15 @@
                             </div>
                             <div class="mb-3">
                                 <label for="packing" class="form-label">Packing</label>
-                                <input type="text" class="form-control" id="packing" name="packing">
+                                <input type="number" class="form-control" id="packing" name="packing">
                             </div>
                             <div class="mb-3">
                                 <label for="loading" class="form-label">Loading</label>
-                                <input type="text" class="form-control" id="loading" name="loading">
+                                <input type="number" class="form-control" id="loading" name="loading">
                             </div>
                             <div class="mb-3">
                                 <label for="unloading" class="form-label">Unloading</label>
-                                <input type="text" class="form-control" id="unloading" name="unloading">
+                                <input type="number" class="form-control" id="unloading" name="unloading">
                             </div>
                             <div class="mb-3">
                                 <label for="otherCharges" class="form-label"> ST Charge</label>

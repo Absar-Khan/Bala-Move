@@ -1,7 +1,25 @@
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<style>
+    .flatpickr-day.selected {
+        background-color: red !important;
+        color: white !important;
+    }
+    .flatpickr-day.today {
+        background-color: white !important;
+        color: black !important;
+        border-color: black !important;
+    }
+    .flatpickr-day.today.selected {
+        background-color: red !important;
+        color: white !important;
+    }
+</style>
 <x-new-bookings page-title="Tab 2">
     @php
         $currentTab = 2;
         $nextTab = 3;
+        $date=App\Models\DiscountDate::where('company_id',request()->company_id)->first();
     @endphp
 
     <x-auth.form form-action="{{ route('tab2s.store') }}" enctype="">
@@ -14,12 +32,14 @@
             <div class="col-md-3">
                 <div class="mb-3">
                     <label for="moving_date">{{ __('Moving Date') }}</label>
-                    <input type="date" name="moving_date" id="moving_date" class="form-control"
-
-                        placeholder="{{ __('Moving Date') }}" value="{{$booking?->tab2?->moving_date}}" min="{{ \Carbon\Carbon::today()->toDateString() }}"onclick="this.showPicker()">
-
-
-
+                    <input
+                        type="date"
+                        name="moving_date"
+                        id="moving_date"
+                        class="form-control datepicker"
+                        placeholder="{{ __('Moving Date') }}"
+                        value="{{ $date?->discount_date }}"
+                    >
                 </div>
             </div>
 
@@ -74,3 +94,11 @@
         </div>
     </x-auth.form>
 </x-new-bookings>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    flatpickr("#moving_date", {
+        dateFormat: "Y-m-d",
+        disableMobile: "true",
+        minDate: "today",
+    });
+</script>

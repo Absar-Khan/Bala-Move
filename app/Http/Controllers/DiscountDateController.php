@@ -6,6 +6,7 @@ use App\Dto\DiscountDateDto;
 use App\Repositories\DiscountDateRepository;
 use App\Http\Requests\DiscountDateRequest;
 use App\Http\Controllers\Controller;
+use App\Models\DiscountDate;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -43,7 +44,8 @@ class DiscountDateController extends Controller
      */
     public function create()
     {
-        return view($this->_directory . '.discount_date');
+        $date=DiscountDate::first();
+        return view($this->_directory . '.discount_date',compact('date'));
     }
 
     /**
@@ -58,7 +60,7 @@ class DiscountDateController extends Controller
             $this->_repo->store(DiscountDateDto::fromRequest($request->validated()));
             return back()->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
-            dd($th);
+            // dd($th);
             return back()->with('error', 'Something went wrong..');
         }
     }

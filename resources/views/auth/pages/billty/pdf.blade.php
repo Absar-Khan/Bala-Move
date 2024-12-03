@@ -424,16 +424,16 @@ td span {
 
             <!-- Center Details -->
             <div class="details-center">
-                <b>Name:</b>&nbsp;<span>XYZ</span><br>
-                <b>Address:</b>&nbsp;<span>Location A</span><br>
-                <b>Contact No:</b>&nbsp;<span>9876543210</span>
+                <b>Name:</b>&nbsp;<span>{{$data?->booking?->name}}</span><br>
+                <b>Address:</b>&nbsp;<span>{{$data?->booking?->company?->address}}</span><br>
+                <b>Contact No:</b>&nbsp;<span>{{$data?->booking?->mobile_number}}</span>
             </div>
 
             <!-- Right Details -->
             <div class="details-right">
-                <b>Email:</b>&nbsp;<span>info@example.com</span><br>
-                <b>Website:</b>&nbsp;<span>www.example.com</span><br>
-                <b>GST No:</b>&nbsp;<span>1234567890</span>
+                <b>Email:</b>&nbsp;<span>{{$data?->booking?->company?->email}}</span><br>
+                <b>Website:</b>&nbsp;<span>{{$data?->booking?->company?->domain}}</span><br>
+                <b>GST No:</b>&nbsp;<span>{{$data?->consignor_gst}}</span>
             </div>
         </div>
     </div>
@@ -452,29 +452,29 @@ td span {
             </td>
             <td class="center-col">
                 <div class="lr-line lr-bottom-border">
-                    <span class="lr-left">L.R.No : <span class="lr-number"><u>3462</u></span></span>
-                    <span class="lr-right">L.R.Date : <span class="lr-date"><u>03-4-2024</u></span></span>
+                    <span class="lr-left">L.R.No : <span class="lr-number"><u>{{$data?->lr_number}}</u></span></span>
+                    <span class="lr-right">L.R.Date : <span class="lr-date"><u>{{$data?->lr_date}}</u></span></span>
                 </div>
 
                 <div class="form-row" >
                     <span class="form-label">From:</span>
-                    <span class="form-details">Location A</span>
+                    <span class="form-details">{{$data?->from_location}}</span>
                 </div>
                 <div class="form-row">
                     <span class="form-label">To:</span>
-                    <span class="form-details">Location B</span>
+                    <span class="form-details">{{$data?->to_location}}</span>
                 </div>
                 <div class="form-row">
                     <span class="form-label">Vehicle No:</span>
-                    <span class="form-details">AB-123-CD</span>
+                    <span class="form-details">{{$data?->vehicle_number}}</span>
                 </div>
                 <div class="form-row">
                     <span class="form-label">Mobile No:</span>
-                    <span class="form-details">9876543210</span>
+                    <span class="form-details">{{$data?->mobile_number}}</span>
                 </div>
             </td>
             <td class="right-col">
-                <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: 9px;"> &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AT OWNER'S RISK &nbsp;&nbsp;&nbsp;</div>
+                <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: 9px;"> &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AT {{$data?->risk_carrier}} RISK &nbsp;&nbsp;&nbsp;</div>
                 <div class="insurance-details">
                     <!-- <div class="header" style="font-size: 11px; font-weight: normal;">Insurance</div> -->
                     <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: 9px;"> &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Insurance &nbsp;&nbsp;</div>
@@ -484,7 +484,7 @@ td span {
                         Company:
                     </span>
                     <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 60px);">
-                        XYZ Insurance
+                        {{$data?->insurance_company}}
                     </span>
                 </div>
                 <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -492,7 +492,7 @@ td span {
                         Policy No:
                     </span>
                     <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 70px);">
-                        INS-98765
+                        {{$data?->policy_number}}
                     </span>
                 </div>
                 <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -500,7 +500,7 @@ td span {
                         Date:
                     </span>
                     <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 40px);">
-                        15-Nov-2024
+                        {{$data?->policy_date}}
                     </span>
                 </div>
                 <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -508,7 +508,7 @@ td span {
                         Amount:
                     </span>
                     <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 50px);">
-                        ₹5,000
+                        {{$data?->insurance_amount}}
                     </span>
                 </div>
 
@@ -525,7 +525,7 @@ td span {
                     Consignor's Name:
                 </span>
                 <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 80px);">
-                    XYZ Insurance
+                    {{$data?->booking?->company?->user?->name}}
                 </span>
             </div>
 
@@ -534,7 +534,7 @@ td span {
                     Address:
                 </span>
                 <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 60px);">
-                    INS-98765
+                    {{$data?->consignor_address}}
                 </span>
             </div>
             <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -542,7 +542,7 @@ td span {
                     GST:
                 </span>
                 <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 40px);">
-                    15-Nov-2024
+                    {{$data?->consignor_gst}}
                 </span>
             </div>
             <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -550,7 +550,7 @@ td span {
                     Mobile:
                 </span>
                 <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 50px);">
-                    ₹5,000
+                    {{$data?->consignor_mobile}}
                 </span>
 </div>
 
@@ -562,9 +562,9 @@ td span {
                     <!-- <div class="header" style="font-size: 11px; font-weight: normal;">Insurance</div> -->
 
                     <div class="checkbox-group">
-                        <input type="checkbox" id="consignor" name="gst_payable" checked>
+                        <input type="checkbox" id="consignor" name="gst_payable" {{$data?->gst_payable=='consignor'? 'checked':''}}>
                         <label class="checkbox-label" for="consignor">Consignor</label>
-                        <input type="checkbox" id="consignee" name="gst_payable">
+                        <input type="checkbox" id="consignee" name="gst_payable" {{$data?->gst_payable=='consignee'? 'checked':''}} >
                         <label class="checkbox-label" for="consignee">Consignee</label>
                     </div>
                 </div>
@@ -581,7 +581,7 @@ td span {
                     Consignee's Name:
                 </span>
                 <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 80px);">
-                    XYZ Insurance
+                    {{$data?->consignee_name}}
                 </span>
             </div>
 
@@ -590,7 +590,7 @@ td span {
                     Address:
                 </span>
                 <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 60px);">
-                    INS-98765
+                    {{$data?->consignee_address}}
                 </span>
             </div>
             <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -598,7 +598,7 @@ td span {
                     GST:
                 </span>
                 <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 40px);">
-                    15-Nov-2024
+                    {{$data?->consignee_gst}}
                 </span>
             </div>
             <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -606,7 +606,7 @@ td span {
                     Mobile:
                 </span>
                 <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 50px);">
-                    ₹5,000
+                    {{$data?->consignee_mobile}}
                 </span>
             </div>
             </td>
@@ -620,12 +620,12 @@ td span {
                     <div class="form-row">
                         <span class="" style="font-size: 10px; font-weight: normal;">Demurrage chargeable after ss
                         </span>
-                        <span class="form-label3 underline" style="font-size: 10px; font-weight: bold;">7</span>
+                        <span class="form-label3 underline" style="font-size: 10px; font-weight: bold;">{{$data?->halting_amount}}</span>
                     </div>
                     <div class="form-row">
                         <span class="" style="font-size: 10px; font-weight: normal;">days from L.R. Date Rs
                         </span>
-                        <span class="form-label3 underline" style="font-size: 10px; font-weight: bold;">200</span> <br>
+                        <span class="form-label3 underline" style="font-size: 10px; font-weight: bold;">{{$data?->halting_per_day}}</span> <br>
                         <span class="" style="font-size: 10px; font-weight: normal;">/day. Local transportation & handling charges extra.
                         </span>
                     </div>
@@ -769,42 +769,51 @@ td span {
         <td class="dobl_header_cell dobl_amount_cell" style="width:5rem;">Amount</td>
     </tr>
     <tr>
-        <td class="dobl_table_cell" rowspan="5">5</td>
-        <td class="dobl_table_cell" rowspan="4">This consignment will not be detained, diverted, re-routed or re-booked without consignee banks written permission Will be delivered at the destination</td>
+        <td class="dobl_table_cell" rowspan="5">{{$data?->goods_value}}</td>
+        <td class="dobl_table_cell" rowspan="4"> {{$data?->note}}</td>
         <td class="dobl_weight_subcell" style="width:3rem;">Actual</td>
         <td class="dobl_weight_subcell">Charged</td>
         <td class="dobl_details_row">Freight:</td>
-        <td class="dobl_table_cell"></td>
+        <td class="dobl_table_cell"> {{$data?->freight}}</td>
     </tr>
     <tr>
-        <td class="dobl_weight_subcell">20</td>
-        <td class="dobl_weight_subcell">20</td>
+        <td class="dobl_weight_subcell">{{$data?->actual_weight}}</td>
+        <td class="dobl_weight_subcell">{{$data?->charged_weight}}</td>
         <td class="dobl_details_row">Loading:</td>
-        <td class="dobl_table_cell"></td>
+        <td class="dobl_table_cell"> {{$data?->loading}}</td>
     </tr>
     <tr>
         <td class="dobl_table_cell" colspan="2"></td>
         <td class="dobl_details_row">Unloading:</td>
-        <td class="dobl_table_cell"></td>
+        <td class="dobl_table_cell">{{$data?->unloading}}</td>
     </tr>
     <tr>
         <td class="dobl_table_cell" colspan="2"></td>
         <td class="dobl_details_row">Packing:</td>
-        <td class="dobl_table_cell"></td>
+        <td class="dobl_table_cell">{{$data?->packing}}</td>
     </tr>
     <tr>
         <td class="dobl_table_cell" colspan="3"></td>
         <td class="dobl_details_row">GST:</td>
-        <td class="dobl_table_cell"></td>
+        <td class="dobl_table_cell">{{$data?->gst_charge}}</td>
     </tr>
     <tr>
         <td class="dobl_table_cell" colspan="4"></td>
         <td class="dobl_details_row">Others:</td>
-        <td class="dobl_table_cell"></td>
+        <td class="dobl_table_cell">{{$data?->other_charges}}</td>
     </tr>
 </table>
 
     <!-- newww -->
+    @php
+    $Freight=$data?->freight;
+    $loading=$data?->loadind;
+    $unloading=$data?->unloading;
+    $packing=$data?->packing;
+    $gst=$data?->gst_charge;
+    $others=$data?->other_charges;
+    $total=$Freight+$loading+$unloading+$packing+$gst+$others;
+  @endphp
 
     <table class="custom-table-invoices">
         <tr>
@@ -814,16 +823,16 @@ td span {
             <th class="col-totall" style="text-align: left;">Total</th>
         </tr>
         <tr>
-            <td class="col-goods-values">5</td>
-            <td class="col-invoice-number">67543</td>
-            <td class="col-datee">04-03-2000</td>
-            <td class="col-totall" style="text-align: left;">340282</td>
+            <td class="col-goods-values">{{$data?->goods_value}}</td>
+            <td class="col-invoice-number">{{$data?->invoice_number}}</td>
+            <td class="col-datee"> {{$data?->date}}</td>
+            <td class="col-totall" style="text-align: left;">{{$total}}</td>
         </tr>
 
     </table>
     <div class="table-end-content" style="margin-top:12px;">
         <h5 style="margin:0; padding:0; ">Note :</h5>
-        <p style="font-size: 12px; padding:0; margin:0; margin-top:8px;">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Vel, autem in? Quia ullam molestiae unde illum harum nostrum laborum cupiditate soluta voluptate adipisci consequuntur eveniet explicabo, iure ducimus ex natus quis numquam doloribus? Expedita, dolore ullam quisquam ut provident incidunt ducimus. Doloribus molestiae incidunt maxime! Praesentium minima ex laboriosam eos. Necessitatibus, rerum aperiam libero voluptatem numquam dolor eum possimus quasi sequi dolorum tempora sunt ullam? Deleniti velit nobis doloremque labore accusantium nihil ut facilis iusto dolorem provident, necessitatibus molestias doloribus! Dolorum recusandae porro qui vitae sunt!</p>
+        <p style="font-size: 12px; padding:0; margin:0; margin-top:8px;">{{$data?->note}}</p>
     </div>
 </body>
 </html>

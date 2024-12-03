@@ -1341,7 +1341,7 @@
                                 <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? 'N/A' }}</div>
                                 <div class="mb-2"><strong>Distance:
                                     </strong>{{ $data?->tab4?->distance_from[$index] ?? 'N/A' }}</div>
-                                    <hr>
+                                    {{-- <hr> --}}
                                 @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
                                     <div class="mb-2"><strong>Note: </strong>{{ $data?->tab4?->note ?? 'N/A' }}
                                     </div>
@@ -1371,7 +1371,7 @@
                                 <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? 'N/A' }}</div>
                                 <div class="mb-2"><strong>Distance:
                                     </strong>{{ $data?->tab5?->distance_to[$index] ?? 'N/A' }}</div>
-                                    <hr>
+                                    {{-- <hr> --}}
 
                                 @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
                                     <div class="mb-2"><strong>Note: </strong>{{ $data?->tab5?->note ?? 'N/A' }}
@@ -1914,7 +1914,6 @@
     @endif
 </x-layouts.auth>
 <script>
-    // Store Functionality
     document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('submitBtn').addEventListener('click', function(e) {
             e.preventDefault();

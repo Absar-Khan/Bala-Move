@@ -92,6 +92,14 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                @if ($loop->iteration == 2 && ($data?->note[$index] ?? false))
+                                <label for="">Note</label>
+                                <input type="text" name="note" class="form-control" value="{{$data?->note}}">
+                                @endif
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <br>

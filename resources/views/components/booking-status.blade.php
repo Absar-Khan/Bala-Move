@@ -13,8 +13,7 @@
     </button>
 @endif
 
-<x-auth.form form-action="{{ route('bookings.change_status') }}">
-
+<x-auth.form id="bookingForm" form-action="{{ route('bookings.change_status') }}">
     <div class="modal fade" id="statusModal-{{ $itemdata->id }}" data-bs-backdrop="static" data-bs-keyboard="false"
         tabindex="-1" aria-labelledby="modalLabel-{{ $itemdata->id }}" aria-hidden="true">
 
@@ -22,8 +21,8 @@
             <div class="modal-content">
 
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="modalLabel-{{ $itemdata->id }}">Change
-                        status for {{ $itemdata->job_no }}</h1>
+                    <h1 class="modal-title fs-5" id="modalLabel-{{ $itemdata->id }}">Change status for
+                        {{ $itemdata->job_no }}</h1>
 
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -43,9 +42,8 @@
                     </select>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" onclick="changeStatusButton('{{ $itemdata->id }}')"
-                        class="btn btn-primary">Change
-                        Status</button>
+                    <button type="button" id="changeStatusButton" onclick="submitStatusChange({{ $itemdata->id }})"
+                        class="btn btn-primary">Change Status</button>
                 </div>
             </div>
         </div>
@@ -62,16 +60,64 @@
 
                 <div class="modal-body">
                     <input type="date" name="moving_date" value="{{ $itemdata->tab2?->moving_date }}"
-                        class="form-control"  onclick="this.showPicker()" required>
+                        class="form-control" onclick="this.showPicker()" required>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary">Change</button>
+                    <button type="button" class="btn btn-primary" id="changeMovingDateButton">Change</button>
                 </div>
-
             </div>
         </div>
     </div>
 </x-auth.form>
+
+<script>
+    function submitStatusChange(itemId) {
+        let formData = new FormData();
+        formData.append('booking_id', itemId);
+        formData.append('status_change', document.getElementById('status_change').value);
+
+        $.ajax({
+            url: '{{ route('bookings.change_status') }}',
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                $('#statusModal-' + itemId).modal('hide');
+                alert('Status changed successfully!');
+            },
+            error: function(xhr, status, error) {
+                alert('Error: ' + error);
+            }
+        });
+    }
+
+    document.getElementById('changeMovingDateButton').addEventListener('click', function(e) {
+    let formData = new FormData();
+    formData.append('booking_id', '{{ $itemdata->id }}');
+    formData.append('moving_date', document.querySelector('input[name="moving_date"]').value);
+    formData.append('_token', "{{csrf_token()}}");
+
+    let xhr = new XMLHttpRequest();
+    xhr.open('POST', '{{ route('bookings.change_status') }}', true);
+
+    xhr.onload = function() {
+        if (xhr.status === 200) {
+            document.getElementById('changeMovingDateModal-{{ $itemdata->id }}').classList.remove('show');
+            alert('Moving date changed successfully!');
+        } else {
+            alert('Error: ' + xhr.statusText);
+        }
+    };
+
+    xhr.onerror = function() {
+        alert('Error: ' + xhr.statusText);
+    };
+
+    xhr.send(formData);
+});
+
+</script>
 
 <script>
     function changeStatusButton(id) {

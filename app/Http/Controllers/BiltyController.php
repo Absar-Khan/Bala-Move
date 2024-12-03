@@ -83,14 +83,14 @@ class BiltyController extends Controller
 
         return view($this->_directory . '.show', compact('data'));
     }
-    public function receipt($id, $type = null)
+    public function receipt($id, $billty, $type = null)
     {
         $data = $this->_repo->show($id);
 
         if ($data == null) {
             abort(404);
         }
-        return view($this->_directory . '.view_bilty_receipt', compact('data', 'type'));
+        return view($this->_directory . '.view_bilty_receipt', compact('data', 'type', 'billty'));
     }
 
     /**
