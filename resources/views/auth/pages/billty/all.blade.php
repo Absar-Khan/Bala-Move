@@ -53,10 +53,16 @@
                                         <a href="{{ route('bilties.destroy', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
                                             DELETE</a>
-                                        <a href="{{ route('bilties.receipt', $item->id) }}" target="_blank"
+                                        {{-- <a href="{{ route('bilties.receipt', $item->id) }}" target="_blank"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
-                                            View Bill</a>
+                                            View Bill</a> --}}
+
+                                        <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                            data-bs-target="#pdfOptionsModal__{{ $item->id }}">
+                                            <i class="fa fa-plus"></i>
+                                            Bill Option
+                                        </button>
                                         <a href="{{ route('bilties.viewPdf', $item->id) }}" target="_blank"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i> View PDF
@@ -75,6 +81,49 @@
                             </div>
                         </div>
                     </div>
+                    {{-- view bill options --}}
+                    <div class="modal fade" id="pdfOptionsModal__{{ $item->id }}" tabindex="-1"
+                        aria-labelledby="moreOptionsLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="moreOptionsLabel">Bill Options</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <!-- Radio buttons for the different options -->
+                                    <div>
+                                        <input type="radio" id="driverCopy_{{ $item->id }}"
+                                            name="pdfOption_{{ $item->id }}" value="driver" class="pdf-option"
+                                            data-item-id="{{ $item->id }}">
+                                        <label for="driverCopy_{{ $item->id }}">Driver copy</label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" id="consigneeCopy_{{ $item->id }}"
+                                            name="pdfOption_{{ $item->id }}" value="consignee" class="pdf-option"
+                                            data-item-id="{{ $item->id }}">
+                                        <label for="consigneeCopy_{{ $item->id }}">Consignee copy</label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" id="consignerCopy_{{ $item->id }}"
+                                            name="pdfOption_{{ $item->id }}" value="consigner" class="pdf-option"
+                                            data-item-id="{{ $item->id }}">
+                                        <label for="consignerCopy_{{ $item->id }}">Consigner copy</label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" id="transportCopy_{{ $item->id }}"
+                                            name="pdfOption_{{ $item->id }}" value="transport" class="pdf-option"
+                                            data-item-id="{{ $item->id }}">
+                                        <label for="transportCopy_{{ $item->id }}">Transport copy</label>
+                                    </div>
+                                    <button onclick="ViewBill('{{ $item->id }}')" class="btn btn-light m-2">
+                                        <i class="fa fa-eye"></i> View Bill
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 @endforeach
             </tbody>
         </x-auth.datatable>
@@ -88,7 +137,8 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title" id="shareModalLabel">Share Bilty</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <p>Share the bilty details via the following options:</p>
@@ -181,5 +231,16 @@
                 console.error('Error:', error);
                 alert('An error occurred while sharing via WhatsApp');
             });
+    }
+
+    function ViewBill(id) {
+        const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
+
+        if (selectedOption) {
+            const selectedValue = selectedOption.value;;
+            window.open(`/my-account/billty/receipt/${id}/${selectedValue}`, '_blank');
+        } else {
+            alert(`No option selected for item ${id}`);
+        }
     }
 </script>

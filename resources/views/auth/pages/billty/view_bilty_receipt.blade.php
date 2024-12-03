@@ -138,18 +138,20 @@
             </td>
             <td colspan="6" class="header" style="width: 50%;">
 
-                <strong> Name : </strong> XYZ <br> <br>
-                <strong>Address : </strong>Location A <br> <br>
-                <strong>Contact No : </strong>9876543210 <br>
+                <strong> Name : </strong> {{$data?->booking?->name}} <br> <br>
+                <strong>Address : </strong>{{$data?->booking?->company?->address}}<br> <br>
+                <strong>Contact No : </strong>{{$data?->booking?->mobile_number}} <br>
+                <br>
+                <strong>Title : </strong>{{$billty ?? ''}} <br>
 
             </td>
             <td colspan="2" style="width: 30%;">
 
-                <strong> Email:</strong> info@example.com
+                <strong> Email:</strong> {{$data?->booking?->company?->email}}
                 <br> <br>
-                <strong>Website:</strong> www.example.com
+                <strong>Website:</strong> {{$data?->booking?->company?->domain}}
                 <br> <br>
-                <strong>GST No:</strong> 1234567890
+                <strong>GST No:</strong> {{$data?->consignor_gst}}
             </td>
         </tr>
 
@@ -215,8 +217,8 @@
                             <table class="innertable">
                                 <thead>
                                     <tr class="numberlines">
-                                        <th>L.R.No : <span style="font-weight: lighter;">3462</span></th>
-                                        <th>L.R.Date <span style="font-weight: lighter;">03-4-2024</span></th>
+                                        <th>L.R.No : <span style="font-weight: lighter;">{{$data?->lr_number}}</span></th>
+                                        <th>L.R.Date <span style="font-weight: lighter;">{{$data?->lr_date}}</span></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -225,18 +227,18 @@
 
 
                                             <div class="breakheight">
-                                                <strong>From:</strong> Location A
+                                                <strong>From:</strong> {{$data?->from_location}}
                                             </div>
 
                                             <div class="breakheight">
-                                                <strong>To:</strong>Location B
+                                                <strong>To:</strong>{{$data?->to_location}}
                                             </div>
 
                                             <div class="breakheight">
-                                                <strong>Vehicle No:</strong>AB-123-CD
+                                                <strong>Vehicle No:</strong>{{$data?->vehicle_number}}
                                             </div>
                                             <div class="breakheight">
-                                                <strong>Mobile No:</strong>9876543210
+                                                <strong>Mobile No:</strong>{{$data?->mobile_number}}
                                             </div>
 
 
@@ -253,7 +255,7 @@
                             <table class="innertable">
                                 <thead>
                                     <tr class="numberlines">
-                                        <th>AT OWNER'S RISK
+                                        <th>AT {{$data?->risk_carrier}} RISK
                                         </th>
 
                                     </tr>
@@ -271,7 +273,7 @@
                                             <div class="breakheight">
                                                 <strong>Company:</strong>
                                                 <div>
-                                                    XYZ Insurance
+                                                    {{$data?->insurance_company}}
                                                 </div>
                                             </div>
 
@@ -279,7 +281,7 @@
                                                 <strong>Policy No:</strong>
 
                                                 <div>
-                                                    INS-98765
+                                                    {{$data?->policy_number}}
                                                 </div>
                                             </div>
 
@@ -287,7 +289,7 @@
                                                 <strong>Date:</strong>
 
                                                 <div>
-                                                    15-Nov-2024
+                                                   {{$data?->policy_date}}
                                                 </div>
                                             </div>
 
@@ -295,7 +297,7 @@
                                                 <strong>Amount:</strong>
 
                                                 <div>
-                                                    ₹5,000
+                                                    {{$data?->insurance_amount}}
                                                 </div>
                                             </div>
 
@@ -336,7 +338,7 @@
                                             <div class="breakheight" style="padding-top: 10px;">
                                                 <strong> Consignor's Name:</strong>
                                                 <div>
-                                                    Jane Smith
+                                                    {{$data?->booking?->user?->name}}
                                                 </div>
                                             </div>
 
@@ -344,7 +346,7 @@
                                                 <strong>Address:</strong>
 
                                                 <div>
-                                                    123 Street, City
+                                                    {{$data?->consignor_address}}
                                                 </div>
                                             </div>
 
@@ -354,7 +356,7 @@
                                                 <div class="breakheight" style="width: 50%;">
                                                     <strong>GST:</strong>
                                                     <div>
-                                                        33BBBBB1111B2Z6
+                                                        {{$data?->consignor_gst}}
                                                     </div>
                                                 </div>
 
@@ -362,7 +364,7 @@
                                                     <strong>Mobile:</strong>
 
                                                     <div>
-                                                        8765432109
+                                                        {{$data?->consignor_mobile}}
                                                     </div>
                                                 </div>
                                             </div>
@@ -389,12 +391,13 @@
                                             <div class="breakheight">
                                                 <div style="border-bottom: none;">
                                                     <input type="checkbox" id="demoCheckbox" checked name="checkbox"
-                                                        value="1">
+                                                        value="1" {{$data?->gst_payable=='consignor'? 'checked':''}}>
                                                     <label for="demoCheckbox">Consignor</label>
+
                                                 </div>
                                                 <div style="border-bottom: none;">
                                                     <input type="checkbox" id="demoCheckbox" name="checkbox"
-                                                        value="1">
+                                                        value="1" {{$data?->gst_payable=='consignee'? 'checked':''}}>
                                                     <label for="demoCheckbox"> Consignee
                                                     </label>
                                                 </div>
@@ -421,14 +424,14 @@
                                             <div class="breakheight" style="padding-top: 10px;">
                                                 <strong> Consignee's Name:</strong>
                                                 <div>
-                                                    Jane Smith
+                                                    {{$data?->consignee_name}}
                                                 </div>
                                             </div>
                                             <div class="breakheight" style="padding-top: 10px;">
                                                 <strong>Address:</strong>
 
                                                 <div>
-                                                    123 Street, City
+                                                    {{$data?->consignee_address}}
                                                 </div>
                                             </div>
                                             <div
@@ -436,13 +439,13 @@
                                                 <div class="breakheight" style="width: 50%;">
                                                     <strong>GST:</strong>
                                                     <div>
-                                                        33BBBBB1111B2Z6
+                                                        {{$data?->consignee_gst}}
                                                     </div>
                                                 </div>
                                                 <div class="breakheight" style="width: 50%;">
                                                     <strong>Mobile:</strong>
                                                     <div>
-                                                        8765432109
+                                                        {{$data?->consignee_mobile}}
                                                     </div>
                                                 </div>
                                             </div>
@@ -466,10 +469,10 @@
                                                 <div class="charges" style="width: 100%;">
                                                     Demurrage chargeable after ss
                                                     <div>
-                                                        7
+                                                        {{$data?->halting_amount}}
                                                     </div>
                                                     days from L.R. Date Rs<div>
-                                                        200
+                                                        {{$data?->halting_per_day}}
                                                     </div>/day.
                                                     Local transportation & handling charges extra.
                                                 </div>
@@ -536,12 +539,10 @@
                                 <tbody>
                                     <tr>
                                         <td style="border-right: 1px solid black !important; ">
-                                            5
+                                            {{$data?->goods_value}}
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-                                            This consignment will not be detained, diverted, re-routed or re-booked
-                                            without consignee banks written permission Will be delivered at the
-                                            destination
+                                           {{$data?->note}}
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
                                             <table class="innertable" style="height: 114px">
@@ -555,10 +556,10 @@
                                                 <tbody>
                                                     <tr>
                                                         <td style="border-right: 1px solid black !important; ">
-                                                            20
+                                                            {{$data?->actual_weight}}
                                                         </td>
                                                         <td style="  ">
-                                                            20
+                                                            {{$data?->charged_weight}}
                                                         </td>
 
                                                     </tr>
@@ -587,6 +588,7 @@
                                             Freight:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
+                                            {{$data?->freight}}
                                         </td>
                                     </tr>
                                     <tr>
@@ -594,7 +596,7 @@
                                             Loading:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-
+                                            {{$data?->loading}}
                                         </td>
                                     </tr>
                                     <tr>
@@ -602,7 +604,7 @@
                                             Unloading:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-
+                                            {{$data?->unloading}}
                                         </td>
                                     </tr>
                                     <tr>
@@ -610,7 +612,7 @@
                                             Packing:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-
+                                            {{$data?->packing}}
                                         </td>
                                     </tr>
                                     <tr>
@@ -618,6 +620,7 @@
                                             GST:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
+                                            {{$data?->gst_charge}}
                                         </td>
                                     </tr>
                                     <tr>
@@ -625,6 +628,7 @@
                                             Others:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
+                                            {{$data?->other_charges}}
                                         </td>
                                     </tr>
                                 </tbody>
@@ -650,13 +654,13 @@
                                 <tbody>
                                     <tr style="border-bottom: none !important; ">
                                         <td class="center" style="border-bottom: none !important; ">
-                                            5
+                                            {{$data?->goods_value}}
                                         </td>
                                         <td class="center" style="border-bottom: none !important; ">
-                                            67543
+                                            {{$data?->invoice_number}}
                                         </td>
                                         <td class="center" style="border-bottom: none !important; ">
-                                            04-03-2000
+                                            {{$data?->date}}
                                         </td>
                                     </tr>
                                 </tbody>
@@ -670,9 +674,18 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    @php
+                                    $Freight=$data?->freight;
+                                    $loading=$data?->loadind;
+                                    $unloading=$data?->unloading;
+                                    $packing=$data?->packing;
+                                    $gst=$data?->gst_charge;
+                                    $others=$data?->other_charges;
+                                    $total=$Freight+$loading+$unloading+$packing+$gst+ $others;
+                                 @endphp
                                     <tr style=" border: none  !important;">
                                         <td style=" border: none  !important;">
-                                            340282
+                                            {{$total}}
                                         </td>
                                     </tr>
                                 </tbody>
@@ -686,13 +699,7 @@
 
     <h4>
         Note :</h4>
-    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Vel, autem in? Quia ullam molestiae unde illum harum
-        nostrum laborum cupiditate soluta voluptate adipisci consequuntur eveniet explicabo, iure ducimus ex natus quis
-        numquam doloribus? Expedita, dolore ullam quisquam ut provident incidunt ducimus. Doloribus molestiae incidunt
-        maxime! Praesentium minima ex laboriosam eos. Necessitatibus, rerum aperiam libero voluptatem numquam dolor eum
-        possimus quasi sequi dolorum tempora sunt ullam? Deleniti velit nobis doloremque labore accusantium nihil ut
-        facilis iusto dolorem provident, necessitatibus molestias doloribus! Dolorum recusandae porro qui vitae
-        quibusdam quasi sit quod sapiente eius. Odit reiciendis optio modi fugiat fuga ipsum ducimus sunt!</p>
+    <p>{{$data?->note}}</p>
 </body>
 
 </html>

@@ -138,7 +138,7 @@
             </td>
             <td colspan="6" class="header" style="width: 50%;">
 
-                <strong> Name : </strong> XYZ <br> <br>
+                <strong> Name : </strong> {{$data?->name}} <br> <br>
                 <strong>Address : </strong>Location A <br> <br>
                 <strong>Contact No : </strong>9876543210 <br>
 
