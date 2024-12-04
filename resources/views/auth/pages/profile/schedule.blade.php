@@ -108,7 +108,6 @@
                                             <th>Job Id</th>
                                             <th>Representative</th>
                                             <th>Note</th>
-                                            <th>Date</th>
                                             <th>Time</th>
                                         </tr>
                                     </thead>
@@ -122,7 +121,6 @@
                                                 </td>
                                                 <td>{{ $alert?->booking->representative_name() }}</td>
                                                 <td>{{ $alert?->note }}</td>
-                                                <td>{{ $alert?->date }}</td>
                                                 <td>{{ $alert?->time }}</td>
                                             </tr>
                                         @endforeach

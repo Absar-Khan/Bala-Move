@@ -142,7 +142,7 @@
                 <strong>Address : </strong>{{$data?->booking?->company?->address}}<br> <br>
                 <strong>Contact No : </strong>{{$data?->booking?->mobile_number}} <br>
                 <br>
-                <strong>Title : </strong>{{$billty ?? ''}} <br>
+                <strong>Title : </strong>{{$billty ?? ''}} copy<br>
 
             </td>
             <td colspan="2" style="width: 30%;">
