@@ -144,7 +144,6 @@ class MyPdf extends TCPDF
         $this->Cell(0, 10, 'Page ' . $this->getAliasNumPage() . '/' . $this->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
     }
 
-
     public function setTermsCondition($last = null, $terms)
     {
         $this->lastPage = $last;
@@ -172,6 +171,6 @@ class MyPdf extends TCPDF
         ];
         $header_height += count($details) * 5;
 
-        return $header_height + 5;
+        return $header_height + 15;
     }
 }
