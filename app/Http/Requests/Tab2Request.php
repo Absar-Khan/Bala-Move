@@ -26,6 +26,7 @@ class Tab2Request extends FormRequest
     {
         return [
             'moving_date' => 'nullable|date|after_or_equal:today',
+            'visit_date' => 'nullable|date|after_or_equal:today',
             'time' => 'nullable',Rule::in(['Morning', 'Afternoon', 'Evening']),
             'flexible_date' => 'nullable',
             'one_day_advance' => 'nullable',
@@ -41,6 +42,7 @@ class Tab2Request extends FormRequest
             'booking_id.required' => 'Booking ID is required.',
             'company_id.required' => 'Company ID is required.',
             'moving_date.required' => 'Moving date is required.',
+            'visit.required' => 'Visit date is required.',
             'time.required' => 'Time is required.',
             'flexible_date.boolean' => 'Flexible date must be true or false.',
             'one_day_advance.boolean' => 'One day advance packing must be true or false.',

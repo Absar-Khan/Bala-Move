@@ -64,7 +64,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="billMobile" class="form-label">Mobile number</label>
-                                <input type="text" class="form-control" id="billMobile" name="mobile">
+                                <input type="text" class="form-control" name="mobile" id=mobile_number>
                             </div>
                             <div class="mb-3">
                                 <label for="vehicleNumber" class="form-label">Vehicle number</label>

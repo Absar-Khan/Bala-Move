@@ -33,14 +33,14 @@
 <table>
     <tr>
         <td class="thborder"><strong>Name:</strong></td>
-        <td class="thborder" colspan="3">{{ $data->name }}</td>
+        <td class="thborder" colspan="3">{{ $data?->name }}</td>
     </tr>
 
     <tr style="background-color: #f2f2f2;">
         <td class="thborder"><strong>From:</strong></td>
-        <td class="thborder">{{ $data->from }}</td>
+        <td class="thborder">{{ $data?->from }}</td>
         <td class="thborder"><strong>To:</strong></td>
-        <td class="thborder">{{ $data->to }}</td>
+        <td class="thborder">{{ $data?->to }}</td>
     </tr>
 
     <tr>
@@ -150,9 +150,9 @@ Other Services
 <br>
 <br>
 <strong>Yours Sincerely,</strong><br>
-{{ $data->user->name }}<br>
-Contact: {{ $data->user->ph_no }}<br>
-<strong>{{ $data->company->name }}</strong>
+{{ $data?->user?->name }}<br>
+Contact: {{ $data?->user?->ph_no }}<br>
+<strong>{{ $data?->company?->name }}</strong>
 
 <p style="text-align: center;"><strong>If you have any questions concerning this quotation, Please feel free
         to contact us.</strong></p>

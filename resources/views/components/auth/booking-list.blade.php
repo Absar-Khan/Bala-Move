@@ -18,6 +18,7 @@
                     $('#shifting_date').val(data.shifting_date);
                       $('#fromname').val(data.name);
                       $('#toname').val(data.name);
+                      $('#mobile_number').val(data.mobile_number);
                 },
                 error: function(xhr, status, error) {
                     let errorMessage =

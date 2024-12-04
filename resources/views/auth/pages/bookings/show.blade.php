@@ -97,8 +97,8 @@
 
             @if ($data->status === BookingStatus::ONSITE->value)
                 <div class="col-md-3 text-md-end">
-                    <div class="text-muted">Visit Date</div>
-                    <strong>{{ $data?->tab2?->visit_date }}</strong>
+                    <div class="text-muted" style="font-size: 20px;">Visit Date</div>
+                    <strong style="font-size: 20px;"><x-change-visit-date :itemdata="$data" changevisitdate="true"/></strong>
                 </div>
             @endif
         </div>

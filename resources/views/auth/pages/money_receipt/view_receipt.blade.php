@@ -67,8 +67,12 @@
                     {{ $data?->name }}
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Amount (₹):</label>
+                    <label class="form-label">Advance Amount (₹):</label>
                     {{ $data?->payment_amount }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Total Amount (₹):</label>
+                    {{ $data?->total }}
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6">

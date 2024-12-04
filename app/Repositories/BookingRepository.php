@@ -65,19 +65,25 @@ class BookingRepository
             $date = now()->format('Y-m-d');
         }
 
-        $bookings = $this->_model
-            ->whereIn('status', [BookingStatus::CONFIRM->value, BookingStatus::ONSITE->value])
+        $confirmBookings = $this->_model
+            ->where('status', BookingStatus::CONFIRM->value)
             ->whereHas('tab2', function ($query) use ($date) {
                 $query->where('moving_date', $date);
             })
-            ->get()
-            ->groupBy('status');
+            ->get();
 
         $alerts = Reminder::with('booking')->whereDate('date', $date)->get();
 
+        $onsiteBoooking = $this->_model
+            ->where('status', BookingStatus::ONSITE->value)
+            ->whereHas('tab2', function ($query) use ($date) {
+                $query->where('visit_date', $date);
+            })
+            ->get();
+
         $data = [
-            BookingStatus::CONFIRM->value => $bookings->get(BookingStatus::CONFIRM->value, collect()),
-            BookingStatus::ONSITE->value => $bookings->get(BookingStatus::ONSITE->value, collect()),
+            BookingStatus::CONFIRM->value => $confirmBookings,
+            BookingStatus::ONSITE->value => $onsiteBoooking,
             'alerts' => $alerts
         ];
 
@@ -324,7 +330,15 @@ class BookingRepository
             event(new MovingDateUpdated($booking));
         }
     }
+    public function change_visit_date($data)
+    {
+        $booking = $this->checkRecord($data['booking_id']);
 
+        if (isset($data['visit_date'])) {
+            $booking->tab2->visit_date = $data['visit_date'];
+            $booking->tab2->save();
+        }
+    }
     /**
      * Remove the specified resource from storage.
      */
@@ -350,7 +364,6 @@ class BookingRepository
         $data = $this->checkRecord($id);
 
         $pdf = new MyPdf($data);
-
         $pdf->setHeaderText(['logo' => $data->company->logo(), 'name' => $data->company->name, 'address' => 'E-1/7/C-9,Nandanvan Apt,Sec-10,Nerul(W),Navi Mumbai-400706', 'gst' => '27BDEPK1758D1ZP', 'website' =>  $data->company->website, 'email' =>  $data->company->name, 'phone' =>  $data->company->name]);
 
         $pdf->SetCreator(config('app.name'));

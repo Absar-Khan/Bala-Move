@@ -185,6 +185,25 @@ class BookingController extends Controller
         }
     }
 
+    public function change_visit_date(Tab2Request $request)
+    {
+        // dd($request->validated());
+        try {
+            $this->_repo->change_visit_date($request->validated());
+            return redirect()->back()->with('success', 'Visit Date updated successfully');
+        } catch (\Throwable $th) {
+            if ($th instanceof NotFoundHttpException) {
+                $message = $th->getMessage();
+                return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', $message);
+            } elseif ($th instanceof InvalidStageException) {
+                $requiredStage = $th->getRequiredStage();
+                return redirect()->route("create_booking", $requiredStage)->with('error', $th->getMessage());
+            } else {
+                return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong.');
+            }
+        }
+    }
+
     /**
      * Store a newly created resource in storage.
      *
@@ -268,6 +287,7 @@ class BookingController extends Controller
             'move_from' => $data->from,
             'move_to' => $data->to,
             'shifting_date' => $data->tab2->moving_date,
+            'mobile_number' => $data->mobile_number,
         ]);
     }
 

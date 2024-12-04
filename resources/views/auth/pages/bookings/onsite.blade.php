@@ -11,27 +11,32 @@
                 <x-auth.datatable>
                     <thead>
                         <tr>
-                            <th>SR#</th>
+                            {{-- <th>SR#</th> --}}
                             <th>Job Id</th>
                             <th>Date</th>
                             <th>From</th>
                             <th>To</th>
                             <th>Moving Date</th>
+                            <th>Visit Date</th>
                             <th>Status</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($data['all'] as $key => $item)
                             <tr>
-                                <td>{{ $loop->iteration }}</td>
+                                {{-- <td>{{ $loop->iteration }}</td> --}}
                                 <td><a href="{{ route('bookings.show', $item->id) }}">{{ $item->job_no }}</a></td>
                                 <td>{{ $item->created_date }}</td>
                                 <td>{{ $item->from }}</td>
                                 <td>{{ $item->to }}</td>
                                 <td>{{ $item->tab2?->moving }}</td>
                                 <td>
+                                    <x-change-visit-date :itemdata="$item" changevisitdate="true" />
+                                </td>
+                                <td>
                                     <x-booking-status :itemdata="$item" />
                                 </td>
+
                             </tr>
                         @endforeach
                     </tbody>
