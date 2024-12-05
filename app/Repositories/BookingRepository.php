@@ -364,7 +364,7 @@ class BookingRepository
         $data = $this->checkRecord($id);
 
         $pdf = new MyPdf($data);
-        $pdf->setHeaderText(['logo' => $data->company->logo(), 'name' => $data->company->name, 'address' => 'E-1/7/C-9,Nandanvan Apt,Sec-10,Nerul(W),Navi Mumbai-400706', 'gst' => '27BDEPK1758D1ZP', 'website' =>  $data->company->website, 'email' =>  $data->company->name, 'phone' =>  $data->company->name]);
+        $pdf->setHeaderText(['logo' => $data->company->user->profile(), 'name' => $data->company->name, 'address' => 'E-1/7/C-9,Nandanvan Apt,Sec-10,Nerul(W),Navi Mumbai-400706', 'gst' => '27BDEPK1758D1ZP', 'website' =>  $data->company->website, 'email' =>  $data->company->name, 'phone' =>  $data->company->name]);
 
         $pdf->SetCreator(config('app.name'));
         $pdf->SetAuthor(config('app.name'));
