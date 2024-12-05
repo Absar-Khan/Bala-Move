@@ -26,8 +26,7 @@ class UpdateProfileRequest extends FormRequest
         $currentEmail = auth()->user()->email;
 
         return [
-            'f_name' => ['required', 'string', 'max:100'],
-            'l_name' => ['required', 'string', 'max:100'],
+            'owner_name' => ['required', 'string', 'max:100'],
             'username' => ['required', 'string', 'max:200', Rule::unique('users', 'username')->ignore($userId)],
             'email' => ['required', 'email', 'max:200', function ($attribute, $value, $fail) use ($currentEmail) {
                 if ($value !== $currentEmail) {

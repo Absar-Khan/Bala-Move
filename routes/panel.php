@@ -17,7 +17,17 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ReviewsController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
+Auth::routes(
+    [
+        'verify' => true,
+        'login' => false,
+        'register' => false,
+        'logout' => false
+    ]
+);
 
 Route::get('/logout', [HomeController::class, 'logout'])->name('logout');
 

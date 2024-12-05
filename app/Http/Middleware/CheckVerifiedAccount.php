@@ -15,7 +15,6 @@ class CheckVerifiedAccount
      */
     public function handle(Request $request, Closure $next): Response
     {
-        dd('ok');
         if ($request->user()) {
             if ($request->user()->hasVerifiedEmail()) {
                 return redirect()->route('auth');

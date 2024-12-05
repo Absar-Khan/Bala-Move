@@ -14,7 +14,7 @@ class UserDto
     public ?string $password;
     public ?string $type;
     public ?string $company_id;
-    public $company_logo;
+    public $file;
 
     /**
      * Create a new controller instance.
@@ -31,7 +31,7 @@ class UserDto
         $this->password = isset($request['password']) ? $request['password'] : null;
         $this->type = isset($request['type']) ? $request['type'] : null;
         $this->company_id = isset($request['company_id']) ? $request['company_id'] : null;
-        $this->company_logo = isset(request()->company_logo) ? request()->company_logo : null;
+        $this->file = isset(request()->file) ? request()->file : null;
     }
 
     public static function fromRequest($request)
@@ -49,7 +49,7 @@ class UserDto
         $this->password == null ?: $data['password'] = Hash::make($this->password);
         $this->type == null ?: $data['type'] = $this->type;
         $this->company_id == null ?: $data['company_id'] = $this->company_id;
-        $this->company_logo == null ?: $data['image'] = $this->company_logo;
+        $this->file == null ?: $data['image'] = $this->file;
 
         return $data;
     }

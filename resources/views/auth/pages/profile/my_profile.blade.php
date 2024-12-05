@@ -12,15 +12,10 @@
                                 extraclasses="mb-3" label="{{ __('login.username_label') }}" />
                         </div>
 
-                        <div class="col-md-6">
-                            <x-auth.input-field type="text" name="f_name" id="f_name" required="true"
-                                place="{{ __('login.first_name_placeholder') }}" val="{{ auth()->user()->first_name }}"
+                        <div class="col-md-12">
+                            <x-auth.input-field type="text" name="owner_name" id="owner_name" required="true"
+                                place="{{ __('login.first_name_placeholder') }}" val="{{ auth()->user()->name }}"
                                 extraclasses="mb-3" label="{{ __('login.first_name_label') }}" />
-                        </div>
-                        <div class="col-md-6">
-                            <x-auth.input-field type="text" name="l_name" id="l_name" required="true"
-                                place="{{ __('login.last_name_placeholder') }}" val="{{ auth()->user()->last_name }}"
-                                extraclasses="mb-3" label="{{ __('login.last_name_label') }}" />
                         </div>
 
                         <div class="col-md-12">

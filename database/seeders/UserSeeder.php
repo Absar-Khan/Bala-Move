@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory()->count(10)->create();
+        // User::factory()->count(10)->create();
 
         $user1 = new User();
         $user1->username = 'admin';
@@ -42,6 +42,7 @@ class UserSeeder extends Seeder
         $user2->save();
         $user2->assignRole(Constants::COMPANY);
         $user2->file()->create(['name' => 'logo.png', 'path' => 'settings/logo.png', 'type' => Constants::PROFILETYPE]);
+        $user2->file()->create(['name' => 'logo.png', 'path' => 'settings/logo.png', 'type' => Constants::STAMP]);
 
         $company = $user2->company()->create([
             'name' => 'companyname',
@@ -52,8 +53,6 @@ class UserSeeder extends Seeder
             'tag_line' => 'transport company',
             'domain' => 'https://companyname.com',
         ]);
-        $company->file()->create(['name' => 'logo.png', 'path' => 'settings/logo.png', 'type' => Constants::PROFILETYPE]);
-        $company->file()->create(['name' => 'logo.png', 'path' => 'settings/logo.png', 'type' => Constants::STAMP]);
 
         $employee = $company->employee()->create([
             'username' => 'employeecompany',
@@ -64,40 +63,5 @@ class UserSeeder extends Seeder
             'mobile_number' => '23873824'
         ]);
         $employee->file()->create(['name' => 'profile.jpg', 'path' => 'users/profile.png', 'type' => Constants::PROFILETYPE]);
-
-        $user3 = new User();
-        $user3->username = 'newcompany';
-        $user3->name = 'new company';
-        $user3->about = "This is little bit more about my self. I'm the admin of this website.";
-        $user3->email = 'newcompany@gmail.com';
-        $user3->password = Hash::make('company123');
-        $user3->email_verified_at = now();
-        $user3->created_at = now();
-        $user3->mobile_number = "8978678678";
-        $user3->save();
-        $user3->assignRole(Constants::COMPANY);
-        $user3->file()->create(['name' => 'profile.jpg', 'path' => 'users/profile.png', 'type' => Constants::PROFILETYPE]);
-
-        $company2 = $user3->company()->create([
-            'name' => 'companyname',
-            'owner_name' => 'ownername',
-            'ph_no' => '23432',
-            'email' => 'company@gmail.com',
-            'address' => 'This is my company address',
-            'tag_line' => 'transport company',
-            'domain' => 'https://companyname.com',
-        ]);
-        $company2->file()->create(['name' => 'profile.jpg', 'path' => 'users/profile.png', 'type' => Constants::PROFILETYPE]);
-        $company2->file()->create(['name' => 'profile.jpg', 'path' => 'users/profile.png', 'type' => Constants::STAMP]);
-
-        $employee2 = $company2->employee()->create([
-            'username' => 'employeecompany',
-            'name' => 'Company employee',
-            'about' => 'This is about section testing for employee',
-            'email' => 'newemployee@gmail.com',
-            'password' => Hash::make('employee123'),
-            'mobile_number' => '23873824'
-        ]);
-        $employee2->file()->create(['name' => 'profile.jpg', 'path' => 'users/profile.png', 'type' => Constants::PROFILETYPE]);
     }
 }
