@@ -11,12 +11,13 @@
 
             <div class="col-md-6">
                 <x-auth.input-field type="text" name="name" id="name" required=""
-                    place="{{ __('Name') }}" val="{{$booking?->name}}" extraclasses="mb-3" label="{{ __('Name') }}" />
+                    place="{{ __('Name') }}" val="{{ $booking?->name }}" extraclasses="mb-3"
+                    label="{{ __('Name') }}" />
             </div>
 
             <div class="col-md-6">
                 <x-auth.input-field type="number" name="mobile_number" id="mobile_number" required=""
-                    place="{{ __('Mobile Number') }}" val="{{$booking?->mobile_number}}" extraclasses="mb-3"
+                    place="{{ __('Mobile Number') }}" val="{{ $booking?->mobile_number }}" extraclasses="mb-3"
                     label="{{ __('Mobile Number') }}" />
             </div>
         </div>
@@ -24,23 +25,26 @@
         <div class="row">
             <div class="col-md-6">
                 <x-auth.input-field type="text" name="whatsaap" id="whatsaap" required=""
-                    place="{{ __('What’s App No') }}" val="{{$booking?->whatsaap}}" extraclasses="mb-3"
+                    place="{{ __('What’s App No') }}" val="{{ $booking?->whatsaap }}" extraclasses="mb-3"
                     label="{{ __('What’s App No') }}" />
             </div>
             <div class="col-md-6">
                 <x-auth.input-field type="email" name="email" id="email" required=""
-                    place="{{ __('Email') }}" val="{{$booking?->email}}" extraclasses="mb-3" label="{{ __('Email') }}" />
+                    place="{{ __('Email') }}" val="{{ $booking?->email }}" extraclasses="mb-3"
+                    label="{{ __('Email') }}" />
             </div>
         </div>
 
         <div class="row">
             <div class="col-md-6">
                 <x-auth.input-field type="text" name="from" id="from" required=""
-                    place="{{ __('From') }}" val="{{$booking?->from}}" extraclasses="mb-3" label="{{ __('From') }}" />
+                    place="{{ __('From') }}" val="{{ $booking?->from }}" extraclasses="mb-3"
+                    label="{{ __('From') }}" />
             </div>
             <div class="col-md-6">
                 <x-auth.input-field type="text" name="to" id="to" required=""
-                    place="{{ __('To') }}" val="{{$booking?->to}}" extraclasses="mb-3" label="{{ __('To') }}" />
+                    place="{{ __('To') }}" val="{{ $booking?->to }}" extraclasses="mb-3"
+                    label="{{ __('To') }}" />
             </div>
         </div>
 

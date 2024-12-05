@@ -58,6 +58,7 @@ class UserController extends Controller
             return redirect()->route('myprofile')->with('success', 'Profile Updated succesfully');
         } catch (\Throwable $th) {
             $message = $th->getMessage();
+            dd($message);
             if ($th instanceof NotFoundHttpException) {
                 return redirect()->route('myprofile')->with('error', $message);
             } else {
@@ -68,8 +69,8 @@ class UserController extends Controller
 
     public function discount_setting()
     {
-        $value=DefaultValue::first();
-        return view($this->_directory . '.discount_setting',compact('value'));
+        $value = DefaultValue::first();
+        return view($this->_directory . '.discount_setting', compact('value'));
     }
 
     public function date_discount_setting()

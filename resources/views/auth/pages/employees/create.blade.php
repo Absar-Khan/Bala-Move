@@ -21,7 +21,7 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            <x-auth.input-field type="file" name="company_logo" id="company_logo" required="true"
+                            <x-auth.input-field type="file" name="file" id="file" required="true"
                                 place="{{ __('Profile') }}" val="" extraclasses="mb-3"
                                 label="{{ __('Profile') }}" onchange="previewFile(event, 'logo-preview')" />
                             <img id="logo-preview" src="#" alt="Logo Preview"

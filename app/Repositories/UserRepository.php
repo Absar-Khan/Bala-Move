@@ -35,7 +35,6 @@ class UserRepository
         $this->_model = new User();
         $this->_companyModel = new Company();
         $this->_defaultModel = new DefaultValue();
-
     }
 
     /**

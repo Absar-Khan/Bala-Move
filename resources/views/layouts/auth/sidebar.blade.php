@@ -8,7 +8,7 @@
     <div class="sidebar-content">
         <div class="sidebar-user">
             @if (auth()->user()->hasRole(App\Constants\Constants::COMPANY))
-                <img src="{{ auth()->user()->company->logo() }}"
+                <img src="{{ auth()->user()->profile() }}"
                     style="width: auto; height: auto; max-width: 100%; max-height: 100%;"
                     alt="{{ auth()->user()->name }}" />
             @else
@@ -128,12 +128,12 @@
                         <li class="sidebar-item">
                             <a class="sidebar-link" href="{{ route('carconditions.index') }}">Car Condition</a>
                         </li>
-                        <li class="sidebar-item {{ request()->route()->getName() == 'quotations.index' ? 'active' : '' }}">
-                        <a class="sidebar-link" href="{{ route('quotations.index', BookingStatus::ALL) }}">
-                            <span
-                                class="align-middle">Quotation</span>
-                        </a>
-                    </li>
+                        <li
+                            class="sidebar-item {{ request()->route()->getName() == 'quotations.index' ? 'active' : '' }}">
+                            <a class="sidebar-link" href="{{ route('quotations.index', BookingStatus::ALL) }}">
+                                <span class="align-middle">Quotation</span>
+                            </a>
+                        </li>
                     </ul>
                 </li>
             @endif

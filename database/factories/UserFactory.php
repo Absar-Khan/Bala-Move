@@ -26,12 +26,15 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        $name = fake()->name();
+        $uniqueUsername = Str::slug($name) . '_' . fake()->unique()->numberBetween(1000, 9999);
+
         return [
-            'username'=>'companyname',
-            'name' => fake()->name(),
-            'about'=>fake()->text(20),
+            'username' => $uniqueUsername,
+            'name' => $name,
+            'about' => fake()->text(20),
             'email' => fake()->unique()->safeEmail(),
-            'mobile_number'=>fake()->phoneNumber,
+            'mobile_number' => fake()->phoneNumber(),
             'email_verified_at' => now(),
             'password' => Hash::make('company123'),
             'remember_token' => Str::random(10),
@@ -43,7 +46,7 @@ class UserFactory extends Factory
      */
     public function unverified(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn(array $attributes) => [
             'email_verified_at' => null,
         ]);
     }
@@ -51,17 +54,23 @@ class UserFactory extends Factory
     public function configure(): static
     {
         return $this->afterCreating(function (User $user) {
+
             $user->assignRole(Constants::COMPANY);
-            $user->company()->create(
-                [            'name' => $this->faker->company,
-                'owner_name' => $this->faker->name,
-                'ph_no' => $this->faker->phoneNumber,
-                'email' => $this->faker->unique()->safeEmail,
-                'address' => $this->faker->address,
-                'tag_line' => $this->faker->catchPhrase,
-                'domain' => $this->faker->domainName,
-                'status' => $this->faker->randomElement([0, 1]),]
+
+            $company = $user->company()->create(
+                [
+                    'name' => $this->faker->company,
+                    'owner_name' => $this->faker->name,
+                    'ph_no' => $this->faker->phoneNumber,
+                    'email' => $this->faker->unique()->safeEmail,
+                    'address' => $this->faker->address,
+                    'tag_line' => $this->faker->catchPhrase,
+                    'domain' => $this->faker->domainName,
+                    'status' => $this->faker->randomElement([0, 1]),
+                ]
             );
+            $company->file()->create(['name' => 'logo.png', 'path' => 'settings/logo.png', 'type' => Constants::LOGOTYPE]);
+            $company->file()->create(['name' => 'logo.png', 'path' => 'settings/logo.png', 'type' => Constants::STAMP]);
         });
     }
 }
