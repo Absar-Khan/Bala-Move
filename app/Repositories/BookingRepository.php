@@ -252,6 +252,7 @@ class BookingRepository
 
         $booking->update();
         $booking->tab2->update(['moving_date' => $data['moving_date']]);
+        return $data['moving_date'];
     }
 
     public function discount($data)

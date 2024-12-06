@@ -75,7 +75,9 @@
                                         @foreach ($bookings['onsite'] as $onsite)
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $onsite?->job_no }}</td>
+                                                <td><a
+                                                        href="{{ route('bookings.show', $onsite?->id) }}">{{ $onsite?->job_no }}</a>
+                                                </td>
                                                 <td>{{ $onsite?->representative_name() }}</td>
                                                 <td>{{ $onsite?->from }}</td>
                                                 <td>{{ $onsite?->to }}</td>

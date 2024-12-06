@@ -3,8 +3,8 @@
 @endphp
 
 @if (isset($changedate))
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-        data-bs-target="#changeMovingDateModal-{{ $itemdata->id }}">
+    <button type="button" class="btn btn-primary"  data-bs-toggle="modal"
+        data-bs-target="#changeMovingDateModal-{{ $itemdata->id }}" >
         {{ $itemdata->tab2?->moving }}
     </button>
 @else
@@ -42,7 +42,7 @@
                     </select>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" id="changeStatusButton" onclick="submitStatusChange({{ $itemdata->id }})"
+                    <button type="button" id="changeStatusButton"
                         class="btn btn-primary">Change Status</button>
                 </div>
             </div>
@@ -69,59 +69,62 @@
         </div>
     </div>
 </x-auth.form>
-
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
 <script>
-    function submitStatusChange(itemId) {
-        let formData = new FormData();
-        formData.append('booking_id', itemId);
-        formData.append('status_change', document.getElementById('status_change').value);
+    $('#changeStatusButton').on('click', function(e) {
+    e.preventDefault();
 
-        $.ajax({
-            url: '{{ route('bookings.change_status') }}',
-            method: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function(response) {
-                $('#statusModal-' + itemId).modal('hide');
-                alert('Status changed successfully!');
-            },
-            error: function(xhr, status, error) {
-                alert('Error: ' + error);
-            }
-        });
-    }
+    let formData = {
+        booking_id: '{{ $itemdata->id }}',
+        status_change: $('#status_change').val(),
+        _token: "{{ csrf_token() }}"
+    };
 
-    document.getElementById('changeMovingDateButton').addEventListener('click', function(e) {
-    let formData = new FormData();
-    formData.append('booking_id', '{{ $itemdata->id }}');
-    formData.append('moving_date', document.querySelector('input[name="moving_date"]').value);
-    formData.append('_token', "{{csrf_token()}}");
-
-    let xhr = new XMLHttpRequest();
-    xhr.open('POST', '{{ route('bookings.change_status') }}', true);
-
-    xhr.onload = function() {
-        if (xhr.status === 200) {
-            document.getElementById('changeMovingDateModal-{{ $itemdata->id }}').classList.remove('show');
-            alert('Moving date changed successfully!');
-        } else {
+    $.ajax({
+        url: '{{ route('bookings.change_status') }}',
+        type: 'POST',
+        data: formData,
+        success: function(response) {
+            $('#statusModal-{{ $itemdata->id }}').modal('hide');
+            alert('Status changed successfully!!');
+            location.reload();
+        },
+        error: function(xhr) {
             alert('Error: ' + xhr.statusText);
         }
+    });
+});
+
+    $('#changeMovingDateButton').on('click', function(e) {
+    e.preventDefault();
+
+    let formData = {
+        booking_id: '{{ $itemdata->id }}',
+        moving_date: $('input[name="moving_date"]').val(),
+        status_change: $('#status_change').val(),
+        _token: "{{ csrf_token() }}"
     };
 
-    xhr.onerror = function() {
-        alert('Error: ' + xhr.statusText);
-    };
-
-    xhr.send(formData);
+    $.ajax({
+        url: '{{ route('bookings.change_status') }}',
+        type: 'POST',
+        data: formData,
+        success: function(response) {
+            $('#changeMovingDateModal-{{ $itemdata->id }}').modal('hide');
+            alert('Moving date changed successfully!');
+            location.reload();
+        },
+        error: function(xhr) {
+            alert('Error: ' + xhr.statusText);
+        }
+    });
 });
 
 </script>
 
-<script>
+{{-- <script>
     function changeStatusButton(id) {
         $('#statusModal-' + id).modal('hide')
         $('#changeMovingDateModal-' + id).modal('show')
     }
-</script>
+</script> --}}
