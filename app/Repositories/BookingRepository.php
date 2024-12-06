@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\PDF\MyPdf;
 use App\Dto\AddCrew;
+use App\Dto\AddVehicleDto;
 use App\Dto\BookingDto;
 use App\Dto\BookingForm\Tab2Dto;
 use App\Dto\CancelBookingDto;
@@ -24,6 +25,7 @@ use App\Models\BookingPermission;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use App\Helper\InvalidStageException;
 use App\Models\Reminder;
+use App\View\Components\AddVehicle;
 use Carbon\Carbon;
 
 class BookingRepository
@@ -149,6 +151,16 @@ class BookingRepository
         $booking = $this->checkRecord($dataArr['booking_id']);
 
         $booking->crew_name = $dataArr['crew_name'];
+        $booking->update();
+
+        return $booking;
+    }
+    public function add_vehicle_number(AddVehicleDto $data)
+    {
+        $dataArr = $data->toArray();
+        $booking = $this->checkRecord($dataArr['booking_id']);
+
+        $booking->vehicle_number = $dataArr['vehicle_number'];
         $booking->update();
 
         return $booking;

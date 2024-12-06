@@ -10,14 +10,16 @@ class AddVehicle extends Component
 {
     public $booking_id;
     public $type;
+    public $bookingdata;
 
     /**
      * Create a new component instance.
      */
-    public function __construct($referid, $type = "Booking")
+    public function __construct($referid, $type = "Booking",$bookingdata)
     {
         $this->booking_id = $referid;
         $this->type = $type;
+        $this->bookingdata = $bookingdata;
     }
 
     /**

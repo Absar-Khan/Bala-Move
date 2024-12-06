@@ -1,10 +1,10 @@
-<button type="button" class="ms-3 btn btn-primary" data-bs-toggle="modal"
-    data-bs-target="#completeBooking-{{ $booking->id }}">
-    Completed?
-</button>
+<div class="form-check form-switch ms-3">
+    <input class="form-check-input" type="checkbox" id="completeBooking-{{ $booking->id }}">
+    {{-- <label class="form-check-label" for="completeBooking-{{ $booking->id }}">Completed?</label> --}}
+</div>
 
 <x-auth.form form-action="{{ route('bookings.complete') }}">
-    <div class="modal fade" id="completeBooking-{{ $booking->id }}" data-bs-backdrop="static" data-bs-keyboard="false"
+    <div class="modal fade" id="completeBookingModal-{{ $booking->id }}" data-bs-backdrop="static" data-bs-keyboard="false"
         tabindex="-1" aria-labelledby="completeBooking-{{ $booking->id }}Label" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -53,4 +53,17 @@
             }
         });
     }
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const switchToggle = document.getElementById('completeBooking-{{ $booking->id }}');
+        const modalId = 'completeBookingModal-{{ $booking->id }}';
+
+        switchToggle.addEventListener('change', function () {
+            if (this.checked) {
+                const modal = new bootstrap.Modal(document.getElementById(modalId));
+                modal.show();
+            }
+        });
+    });
 </script>

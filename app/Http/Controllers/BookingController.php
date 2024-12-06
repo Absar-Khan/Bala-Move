@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Dto\AddCrew;
+use App\Dto\AddVehicleDto;
+use App\Http\Requests\AddVehicleRequest;
 use App\Notifications\ShareBookingWhatsApp;
 use App\Dto\BookingDto;
 use App\Dto\CancelBookingDto;
@@ -227,9 +229,20 @@ class BookingController extends Controller
 
     public function add_crew(AddCrewRequest $request)
     {
+        // dd($request->validated());
         try {
             $this->_repo->add_crew(AddCrew::fromRequest($request->validated()));
-            return redirect()->back()->with('success', 'Booking successfully created.');
+            return redirect()->back()->with('success', 'Crew successfully created.');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', 'Something went wrong. Please try again.');
+        }
+    }
+    public function add_vehicle_number(AddVehicleRequest $request)
+    {
+        // dd($request->validated());
+        try {
+            $this->_repo->add_vehicle_number(AddVehicleDto::fromRequest($request->validated()));
+            return redirect()->back()->with('success', 'vehicle number successfully created.');
         } catch (\Throwable $th) {
             return redirect()->back()->with('error', 'Something went wrong. Please try again.');
         }

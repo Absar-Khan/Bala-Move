@@ -23,7 +23,7 @@ class AddCrewRequest extends FormRequest
     {
         return [
             'booking_id' => 'required|exists:bookings,id',
-            'name' => 'required|string'
+            'name' => 'required|array'
         ];
     }
 }
