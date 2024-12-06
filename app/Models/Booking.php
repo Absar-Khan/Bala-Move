@@ -47,6 +47,7 @@ class Booking extends Model
         'email_sent',
         'discount',
         'crew_name',
+        'vehicle_number',
         'dispatch_note',
     ];
 
@@ -58,6 +59,11 @@ class Booking extends Model
     {
         return json_decode($value, true) ?? [];
     }
+    public function getCrewNameAttribute($value)
+{
+    $names = json_decode($value, true) ?? [];
+    return implode(',', $names);
+}
 
     public function getSizeFromAttribute($value)
     {

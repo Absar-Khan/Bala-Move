@@ -36,6 +36,7 @@ return new class extends Migration
             $table->string('reminder_note')->nullable();
             $table->string('dispatch_note')->nullable();
             $table->string('crew_name')->nullable();
+            $table->string('vehicle_number')->nullable();
             $table->integer('discount')->nullable();
             $table->string('status')->default(BookingStatus::NEW);
             $table->string('stage')->default(1);

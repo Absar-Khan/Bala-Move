@@ -89,6 +89,7 @@ Route::group(
             Route::post('cancel-booking', 'cancel_booking')->name('cancel')->middleware('can:all_bookings');
             Route::post('complete-booking', 'complete_booking')->name('complete')->middleware('can:all_bookings');
             Route::post('add-crew', 'add_crew')->name('add_crew')->middleware('can:all_bookings');
+            Route::post('add-vehicle-number', 'add_vehicle_number')->name('add_vehicle_number')->middleware('can:all_bookings');
             Route::post('add-dispatch', 'add_dispatch_note')->name('add_dispatch')->middleware('can:all_bookings');
 
             Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');

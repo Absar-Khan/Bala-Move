@@ -57,10 +57,11 @@
                                     <td colspan="6">
                                         <div class="row">
                                             <div class="col-md-12 d-flex flex-wrap gap-3">
-                                                <a href="{{ route('carconditions.create', $item->id) }}" class="btn btn-outline-warning">
+                                                {{-- <a href="{{ route('carconditions.create', $item->id) }}" class="btn btn-outline-warning">
                                                     <i class="align-middle me-1 fas fa-plus"></i> Add Vehicle
-                                                </a>
-                                                <x-add-crew referid="{{ $item->id }}" type="Booking" />
+                                                </a> --}}
+                                                <x-add-vehicle referid="{{ $item->id }}" type="Booking" :bookingdata="$item"/>
+                                                <x-add-crew referid="{{ $item->id }}" type="Booking" :bookingdata="$item"/>
                                                 <x-booking-status :itemdata="$item" changedate="true" />
                                                 <x-complete-booking :booking="$item" />
                                                 <x-cancel-booking bookingid="{{ $item->id }}" />

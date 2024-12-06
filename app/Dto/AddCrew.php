@@ -5,7 +5,7 @@ namespace App\Dto;
 class AddCrew
 {
     public ?string $booking_id;
-    public ?string $name;
+    public ?array $name;
 
     /**
      * Create a new controller instance.
