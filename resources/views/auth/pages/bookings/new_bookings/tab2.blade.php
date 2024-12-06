@@ -100,5 +100,6 @@
         dateFormat: "Y-m-d",
         disableMobile: "true",
         minDate: "today",
+        defaultDate: "{{ $date?->discount_date ?? 'today' }}",
     });
 </script>

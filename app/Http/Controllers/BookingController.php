@@ -126,8 +126,12 @@ class BookingController extends Controller
     {
         // dd($request->validated());
         try {
-            $this->_repo->change_status($request->validated());
-            return redirect()->back()->with('success', 'Status updated');
+
+            $date=$this->_repo->change_status($request->validated());
+            return response()->json([
+                'update_date' => $date
+            ]);
+            // return redirect()->back()->with('success', 'Status updated');
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage();
