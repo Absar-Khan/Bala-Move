@@ -60,4 +60,10 @@ class Bill extends Model
         'remarks',
         'payment_type',
     ];
+    public function booking()
+{
+    return $this->belongsTo(Booking::class,'booking_id');
 }
+}
+
+
