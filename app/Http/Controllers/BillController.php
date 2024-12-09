@@ -155,7 +155,7 @@ class BillController extends Controller
             abort(404, 'Bill not found');
         }
 
-        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
+        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data','type'));
         return $pdf->download('bill_' . $id . '.pdf');
     }
     public function viewPdf($id, $type = null)
@@ -165,7 +165,7 @@ class BillController extends Controller
         if (!$data) {
             abort(404, 'Bill not found');
         }
-        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
+        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data','type'));
         return $pdf->stream('bill_' . $id . '.pdf');
     }
 }
