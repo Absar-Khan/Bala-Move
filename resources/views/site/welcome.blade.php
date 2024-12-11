@@ -1,3 +1,4 @@
+
 <x-layouts.guest page-title="">
     <section id="ft-slider-3" class="ft-slider-section-3">
         <rs-module-wrap id="rev_slider_29_1_wrapper" data-alias="slider-8" data-source="gallery"

@@ -75,17 +75,32 @@
         <div class="row">
             <div class="col-md-6">
                 <div class="password-field position-relative">
-                    <x-auth.input-field type="password" name="password" id="password" required="true"
-                        place="{{ __('*******') }}" val="" label="{{ __('Password') }}" />
-                    <span><i class="bi bi-eye-slash passwordToggler"></i></span>
+                    <x-auth.input-field
+                        type="password"
+                        name="password"
+                        id="password"
+                        required="true"
+                        place="{{ __('*******') }}"
+                        val=""
+                        label="{{ __('Password') }}" />
+                    <span class="position-absolute end-0 me-3" style="bottom: 12px">
+                        <i class="fa fa-eye-slash passwordToggler" data-target="password"></i>
+                    </span>
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="password-field position-relative">
-                    <x-auth.input-field type="password" name="password_confirmation" id="password_confirmation"
-                        required="true" place="{{ __('*******') }}" val=""
+                    <x-auth.input-field
+                        type="password"
+                        name="password_confirmation"
+                        id="password_confirmation"
+                        required="true"
+                        place="{{ __('*******') }}"
+                        val=""
                         label="{{ __('Confirm Password') }}" />
-                    <span><i class="bi bi-eye-slash passwordToggler"></i></span>
+                    <span class="position-absolute end-0 me-3" style="bottom: 12px">
+                        <i class="fa fa-eye-slash passwordToggler" data-target="password_confirmation"></i>
+                    </span>
                 </div>
             </div>
         </div>
@@ -116,3 +131,22 @@
         </p>
     </div>
 </x-layouts.login>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const togglers = document.querySelectorAll(".passwordToggler");
+
+        togglers.forEach(toggler => {
+            toggler.addEventListener("click", function () {
+                const targetId = this.getAttribute("data-target");
+                const passwordField = document.getElementById(targetId);
+
+                if (passwordField) {
+                    const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+                    passwordField.setAttribute("type", type);
+                    this.classList.toggle("fa-eye-slash");
+                    this.classList.toggle("fa-eye");
+                }
+            });
+        });
+    });
+</script>

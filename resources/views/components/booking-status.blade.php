@@ -42,7 +42,7 @@
                     </select>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" id="changeStatusButton"
+                    <button type="submit" id="changeStatusButton"
                         class="btn btn-primary">Change Status</button>
                 </div>
             </div>
@@ -71,30 +71,6 @@
 </x-auth.form>
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
 <script>
-    $('#changeStatusButton').on('click', function(e) {
-    e.preventDefault();
-
-    let formData = {
-        booking_id: '{{ $itemdata->id }}',
-        status_change: $('#status_change').val(),
-        _token: "{{ csrf_token() }}"
-    };
-
-    $.ajax({
-        url: '{{ route('bookings.change_status') }}',
-        type: 'POST',
-        data: formData,
-        success: function(response) {
-            $('#statusModal-{{ $itemdata->id }}').modal('hide');
-            alert('Status changed successfully!!');
-            location.reload();
-        },
-        error: function(xhr) {
-            alert('Error: ' + xhr.statusText);
-        }
-    });
-});
-
     $('#changeMovingDateButton').on('click', function(e) {
     e.preventDefault();
 
