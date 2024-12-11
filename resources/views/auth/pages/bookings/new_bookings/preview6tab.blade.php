@@ -117,69 +117,70 @@
 
                 <div class="row custom-inline-form">
 
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <h6 class="fw-bold">{{ __('Moving Date') }}</h6>
                         <p>{{ $data?->tab2?->moving_date ?? __('No date set') }}</p>
                     </div>
 
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <h6 class="fw-bold">{{ __('Time') }}</h6>
                         <p>{{ $data?->tab2?->time ?? __('No time selected') }}</p>
                     </div>
 
-                </div>
+                    <div class="col-md-4 d-flex align-items-center justify-content-between">
+                        {{-- <div class="d-flex align-items-center"
+                            style="color: #FB6946; border: dotted; padding: 22px; white-space: nowrap;">
+                            Upto 25% Off on Red Marked Dates
+                        </div> --}}
 
-                <div class="col-md-12 d-flex align-items-center justify-content-between">
-                    <div class="d-flex align-items-center"
-                        style="color: #FB6946; border: dotted; padding: 22px; white-space: nowrap;">
-                        Upto 25% Off on Red Marked Dates
-                    </div>
+                        <div id="service_type" class="ms-3">
+                            <div class="row">
+                                <?php
+                        // Define the service options
+                        $serviceOptions = [
+                            'House' => [
+                                'label' => 'Selected date is flexible',
+                                'checked' => (is_array(old('service_type')) && in_array('House', old('service_type'))) ||
+                                            (isset($booking) && in_array('House', explode(',', $data->service_type))) ||
+                                            ($data->tab2->flexible_date ?? 0)
+                            ],
+                            'Office' => [
+                                'label' => 'One day advance packing',
+                                'checked' => (is_array(old('service_type')) && in_array('Office', old('service_type'))) ||
+                                            (isset($booking) && in_array('Office', explode(',', $data->service_type))) ||
+                                            ($data->tab2->one_day_advance ?? 0)
+                            ],
+                            'Car' => [
+                                'label' => 'Shifting in 2 days',
+                                'checked' => (is_array(old('service_type')) && in_array('Car', old('service_type'))) ||
+                                            (isset($booking) && in_array('Car', explode(',', $data->service_type))) ||
+                                            ($data->tab2->shift_in_2_days ?? 0)
+                            ],
+                        ];
 
-                    <div id="service_type" class="ms-3">
-                        <div class="row">
-                            <?php
-                    // Define the service options
-                    $serviceOptions = [
-                        'House' => [
-                            'label' => 'Selected date is flexible',
-                            'checked' => (is_array(old('service_type')) && in_array('House', old('service_type'))) ||
-                                        (isset($booking) && in_array('House', explode(',', $data->service_type))) ||
-                                        ($data->tab2->flexible_date ?? 0)
-                        ],
-                        'Office' => [
-                            'label' => 'One day advance packing',
-                            'checked' => (is_array(old('service_type')) && in_array('Office', old('service_type'))) ||
-                                        (isset($booking) && in_array('Office', explode(',', $data->service_type))) ||
-                                        ($data->tab2->one_day_advance ?? 0)
-                        ],
-                        'Car' => [
-                            'label' => 'Shifting in 2 days',
-                            'checked' => (is_array(old('service_type')) && in_array('Car', old('service_type'))) ||
-                                        (isset($booking) && in_array('Car', explode(',', $data->service_type))) ||
-                                        ($data->tab2->shift_in_2_days ?? 0)
-                        ],
-                    ];
-
-                    // Loop through the service options
-                    foreach ($serviceOptions as $value => $option):
-                        if ($option['checked']): // Only show checked options
-                    ?>
-                            <div class="col-md-4 d-flex align-items-center mb-2">
-                                <div class="form-check">
-                                    <input type="checkbox" name="service_type[]" value="<?= $value ?>"
-                                        id="service_type_<?= strtolower($value) ?>" class="form-check-input" checked
-                                        disabled>
-                                    <label for="service_type_<?= strtolower($value) ?>"
-                                        class="form-check-label ms-2"><?= $option['label'] ?></label>
+                        // Loop through the service options
+                        foreach ($serviceOptions as $value => $option):
+                            if ($option['checked']): // Only show checked options
+                        ?>
+                                <div class="col-md-4 d-flex align-items-center mb-2">
+                                    <div class="form-check">
+                                        <input type="checkbox" name="service_type[]" value="<?= $value ?>"
+                                            id="service_type_<?= strtolower($value) ?>" class="form-check-input" checked
+                                            disabled>
+                                        <label for="service_type_<?= strtolower($value) ?>"
+                                            class="form-check-label ms-2" style="white-space: nowrap"><?= $option['label'] ?></label>
+                                    </div>
                                 </div>
+                                <?php
+                        endif;
+                    endforeach;
+                    ?>
                             </div>
-                            <?php
-                    endif;
-                endforeach;
-                ?>
                         </div>
                     </div>
+
                 </div>
+
             </x-auth.card>
 
 

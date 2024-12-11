@@ -6,14 +6,22 @@
             place="{{ __('login.email_placeholder') }}" val="" extraclasses="mb-3"
             label="{{ __('login.email_label') }}" />
 
-        <div class="mb-3">
-            <div class="password-field position-relative">
-                <x-auth.input-field type="password" name="password" id="password" required="true"
-                    place="{{ __('login.password_placeholder') }}" val=""
-                    label="{{ __('login.password_label') }}" />
-                <span><i class="bi bi-eye-slash passwordToggler"></i></span>
+            <div class="mb-3">
+                <div class="password-field position-relative">
+                    <x-auth.input-field
+                        type="password"
+                        name="password"
+                        id="password"
+                        required="true"
+                        place="{{ __('login.password_placeholder') }}"
+                        val=""
+                        label="{{ __('login.password_label') }}"
+                    />
+                    <span class="position-absolute end-0 me-3" style="bottom: 12px">
+                        <i class="fa fa-eye-slash passwordToggler" id="passwordToggle"></i>
+                    </span>
+                </div>
             </div>
-        </div>
 
         <div class="my-4">
             <div class="form-check">
@@ -49,3 +57,16 @@
     @endif
 
 </x-layouts.login>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const passwordField = document.getElementById("password");
+        const toggleIcon = document.getElementById("passwordToggle");
+
+        toggleIcon.addEventListener("click", function () {
+            const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+            passwordField.setAttribute("type", type);
+            this.classList.toggle("fa-eye-slash");
+            this.classList.toggle("fa-eye");
+        });
+    });
+</script>
