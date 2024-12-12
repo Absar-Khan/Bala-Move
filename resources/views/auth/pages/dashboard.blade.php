@@ -50,7 +50,7 @@
                         <x-auth.card>
                             <div class="row">
                                 <div class="col mt-0">
-                                    <h5 class="card-title">Total Confirmed Bookings</h5>
+                                    <h5 class="card-title">Confirmed Bookings</h5>
                                 </div>
 
                                 <div class="col-auto">
@@ -82,13 +82,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="col-xl-6 col-xxl-7">
-            <x-auth.card>
-                <div class="chart chart-sm">
-                    <div id="datetimepicker-dashboard"></div>
-                </div>
-            </x-auth.card>
         </div>
         @endif
         @if (auth()->user()->hasRole(App\Constants\Constants::SUPERADMIN))
@@ -130,7 +123,7 @@
                             <h1 class="display-5 mt-1 mb-3">{{$totalenquires}}</h1>
                         </x-auth.card>
                     </div>
-                    <div class="col-sm-6">
+                    {{-- <div class="col-sm-6">
                         <x-auth.card>
                             <div class="row">
                                 <div class="col mt-0">
@@ -147,93 +140,11 @@
                             </div>
                             <h1 class="display-5 mt-1 mb-3">0</h1>
                         </x-auth.card>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
-        </div>
-        <div class="col-xl-6 col-xxl-7">
-            <x-auth.card>
-                <div class="chart chart-sm">
-                    <div id="datetimepicker-dashboard"></div>
-                </div>
-            </x-auth.card>
         </div>
         @endif
-        <div class="col-xl-6 col-xxl-5 d-flex">
-            <div class="w-100">
-                <div class="row">
-                    <div class="col-sm-6">
-                        <x-auth.card>
-                            <div class="row">
-                                <div class="col mt-0">
-                                    <h5 class="card-title">Sales Today</h5>
-                                </div>
-
-                                <div class="col-auto">
-                                    <div class="avatar">
-                                        <div class="avatar-title rounded-circle bg-primary-dark">
-                                            <i class="align-middle" data-feather="truck"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <h1 class="display-5 mt-1 mb-3">2.562</h1>
-                        </x-auth.card>
-
-                        <x-auth.card>
-                            <div class="row">
-                                <div class="col mt-0">
-                                    <h5 class="card-title">Total users</h5>
-                                </div>
-
-                                <div class="col-auto">
-                                    <div class="avatar">
-                                        <div class="avatar-title rounded-circle bg-primary-dark">
-                                            <i class="align-middle" data-feather="users"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <h1 class="display-5 mt-1 mb-3">17.212</h1>
-                        </x-auth.card>
-                    </div>
-                    <div class="col-sm-6">
-                        <x-auth.card>
-                            <div class="row">
-                                <div class="col mt-0">
-                                    <h5 class="card-title">Total Earnings</h5>
-                                </div>
-
-                                <div class="col-auto">
-                                    <div class="avatar">
-                                        <div class="avatar-title rounded-circle bg-primary-dark">
-                                            <i class="align-middle" data-feather="dollar-sign"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <h1 class="display-5 mt-1 mb-3">$24.300</h1>
-                        </x-auth.card>
-                        <x-auth.card>
-                            <div class="row">
-                                <div class="col mt-0">
-                                    <h5 class="card-title">Pending Orders</h5>
-                                </div>
-
-                                <div class="col-auto">
-                                    <div class="avatar">
-                                        <div class="avatar-title rounded-circle bg-primary-dark">
-                                            <i class="align-middle" data-feather="shopping-cart"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <h1 class="display-5 mt-1 mb-3">43</h1>
-                        </x-auth.card>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 
     <div class="row">
