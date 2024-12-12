@@ -150,7 +150,7 @@
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <p>Stamp & Seal:</p>
                                 @if ($data)
-                                    <img src="{{ $data->fileUrl('logo') }}" alt="Stamp" style="width: 100px;">
+                                    <img src="{{ $data->fileUrl('stamp') }}" alt="Stamp" style="width: 100px;">
                                 @else
                                     <span>No Stamp</span>
                                 @endif
