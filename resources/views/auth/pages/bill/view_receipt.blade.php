@@ -4,12 +4,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Form Design (Updated)</title>
+    <title>{{ ucfirst($type) }}</title>
     <style>
         body {
             font-family: Arial, sans-serif;
             font-size: 12px;
             margin: 20px;
+            background-color: #ffffff;
+            color: #000000;
         }
 
         table {
@@ -26,6 +28,8 @@
         .header {
             text-align: center;
             font-size: 14px;
+            background-color: #333;
+            color: #fff;
         }
 
         .spacer {
@@ -265,14 +269,14 @@
                         border-right: none;
                         border-top: none;
                         border-bottom: none;  ">
-                                        FREIGHT: {{$data?->freight_value}}
+                                        FREIGHT: {{ $data?->freight_value }}
                                     </td>
                                 </tr>
                                 <tr>
                                     <td
                                         style=" padding-top: 6px;
                                     padding-bottom: 6px;   border-left: none; border-right: none; ">
-                                        PACKING: {{$data?->packing_value}} </td>
+                                        PACKING: {{ $data?->packing_value }} </td>
                                 </tr>
                                 <tr>
                                     <td
@@ -282,7 +286,7 @@
                  border-left: none;
                  border-right: none;
                    ">
-                                        LOADING: {{$data?->loading_value}}</td>
+                                        LOADING: {{ $data?->loading_value }}</td>
                                 </tr>
                                 <tr>
                                     <td
@@ -292,7 +296,7 @@
                  border-left: none;
                  border-right: none;
                    ">
-                                        UNLOADING: {{$data?->unloading_value}}</td>
+                                        UNLOADING: {{ $data?->unloading_value }}</td>
                                 </tr>
                                 <tr>
                                     <td
@@ -302,7 +306,7 @@
                  border-left: none;
                  border-right: none;
                    ">
-                                        STORAGE: {{$data?->storage_value}}</td>
+                                        STORAGE: {{ $data?->storage_value }}</td>
                                 </tr>
                                 <tr>
                                     <td
@@ -311,16 +315,16 @@
                  border-left: none;
                  border-right: none;
                    ">
-                                        CAR: {{$data?->car_value}}</td>
+                                        CAR: {{ $data?->car_value }}</td>
                                 </tr>
                                 @php
-                                    $freight=$data?->freight_value;
-                                    $packing=$data?->packing_value;
-                                    $loading=$data?->loading_value;
-                                    $unloading=$data?->unloading_value;
-                                    $storage=$data?->storage_value;
-                                    $car=$data?->car_value;
-                                    $total=$freight+$packing+$loading+$unloading+ $storage+$car;
+                                    $freight = $data?->freight_value;
+                                    $packing = $data?->packing_value;
+                                    $loading = $data?->loading_value;
+                                    $unloading = $data?->unloading_value;
+                                    $storage = $data?->storage_value;
+                                    $car = $data?->car_value;
+                                    $total = $freight + $packing + $loading + $unloading + $storage + $car;
                                 @endphp
 
                                 <tr>
@@ -331,20 +335,20 @@
                  border-left: none;
                  border-right: none; border-bottom: none;
                    ">
-                                        <strong>Total: {{$total}}</strong>
+                                        <strong>Total: {{ $total }}</strong>
                                     </td>
                                 </tr>
-                                @if($data?->gst_number)
-                                <tr>
-                                    <td
-                                        style=" text-align: center;
+                                @if ($data?->gst_number)
+                                    <tr>
+                                        <td
+                                            style=" text-align: center;
                   padding-top: 6px;
                                     padding-bottom: 6px;
                  border-left: none;
                  border-right: none; border-bottom: none;
                    ">
-                                        GST: {{$data?->gst_number}}</td>
-                                </tr>
+                                            GST: {{ $data?->gst_number }}</td>
+                                    </tr>
                                 @endif
                                 <tr>
                                     <td
@@ -354,7 +358,10 @@
                  border-left: none;
                  border-right: none;
                    ">
-                                        % {{$data?->gst_percentage}}</td>
+                                        @if ($data?->gst_percentage)
+                                            %
+                                        @endif {{ $data?->gst_percentage }}
+                                    </td>
                                 </tr>
 
                                 <tr>
@@ -367,7 +374,7 @@
                  border-right: none;
                  border-bottom: none;
                    ">
-                                        <strong>Total: {{$total}}</strong>
+                                        <strong>Total: {{ $total }}</strong>
                                     </td>
                                 </tr>
                             </table>
@@ -376,42 +383,45 @@
                 </table>
             </td>
         </tr>
-        @if($data?->payment_type)
-        <tr>
-            <td>
-                <table style="border: none;">
-                    <tr style="">
-                        <td colspan="3" class="header"
-                            style=" border-top: none; padding-top: 5px; padding-bottom: 6px;
+        @if ($data?->payment_type)
+            <tr>
+                <td>
+                    <table style="border: none;">
+                        <tr style="">
+                            <td colspan="3" class="header"
+                                style=" border-top: none; padding-top: 5px; padding-bottom: 6px;
                     border-left: none;
                     border-right: none;">
-                            <strong> Payment Methods </strong>
-                        </td>
-                    </tr>
-                    <tr class="checkbox-group">
-                        <td style="border: none; padding-top: 8px; padding-bottom: 4px; ">
-                            <div style="vertical-align: middle; text-align: center;">
-                                <label for="cash" style="display: inline-block;">CASH</label>
-                                <input type="checkbox" id="cash" style="vertical-align: middle;"{{$data?->payment_type=='cash' ? 'checked':''}} />
-                            </div>
-                        </td>
+                                <strong> Payment Methods </strong>
+                            </td>
+                        </tr>
+                        <tr class="checkbox-group">
+                            <td style="border: none; padding-top: 8px; padding-bottom: 4px; ">
+                                <div style="vertical-align: middle; text-align: center;">
+                                    <label for="cash" style="display: inline-block;">CASH</label>
+                                    <input type="checkbox" id="cash"
+                                        style="vertical-align: middle;"{{ $data?->payment_type == 'cash' ? 'checked' : '' }} />
+                                </div>
+                            </td>
 
-                        <td style="border: none; padding-top: 8px; padding-bottom: 4px;">
-                            <div style="vertical-align: middle; text-align: center;">
-                                <label for="cash" style="display: inline-block;">BANK TRANSFER</label>
-                                <input type="checkbox" id="cash" style="vertical-align: middle;"{{$data?->payment_type=='bank' ? 'checked':''}} />
-                            </div>
-                        </td>
-                        <td style="border: none; padding-top: 8px; padding-bottom: 4px;">
-                            <div style="vertical-align: middle; text-align: center;">
-                                <label for="cash" style="display: inline-block;">ONLINE UPI</label>
-                                <input type="checkbox" id="cash" style="vertical-align: middle;" {{$data?->payment_type=='upi' ? 'checked':''}} />
-                            </div>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
+                            <td style="border: none; padding-top: 8px; padding-bottom: 4px;">
+                                <div style="vertical-align: middle; text-align: center;">
+                                    <label for="cash" style="display: inline-block;">BANK TRANSFER</label>
+                                    <input type="checkbox" id="cash"
+                                        style="vertical-align: middle;"{{ $data?->payment_type == 'bank' ? 'checked' : '' }} />
+                                </div>
+                            </td>
+                            <td style="border: none; padding-top: 8px; padding-bottom: 4px;">
+                                <div style="vertical-align: middle; text-align: center;">
+                                    <label for="cash" style="display: inline-block;">ONLINE UPI</label>
+                                    <input type="checkbox" id="cash" style="vertical-align: middle;"
+                                        {{ $data?->payment_type == 'upi' ? 'checked' : '' }} />
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
         @endif
         <tr>
             <td>
@@ -419,26 +429,48 @@
                     <tr>
                         <td
                             style="width: 70% ; height: 100px; border-top: none; border-bottom: none;
-                    border-left: none; margin-top: 15px;
-                    border-right: none;">
+                                    border-left: none; margin-top: 15px;
+                                    border-right: none;">
                             &nbsp;</td>
                         <td
-                            style="width: 30%; text-align: center; border-top: none; border-bottom: none;
-                    border-right: none; margin-top: 15px;">
-                            <strong>Stamp & Sign</strong>
+                            style="width: 30%; text-align: center; border-top: none; border-bottom: none; border-right: none; margin-top: 15px;">
+                            <br>
+                            <strong>Signature:</strong>&nbsp;
+                            @if ($data)
+
+                                <img src="{{ asset('path/to/signature/images/' .'fdg') }}" alt="Signature"
+                                    style="max-width: 100px; max-height: 50px;">
+                            @else
+                                No Signature
+                            @endif
+                            <br /><br><br>
+
+                            <strong>Stamp:</strong>&nbsp;
+                            @if ($data)
+                                <img src="{{ $data?->fileUrl('stamp') }}" alt="Stamp"
+                                    style="max-width: 100px; max-height: 50px;">
+                            @else
+                                No Stamp
+                            @endif
                         </td>
+
                     </tr>
                 </table>
             </td>
         </tr>
         <tr>
             <td class="footer">
-                <strong>Company Name:</strong>&nbsp;{{$data?->booking?->company?->name}}<br />
-                <strong>Contact No:</strong>&nbsp;{{$data?->booking?->company?->ph_no}}<br />
-                <strong>Address:</strong>&nbsp;{{$data?->booking?->company?->address}}<br />
-                @if($data?->gst_number)
-                <strong>GST No:</strong>&nbsp;{{$data?->gst_number}}<br />
+                <strong>Company Name:</strong>&nbsp;{{ $data?->booking?->company?->name }}<br />
+                <strong>Contact No:</strong>&nbsp;{{ $data?->booking?->company?->ph_no }}<br />
+                <strong>Address:</strong>&nbsp;{{ $data?->booking?->company?->address }}<br />
+                @if ($data?->gst_number)
+                    <strong>GST No:</strong>&nbsp;{{ $data?->gst_number }}<br />
                 @endif
+            </td>
+        </tr>
+        <tr>
+            <td class="footer">
+                <p>This receipt is computer-generated and does not require a physical signature.!</p>
             </td>
         </tr>
     </table>

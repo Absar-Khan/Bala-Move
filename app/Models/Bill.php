@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Helper\FileUpload;
+use App\Relationships\FileRelationship;
 use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Bill extends Model
 {
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, FileUpload, FileRelationship;
 
     protected static function boot()
     {
