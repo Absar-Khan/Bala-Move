@@ -492,14 +492,19 @@
 
 <body>
     @php
-        $logoBase64 = null;
-
         if ($data) {
+            $logoBase64 = null;
             $logoPath = $data?->booking?->company?->user->profile();
-            if (Storage::disk('public')->exists($logoPath)) {
-                $imageContents = Storage::disk('public')->get($logoPath);
 
-                $logoBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
+            if (filter_var($logoPath, FILTER_VALIDATE_URL)) {
+                try {
+                    $logoContent = file_get_contents($logoPath); // Fetch the content from the URL
+                    $logoBase64 = 'data:image/png;base64,' . base64_encode($logoContent); // Encode it as Base64
+                } catch (\Exception $e) {
+                    $logoBase64 = null; // Handle the case where the URL is not accessible
+                }
+            } else {
+                $logoBase64 = null; // Handle invalid URL
             }
         }
     @endphp
