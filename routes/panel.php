@@ -169,9 +169,9 @@ Route::group(
 
 
             Route::post('{bilty}/upload-signature', 'uploadSignature')->name('uploadSignature');
+            Route::get('view-receipt-pdf/{id}/{type}', 'viewPdf')->name('viewPdf');
+            Route::get('download-receipt-pdf/{id}/{type}', 'downloadPdf')->name('viewPdf');
 
-            Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
-            Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
         });
 
         Route::prefix('car-condition')->as('carconditions.')->controller(CarConditionController::class)->group(function () {

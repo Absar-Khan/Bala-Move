@@ -23,6 +23,7 @@
 
         .receipt-header h2 {
             color: #1a73e8;
+
             /* Blue text for header */
         }
 

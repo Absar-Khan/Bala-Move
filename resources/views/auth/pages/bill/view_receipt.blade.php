@@ -28,7 +28,7 @@
         .header {
             text-align: center;
             font-size: 14px;
-            background-color: #333;
+              background-color: #ED1C24;
             color: #fff;
         }
 

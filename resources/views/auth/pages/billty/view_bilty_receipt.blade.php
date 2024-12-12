@@ -1,5 +1,5 @@
 @php
- use App\Constants\Constants;
+    use App\Constants\Constants;
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -26,6 +26,14 @@
             border: 1px solid black;
             padding-top: 10px;
             padding-bottom: 10px;
+        }
+
+        .headertitle {
+            text-align: center;
+            font-size: 14px;
+            background-color: #ED1C24;
+            color: #fff;
+
         }
 
         .header {
@@ -137,24 +145,25 @@
         <!-- Header -->
         <tr>
             <td colspan="2" class="center" style="width: 20%;">
-                <img src="{{$data?->booking?->company?->user->profile()}}" alt="Logo" style="width: auto; height: auto; max-width: 100%; max-height: 100%;">
+                <img src="{{ $data?->booking?->company?->user->profile() }}" alt="Logo"
+                    style="width: auto; height: auto; max-width: 100%; max-height: 100%;">
             </td>
             <td colspan="6" class="header" style="width: 50%;">
 
-                <strong> Name : </strong> {{$data?->booking?->name}} <br> <br>
-                <strong>Address : </strong>{{$data?->booking?->company?->address}}<br> <br>
-                <strong>Contact No : </strong>{{$data?->booking?->mobile_number}} <br>
+                <strong> Name : </strong> {{ $data?->booking?->name }} <br> <br>
+                <strong>Address : </strong>{{ $data?->booking?->company?->address }}<br> <br>
+                <strong>Contact No : </strong>{{ $data?->booking?->mobile_number }} <br>
                 <br>
-                <strong>Title : </strong>{{$billty ?? ''}} copy<br>
+
 
             </td>
             <td colspan="2" style="width: 30%;">
 
-                <strong> Email:</strong> {{$data?->booking?->company?->email}}
+                <strong> Email:</strong> {{ $data?->booking?->company?->email }}
                 <br> <br>
-                <strong>Website:</strong> {{$data?->booking?->company?->domain}}
+                <strong>Website:</strong> {{ $data?->booking?->company?->domain }}
                 <br> <br>
-                <strong>GST No:</strong> {{$data?->consignor_gst}}
+                <strong>GST No:</strong> {{ $data?->consignor_gst }}
             </td>
         </tr>
 
@@ -164,7 +173,16 @@
         <tr>
             <td>
                 <table>
-
+                    <thead>
+                        <tr style="">
+                            <td colspan="3" class="headertitle"
+                                style=" border-top: none; padding-top: 5px; padding-bottom: 6px;
+                    border-left: none;
+                    border-right: none;">
+                                <strong> </strong>{{ Str::ucfirst($billty) ?? '' }} Copy</strong>
+                            </td>
+                        </tr>
+                    </thead>
                     <tr>
                         <td rowspan="3" style="width: 25%; text-align: center;">
                             <table class="innertable">
@@ -220,8 +238,10 @@
                             <table class="innertable">
                                 <thead>
                                     <tr class="numberlines">
-                                        <th>L.R.No : <span style="font-weight: lighter;">{{$data?->lr_number}}</span></th>
-                                        <th>L.R.Date <span style="font-weight: lighter;">{{$data?->lr_date}}</span></th>
+                                        <th>L.R.No : <span style="font-weight: lighter;">{{ $data?->lr_number }}</span>
+                                        </th>
+                                        <th>L.R.Date <span style="font-weight: lighter;">{{ $data?->lr_date }}</span>
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -230,18 +250,18 @@
 
 
                                             <div class="breakheight">
-                                                <strong>From:</strong> {{$data?->from_location}}
+                                                <strong>From:</strong> {{ $data?->from_location }}
                                             </div>
 
                                             <div class="breakheight">
-                                                <strong>To:</strong>{{$data?->to_location}}
+                                                <strong>To:</strong>{{ $data?->to_location }}
                                             </div>
 
                                             <div class="breakheight">
-                                                <strong>Vehicle No:</strong>{{$data?->vehicle_number}}
+                                                <strong>Vehicle No:</strong>{{ $data?->vehicle_number }}
                                             </div>
                                             <div class="breakheight">
-                                                <strong>Mobile No:</strong>{{$data?->mobile_number}}
+                                                <strong>Mobile No:</strong>{{ $data?->mobile_number }}
                                             </div>
 
 
@@ -258,7 +278,7 @@
                             <table class="innertable">
                                 <thead>
                                     <tr class="numberlines">
-                                        <th>AT {{$data?->risk_carrier}} RISK
+                                        <th>AT {{ $data?->risk_carrier }} RISK
                                         </th>
 
                                     </tr>
@@ -276,7 +296,7 @@
                                             <div class="breakheight">
                                                 <strong>Company:</strong>
                                                 <div>
-                                                    {{$data?->insurance_company}}
+                                                    {{ $data?->insurance_company }}
                                                 </div>
                                             </div>
 
@@ -284,7 +304,7 @@
                                                 <strong>Policy No:</strong>
 
                                                 <div>
-                                                    {{$data?->policy_number}}
+                                                    {{ $data?->policy_number }}
                                                 </div>
                                             </div>
 
@@ -292,7 +312,7 @@
                                                 <strong>Date:</strong>
 
                                                 <div>
-                                                   {{$data?->policy_date}}
+                                                    {{ $data?->policy_date }}
                                                 </div>
                                             </div>
 
@@ -300,7 +320,7 @@
                                                 <strong>Amount:</strong>
 
                                                 <div>
-                                                    {{$data?->insurance_amount}}
+                                                    {{ $data?->insurance_amount }}
                                                 </div>
                                             </div>
 
@@ -341,7 +361,7 @@
                                             <div class="breakheight" style="padding-top: 10px;">
                                                 <strong> Consignor's Name:</strong>
                                                 <div>
-                                                    {{$data?->booking?->user?->name}}
+                                                    {{ $data?->booking?->user?->name }}
                                                 </div>
                                             </div>
 
@@ -349,7 +369,7 @@
                                                 <strong>Address:</strong>
 
                                                 <div>
-                                                    {{$data?->consignor_address}}
+                                                    {{ $data?->consignor_address }}
                                                 </div>
                                             </div>
 
@@ -359,7 +379,7 @@
                                                 <div class="breakheight" style="width: 50%;">
                                                     <strong>GST:</strong>
                                                     <div>
-                                                        {{$data?->consignor_gst}}
+                                                        {{ $data?->consignor_gst }}
                                                     </div>
                                                 </div>
 
@@ -367,7 +387,7 @@
                                                     <strong>Mobile:</strong>
 
                                                     <div>
-                                                        {{$data?->consignor_mobile}}
+                                                        {{ $data?->consignor_mobile }}
                                                     </div>
                                                 </div>
                                             </div>
@@ -394,13 +414,15 @@
                                             <div class="breakheight">
                                                 <div style="border-bottom: none;">
                                                     <input type="checkbox" id="demoCheckbox" checked name="checkbox"
-                                                        value="1" {{$data?->gst_payable=='consignor'? 'checked':''}}>
+                                                        value="1"
+                                                        {{ $data?->gst_payable == 'consignor' ? 'checked' : '' }}>
                                                     <label for="demoCheckbox">Consignor</label>
 
                                                 </div>
                                                 <div style="border-bottom: none;">
                                                     <input type="checkbox" id="demoCheckbox" name="checkbox"
-                                                        value="1" {{$data?->gst_payable=='consignee'? 'checked':''}}>
+                                                        value="1"
+                                                        {{ $data?->gst_payable == 'consignee' ? 'checked' : '' }}>
                                                     <label for="demoCheckbox"> Consignee
                                                     </label>
                                                 </div>
@@ -427,14 +449,14 @@
                                             <div class="breakheight" style="padding-top: 10px;">
                                                 <strong> Consignee's Name:</strong>
                                                 <div>
-                                                    {{$data?->consignee_name}}
+                                                    {{ $data?->consignee_name }}
                                                 </div>
                                             </div>
                                             <div class="breakheight" style="padding-top: 10px;">
                                                 <strong>Address:</strong>
 
                                                 <div>
-                                                    {{$data?->consignee_address}}
+                                                    {{ $data?->consignee_address }}
                                                 </div>
                                             </div>
                                             <div
@@ -442,13 +464,13 @@
                                                 <div class="breakheight" style="width: 50%;">
                                                     <strong>GST:</strong>
                                                     <div>
-                                                        {{$data?->consignee_gst}}
+                                                        {{ $data?->consignee_gst }}
                                                     </div>
                                                 </div>
                                                 <div class="breakheight" style="width: 50%;">
                                                     <strong>Mobile:</strong>
                                                     <div>
-                                                        {{$data?->consignee_mobile}}
+                                                        {{ $data?->consignee_mobile }}
                                                     </div>
                                                 </div>
                                             </div>
@@ -472,10 +494,10 @@
                                                 <div class="charges" style="width: 100%;">
                                                     Demurrage chargeable after ss
                                                     <div>
-                                                        {{$data?->halting_amount}}
+                                                        {{ $data?->halting_amount }}
                                                     </div>
                                                     days from L.R. Date Rs<div>
-                                                        {{$data?->halting_per_day}}
+                                                        {{ $data?->halting_per_day }}
                                                     </div>/day.
                                                     Local transportation & handling charges extra.
                                                 </div>
@@ -542,10 +564,10 @@
                                 <tbody>
                                     <tr>
                                         <td style="border-right: 1px solid black !important; ">
-                                            {{$data?->goods_value}}
+                                            {{ $data?->goods_value }}
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-                                           {{$data?->note}}
+                                            {{ $data?->note }}
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
                                             <table class="innertable" style="height: 114px">
@@ -559,10 +581,10 @@
                                                 <tbody>
                                                     <tr>
                                                         <td style="border-right: 1px solid black !important; ">
-                                                            {{$data?->actual_weight}}
+                                                            {{ $data?->actual_weight }}
                                                         </td>
                                                         <td style="  ">
-                                                            {{$data?->charged_weight}}
+                                                            {{ $data?->charged_weight }}
                                                         </td>
 
                                                     </tr>
@@ -591,7 +613,7 @@
                                             Freight:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-                                            {{$data?->freight}}
+                                            {{ $data?->freight }}
                                         </td>
                                     </tr>
                                     <tr>
@@ -599,7 +621,7 @@
                                             Loading:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-                                            {{$data?->loading}}
+                                            {{ $data?->loading }}
                                         </td>
                                     </tr>
                                     <tr>
@@ -607,7 +629,7 @@
                                             Unloading:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-                                            {{$data?->unloading}}
+                                            {{ $data?->unloading }}
                                         </td>
                                     </tr>
                                     <tr>
@@ -615,7 +637,7 @@
                                             Packing:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-                                            {{$data?->packing}}
+                                            {{ $data?->packing }}
                                         </td>
                                     </tr>
                                     <tr>
@@ -623,7 +645,7 @@
                                             GST:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-                                            {{$data?->gst_charge}}
+                                            {{ $data?->gst_charge }}
                                         </td>
                                     </tr>
                                     <tr>
@@ -631,7 +653,7 @@
                                             Others:
                                         </td>
                                         <td style="border-right: 1px solid black !important; ">
-                                            {{$data?->other_charges}}
+                                            {{ $data?->other_charges }}
                                         </td>
                                     </tr>
                                 </tbody>
@@ -657,13 +679,13 @@
                                 <tbody>
                                     <tr style="border-bottom: none !important; ">
                                         <td class="center" style="border-bottom: none !important; ">
-                                            {{$data?->goods_value}}
+                                            {{ $data?->goods_value }}
                                         </td>
                                         <td class="center" style="border-bottom: none !important; ">
-                                            {{$data?->invoice_number}}
+                                            {{ $data?->invoice_number }}
                                         </td>
                                         <td class="center" style="border-bottom: none !important; ">
-                                            {{$data?->date}}
+                                            {{ $data?->date }}
                                         </td>
                                     </tr>
                                 </tbody>
@@ -678,17 +700,17 @@
                                 </thead>
                                 <tbody>
                                     @php
-                                    $Freight=$data?->freight;
-                                    $loading=$data?->loadind;
-                                    $unloading=$data?->unloading;
-                                    $packing=$data?->packing;
-                                    $gst=$data?->gst_charge;
-                                    $others=$data?->other_charges;
-                                    $total=$Freight+$loading+$unloading+$packing+$gst+ $others;
-                                 @endphp
+                                        $Freight = $data?->freight;
+                                        $loading = $data?->loadind;
+                                        $unloading = $data?->unloading;
+                                        $packing = $data?->packing;
+                                        $gst = $data?->gst_charge;
+                                        $others = $data?->other_charges;
+                                        $total = $Freight + $loading + $unloading + $packing + $gst + $others;
+                                    @endphp
                                     <tr style=" border: none  !important;">
                                         <td style=" border: none  !important;">
-                                            {{$total}}
+                                            {{ $total }}
                                         </td>
                                     </tr>
                                 </tbody>
@@ -702,7 +724,7 @@
 
     <h4>
         Note :</h4>
-    <p>{{$data?->note}}</p>
+    <p>{{ $data?->note }}</p>
 </body>
 
 </html>

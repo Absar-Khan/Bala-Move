@@ -148,5 +148,5 @@ Route::prefix('moneyreceipts')->as('moneyreceipts.')->controller(MoneyReceiptCon
     }
 );
 Route::prefix('billty')->as('bilties.')->controller(BiltyController::class)->group(function () {
-    Route::get('bilty/share/{id}/{option?}', 'shareBiltyViaWhatsApp')->name('bilty.share_whatsapp');
+    Route::get('bilty/share/{id}/{type?}', 'shareBiltyViaWhatsApp')->name('bilty.share_whatsapp');
 });
