@@ -123,19 +123,13 @@
 
 <body>
     @php
-        // $signatureBase64 = null;
         $stampBase64 = null;
-        // if ($data && $data->signature) {
-        //     $path = public_path($data->signature);
-        //     if (file_exists($path)) {
-        //         $imageContents = file_get_contents($path);
-        //         $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
-        //     }
-        // }
-        if ($data && $data->file && isset($data->file->path)) {
-            $path = 'public/' . $data->file->path;
-            if (Storage::exists($path)) {
-                $imageContents = Storage::get($path);
+
+        if ($data) {
+            $stampPath = $data?->booking?->company?->user->stamp();
+            if (Storage::disk('public')->exists($stampPath)) {
+                $imageContents = Storage::disk('public')->get($stampPath);
+
                 $stampBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
             }
         }
@@ -463,7 +457,7 @@
                             <br /><br><br>
 
                             <strong>Stamp:</strong>&nbsp;
-                            @if ($data && $stampBase64)
+                            @if ($data)
                                 <img src="{{ $stampBase64 }}" alt="Stamp"
                                     style="max-width: 100px; max-height: 50px;">
                             @else

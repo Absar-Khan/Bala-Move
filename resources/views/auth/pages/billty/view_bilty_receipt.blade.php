@@ -1,3 +1,6 @@
+@php
+ use App\Constants\Constants;
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 
@@ -134,7 +137,7 @@
         <!-- Header -->
         <tr>
             <td colspan="2" class="center" style="width: 20%;">
-                <img src="" alt="Logo">
+                <img src="{{$data?->booking?->company?->user->profile()}}" alt="Logo" style="width: auto; height: auto; max-width: 100%; max-height: 100%;">
             </td>
             <td colspan="6" class="header" style="width: 50%;">
 

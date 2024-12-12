@@ -437,21 +437,21 @@
                             <br>
                             <strong>Signature:</strong>&nbsp;
                             @if ($data)
-
-                                <img src="{{ asset('path/to/signature/images/' .'fdg') }}" alt="Signature"
+                                <img src="{{ asset('path/to/signature/images/' . 'fdg') }}" alt="Signature"
                                     style="max-width: 100px; max-height: 50px;">
                             @else
                                 No Signature
                             @endif
-                            <br /><br><br>
-
-                            <strong>Stamp:</strong>&nbsp;
-                            @if ($data)
-                                <img src="{{ $data?->fileUrl('stamp') }}" alt="Stamp"
-                                    style="max-width: 100px; max-height: 50px;">
-                            @else
-                                No Stamp
-                            @endif
+                            <br />
+                            <span style="display:inline ">
+                                <strong>Stamp:</strong>&nbsp;
+                                @if ($data)
+                                    <img src="{{ $data?->booking?->company?->user->stamp() }}" alt="Stamp"
+                                        style="max-width: 50px; max-height: 50px;">
+                                @else
+                                    No Stamp
+                                @endif
+                            </span>
                         </td>
 
                     </tr>

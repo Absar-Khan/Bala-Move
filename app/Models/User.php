@@ -56,6 +56,10 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->fileUrl(Constants::PROFILETYPE);
     }
+    public function stamp()
+    {
+        return $this->fileUrl(Constants::STAMP);
+    }
 
     public function company()
     {
