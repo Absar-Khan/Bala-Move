@@ -63,14 +63,7 @@
                                             <i class="fa fa-plus"></i>
                                             Bill Option
                                         </button>
-                                        <a href="{{ route('bilties.viewPdf', $item->id) }}" target="_blank"
-                                            class="btn btn-light m-2">
-                                            <i class="fa fa-eye"></i> View PDF
-                                        </a>
-                                        <a href="{{ route('bilties.downloadPdf', $item->id) }}"
-                                            class="btn btn-light m-2">
-                                            <i class="fa fa-download"></i> Download PDF
-                                        </a>
+
                                         <!-- Share Button Triggering Modal -->
                                         <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
                                             data-bs-target="#shareModal__{{ $item->id }}">
@@ -119,6 +112,12 @@
                                     </div>
                                     <button onclick="ViewBill('{{ $item->id }}')" class="btn btn-light m-2">
                                         <i class="fa fa-eye"></i> View Bill
+                                    </button>
+                                    <button onclick="ViewBillPDF('{{ $item->id }}')" class="btn btn-light m-2">
+                                        <i class="fa fa-eye"></i> View Pdf
+                                    </button>
+                                    <button onclick="DownloadBillPDF('{{ $item->id }}')" class="btn btn-light m-2">
+                                        <i class="fa fa-download"></i> Download Pdf
                                     </button>
                                 </div>
                             </div>
@@ -200,7 +199,44 @@
 
 </x-layouts.auth>
 <script>
-    function shareViaWhatsApp(bookingId) {
+
+
+    function ViewBill(id) {
+        const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
+
+        if (selectedOption) {
+            const selectedValue = selectedOption.value;;
+            window.open(`/my-account/billty/receipt/${id}/${selectedValue}`, '_blank');
+        } else {
+            alert("Kindly select an option to proceed.");
+
+        }
+    }
+
+    function ViewBillPDF(id) {
+        const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
+
+        if (selectedOption) {
+            const selectedValue = selectedOption.value;;
+            window.open(`/my-account/view-billty/view-receipt-pdf/${id}/${selectedValue}`, '_blank');
+        } else {
+            alert("Kindly select an option to proceed.");
+
+        }
+    }
+
+    function DownloadBillPDF(id) {
+        const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
+
+        if (selectedOption) {
+            const selectedValue = selectedOption.value;;
+            window.open(`/my-account/billty/download-receipt-pdf/${id}/${selectedValue}`, '_blank');
+        } else {
+            alert("Kindly select an option to proceed.");
+
+        }
+    }
+     function shareViaWhatsApp(bookingId) {
         const domain = '{{ env('APP_URL') }}';
 
         const selectedOption = document.querySelector(`#shareModal__${bookingId} input[name="options"]:checked`);
@@ -231,16 +267,5 @@
                 console.error('Error:', error);
                 alert('An error occurred while sharing via WhatsApp');
             });
-    }
-
-    function ViewBill(id) {
-        const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
-
-        if (selectedOption) {
-            const selectedValue = selectedOption.value;;
-            window.open(`/my-account/billty/receipt/${id}/${selectedValue}`, '_blank');
-        } else {
-            alert(`No option selected for item ${id}`);
-        }
     }
 </script>

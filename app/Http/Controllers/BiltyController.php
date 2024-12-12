@@ -167,38 +167,61 @@ class BiltyController extends Controller
             }
         }
     }
-    public function downloadPdf($id)
+
+
+    public function viewPdf($id, $type = null)
     {
         $data = $this->_repo->show($id);
 
-        if (!$data) {
+        if ($data == null) {
             abort(404, 'Bill not found');
         }
-
-        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
-        return $pdf->download('bill_' . $id . '.pdf');
-    }
-    public function viewPdf($id)
-    {
-        $data = $this->_repo->show($id);
-
-        if (!$data) {
-            abort(404, 'Bill not found');
-        }
-        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
+        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data', 'type'));
         return $pdf->stream('bill_' . $id . '.pdf');
     }
-
-
-    public function generateBiltyPDF($id)
+    public function downloadPdf($id, $type = null)
     {
         $data = $this->_repo->show($id);
+
+        if (!$data) {
+            abort(404, 'Bill not found');
+        }
+
+        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data', 'type'));
+        return $pdf->download('bill_' . $id . '.pdf');
+    }
+
+
+
+
+
+
+    public function shareBiltyViaWhatsApp($id, $type = null)
+    {
+        try {
+            $filePath = $this->generateBiltyPDF($id, $type);
+            $url = env('APP_URL') . '/storage/bilties/' . basename($filePath);
+
+            return response()->json([
+                'status' => 'success',
+                'url' => $url,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Failed to generate PDF',
+            ]);
+        }
+    }
+    public function generateBiltyPDF($id, $type)
+    {
+        $data = $this->_repo->show($id,$type);
 
         if (!$data) {
             throw new \Exception('Booking not found');
         }
         try {
-            $pdf = Pdf::loadView($this->_directory . '.bilty_pdf', compact('data'));
+            $pdf = Pdf::loadView($this->_directory . '.share_bilty_pdf', compact('data','type'));
         } catch (\Exception $e) {
             throw new \Exception('Error loading PDF view: ' . $e->getMessage());
         }
@@ -217,54 +240,5 @@ class BiltyController extends Controller
 
         return $filePath;
     }
-
-
-    public function shareBiltyViaWhatsApp($id,$option = null)
-    {
-        try {
-            $filePath = $this->generateBiltyPDF($id);
-            $url = env('APP_URL') . '/storage/bilties/' . basename($filePath);
-
-            return response()->json([
-                'status' => 'success',
-                'url' => $url,
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Failed to generate PDF',
-            ]);
-        }
-    }
-    // public function bilty_details()
-    // {
-    //     dd('dfdg');
-    //     try {
-    //         $data = $this->_repo->show($id);
-    //         dd($data);
-    //         if (!$data) {
-    //             return redirect()->route('welcome')->with('error', 'Bilty not found');
-    //         }
-    //         return view('auth.pages.bookings.team_details', compact('data'));
-    //     } catch (\Throwable $th) {
-    //         return redirect()->route('welcome')->with('error', 'Something went wrong..');
-    //     }
-    // }
-
-    // public function share_bilty($id){
-    //     // dd($id);
-    //     try {
-    //         $bilty = $this->_repo->show($id);
-    //         if (!$bilty) {
-    //             return redirect()->back()->with('error', 'Bilty not found.');
-    //         }
-    //         event(new share_bilty($bilty));
-    //             return redirect()->back()->with('success', 'Bilty shared successfully via email');
-
-    //     } catch (\Throwable $th) {
-    //         dd($th);
-    //         return redirect()->back()->with('error', 'Something went wrong');
-    //     }
-    // }
 
 }

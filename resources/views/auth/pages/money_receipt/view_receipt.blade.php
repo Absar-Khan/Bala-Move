@@ -23,6 +23,7 @@
 
         .receipt-header h2 {
             color: #1a73e8;
+
             /* Blue text for header */
         }
 
@@ -150,7 +151,7 @@
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <p>Stamp & Seal:</p>
                                 @if ($data)
-                                    <img src="{{ $data->fileUrl('stamp') }}" alt="Stamp" style="width: 100px;">
+                                    <img src="{{$data?->booking?->company?->user->stamp()}}" alt="Stamp" style="max-width: 30%; max-height: 30%;">
                                 @else
                                     <span>No Stamp</span>
                                 @endif

@@ -42,7 +42,7 @@ class UserSeeder extends Seeder
         $user2->save();
         $user2->assignRole(Constants::COMPANY);
         $user2->file()->create(['name' => 'logo.png', 'path' => 'settings/logo.png', 'type' => Constants::PROFILETYPE]);
-        $user2->file()->create(['name' => 'logo.png', 'path' => 'settings/logo.png', 'type' => Constants::STAMP]);
+        $user2->file()->create(['name' => 'logo.png', 'path' => 'settings/stamp.png', 'type' => Constants::STAMP]);
 
         $company = $user2->company()->create([
             'name' => 'companyname',
