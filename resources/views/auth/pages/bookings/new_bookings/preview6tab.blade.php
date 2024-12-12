@@ -38,11 +38,11 @@
             <div class="row mb-3">
                 <div class="col-md-6">
                     <h6 class="fw-bold">{{ __('Name') }}</h6>
-                    <p>{{ $data?->name ?? 'N/A' }}</p>
+                    <p>{{ $data?->name ?? '---' }}</p>
                 </div>
                 <div class="col-md-6">
                     <h6 class="fw-bold">{{ __('Mobile Number') }}</h6>
-                    <p>{{ $data?->mobile_number ?? 'N/A' }}</p>
+                    <p>{{ $data?->mobile_number ?? '---' }}</p>
                 </div>
             </div>
 
@@ -50,11 +50,11 @@
             <div class="row mb-3">
                 <div class="col-md-6">
                     <h6 class="fw-bold">{{ __('WhatsApp No') }}</h6>
-                    <p>{{ $data?->whatsaap ?? 'N/A' }}</p>
+                    <p>{{ $data?->whatsaap ?? '---' }}</p>
                 </div>
                 <div class="col-md-6">
                     <h6 class="fw-bold">{{ __('Email') }}</h6>
-                    <p>{{ $data?->email ?? 'N/A' }}</p>
+                    <p>{{ $data?->email ?? '---' }}</p>
                 </div>
             </div>
 
@@ -62,11 +62,11 @@
             <div class="row mb-3">
                 <div class="col-md-6">
                     <h6 class="fw-bold">{{ __('From') }}</h6>
-                    <p>{{ $data?->from ?? 'N/A' }}</p>
+                    <p>{{ $data?->from ?? '---' }}</p>
                 </div>
                 <div class="col-md-6">
                     <h6 class="fw-bold">{{ __('To') }}</h6>
-                    <p>{{ $data?->to ?? 'N/A' }}</p>
+                    <p>{{ $data?->to ?? '---' }}</p>
                 </div>
             </div>
 
@@ -1795,7 +1795,7 @@
                                     <div class="mb-3">
                                         <label class="fw-bold" for="floor">{{ __('Floor') }}</label>
                                         <p>
-                                            {{ $data?->tab4?->floor_from[$index] ?? __('N/A') }}
+                                            {{ $data?->tab4?->floor_from[$index] ?? __('---') }}
                                             <!-- Displaying floor -->
                                         </p>
                                     </div>
@@ -1806,7 +1806,7 @@
                                     <div class="mb-3">
                                         <label class="fw-bold" for="lift">{{ __('Lift Available') }}</label>
                                         <p>
-                                            {{ $data?->tab4?->lift_from[$index] ?? __('N/A') }}
+                                            {{ $data?->tab4?->lift_from[$index] ?? __('---') }}
                                             <!-- Displaying lift option -->
                                         </p>
                                     </div>
@@ -1817,7 +1817,7 @@
                                     <div class="mb-3">
                                         <label class="fw-bold" for="distance">{{ __('Distance from vehicle to stairs') }}</label>
                                         <p>
-                                            {{ $data?->tab4?->distance_from[$index] ?? __('N/A') }}
+                                            {{ $data?->tab4?->distance_from[$index] ?? __('---') }}
                                             <!-- Displaying distance -->
                                         </p>
                                     </div>
@@ -1826,7 +1826,7 @@
                                     <div class="col-md-6">
                                         <div class="mb-3">
                                             <label class="fw-bold">{{ __('Note') }}</label>
-                                            <p>{{ $data?->tab4?->note ?? __('N/A') }}</p>
+                                            <p>{{ $data?->tab4?->note ?? __('---') }}</p>
                                         </div>
                                     </div>
                                  @endif
@@ -1883,7 +1883,7 @@
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Size') }}</label> <!-- Bold label -->
 
-                                        <p>{{ $data?->tab5?->size[$index] ?? __('N/A') }}</p> <!-- Displaying size -->
+                                        <p>{{ $data?->tab5?->size[$index] ?? __('---') }}</p> <!-- Displaying size -->
 
                                     </div>
                                 </div>
@@ -1893,7 +1893,7 @@
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Floor') }}</label> <!-- Bold label -->
 
-                                        <p>{{ $data?->tab5?->floor_to[$index] ?? __('N/A') }}</p> <!-- Displaying floor -->
+                                        <p>{{ $data?->tab5?->floor_to[$index] ?? __('---') }}</p> <!-- Displaying floor -->
 
                                     </div>
                                 </div>
@@ -1902,7 +1902,7 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Lift Available') }}</label> <!-- Bold label -->
-                                        <p>{{ $data?->tab5?->lift_to[$index] ?? __('N/A') }}</p> <!-- Displaying lift option -->
+                                        <p>{{ $data?->tab5?->lift_to[$index] ?? __('---') }}</p> <!-- Displaying lift option -->
                                     </div>
                                 </div>
 
@@ -1910,7 +1910,7 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Distance from vehicle to stairs') }}</label> <!-- Bold label -->
-                                        <p>{{ $data?->tab5?->distance_to[$index] ?? __('N/A') }}</p> <!-- Displaying distance -->
+                                        <p>{{ $data?->tab5?->distance_to[$index] ?? __('---') }}</p> <!-- Displaying distance -->
                                     </div>
                                 </div>
 
@@ -1918,7 +1918,7 @@
                                     <div class="col-md-6">
                                         <div class="mb-3">
                                             <label class="fw-bold">{{ __('Note') }}</label>
-                                            <p>{{ $data?->tab5?->note ?? __('N/A') }}</p>
+                                            <p>{{ $data?->tab5?->note ?? __('---') }}</p>
                                         </div>
                                     </div>
                                 @endif
@@ -2016,19 +2016,19 @@
                                     <div class="col-md-3 text-center">
                                         <div class="text-muted">Amount</div>
                                         <strong>
-                                            {{ $data?->tab7['amounts'][$index] ?? 'N/A' }}
+                                            {{ $data?->tab7['amounts'][$index] ?? '---' }}
                                         </strong>
                                     </div>
                                     <div class="col-md-3 text-md-end">
                                         <div class="text-muted">Quantity</div>
                                         <strong>
-                                            {{ $data?->tab7['quantities'][$index] ?? 'N/A' }}
+                                            {{ $data?->tab7['quantities'][$index] ?? '---' }}
                                         </strong>
                                     </div>
                                     <div class="col-md-3 text-md-end">
                                         <div class="text-muted">Notes</div>
                                         <strong>
-                                            {{ $data?->tab7['notes'][$index] ?? 'N/A' }}
+                                            {{ $data?->tab7['notes'][$index] ?? '---' }}
                                         </strong>
                                     </div>
                                 </div>
@@ -2059,13 +2059,13 @@
                 </x-slot>
                 <div class="mb-3">
                     <label class="fw-bold" style="color: black;">{{ __('Note for Customer') }}</label>
-                    <p>{{ $data?->tab8?->note_for_customer ?? __('N/A') }}</p>
+                    <p>{{ $data?->tab8?->note_for_customer ?? __('---') }}</p>
                     <!-- Displaying the note for customer -->
                 </div>
 
                 <div class="mb-3">
                     <label class="fw-bold" style="color: black;">{{ __('Note for Company') }}</label>
-                    <p>{{ $data?->tab8?->note_for_company ?? __('N/A') }}</p> <!-- Displaying the note for company -->
+                    <p>{{ $data?->tab8?->note_for_company ?? __('---') }}</p> <!-- Displaying the note for company -->
                 </div>
 
 
@@ -2091,15 +2091,15 @@
                     <div class="row mb-3 additional-service">
                         <div class="col">
                             <label class="fw-bold" style="color: red;">{{ __('Amount') }}</label>
-                            <p>{{ $data?->tab9?->amount ?? __('N/A') }}</p> <!-- Displaying the amount -->
+                            <p>{{ $data?->tab9?->amount ?? __('---') }}</p> <!-- Displaying the amount -->
                         </div>
                         <div class="col">
                             <label class="fw-bold" style="color: red;">{{ __('Premium') }}</label>
-                            <p>{{ $data?->tab9?->premium ?? __('N/A') }}</p> <!-- Displaying the premium -->
+                            <p>{{ $data?->tab9?->premium ?? __('---') }}</p> <!-- Displaying the premium -->
                         </div>
                         <div class="col">
                             <label class="fw-bold" style="color: red;">{{ __('Type') }}</label>
-                            <p>{{ $data?->tab9?->type ?? __('N/A') }}</p> <!-- Displaying the type -->
+                            <p>{{ $data?->tab9?->type ?? __('---') }}</p> <!-- Displaying the type -->
                         </div>
                     </div>
                 </div>

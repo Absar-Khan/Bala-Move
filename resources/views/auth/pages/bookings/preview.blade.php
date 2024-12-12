@@ -1302,12 +1302,12 @@
                             @endif
 
                             <div><strong>Full Address: </strong>{{ $fullAddressFrom }}</div>
-                            <div><strong>Size: </strong>{{ $data?->tab4?->size[$index] ?? 'N/A' }}</div>
-                            <div><strong>Floor: </strong>{{ $data?->tab4?->floor_from[$index] ?? 'N/A' }}</div>
-                            <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? 'N/A' }}</div>
-                            <div class="mb-2"><strong>Distance: </strong>{{ $data?->tab4?->distance_from[$index] ?? 'N/A' }}</div>
+                            <div><strong>Size: </strong>{{ $data?->tab4?->size[$index] ?? '---' }}</div>
+                            <div><strong>Floor: </strong>{{ $data?->tab4?->floor_from[$index] ?? '---' }}</div>
+                            <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? '---' }}</div>
+                            <div class="mb-2"><strong>Distance: </strong>{{ $data?->tab4?->distance_from[$index] ?? '---' }}</div>
                             @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
-                                <div class="mb-2"><strong>Note: </strong>{{ $data?->tab4?->note ?? 'N/A' }}</div>
+                                <div class="mb-2"><strong>Note: </strong>{{ $data?->tab4?->note ?? '---' }}</div>
                             @endif
                         </div>
                     @endforeach
@@ -1336,13 +1336,13 @@
                             @endif
 
                             <div><strong>Full Address: </strong>{{ $fullAddressTo }}</div>
-                            <div><strong>Size: </strong>{{ $data?->tab5?->size_to[$index] ?? 'N/A' }}</div>
-                            <div><strong>Floor: </strong>{{ $data?->tab5?->floor_to[$index] ?? 'N/A' }}</div>
-                            <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? 'N/A' }}</div>
-                            <div class="mb-2"><strong>Distance: </strong>{{ $data?->tab5?->distance_to[$index] ?? 'N/A' }}</div>
+                            <div><strong>Size: </strong>{{ $data?->tab5?->size_to[$index] ?? '---' }}</div>
+                            <div><strong>Floor: </strong>{{ $data?->tab5?->floor_to[$index] ?? '---' }}</div>
+                            <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? '---' }}</div>
+                            <div class="mb-2"><strong>Distance: </strong>{{ $data?->tab5?->distance_to[$index] ?? '---' }}</div>
 
                             @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
-                                <div class="mb-2"><strong>Note: </strong>{{ $data?->tab5?->note ?? 'N/A' }}</div>
+                                <div class="mb-2"><strong>Note: </strong>{{ $data?->tab5?->note ?? '---' }}</div>
                             @endif
                         </div>
                     @endforeach
@@ -1419,19 +1419,19 @@
                             <div class="col-md-3 text-center">
                                 <div class="text-muted">Amount</div>
                                 <strong>
-                                    {{ $data?->tab7['amounts'][$index] ?? 'N/A' }}
+                                    {{ $data?->tab7['amounts'][$index] ?? '---' }}
                                 </strong>
                             </div>
                             <div class="col-md-3 text-md-end">
                                 <div class="text-muted">Quantity</div>
                                 <strong>
-                                    {{ $data?->tab7['quantities'][$index] ?? 'N/A' }}
+                                    {{ $data?->tab7['quantities'][$index] ?? '---' }}
                                 </strong>
                             </div>
                             <div class="col-md-3 text-md-end">
                                 <div class="text-muted">Notes</div>
                                 <strong>
-                                    {{ $data?->tab7['notes'][$index] ?? 'N/A' }}
+                                    {{ $data?->tab7['notes'][$index] ?? '---' }}
                                 </strong>
                             </div>
                         </div>
@@ -1452,13 +1452,13 @@
                 <div class="card-body">
                     <div class="mb-3">
                         <label class="fw-bold text-dark">{{ __('Note for Customer') }}</label>
-                        <p>{{ $data->tab8->note_for_customer ?? __('N/A') }}</p>
+                        <p>{{ $data->tab8->note_for_customer ?? __('---') }}</p>
                         <!-- Displaying the note for customer -->
                     </div>
 
                     <div class="mb-3">
                         <label class="fw-bold text-dark">{{ __('Note for Company') }}</label>
-                        <p>{{ $data->tab8->note_for_company ?? __('N/A') }}</p>
+                        <p>{{ $data->tab8->note_for_company ?? __('---') }}</p>
                         <!-- Displaying the note for company -->
                     </div>
                 </div>
@@ -1474,15 +1474,15 @@
                     <div class="row mb-3">
                         <div class="col">
                             <label class="fw-bold" style="color: red;">{{ __('Amount') }}</label>
-                            <p>{{ $data->tab9->amount ?? __('N/A') }}</p>
+                            <p>{{ $data->tab9->amount ?? __('---') }}</p>
                         </div>
                         <div class="col">
                             <label class="fw-bold" style="color: red;">{{ __('Premium') }}</label>
-                            <p>{{ $data->tab9->premium ?? __('N/A') }}</p>
+                            <p>{{ $data->tab9->premium ?? __('---') }}</p>
                         </div>
                         <div class="col">
                             <label class="fw-bold" style="color: red;">{{ __('Type') }}</label>
-                            <p>{{ $data->tab9->type ?? __('N/A') }}</p>
+                            <p>{{ $data->tab9->type ?? __('---') }}</p>
                         </div>
                     </div>
                 </div>

@@ -1336,14 +1336,14 @@
                                 @endif
 
                                 <div><strong>Full Address: </strong>{{ $fullAddressFrom }}</div>
-                                <div><strong>Size: </strong>{{ $data?->tab4?->size[$index] ?? 'N/A' }}</div>
-                                <div><strong>Floor: </strong>{{ $data?->tab4?->floor_from[$index] ?? 'N/A' }}</div>
-                                <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? 'N/A' }}</div>
+                                <div><strong>Size: </strong>{{ $data?->tab4?->size[$index] ?? '---' }}</div>
+                                <div><strong>Floor: </strong>{{ $data?->tab4?->floor_from[$index] ?? '---' }}</div>
+                                <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? '---' }}</div>
                                 <div class="mb-2"><strong>Distance:
-                                    </strong>{{ $data?->tab4?->distance_from[$index] ?? 'N/A' }}</div>
+                                    </strong>{{ $data?->tab4?->distance_from[$index] ?? '---' }}</div>
                                     {{-- <hr> --}}
                                 @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
-                                    <div class="mb-2"><strong>Note: </strong>{{ $data?->tab4?->note ?? 'N/A' }}
+                                    <div class="mb-2"><strong>Note: </strong>{{ $data?->tab4?->note ?? '---' }}
                                     </div>
                                 @endif
                             </div>
@@ -1366,15 +1366,15 @@
                                 @endif
 
                                 <div><strong>Full Address: </strong>{{ $fullAddressTo }}</div>
-                                <div><strong>Size: </strong>{{ $data?->tab5?->size_to[$index] ?? 'N/A' }}</div>
-                                <div><strong>Floor: </strong>{{ $data?->tab5?->floor_to[$index] ?? 'N/A' }}</div>
-                                <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? 'N/A' }}</div>
+                                <div><strong>Size: </strong>{{ $data?->tab5?->size_to[$index] ?? '---' }}</div>
+                                <div><strong>Floor: </strong>{{ $data?->tab5?->floor_to[$index] ?? '---' }}</div>
+                                <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? '---' }}</div>
                                 <div class="mb-2"><strong>Distance:
-                                    </strong>{{ $data?->tab5?->distance_to[$index] ?? 'N/A' }}</div>
+                                    </strong>{{ $data?->tab5?->distance_to[$index] ?? '---' }}</div>
                                     {{-- <hr> --}}
 
                                 @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
-                                    <div class="mb-2"><strong>Note: </strong>{{ $data?->tab5?->note ?? 'N/A' }}
+                                    <div class="mb-2"><strong>Note: </strong>{{ $data?->tab5?->note ?? '---' }}
                                     </div>
                                 @endif
                             </div>
@@ -1396,7 +1396,7 @@
                 @if ($data?->tab6?->special_items === 'yes')
                     <div class="col-md-8">
                         <div class="text-muted">Special Item Details</div>
-                        <strong>{{ $data?->tab6?->special_item_details ?? 'N/A' }}</strong>
+                        <strong>{{ $data?->tab6?->special_item_details ?? '---' }}</strong>
                     </div>
                 @endif
             </div>
@@ -1416,19 +1416,19 @@
                             <div class="col-md-3 text-center">
                                 <div class="text-muted">Amount</div>
                                 <strong>
-                                    {{ $data?->tab7['amounts'][$index] ?? 'N/A' }}
+                                    {{ $data?->tab7['amounts'][$index] ?? '---' }}
                                 </strong>
                             </div>
                             <div class="col-md-3 text-md-end">
                                 <div class="text-muted">Quantity</div>
                                 <strong>
-                                    {{ $data?->tab7['quantities'][$index] ?? 'N/A' }}
+                                    {{ $data?->tab7['quantities'][$index] ?? '---' }}
                                 </strong>
                             </div>
                             <div class="col-md-3 text-md-end">
                                 <div class="text-muted">Notes</div>
                                 <strong>
-                                    {{ $data?->tab7['notes'][$index] ?? 'N/A' }}
+                                    {{ $data?->tab7['notes'][$index] ?? '---' }}
                                 </strong>
                             </div>
                         </div>
@@ -1570,17 +1570,18 @@
     @if ($data->status === BookingStatus::CONFIRM->value)
         <x-auth.card card-header="Crew and Vehicle Information">
             <x-slot:header-custom>
-                <a href="{{ route('carconditions.create', $data->id) }}" class="btn btn-primary me-3 text-white"> <i
-                        class="align-middle me-1 fas fa-plus"></i>Add Vehicle</a>
-                <x-add-dispatch-note referid="{{ $data->id }}" />
-                <x-add-crew referid="{{ $data->id }}" type="Booking" />
+                <div class="d-flex align-items-center">
+                    <x-add-vehicle referid="{{ $data->id }}" type="Booking" :bookingdata="$data" class="me-3" />
+                    <x-add-dispatch-note referid="{{ $data->id }}" class="me-3" />
+                    <x-add-crew referid="{{ $data->id }}" type="Booking" :bookingdata="$data" />
+                </div>
             </x-slot>
 
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <div class="bg-light p-2 rounded">
                         <div class="text-muted">Vehicle</div>
-                        <strong> --- </strong>
+                        <strong>{{$data?->vehicle_number}}</strong>
                     </div>
                 </div>
 
