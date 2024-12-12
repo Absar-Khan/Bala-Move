@@ -1,119 +1,189 @@
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        font-size: 14px;
-    }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            margin: 0;
+            padding: 0;
+            background-color: #f1f8ff; /* Soft light blue */
+        }
 
-    .receipt {
-        width: 100%;
-        /* max-width: 800px;
-        margin: 20px auto; */
-        /* padding: 20px; */
-        border: 1px solid #000;
-        background-color: #fff;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        border-radius: 5px;
-    }
+        .receipt {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #e0e0e0; /* Light gray border */
+            background-color: #ffffff; /* Off-white background */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
 
-    .receipt-header {
-        text-align: center;
-        margin-bottom: 20px;
-        padding-bottom: 10px;
-        border-bottom: 2px solid #000;
-    }
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3a6ea5; /* Subtle blue */
+        }
 
-    .receipt-header h2 {
-        margin: 0;
-        font-size: 24px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        color: #333;
-    }
+        .receipt-header h2 {
+            margin: 0;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #2c3e50; /* Darker gray for text */
+        }
 
-    /* .row {
-        overflow: hidden; Clearfix for floats
-    } */
-    .col-half {
-        width: 50%; /* Make each column half the width */
-        float: left; /* Float the columns next to each other */
-        box-sizing: border-box; /* Include padding and border in width */
-    }
-    .company-info {
-        padding: 10px;
-    }
-    .signature-box {
-        padding: 10px;
-        border-left: 1px solid #ccc; /* Optional: Visual separation */
-    }
-    .signature-box img {
-        display: block; /* Ensures images behave well inside floats */
-    }
-    .info{
-        margin: 10px
-    }
-    .company-info {
-        margin-top: 20px;
-        border-top: 1px solid #000;
-        padding-top: 10px;
-    }
+        .row {
+            display: flex;
+            justify-content: space-between;
+        }
 
-    .underline {
-        border-bottom: 1px solid #000;
-        display: inline-block;
-        padding-bottom: 2px;
-    }
-</style>
+        .col-half {
+            width: 48%;
+            box-sizing: border-box;
+        }
 
-<div class="receipt">
-    <div class="receipt-header">
-        <h2  style="text-transform: capitalize;">{{$data?->payment_type}} Receipt</h2>
-    </div>
-    <div class="row info">
-        <div class="col-half">
-            <p><span class="label">Receipt No:</span>{{ $data?->receipt_number }}</p>
+        .info {
+            margin-bottom: 10px;
+        }
+
+        .info p {
+            margin: 5px 0;
+            color: #34495e; /* Darker gray for text */
+        }
+
+        .company-info {
+            margin-top: 20px;
+            border-top: 1px solid #e0e0e0; /* Light gray border */
+            padding-top: 10px;
+        }
+
+        .signature-box {
+            border: 1px solid #bdc3c7; /* Light gray for signature box */
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .signature-box img {
+            max-width: 100px;
+            max-height: 80px;
+        }
+
+        /* Make the signature and stamp appear on the right */
+        .signature-section {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #7f8c8d; /* Lighter gray for footer text */
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    @php
+        $signatureBase64 = null;
+        $stampBase64 = null;
+        if ($data && $data->signature) {
+            $path = public_path($data->signature);
+            if (file_exists($path)) {
+                $imageContents = file_get_contents($path);
+                $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
+            }
+        }
+        if ($data && $data->file && isset($data->file->path)) {
+            $path = 'public/' . $data->file->path;
+            if (Storage::exists($path)) {
+                $imageContents = Storage::get($path);
+                $stampBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
+            }
+        }
+    @endphp
+
+    <div class="receipt">
+        <div class="receipt-header">
+            <h2>{{ $data?->payment_type }} Receipt</h2>
         </div>
-        <div class="col-half text-right" style="margin-left:14rem;">
-            <p><span class="label">Date:</span> {{ $data?->created_at?->format('Y-m-d') }}</p>
-        </div>
-    </div>
-    <div class="info">
-        <p><span class="label">Name:</span> {{ $data?->name }}</p>
-    </div>
 
-    <div class="info">
-        <p><span class="label">Amount:</span> {{ $data?->payment_amount }}</p>
-    </div>
-    <div class="row info">
-        <div class="col-half">
-            <p><span class="label">From:</span> {{ $data?->move_from }}</p>
+        <div class="row info">
+            <div class="col-half">
+                <p><strong>Receipt No:</strong> {{ $data?->receipt_number }}</p>
+            </div>
+            <div class="col-half" style="text-align: right; margin-left:350px">
+                <p><strong>Date:</strong> {{ $data?->created_at?->format('Y-m-d') }}</p>
+            </div>
         </div>
-        <div class="col-half">
-            <p><span class="label">To:</span> {{ $data?->move_to }}</p>
-        </div>
-    </div>
 
-    <div class="info">
-        <p><span class="label">Shifting Date:</span> {{ $data?->shifting_date }}</p>
-    </div>
+        <div class="info">
+            <p><strong>Name:</strong> {{ $data?->name }}</p>
+        </div>
 
-    <div class="info">
-        <p><span class="label">Mobile No:</span> {{ $data?->mobile_no }}</p>
-    </div>
-    <div class="col-half company-info">
-        <p><span class="label">Company Name:</span> {{ auth()->user()?->company?->name }}</p>
-        <p><span class="label">Mobile No:</span> {{ auth()->user()?->company?->ph_no }}</p>
-        <p><span class="label">Address:</span> {{ auth()->user()?->company?->address }}</p>
-    </div>
-    <div class="col-half" style="margin-top: 1rem;">
-        <div class="signature-box" style="border: 1px solid black ; border-radius:10px; margin-right:17px;">
-            <p>Signature:</p>
-            @if (!empty($data?->signature))
-                <img src="/{{ $data?->signature }}" alt="Signature" style="max-width: 100px; max-height: 80px;">
-            @else
-                <p>No Signature</p>
-            @endif
-            <hr>
-            <p>Stamp & Seal</p>
+        <div class="info">
+            <p><strong>Amount:</strong> {{ $data?->payment_amount }}</p>
+        </div>
+
+        <div class="row info">
+            <div class="col-half">
+                <p><strong>From:</strong> {{ $data?->move_from }}</p>
+            </div>
+            <div class="col-half">
+                <p><strong>To:</strong> {{ $data?->move_to }}</p>
+            </div>
+        </div>
+
+        <div class="info">
+            <p><strong>Shifting Date:</strong> {{ $data?->shifting_date }}</p>
+        </div>
+
+        <div class="info">
+            <p><strong>Mobile No:</strong> {{ $data?->mobile_no }}</p>
+        </div>
+
+        <div class="company-info">
+            <p><strong>Company Name:</strong> {{ auth()->user()?->company?->name }}</p>
+            <p><strong>Mobile No:</strong> {{ auth()->user()?->company?->ph_no }}</p>
+            <p><strong>Address:</strong> {{ auth()->user()?->company?->address }}</p>
+        </div>
+
+        <div class="signature-section" style="margin:left 400px; width:400px;margin-top:-200">
+            <div class="col-half">
+                <div class="signature-box">
+                    <p style="margin-left: -60px; "><strong>Signature:</strong></p>
+                    @if ($signatureBase64)
+                        <img src="{{ $signatureBase64 }}" alt="Signature" style="margin-left: 130px; margin-top: -30">
+                    @else
+                        <p style="margin-left: 130px; margin-top: -30">No Signature</p>
+                    @endif
+                </div>
+            </div>
+
+            <div class="col-half">
+                <div class="signature-box">
+                    <p style="margin-left: -60px; "><strong>Stamp & Seal:</strong></p>
+                    @if ($stampBase64)
+                        <img src="{{ $stampBase64 }}" alt="Stamp" style="margin-left: 130px; margin-top: -30">
+                    @else
+                        <p style="margin-left: 130px; margin-top: -30">No Stamp</p>
+                    @endif
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>This receipt is computer-generated and does not require a physical signature.</p>
         </div>
     </div>
-</div>
+</body>
+</html>
