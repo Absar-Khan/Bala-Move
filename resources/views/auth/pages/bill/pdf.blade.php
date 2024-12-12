@@ -28,7 +28,7 @@
         .header {
             text-align: center;
             font-size: 14px;
-          background-color: #ED1C24;
+            background-color: #ED1C24;
             color: #fff;
         }
 
@@ -127,10 +127,16 @@
 
         if ($data) {
             $stampPath = $data?->booking?->company?->user->stamp();
-            if (Storage::disk('public')->exists($stampPath)) {
-                $imageContents = Storage::disk('public')->get($stampPath);
 
-                $stampBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
+            if (filter_var($stampPath, FILTER_VALIDATE_URL)) {
+                try {
+                    $stampContent = file_get_contents($stampPath); // Fetch the content from the URL
+                    $stampBase64 = 'data:image/png;base64,' . base64_encode($stampContent); // Encode it as Base64
+                } catch (\Exception $e) {
+                    $stampBase64 = null; // Handle the case where the URL is not accessible
+                }
+            } else {
+                $stampBase64 = null; // Handle invalid URL
             }
         }
     @endphp
@@ -456,13 +462,16 @@
                             @endif
                             <br /><br><br>
 
-                            <strong>Stamp:</strong>&nbsp;
-                            @if ($data)
-                                <img src="{{ $stampBase64 }}" alt="Stamp"
-                                    style="max-width: 100px; max-height: 50px;">
-                            @else
-                                No Stamp
+                            @if ($type == 'invoice')
+                                <strong>Stamp:</strong>&nbsp;
+                                @if ($data)
+                                    <img src="{{ $stampBase64 }}" alt="Stamp"
+                                        style="max-width: 100px; max-height: 50px;">
+                                @else
+                                    No Stamp
+                                @endif
                             @endif
+
                         </td>
                     </tr>
                 </table>

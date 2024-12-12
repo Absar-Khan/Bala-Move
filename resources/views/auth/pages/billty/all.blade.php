@@ -199,14 +199,14 @@
 
 </x-layouts.auth>
 <script>
-
-
     function ViewBill(id) {
         const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
+        const baseRoute = "{{ route('bilties.receipt', ['id' => ':id', 'billty' => ':billty']) }}";
 
         if (selectedOption) {
-            const selectedValue = selectedOption.value;;
-            window.open(`/my-account/billty/receipt/${id}/${selectedValue}`, '_blank');
+            const selectedValue = selectedOption.value;
+            const route = baseRoute.replace(':id', id).replace(':billty', selectedValue);
+            window.open(route, '_blank');
         } else {
             alert("Kindly select an option to proceed.");
 
@@ -215,10 +215,12 @@
 
     function ViewBillPDF(id) {
         const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
+        const baseRoute = "{{ route('bilties.viewPdf', ['id' => ':id', 'type' => ':billty']) }}";
 
         if (selectedOption) {
             const selectedValue = selectedOption.value;;
-            window.open(`/my-account/view-billty/view-receipt-pdf/${id}/${selectedValue}`, '_blank');
+            const route = baseRoute.replace(':id', id).replace(':billty', selectedValue);
+            window.open(route, '_blank');
         } else {
             alert("Kindly select an option to proceed.");
 
@@ -227,16 +229,19 @@
 
     function DownloadBillPDF(id) {
         const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
+        const baseRoute = "{{ route('bilties.downloadPdf', ['id' => ':id', 'type' => ':billty']) }}";
 
         if (selectedOption) {
             const selectedValue = selectedOption.value;;
-            window.open(`/my-account/billty/download-receipt-pdf/${id}/${selectedValue}`, '_blank');
+            const route = baseRoute.replace(':id', id).replace(':billty', selectedValue);
+            window.open(route, '_blank');
         } else {
             alert("Kindly select an option to proceed.");
 
         }
     }
-     function shareViaWhatsApp(bookingId) {
+
+    function shareViaWhatsApp(bookingId) {
         const domain = '{{ env('APP_URL') }}';
 
         const selectedOption = document.querySelector(`#shareModal__${bookingId} input[name="options"]:checked`);

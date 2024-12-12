@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,25 +11,21 @@
             font-size: 14px;
             margin: 0;
             padding: 0;
-            background-color: #f1f8ff; /* Soft light blue */
+            /* Soft light blue */
         }
 
         .receipt {
             width: 100%;
-            max-width: 800px;
             margin: 20px auto;
             padding: 20px;
-            border: 1px solid #e0e0e0; /* Light gray border */
-            background-color: #ffffff; /* Off-white background */
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            border-radius: 5px;
         }
 
         .receipt-header {
             text-align: center;
             margin-bottom: 20px;
             padding-bottom: 10px;
-            border-bottom: 2px solid #3a6ea5; /* Subtle blue */
+            border-bottom: 2px solid #3a6ea5;
+            /* Subtle blue */
         }
 
         .receipt-header h2 {
@@ -36,7 +33,8 @@
             font-size: 24px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: #2c3e50; /* Darker gray for text */
+            color: #2c3e50;
+            /* Darker gray for text */
         }
 
         .row {
@@ -55,25 +53,29 @@
 
         .info p {
             margin: 5px 0;
-            color: #34495e; /* Darker gray for text */
+            color: #34495e;
+            /* Darker gray for text */
         }
 
         .company-info {
             margin-top: 20px;
-            border-top: 1px solid #e0e0e0; /* Light gray border */
+            border-top: 1px solid #e0e0e0;
+            /* Light gray border */
             padding-top: 10px;
         }
 
         .signature-box {
-            border: 1px solid #bdc3c7; /* Light gray for signature box */
+            width: 200px;
+            margin-top: 20px;
+            border: 1px solid #bdc3c7;
+            /* Light gray for signature box */
             border-radius: 10px;
             padding: 10px;
             text-align: center;
         }
 
         .signature-box img {
-            max-width: 100px;
-            max-height: 80px;
+            max-width: 80px;
         }
 
         /* Make the signature and stamp appear on the right */
@@ -87,11 +89,13 @@
         .footer {
             margin-top: 20px;
             text-align: center;
-            color: #7f8c8d; /* Lighter gray for footer text */
+            color: #7f8c8d;
+            /* Lighter gray for footer text */
             font-size: 0.9rem;
         }
     </style>
 </head>
+
 <body>
     @php
         $signatureBase64 = null;
@@ -103,13 +107,21 @@
                 $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
             }
         }
-        if ($data && $data->file && isset($data->file->path)) {
-            $path = 'public/' . $data->file->path;
-            if (Storage::exists($path)) {
-                $imageContents = Storage::get($path);
-                $stampBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
+        if ($data) {
+            $stampPath = $data?->booking?->company?->user->stamp();
+
+            if (filter_var($stampPath, FILTER_VALIDATE_URL)) {
+                try {
+                    $stampContent = file_get_contents($stampPath); // Fetch the content from the URL
+                    $stampBase64 = 'data:image/png;base64,' . base64_encode($stampContent); // Encode it as Base64
+                } catch (\Exception $e) {
+                    $stampBase64 = null; // Handle the case where the URL is not accessible
+                }
+            } else {
+                $stampBase64 = null; // Handle invalid URL
             }
         }
+
     @endphp
 
     <div class="receipt">
@@ -171,11 +183,11 @@
 
             <div class="col-half">
                 <div class="signature-box">
-                    <p style="margin-left: -60px; "><strong>Stamp & Seal:</strong></p>
+                    <p style="margin-left: -60px; "><strong>Stamp:</strong></p>
                     @if ($stampBase64)
-                        <img src="{{ $stampBase64 }}" alt="Stamp" style="margin-left: 130px; margin-top: -30">
+                        <img src="{{ $stampBase64 }}" alt="Stamp" style="margin-left: 130px; margin-top: -30px;">
                     @else
-                        <p style="margin-left: 130px; margin-top: -30">No Stamp</p>
+                        <p style="margin-left: 130px; margin-top: -30px;">No Stamp</p>
                     @endif
                 </div>
             </div>
@@ -186,4 +198,5 @@
         </div>
     </div>
 </body>
+
 </html>
