@@ -909,7 +909,7 @@ $booking?->plant?->big_plants > 0)
 ### Additional Services:
 @if (is_array($services) && isset($services))
 @foreach ($services as $index => $service)
-- **Service**: {{ $service ?? 'N/A' }}
+- **Service**: {{ $service ?? '---' }}
 @endforeach
 @else
 - **Service**: {{ $booking?->tab7?->services }}

@@ -1,9 +1,10 @@
 
-@if($bookingdata->vehicle_number==null)
+@if($bookingdata->vehicle_number==null || request()->route()->getName()=='bookings.show')
 <button type="button" class="me-3 btn btn-warning" data-bs-toggle="modal" data-bs-target="#addNewVehicle">
     Add vehicle number
 </button>
-@else
+
+@elseif(request()->route()->getName()!='bookings.show')
 <span class="badge bg-warning">{{ $bookingdata->vehicle_number }}</span>
 @endif
 <x-auth.form form-action="{{route('bookings.add_vehicle_number')}}">
