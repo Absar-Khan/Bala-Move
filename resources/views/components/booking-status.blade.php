@@ -42,8 +42,8 @@
                     </select>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit"
-                     id="changeStatusButton"
+                    <button type="button"
+                     data-bs-toggle="modal" data-bs-target="#changeMovingDateModal-{{ $itemdata->id }}"
                         class="btn btn-primary">Change Status</button>
                 </div>
             </div>
@@ -64,13 +64,13 @@
                         class="form-control" onclick="this.showPicker()">
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" id="changeMovingDateButton">Change</button>
+                    <button type="submit" class="btn btn-primary" id="changeMovingDateButton">Change</button>
                 </div>
             </div>
         </div>
     </div>
 </x-auth.form>
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+{{-- <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
 <script>
     $('#changeMovingDateButton').on('click', function(e) {
     e.preventDefault();
@@ -97,7 +97,7 @@
     });
 });
 
-</script>
+</script> --}}
 
 {{-- <script>
     function changeStatusButton(id) {

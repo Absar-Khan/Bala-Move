@@ -19,14 +19,14 @@
                         class="form-control" onclick="this.showPicker()" required>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" id="changevisitedate">Change</button>
+                    <button type="submit" class="btn btn-primary" id="changevisitedate">Change</button>
                 </div>
             </div>
         </div>
     </div>
 </div>
 </x-auth.form>
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+{{-- <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
 <script>
     $(document).ready(function() {
         $('#changevisitedate').on('click', function(e) {
@@ -52,4 +52,4 @@
             });
         });
     });
-</script>
+</script> --}}
