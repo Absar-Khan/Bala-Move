@@ -149,7 +149,7 @@
                             <hr>
 
                             <div style="display: flex; align-items: center; gap: 10px;">
-                                <p>Stamp & Seal:</p>
+                                <p>Stamp:</p>
                                 @if ($data)
                                     <img src="{{$data?->booking?->company?->user->stamp()}}" alt="Stamp" style="max-width: 30%; max-height: 30%;">
                                 @else

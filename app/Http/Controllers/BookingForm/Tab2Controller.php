@@ -55,15 +55,11 @@ class Tab2Controller extends Controller
 
     public function edit($id,$company_id,$booking_id)
     {
-        // dd($company_id);
         $company = Company::whereId($company_id)->first();
         $data = $this->_repo->show($id);
-    //    dump($data);
         if ($data == null) {
             abort(404);
         }
-
-        // return view($this->_directory , compact('data'));
         return view('auth.pages.bookings.new_bookings.edit_booking.tab2', compact('data','company','booking_id'));
     }
 

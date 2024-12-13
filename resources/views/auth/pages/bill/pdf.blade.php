@@ -461,8 +461,8 @@
                             style="width: 30%; text-align: center; border-top: none; border-bottom: none; border-right: none; margin-top: 15px;">
                             <br>
                             <strong>Signature:</strong>&nbsp;
-                            @if ($data)
-                                <img src="{{ asset('path/to/signature/images/' . 'fdg') }}" alt="Signature"
+                            @if (isset($data->file))
+                                <img src="#" alt="Signature"
                                     style="max-width: 100px; max-height: 50px;">
                             @else
                                 No Signature
