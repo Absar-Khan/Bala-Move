@@ -25,7 +25,7 @@ Thank you for choosing **{{ $booking?->company?->name }}**.
 ### Shifting Date :
 - **Moving Date**: {{ \Carbon\Carbon::parse($booking?->tab2?->moving_date)->format('F j, Y') }}
 - **Time**: {{ $booking?->tab2?->time }}
-- **Service Type**: {{ implode(', ', array_filter([$booking->tab2->flexible_date, $booking->tab2->one_day_advance, $booking->tab2->shift_in_2_days])) }}
+- **Service Type**: {{ implode(', ', array_filter([$booking?->tab2?->flexible_date, $booking?->tab2?->one_day_advance, $booking?->tab2?->shift_in_2_days])) }}
 
 ---
 
