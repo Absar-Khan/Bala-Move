@@ -305,7 +305,7 @@
 
                                                 <div class="col-md-6">
                                                     <label class="form-label">GST (%)</label>
-                                                    <select class="form-select gst-percentage" name="storage_gst">
+                                                    <select class="form-select gst-percentage" name="gst_percentage">
                                                         <option value="0">0%</option>
                                                         <option value="5">5%</option>
                                                         <option value="12">12%</option>

@@ -32,13 +32,13 @@
                     <td>{{ auth()->user()->company?->ph_no }}</td>
                     <td>{{ $data?->total }}</td>
                     <td>
-                        @if ($data && $data?->file)
-                            <img src="{{ $data?->fileUrl('thumbnail') }}" class="img-fluid">
+                        @if (!empty($data?->signature))
+                            <img src="/{{ $data?->signature }}" alt="Signature" style="width: 100px;">
                         @else
-                            <img src="{{ asset('assets/img/signature/download.png') }}" class="img-fluid">
+                            <span>No Signature</span>
                         @endif
                     </td>
-                    <td>{{$data?->mobile_no}}</td>
+                    <td>{{ $data?->mobile_no }}</td>
 
                 </tr>
             </tbody>

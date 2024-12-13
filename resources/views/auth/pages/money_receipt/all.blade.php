@@ -160,45 +160,14 @@
                                             data-bs-target="#receiptModal__{{ $item->id }}">
                                             <i class="fa fa-signature"></i>
                                             CUSTOMER SIGN</button>
-                                        {{-- <button class="btn btn-light m-2" data-bs-toggle="modal"
-                                            data-bs-target="#receiptModal__{{ $item->id }}">
-                                            <i class=""></i>
-                                            SEND</button> --}}
-                                        {{-- <button class="btn btn-light m-2">NOTE</button>
-                                        <button class="btn btn-light m-2">REMINDER</button>
-                                        <button class="btn btn-light m-2">GENERATE BILL/BILTY</button> --}}
+
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     {{-- signature modal --}}
-                    {{-- <div class="modal fade" id="signatureModal__{{ $item->id }}" tabindex="-1"
-                        aria-labelledby="exampleModalLabel" aria-hidden="true">
-                        <div class="modal-dialog">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="exampleModalLabel">Upload Stamp with Signature</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                        aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <form action="{{ route('moneyreceipts.uploadSignature', $item->id) }}" method="POST"
-                                        enctype="multipart/form-data">
-                                        @csrf
-                                        <label for="signature">Please Upload Signature<span>*</span></label><br><br>
-                                        <input type="file" name="file" id="file" required>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary"
-                                        data-bs-dismiss="modal">Close</button>
-                                    <button type="submit" class="btn btn-primary">Submit</button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div> --}}
-                    {{-- share receipt --}}
+
                     <div class="modal fade" id="receiptModal__{{ $item->id }}" tabindex="-1"
                         aria-labelledby="exampleModalLabel" aria-hidden="true">
                         <div class="modal-dialog">
@@ -209,24 +178,16 @@
                                         aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    {{-- <a href="#" class="btn btn-primary">
-                                        <i class="fab fa-facebook"></i>
-                                        FaceBook</a> --}}
-                                    {{-- <a href="#" class="btn btn-success">
-                                        <i class="fab fa-whatsapp"></i>
-                                        Whatsapp</a> --}}
 
                                     <a href="#" class="btn btn-success"
                                         onclick="shareViaWhatsAppCustomer('{{ $item->id }}')">
                                         <i class="fab fa-whatsapp"></i>
                                         WhatsApp
                                     </a>
-                                    {{-- <a href="#" class="btn btn-info">
-                                        <i class="fab fa-twitter"></i>
-                                        Twitter</a> --}}
-                                    <a href="#" class="btn btn-secondary">
+
+                                    {{-- <a href="#" class="btn btn-secondary">
                                         <i class="fas fa-envelope"></i>
-                                        Email</a>
+                                        Email</a> --}}
                                 </div>
                             </div>
                         </div>
@@ -250,7 +211,8 @@
 
         // Custom message with the link clearly separated
         const message =
-            `THIS MESSAGE SENT BY SHREE SIA PACKERS. Click on the below link to generate your signature for $ bill (Tax Invoice):\n\n${receiptUrl}`;
+            `"Hello! We hope this message finds you well.
+This is a request from Company. Please review the details and add your signature at the following link: \n\n${receiptUrl}\n\nThank you for your time and cooperation!`;
 
         // Encode the message to make it URL safe for WhatsApp
         const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;

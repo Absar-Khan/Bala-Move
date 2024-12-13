@@ -140,7 +140,7 @@
 
                                     <div class="col-md-6">
                                         <label class="form-label">Value</label>
-                                        <input type="text" value="{{ $data?->freight_value }}"
+                                        <input type="number" value="{{ $data?->freight_value }}"
                                             class="form-control freight-value" name="freight_value"
                                             placeholder="Enter Value">
                                     </div>
@@ -173,7 +173,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label">Value</label>
-                                        <input type="text" value="{{ $data?->packing_value }}"
+                                        <input type="number" value="{{ $data?->packing_value }}"
                                             class="form-control" name="packing_value" id="packing_value"
                                             placeholder="Enter Value" disabled>
                                     </div>
@@ -205,7 +205,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label">Value</label>
-                                        <input type="text" value="{{ $data?->loading_value }}"
+                                        <input type="number" value="{{ $data?->loading_value }}"
                                             class="form-control" name="loading_value" id="loading_value"
                                             placeholder="Enter Value" disabled>
                                     </div>
@@ -237,7 +237,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label">Value</label>
-                                        <input type="text" value="{{ $data?->unloading_value }}"
+                                        <input type="number" value="{{ $data?->unloading_value }}"
                                             class="form-control" name="unloading_value" id="unloading_value"
                                             placeholder="Enter Value" disabled>
                                     </div>
@@ -269,7 +269,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label">Value</label>
-                                        <input type="text" value="{{ $data?->unpacking_value }}"
+                                        <input type="number" value="{{ $data?->unpacking_value }}"
                                             class="form-control" name="unpacking_value" id="unpacking_value"
                                             placeholder="Enter Value" disabled>
                                     </div>
@@ -301,7 +301,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label">Value</label>
-                                        <input type="text" value="{{ $data?->insurance_value }}"
+                                        <input type="number" value="{{ $data?->insurance_value }}"
                                             class="form-control" name="insurance_value" id="insurance_value"
                                             placeholder="Enter Value" disabled>
                                     </div>
@@ -331,7 +331,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label">Value</label>
-                                        <input type="text" value="{{ $data?->car_value }}" class="form-control"
+                                        <input type="number" value="{{ $data?->car_value }}" class="form-control"
                                             name="car_value" id="car_value" placeholder="Enter Value" disabled>
                                     </div>
                                 </div>
@@ -362,7 +362,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label">Value</label>
-                                        <input type="text" value="{{ $data?->storage_value }}"
+                                        <input type="number" value="{{ $data?->storage_value }}"
                                             class="form-control" name="storage_value" id="storage_value"
                                             placeholder="Enter Value" disabled>
                                     </div>
@@ -396,23 +396,21 @@
                                             <!-- GST Percentage -->
                                             <div class="col-md-6">
                                                 <label class="form-label">Percentage</label>
-                                                <select class="form-select freight-visibility" name="storage_gst">
+                                                <select class="form-select freight-visibility" name="gst_percentage">
                                                     <option value="" disabled
                                                         {{ !$data?->freight_visibility ? 'selected' : '' }}>
                                                         {{ __('Select Option') }}</option>
                                                     <option value="0"
-                                                        {{ $data?->storage_gst == '0' ? 'selected' : '' }}>0%</option>
+                                                        {{ $data?->gst_percentage == '0' ? 'selected' : '' }}>0%</option>
                                                     <option value="5"
-                                                        {{ $data?->storage_gst == '5' ? 'selected' : '' }}>5%</option>
+                                                        {{ $data?->gst_percentage == '5' ? 'selected' : '' }}>5%</option>
                                                     <option value="12"
-                                                        {{ $data?->storage_gst == '12' ? 'selected' : '' }}>12%
+                                                        {{ $data?->gst_percentage == '12' ? 'selected' : '' }}>12%
                                                     </option>
                                                     <option value="18"
-                                                        {{ $data?->storage_gst == '18' ? 'selected' : '' }}>18%
+                                                        {{ $data?->gst_percentage == '18' ? 'selected' : '' }}>18%
                                                     </option>
-                                                    <option value="28"
-                                                        {{ $data?->storage_gst == '28' ? 'selected' : '' }}>28%
-                                                    </option>
+
                                                 </select>
                                             </div>
                                             {{-- Payment Type --}}

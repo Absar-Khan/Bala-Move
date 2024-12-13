@@ -11,13 +11,20 @@
             font-size: 14px;
             margin: 0;
             padding: 0;
-            /* Soft light blue */
+            background-color: #f8f9fa;
+            /* Light gray background */
         }
 
         .receipt {
-            width: 100%;
+            width: 90%;
             margin: 20px auto;
             padding: 20px;
+            border: 2px solid #3a6ea5;
+            /* Subtle blue border */
+            border-radius: 10px;
+            background-color: #ffffff;
+            /* White background */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
 
         .receipt-header {
@@ -25,7 +32,6 @@
             margin-bottom: 20px;
             padding-bottom: 10px;
             border-bottom: 2px solid #3a6ea5;
-            /* Subtle blue */
         }
 
         .receipt-header h2 {
@@ -34,7 +40,6 @@
             text-transform: uppercase;
             letter-spacing: 1px;
             color: #2c3e50;
-            /* Darker gray for text */
         }
 
         .row {
@@ -54,13 +59,11 @@
         .info p {
             margin: 5px 0;
             color: #34495e;
-            /* Darker gray for text */
         }
 
         .company-info {
             margin-top: 20px;
             border-top: 1px solid #e0e0e0;
-            /* Light gray border */
             padding-top: 10px;
         }
 
@@ -68,17 +71,16 @@
             width: 200px;
             margin-top: 20px;
             border: 1px solid #bdc3c7;
-            /* Light gray for signature box */
             border-radius: 10px;
             padding: 10px;
             text-align: center;
+            background-color: #f8f9fa;
         }
 
         .signature-box img {
             max-width: 80px;
         }
 
-        /* Make the signature and stamp appear on the right */
         .signature-section {
             display: flex;
             justify-content: flex-end;
@@ -90,14 +92,19 @@
             margin-top: 20px;
             text-align: center;
             color: #7f8c8d;
-            /* Lighter gray for footer text */
             font-size: 0.9rem;
+        }
+
+        .receipt-frame {
+            border: 5px double #3a6ea5;
+            padding: 10px;
+            border-radius: 15px;
         }
     </style>
 </head>
 
 <body>
-    @php
+        @php
         $signatureBase64 = null;
         $stampBase64 = null;
         if ($data && $data->signature) {
@@ -123,78 +130,79 @@
         }
 
     @endphp
-
-    <div class="receipt">
-        <div class="receipt-header">
-            <h2>{{ $data?->payment_type }} Receipt</h2>
-        </div>
-
-        <div class="row info">
-            <div class="col-half">
-                <p><strong>Receipt No:</strong> {{ $data?->receipt_number }}</p>
+    <div class="receipt-frame">
+        <div class="receipt">
+            <div class="receipt-header">
+                <h2>{{ $data?->payment_type }} Receipt</h2>
             </div>
-            <div class="col-half" style="text-align: right; margin-left:350px">
-                <p><strong>Date:</strong> {{ $data?->created_at?->format('Y-m-d') }}</p>
-            </div>
-        </div>
 
-        <div class="info">
-            <p><strong>Name:</strong> {{ $data?->name }}</p>
-        </div>
-
-        <div class="info">
-            <p><strong>Amount:</strong> {{ $data?->payment_amount }}</p>
-        </div>
-
-        <div class="row info">
-            <div class="col-half">
-                <p><strong>From:</strong> {{ $data?->move_from }}</p>
-            </div>
-            <div class="col-half">
-                <p><strong>To:</strong> {{ $data?->move_to }}</p>
-            </div>
-        </div>
-
-        <div class="info">
-            <p><strong>Shifting Date:</strong> {{ $data?->shifting_date }}</p>
-        </div>
-
-        <div class="info">
-            <p><strong>Mobile No:</strong> {{ $data?->mobile_no }}</p>
-        </div>
-
-        <div class="company-info">
-            <p><strong>Company Name:</strong> {{ auth()->user()?->company?->name }}</p>
-            <p><strong>Mobile No:</strong> {{ auth()->user()?->company?->ph_no }}</p>
-            <p><strong>Address:</strong> {{ auth()->user()?->company?->address }}</p>
-        </div>
-
-        <div class="signature-section" style="margin:left 400px; width:400px;margin-top:-200">
-            <div class="col-half">
-                <div class="signature-box">
-                    <p style="margin-left: -60px; "><strong>Signature:</strong></p>
-                    @if ($signatureBase64)
-                        <img src="{{ $signatureBase64 }}" alt="Signature" style="margin-left: 130px; margin-top: -30">
-                    @else
-                        <p style="margin-left: 130px; margin-top: -30">No Signature</p>
-                    @endif
+            <div class="row info">
+                <div class="col-half">
+                    <p><strong>Receipt No:</strong> {{ $data?->receipt_number }}</p>
+                </div>
+                <div class="col-half" style="text-align: right; margin-left:300px">
+                    <p><strong>Date:</strong> {{ $data?->created_at?->format('Y-m-d') }}</p>
                 </div>
             </div>
 
-            <div class="col-half">
-                <div class="signature-box">
-                    <p style="margin-left: -60px; "><strong>Stamp:</strong></p>
-                    @if ($stampBase64)
-                        <img src="{{ $stampBase64 }}" alt="Stamp" style="margin-left: 130px; margin-top: -30px;">
-                    @else
-                        <p style="margin-left: 130px; margin-top: -30px;">No Stamp</p>
-                    @endif
+            <div class="info">
+                <p><strong>Name:</strong> {{ $data?->name }}</p>
+            </div>
+
+            <div class="info">
+                <p><strong>Amount:</strong> {{ $data?->payment_amount }}</p>
+            </div>
+
+            <div class="row info">
+                <div class="col-half">
+                    <p><strong>From:</strong> {{ $data?->move_from }}</p>
+                </div>
+                <div class="col-half">
+                    <p><strong>To:</strong> {{ $data?->move_to }}</p>
                 </div>
             </div>
-        </div>
 
-        <div class="footer">
-            <p>This receipt is computer-generated and does not require a physical signature.</p>
+            <div class="info">
+                <p><strong>Shifting Date:</strong> {{ $data?->shifting_date }}</p>
+            </div>
+
+            <div class="info">
+                <p><strong>Mobile No:</strong> {{ $data?->mobile_no }}</p>
+            </div>
+
+            <div class="company-info">
+                <p><strong>Company Name:</strong> {{ auth()->user()?->company?->name }}</p>
+                <p><strong>Mobile No:</strong> {{ auth()->user()?->company?->ph_no }}</p>
+                <p><strong>Address:</strong> {{ auth()->user()?->company?->address }}</p>
+            </div>
+
+            <div class="signature-section" style="margin:left 400px; width:400px;margin-top:-200">
+                <div class="col-half">
+                    <div class="signature-box">
+                        <p style="margin-left: -60px; "><strong>Signature:</strong></p>
+                        @if ($signatureBase64)
+                            <img src="{{ $signatureBase64 }}" alt="Signature" style="margin-left: 130px; margin-top: -30">
+                        @else
+                            <p style="margin-left: 130px; margin-top: -30">No Signature</p>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="col-half">
+                    <div class="signature-box">
+                        <p style="margin-left: -60px; "><strong>Stamp:</strong></p>
+                        @if ($stampBase64)
+                            <img src="{{ $stampBase64 }}" alt="Stamp" style="margin-left: 130px; margin-top: -30px;">
+                        @else
+                            <p style="margin-left: 130px; margin-top: -30px;">No Stamp</p>
+                        @endif
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>This receipt is computer-generated and does not require a physical signature.</p>
+            </div>
         </div>
     </div>
 </body>
