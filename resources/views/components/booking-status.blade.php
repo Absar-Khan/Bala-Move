@@ -5,7 +5,7 @@
 @if (isset($changedate))
     <button type="button" class="btn btn-primary"  data-bs-toggle="modal"
         data-bs-target="#changeMovingDateModal-{{ $itemdata->id }}" >
-        {{ $itemdata->tab2?->moving }}
+        {{ $itemdata->tab2?->moving_date }}
     </button>
 @else
     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#statusModal-{{ $itemdata->id }}">
@@ -42,7 +42,8 @@
                     </select>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" id="changeStatusButton"
+                    <button type="submit"
+                     id="changeStatusButton"
                         class="btn btn-primary">Change Status</button>
                 </div>
             </div>
@@ -60,7 +61,7 @@
 
                 <div class="modal-body">
                     <input type="date" name="moving_date" value="{{ $itemdata->tab2?->moving_date }}"
-                        class="form-control" onclick="this.showPicker()" required>
+                        class="form-control" onclick="this.showPicker()">
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" id="changeMovingDateButton">Change</button>

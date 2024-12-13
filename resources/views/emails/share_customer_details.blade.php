@@ -18,17 +18,224 @@ Thank you for choosing **{{ $booking?->company?->name }}**.
 - **Status**: {{ $booking?->status }}
 - **Reminder Date**: {{ \Carbon\Carbon::parse($booking?->reminder_date)->format('F j, Y') }}
 - **Reminder Note**: {{ $booking?->reminder_note }}
+@if($booking?->discount)
 - **Discount**: {{ $booking?->discount }}%
-
+@endif
 ---
 
 ### Shifting Date :
 - **Moving Date**: {{ \Carbon\Carbon::parse($booking?->tab2?->moving_date)->format('F j, Y') }}
-- **Time**: {{ $booking?->tab2?->time }}
+- **Time**: {{ $booking?->tab2?->time ? $booking?->tab2?->time:'---' }}
 - **Service Type**: {{ implode(', ', array_filter([$booking?->tab2?->flexible_date, $booking?->tab2?->one_day_advance, $booking?->tab2?->shift_in_2_days])) }}
 
 ---
-
+@if (
+    $booking?->sofa?->twoseatersofa > 0 ||
+        $booking?->sofa?->threeseatersofa > 0 ||
+        $booking?->sofa?->fourseatersofa > 0 ||
+        $booking?->sofa?->fiveseatersofa > 0 ||
+        $booking?->sofa?->sixseatersofa > 0 ||
+        $booking?->sofa?->reclinersofa > 0 ||
+        $booking?->sofa?->sofa_cum_bed > 0 ||
+        $booking?->sofa?->l_shape_sofa > 0 ||
+        $booking?->sofa?->puffy > 0 ||
+        $booking?->sofa?->settee > 0 ||
+        ($booking?->bed?->double_bed_dismantallable > 0 ||
+            $booking?->bed?->double_bed_non_dismantallable > 0 ||
+            $booking?->bed?->single_bed_dismantallable > 0 ||
+            $booking?->bed?->single_bed_non_dismantallable > 0 ||
+            $booking?->bed?->bunk_bed > 0 ||
+            $booking?->bed?->folding_cot > 0 ||
+            $booking?->bed?->diwan > 0 ||
+            $booking?->bed?->hospital_bed > 0 ||
+            $booking?->bed?->diwan_cum_bed > 0 ||
+            $booking?->bed?->baby_bed > 0 ||
+            $booking?->bed?->cradle > 0) ||
+        ($booking?->materess?->single_mattress_foldable > 0 ||
+            $booking?->materess?->single_mattress_non_foldable > 0 ||
+            $booking?->materess?->double_mattress_foldable > 0 ||
+            $booking?->materess?->double_mattress_non_foldable > 0) ||
+        ($booking?->almirah?->half_size_almirah > 0 ||
+            $booking?->almirah?->double_door_metal_almirah > 0 ||
+            $booking?->almirah?->double_door_wooden_almirah > 0 ||
+            $booking?->almirah?->double_door_plastic_almirah > 0 ||
+            $booking?->almirah?->three_door_wooden_almirah > 0 ||
+            $booking?->almirah?->three_door_metal_almirah > 0 ||
+            $booking?->almirah?->three_door_plastic_almirah > 0 ||
+            $booking?->almirah?->four_door_wooden_almirah > 0 ||
+            $booking?->almirah?->four_door_metal_almirah > 0)||
+            $booking?->sofa?->twoseatersofa > 0 ||
+                                    $booking?->sofa?->threeseatersofa > 0 ||
+                                    $booking?->sofa?->fourseatersofa > 0 ||
+                                    $booking?->sofa?->fiveseatersofa > 0 ||
+                                    $booking?->sofa?->sixseatersofa > 0 ||
+                                    $booking?->sofa?->reclinersofa > 0 ||
+                                    $booking?->sofa?->sofa_cum_bed > 0 ||
+                                    $booking?->sofa?->l_shape_sofa > 0 ||
+                                    $booking?->sofa?->puffy > 0 ||
+                                    $booking?->sofa?->settee > 0||
+                                    $booking?->bed?->double_bed_dismantallable > 0 ||
+                                    $booking?->bed?->double_bed_non_dismantallable > 0 ||
+                                    $booking?->bed?->single_bed_dismantallable > 0 ||
+                                    $booking?->bed?->single_bed_non_dismantallable > 0 ||
+                                    $booking?->bed?->bunk_bed > 0 ||
+                                    $booking?->bed?->folding_cot > 0 ||
+                                    $booking?->bed?->diwan > 0 ||
+                                    $booking?->bed?->hospital_bed > 0 ||
+                                    $booking?->bed?->diwan_cum_bed > 0 ||
+                                    $booking?->bed?->baby_bed > 0 ||
+                                    $booking?->bed?->cradle > 0||
+                                    $booking?->chair?->plastic_chair > 0 ||
+                                    $booking?->chair?->dinning_table_chair > 0 ||
+                                    $booking?->chair?->office_chair > 0 ||
+                                    $booking?->chair?->computer_chair > 0 ||
+                                    $booking?->chair?->rocking_chair > 0 ||
+                                    $booking?->chair?->bean_bag > 0 ||
+                                    $booking?->chair?->puffy > 0 ||
+                                    $booking?->chair?->folding_chair > 0 ||
+                                    $booking?->chair?->bench > 0 ||
+                                    $booking?->chair?->wooden_chair > 0 ||
+                                    $booking?->chair?->cane_chair > 0||
+                                    $booking?->almirah?->half_size_almirah > 0 ||
+                                    $booking?->almirah?->double_door_metal_almirah > 0 ||
+                                    $booking?->almirah?->double_door_wooden_almirah > 0 ||
+                                    $booking?->almirah?->double_door_plastic_almirah > 0 ||
+                                    $booking?->almirah?->three_door_wooden_almirah > 0 ||
+                                    $booking?->almirah?->three_door_metal_almirah > 0 ||
+                                    $booking?->almirah?->three_door_plastic_almirah > 0 ||
+                                    $booking?->almirah?->four_door_wooden_almirah > 0 ||
+                                    $booking?->almirah?->four_door_metal_almirah > 0||
+                                    $booking?->table?->office_table > 0 ||
+                                    $booking?->table?->study_table > 0 ||
+                                    $booking?->table?->office_table > 0 ||
+                                    $booking?->table?->computer_table > 0 ||
+                                    $booking?->table?->center_table > 0 ||
+                                    $booking?->table?->teapoy_table > 0 ||
+                                    $booking?->table?->dinning_table > 0 ||
+                                    $booking?->table?->bed_side_table > 0 ||
+                                    $booking?->table?->side_table > 0 ||
+                                    $booking?->table?->corner_table > 0 ||
+                                    $booking?->table?->folding_table_small > 0 ||
+                                    $booking?->table?->folding_table_big > 0 ||
+                                    $booking?->table?->console_table > 0 ||
+                                    $booking?->table?->plastic_table > 0||
+                                    $booking?->others?->wall_unit > 0 ||
+                                    $booking?->others?->tv_unit > 0 ||
+                                    $booking?->others?->small_bookshelf > 0 ||
+                                    $booking?->others?->big_bookshelf > 0 ||
+                                    $booking?->others?->crockery_unit > 0 ||
+                                    $booking?->others?->glass_showcase > 0 ||
+                                    $booking?->others?->showcase > 0 ||
+                                    $booking?->others?->marble_mandir_big > 0 ||
+                                    $booking?->others?->marble_mandir_medium > 0 ||
+                                    $booking?->others?->wooden_mandir > 0 ||
+                                    $booking?->others?->dressing_table > 0 ||
+                                    $booking?->others?->shoe_rack > 0 ||
+                                    $booking?->others?->bar_unit > 0 ||
+                                    $booking?->others?->mirror > 0 ||
+                                    $booking?->others?->corner_stand > 0 ||
+                                    $booking?->others?->bar_trolley > 0 ||
+                                    $booking?->others?->file_rack > 0||
+                                    $booking?->materess?->single_mattress_foldable > 0 ||
+                                    $booking?->materess?->single_mattress_non_foldable > 0 ||
+                                    $booking?->materess?->double_mattress_foldable > 0 ||
+                                    $booking?->materess?->double_mattress_non_foldable > 0||
+                                    $booking?->tv?->up_to_28 > 0 ||
+                $booking?->tv?->from_29_to_43 > 0 ||
+                $booking?->tv?->from_49_to_55 > 0 ||
+                $booking?->tv?->above_55 > 0 ||
+                $booking?->tv?->home_theater > 0 ||
+                $booking?->fridge?->mini_fridge > 0 ||
+                $booking?->fridge?->upto_80_ltrs > 0 ||
+                $booking?->fridge?->medium_300_ltrs > 0 ||
+                $booking?->fridge?->upto_400_ltrs > 0 ||
+                $booking?->fridge?->above_450 > 0 ||
+                $booking?->ac?->ac_split > 0 ||
+                $booking?->ac?->ac_window > 0 ||
+                $booking?->ac?->ac_tower > 0 ||
+                $booking?->ac?->cooler > 0 ||
+                $booking?->ac?->ceiling_fan > 0 ||
+                $booking?->ac?->table_fan > 0 ||
+                $booking?->computer?->computer > 0 ||
+                $booking?->computer?->printer > 0 ||
+                $booking?->computer?->scanner > 0 ||
+                $booking?->homeutility?->swing_machine > 0 ||
+                $booking?->homeutility?->vacuum_cleaner > 0 ||
+                $booking?->homeutility?->lamp > 0 ||
+                $booking?->homeutility?->iron_board > 0 ||
+                $booking?->homeutility?->dish_antenna > 0 ||
+                $booking?->homeutility?->decorative_items > 0 ||
+                $booking?->homeutility?->mirror_big > 0 ||
+                $booking?->homeutility?->ladder > 0||
+                $booking?->bathroomutility?->washing_machine > 0 ||
+                $booking?->bathroomutility?->bucket > 0 ||
+                $booking?->bathroomutility?->tub > 0 ||
+                $booking?->bathroomutility?->geyser > 0 ||
+                $booking?->bathroomutility?->bathtub > 0 ||
+                $booking?->bathroomutility?->water_drum > 0 ||
+                $booking?->kithchenutility?->kitchen_trolley > 0 ||
+                $booking?->kithchenutility?->kitchen_wall_unit > 0 ||
+                $booking?->kithchenutility?->gas_stove > 0 ||
+                $booking?->kithchenutility?->kitchen_rack > 0 ||
+                $booking?->kithchenutility?->cooking_range > 0 ||
+                $booking?->kithchenutility?->gas_cylinder > 0 ||
+                $booking?->kithchenutility?->microwave_otg > 0 ||
+                $booking?->kithchenutility?->water_purifier > 0 ||
+                $booking?->kithchenutility?->dishwasher > 0 ||
+                $booking?->kithchenutility?->exhaust_fan > 0 ||
+                $booking?->kithchenutility?->chimney > 0||
+                $booking?->cartoon?->self_packed_boxes > 0 ||
+                $booking?->cartoon?->company_carton_boxes > 0 ||
+                ($booking?->gunny_bag?->self_packed_bags > 0 ||
+                    $booking?->gunny_bag?->company_gunny_bags > 0 ||
+                    $booking?->gunny_bag?->self_packed_jumbo_plastic_bags > 0) ||
+                ($booking?->suitcase?->small_suitcase_bags > 0 ||
+                    $booking?->suitcase?->medium_suitcase_bags > 0 ||
+                    $booking?->suitcase?->large_suitcase_bags > 0) ||
+                ($booking?->trunk?->iron_wooden_trunk_small > 0 ||
+                    $booking?->trunk?->iron_wooden_trunk_medium > 0 ||
+                    $booking?->trunk?->iron_wooden_trunk_big > 0)||
+                    $booking?->gunnybag?->self_packed_bags > 0 ||
+                                $booking?->gunnybag?->company_gunny_bags > 0 ||
+                                $booking?->gunnybag?->self_packed_jumbo_plastic_bags > 0||
+                                $booking?->suitcase?->small_suitcase_bags > 0 ||
+                                $booking?->suitcase?->medium_suitcase_bags > 0 ||
+                                $booking?->suitcase?->large_suitcase_bags > 0||
+                                $booking?->gunnybag?->self_packed_bags > 0 ||
+                                $booking?->gunnybag?->company_gunny_bags > 0 ||
+                                $booking?->gunnybag?->self_packed_jumbo_plastic_bags > 0||
+                                $booking?->trunk?->iron_wooden_trunk_small > 0 ||
+                                $booking?->trunk?->iron_wooden_trunk_medium > 0 ||
+                                $booking?->trunk?->iron_wooden_trunk_big > 0||
+                                $booking?->vehicle?->cycle > 0 ||
+                $booking?->vehicle?->scooty > 0 ||
+                $booking?->vehicle?->bike > 0 ||
+                $booking?->vehicle?->car > 0 ||
+                ($booking?->music_intrument?->piano > 0 ||
+                    $booking?->music_intrument?->guitar > 0 ||
+                    $booking?->music_intrument?->veena > 0 ||
+                    $booking?->music_intrument?->tabla > 0 ||
+                    $booking?->music_intrument?->drums > 0) ||
+                ($booking?->gym_equipment?->exercise_cycle > 0 ||
+                    $booking?->gym_equipment?->treadmill > 0 ||
+                    $booking?->gym_equipment?->weights_dumbbells > 0) ||
+                ($booking?->plant?->small_plants > 0 || $booking?->plant?->medium_plants > 0 || $booking?->plant?->big_plants > 0) ||
+                $booking?->invertor?->invertor > 0||
+                $booking?->vehicle?->cycle > 0 ||
+                                $booking?->vehicle?->scooty > 0 ||
+                                $booking?->vehicle?->bike > 0 ||
+                                $booking?->vehicle?->car > 0||
+                                $booking?->gym_equipment?->exercise_cycle > 0 ||
+                                $booking?->gym_equipment?->treadmill > 0 ||
+                                $booking?->gym_equipment?->weights_dumbbells > 0||
+                                $booking?->musical_instrument?->piano > 0 ||
+                                $booking?->musical_instrument?->guitar > 0 ||
+                                $booking?->musical_instrument?->veena > 0 ||
+                                $booking?->musical_instrument?->tabla > 0 ||
+                                $booking?->musical_instrument?->drums > 0||
+                                $booking?->plant?->small_plants > 0 || $booking?->plant?->medium_plants > 0 || $booking?->plant?->big_plants > 0||
+                                $booking?->invertor?->invertor > 0
+                                 )
 ### Inventory Detail
 
 @if (
@@ -878,34 +1085,41 @@ $booking?->plant?->big_plants > 0)
 @endif
 @endif
 @endif
+@endif
+@if($booking?->tab4?->full_address_from != null || $booking?->tab4?->size != null || $booking?->tab4?->floor_from != null || $booking?->tab4?->lift_from != null || $booking?->tab4?->distance_from != null)
 ---
-### From Address :
-- **Full Address**: {{ is_array($booking?->tab4?->full_address_from) ? implode(', ', $booking?->tab4?->full_address_from) : $booking?->tab4?->full_address_from }}
-- **Size**: {{ is_array($booking?->tab4?->size) ? implode(', ', $booking?->tab4?->size) : $booking?->tab4?->size }}
-- **Floor**: {{ is_array($booking?->tab4?->floor_from) ? implode(', ', $booking?->tab4?->floor_from) : $booking?->tab4?->floor_from }}
-- **Lift Available**: {{ is_array($booking?->tab4?->lift_from) ? implode(', ', $booking?->tab4?->lift_from) : $booking?->tab4?->lift_from }}
-- **Distance from Vehicle to Stairs**: {{ is_array($booking?->tab4?->distance_from) ? implode(', ', $booking?->tab4?->distance_from) : $booking?->tab4?->distance_from }}
-
+### From Address:
+- **Full Address**: {{ is_array($booking?->tab4?->full_address_from) ? implode(', ', $booking?->tab4?->full_address_from) : ($booking?->tab4?->full_address_from ?? '---') }}
+- **Size**: {{ is_array($booking?->tab4?->size) ? implode(', ', $booking?->tab4?->size) : ($booking?->tab4?->size ?? '---') }}
+- **Floor**: {{ is_array($booking?->tab4?->floor_from) ? implode(', ', $booking?->tab4?->floor_from) : ($booking?->tab4?->floor_from ?? '---') }}
+- **Lift Available**: {{ is_array($booking?->tab4?->lift_from) ? implode(', ', $booking?->tab4?->lift_from) : ($booking?->tab4?->lift_from ?? '---') }}
+- **Distance from Vehicle to Stairs**: {{ is_array($booking?->tab4?->distance_from) ? implode(', ', $booking?->tab4?->distance_from) : ($booking?->tab4?->distance_from ?? '---') }}
+@if($booking?->tab4?->note)
+- **Note**: {{ is_array($booking?->tab4?->note) ? implode(', ', $booking?->tab4?->note) : ($booking?->tab4?->note ?? '---') }}
+@endif
 ---
-
-### To Address :
-- **Full Address**: {{ is_array($booking?->tab5?->full_address_to) ? implode(', ', $booking?->tab5?->full_address_to) : $booking?->tab5?->full_address_to }}
-- **Size**: {{ is_array($booking?->tab5?->size) ? implode(', ', $booking?->tab5?->size) : $booking?->tab5?->size }}
-- **Floor**: {{ is_array($booking?->tab5?->floor_from) ? implode(', ', $booking?->tab5?->floor_from) : $booking?->tab5?->floor_from }}
-- **Lift Available**: {{ is_array($booking?->tab5?->lift_from) ? implode(', ', $booking?->tab5?->lift_from) : $booking?->tab5?->lift_from }}
-- **Distance from Vehicle to Stairs**: {{ is_array($booking?->tab5?->distance_from) ? implode(', ', $booking?->tab5?->distance_from) : $booking?->tab5?->distance_from }}
-
+@endif
+@if($booking?->tab5?->full_address_to != null || $booking?->tab5?->size != null || $booking?->tab5?->floor_to != null || $booking?->tab5?->lift_to != null || $booking?->tab5?->distance_to != null)
 ---
+### To Address:
+- **Full Address**: {{ is_array($booking?->tab5?->full_address_to) ? implode(', ', $booking?->tab5?->full_address_to) : ($booking?->tab5?->full_address_to ?? '---') }}
+- **Size**: {{ is_array($booking?->tab5?->size) ? implode(', ', $booking?->tab5?->size) : ($booking?->tab5?->size ?? '---') }}
+- **Floor**: {{ is_array($booking?->tab5?->floor_to) ? implode(', ', $booking?->tab5?->floor_to) : ($booking?->tab5?->floor_to ?? '---') }}
+- **Lift Available**: {{ is_array($booking?->tab5?->lift_to) ? implode(', ', $booking?->tab5?->lift_to) : ($booking?->tab5?->lift_to ?? '---') }}
+- **Distance from Vehicle to Stairs**: {{ is_array($booking?->tab5?->distance_to) ? implode(', ', $booking?->tab5?->distance_to) : ($booking?->tab5?->distance_to ?? '---') }}
+@if($booking?->tab5?->note)
+- **Note**: {{ is_array($booking?->tab5?->note) ? implode(', ', $booking?->tab5?->note) : ($booking?->tab5?->note ?? '---') }}
+@endif
+---
+@endif
 
-### Additional Details :
 @if ($booking?->tab6?->special_items === 'yes' && !is_null($booking?->tab6?->special_item_details))
+### Additional Details :
 - **Special Handling/Storage Required**: {{ is_array($booking?->tab6?->special_item_details) ? implode(', ', $booking?->tab6?->special_item_details) : $booking?->tab6?->special_item_details }}
-@else
-- **Special Handling/Storage Required**: No special handling or storage requirements.
 @endif
 
 ---
-
+@if($booking?->tab7?->services!=null||$booking?->tab7?->amounts!=null||$booking?->tab7?->quantities!=null||$booking?->tab7?->notes!=null)
 ### Additional Services :
 @php
     $services = is_string($booking?->tab7?->services) ? json_decode($booking?->tab7?->services, true) : $booking?->tab7?->services;
@@ -929,20 +1143,23 @@ $booking?->plant?->big_plants > 0)
 @endif
 
 ---
-
+@endif
+@if($booking?->tab8?->note_for_customer!=null||$booking?->tab8?->note_for_company!=null)
 ### Notes :
 - **Note for Customer**: {{ $booking?->tab8?->note_for_customer }}
 - **Note for Company**: {{ $booking?->tab8?->note_for_company }}
 
 ---
-
+@endif
+@if( $booking?->tab9?->amount!=null||$booking?->tab9?->premium!=null||$booking?->tab9?->type!=null)
 ### Insurance Details :
 - **Amount**: {{ $booking?->tab9?->amount }}
 - **Premium**: {{ $booking?->tab9?->premium }}
 - **Type**: {{ $booking?->tab9?->type }}
 
 ---
-
+@endif
+@if($booking?->tab10?->save_or_quote!=null||$booking?->tab10?->particulars!=null||$booking?->tab10?->units!=null||$booking?->tab10?->amounts!=null)
 ### Shifting Quote :
 @if ($booking?->tab10?->save_or_quote === 'quote')
     @php
@@ -959,7 +1176,7 @@ $booking?->plant?->big_plants > 0)
 @endif
 
 ---
-
+@endif
 Best regards,
 **{{ $booking?->company?->name }}**
 @endcomponent
