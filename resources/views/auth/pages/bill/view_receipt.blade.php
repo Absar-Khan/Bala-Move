@@ -28,7 +28,7 @@
         .header {
             text-align: center;
             font-size: 14px;
-              background-color: #ED1C24;
+            background-color: #ED1C24;
             color: #fff;
         }
 
@@ -318,13 +318,20 @@
                                         CAR: {{ $data?->car_value }}</td>
                                 </tr>
                                 @php
-                                    $freight = $data?->freight_value;
-                                    $packing = $data?->packing_value;
-                                    $loading = $data?->loading_value;
-                                    $unloading = $data?->unloading_value;
-                                    $storage = $data?->storage_value;
-                                    $car = $data?->car_value;
-                                    $total = $freight + $packing + $loading + $unloading + $storage + $car;
+                                    $freight = $data?->freight_value ?? 0;
+                                    $packing = $data?->packing_value ?? 0;
+                                    $loading = $data?->loading_value ?? 0;
+                                    $unloading = $data?->unloading_value ?? 0;
+                                    $storage = $data?->storage_value ?? 0;
+                                    $car = $data?->car_value ?? 0;
+                                    // Subtotal calculation
+                                    $subtotal = $freight + $packing + $loading + $unloading + $storage + $car;
+
+                                    // GST calculation
+                                    $gstPercentage = $data?->gst_percentage ?? 0;
+                                    $gstAmount = ($subtotal * $gstPercentage) / 100;
+                                    // Total calculation
+                                    $total = $subtotal + $gstAmount;
                                 @endphp
 
                                 <tr>
@@ -335,7 +342,7 @@
                  border-left: none;
                  border-right: none; border-bottom: none;
                    ">
-                                        <strong>Total: {{ $total }}</strong>
+                                        <strong>Sub Total: {{ $subtotal }}</strong>
                                     </td>
                                 </tr>
                                 @if ($data?->gst_number)
@@ -347,7 +354,7 @@
                  border-left: none;
                  border-right: none; border-bottom: none;
                    ">
-                                            GST: {{ $data?->gst_number }}</td>
+                                            GST Number: {{ $data?->gst_number }}</td>
                                     </tr>
                                 @endif
                                 <tr>
@@ -359,8 +366,8 @@
                  border-right: none;
                    ">
                                         @if ($data?->gst_percentage)
-                                            %
-                                        @endif {{ $data?->gst_percentage }}
+                                           GST Percentage: <strong>{{ $data?->gst_percentage }} %</strong>
+                                        @endif
                                     </td>
                                 </tr>
 

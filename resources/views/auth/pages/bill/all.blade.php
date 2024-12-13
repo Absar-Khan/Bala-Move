@@ -82,14 +82,14 @@
                                         <a href="{{ route('bills.receipt', ['id' => $item->id, 'type' => $type]) }}"target="_blank"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
-                                            view receipt</a>
+                                            view {{ ucfirst($type) }}</a>
                                         <a href="{{ route('bills.viewPdf', ['id' => $item->id, 'type' => $type]) }}"target="_blank"
                                             class="btn btn-light m-2">
-                                            <i class="fa fa-eye"></i> View PDF
+                                            <i class="fa fa-eye"></i> View {{ ucfirst($type) }} PDF
                                         </a>
                                         <a href="{{ route('bills.downloadPdf', ['id' => $item->id, 'type' => $type]) }}"
                                             class="btn btn-light m-2">
-                                            <i class="fa fa-download"></i> Download PDF
+                                            <i class="fa fa-download"></i> Download {{ ucfirst($type) }} PDF
                                         </a>
                                         {{-- <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
                                             data-bs-target="#signatureModal__{{ $item->id }}">
