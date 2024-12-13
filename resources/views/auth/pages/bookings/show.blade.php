@@ -2,7 +2,7 @@
     use App\Helper\BookingStatus;
 @endphp
 <x-layouts.auth page-title="Booking Details" sub-title="This is the booking details of Mr./Miss {{ $data?->name }}">
-    <x-auth.card card-header="{{ $data?->company->name }}">
+    <x-auth.card card-header="{{ $data?->company?->name }}">
         <x-slot:header-custom>
             <div class="d-flex justify-content-start gap-2">
                 <x-booking-status :itemdata="$data" />
@@ -51,7 +51,7 @@
     </x-auth.card>
 
     <x-auth.card card-header="Tagging Representatives">
-        @foreach ($data->representative as $item)
+        @foreach ($data?->representative as $item)
             <div class="d-flex align-items-center mb-2 representative-item">
                 <div class="text-muted ">{{ $item?->user?->name }}</div>
                 <button type="button" class="btn btn-danger btn-sm delete-representative ms-2"
@@ -1550,14 +1550,14 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($data->reminder as $alert)
+                @foreach ($data?->reminder as $alert)
                     <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        <td>{{ $alert->note }}</td>
-                        <td>{{ $alert->date }}</td>
-                        <td>{{ $alert->time }}</td>
-                        <td>{{ $alert->status }}</td>
-                        <td>{{ $alert->created }}</td>
+                        <td>{{ $loop?->iteration }}</td>
+                        <td>{{ $alert?->note }}</td>
+                        <td>{{ $alert?->date }}</td>
+                        <td>{{ $alert?->time }}</td>
+                        <td>{{ $alert?->status }}</td>
+                        <td>{{ $alert?->created }}</td>
                         <td> <a href="{{ route('reminder.edit', $alert?->id) }}" class="btn btn-warning btn-sm"> <i
                                     class="fa fa-edit"></i>
                             </a>
@@ -1571,9 +1571,9 @@
         <x-auth.card card-header="Crew and Vehicle Information">
             <x-slot:header-custom>
                 <div class="d-flex align-items-center">
-                    <x-add-vehicle referid="{{ $data->id }}" type="Booking" :bookingdata="$data" class="me-3" />
-                    <x-add-dispatch-note referid="{{ $data->id }}" class="me-3" />
-                    <x-add-crew referid="{{ $data->id }}" type="Booking" :bookingdata="$data" />
+                    <x-add-vehicle referid="{{ $data?->id }}" type="Booking" :bookingdata="$data" class="me-3" />
+                    <x-add-dispatch-note referid="{{ $data?->id }}" class="me-3" />
+                    <x-add-crew referid="{{ $data?->id }}" type="Booking" :bookingdata="$data" />
                 </div>
             </x-slot>
 
@@ -1624,12 +1624,12 @@
             $data->status === BookingStatus::CONFIRM->value)
         <x-auth.card card-header="Payment Details">
 
-            @foreach ($data->bilty as $item)
+            @foreach ($data?->bilty as $item)
                 <h3 style="margin-top: 0;">Payment Details</h3>
                 <ul>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Freight:</strong> {{ $item->freight }}
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Freight:</strong> {{ $item?->freight }}
                     </li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">To Pay:</strong> {{ $item->to_pay }}
+                    <li><strong style="font-weight: 700; margin-right: 10px;">To Pay:</strong> {{ $item?->to_pay }}
                     </li>
                     <li><strong style="font-weight: 700; margin-right: 10px;">Payable At:</strong>
                         {{ $item->payable_at }}</li>
@@ -1695,17 +1695,17 @@
                             <h3 style="margin-top: 0;">Bilty</h3>
                             <ul>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">LR Number:</strong>
-                                    {{ $item->lr_number }}</li>
+                                    {{ $item?->lr_number }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">LR Date:</strong>
-                                    {{ $item->lr_date }}</li>
+                                    {{ $item?->lr_date }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Move From:</strong>
-                                    {{ $item->from_location }}</li>
+                                    {{ $item?->from_location }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Move To:</strong>
-                                    {{ $item->to_location }}</li>
+                                    {{ $item?->to_location }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Vehicle Number:</strong>
-                                    {{ $item->vehicle_number }}</li>
+                                    {{ $item?->vehicle_number }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Risk Carrier:</strong>
-                                    {{ $item->risk_carrier }}</li>
+                                    {{ $item?->risk_carrier }}</li>
 
                             </ul>
                         </div>
@@ -1713,15 +1713,15 @@
                             <h3 style="margin-top: 0;">Consignor</h3>
                             <ul>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong>
-                                    {{ $item->consignor_name }}</li>
+                                    {{ $item?->consignor_name }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Pincode:</strong>
-                                    {{ $item->consignor_pincode }}</li>
+                                    {{ $item?->consignor_pincode }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Address:</strong>
-                                    {{ $item->consignor_address }}</li>
+                                    {{ $item?->consignor_address }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Mobile:</strong>
-                                    {{ $item->consignor_mobile }}</li>
+                                    {{ $item?->consignor_mobile }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">GST:</strong>
-                                    {{ $item->consignor_gst }}</li>
+                                    {{ $item?->consignor_gst }}</li>
                             </ul>
                         </div>
                     </div>
@@ -1730,32 +1730,32 @@
                             <h3 style="margin-top: 0;">Consignee</h3>
                             <ul>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Consignee Name:</strong>
-                                    {{ $item->consignee_name }}</li>
+                                    {{ $item?->consignee_name }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Pincode:</strong>
-                                    {{ $item->consignee_pincode }}</li>
+                                    {{ $item?->consignee_pincode }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Address:</strong>
-                                    {{ $item->consignee_address }}</li>
+                                    {{ $item?->consignee_address }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">City:</strong>
-                                    {{ $item->consignee_city }}</li>
+                                    {{ $item?->consignee_city }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Mobile:</strong>
-                                    {{ $item->consignee_mobile }}</li>
+                                    {{ $item?->consignee_mobile }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">GST:</strong>
-                                    {{ $item->consignee_gst }}</li>
+                                    {{ $item?->consignee_gst }}</li>
                             </ul>
                         </div>
                         <div style="flex: 1; min-width: 300px;">
                             <h3 style="margin-top: 0;">Good Details</h3>
                             <ul>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Description:</strong>
-                                    {{ $item->goods_description }}</li>
+                                    {{ $item?->goods_description }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Actual Weight:</strong>
-                                    {{ $item->actual_weight }}</li>
+                                    {{ $item?->actual_weight }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Charged Weight:</strong>
-                                    {{ $item->charged_weight }}</li>
+                                    {{ $item?->charged_weight }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Weight Unit:</strong>
-                                    {{ $item->weight_unit }}</li>
+                                    {{ $item?->weight_unit }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Private Marks:</strong>
-                                    {{ $item->private_marks }}</li>
+                                    {{ $item?->private_marks }}</li>
                             </ul>
                         </div>
                     </div>
@@ -1764,13 +1764,13 @@
                             <h3 style="margin-top: 0;">Insurance</h3>
                             <ul>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Insurance Company:</strong>
-                                    {{ $item->insurance_company }}</li>
+                                    {{ $item?->insurance_company }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Policy Number:</strong>
-                                    {{ $item->policy_number }}</li>
+                                    {{ $item?->policy_number }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Policy Date:</strong>
-                                    {{ $item->policy_date }}</li>
+                                    {{ $item?->policy_date }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Insurance Amount:</strong>
-                                    {{ $item->insurance_amount }}</li>
+                                    {{ $item?->insurance_amount }}</li>
                             </ul>
                         </div>
 
@@ -1778,9 +1778,9 @@
                             <h3 style="margin-top: 0;">Halting Charges</h3>
                             <ul>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Halting Amount:</strong>
-                                    {{ $item->halting_amount }}</li>
+                                    {{ $item?->halting_amount }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Halting Per Day:</strong>
-                                    {{ $item->halting_per_day }}</li>
+                                    {{ $item?->halting_per_day }}</li>
                             </ul>
                         </div>
                     </div>
@@ -1790,29 +1790,29 @@
                             <ul>
 
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong>
-                                    {{ $item->name }}
+                                    {{ $item?->name }}
                                 </li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Receipt Number:</strong>
-                                    {{ $item->receipt_number }}</li>
+                                    {{ $item?->receipt_number }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Move From:</strong>
-                                    {{ $item->move_from }}</li>
+                                    {{ $item?->move_from }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Move To:</strong>
-                                    {{ $item->move_to }}
+                                    {{ $item?->move_to }}
                                 </li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Payment Type:</strong>
-                                    {{ $item->payment_type }}</li>
+                                    {{ $item?->payment_type }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Payment Amount:</strong>
-                                    {{ $item->payment_amount }}</li>
+                                    {{ $item?->payment_amount }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Balance:</strong>
-                                    {{ $item->blance }}
+                                    {{ $item?->blance }}
                                 </li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Total:</strong>
-                                    {{ $item->total }}
+                                    {{ $item?->total }}
                                 </li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Shifting Date:</strong>
-                                    {{ $item->shifting_date }}</li>
+                                    {{ $item?->shifting_date }}</li>
                                 <li><strong style="font-weight: 700; margin-right: 10px;">Payment Mode:</strong>
-                                    {{ $item->payment_mode }}</li>
+                                    {{ $item?->payment_mode }}</li>
 
                             </ul>
                         </div>
@@ -1830,38 +1830,38 @@
                         <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong> {{ $item->name }}
                         </li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Receipt Number:</strong>
-                            {{ $item->from }}</li>
+                            {{ $item?->from }}</li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Move From:</strong>
-                            {{ $item->to }}
+                            {{ $item?->to }}
                         </li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Move To:</strong>
-                            {{ $item->mobile_number }}</li>
+                            {{ $item?->mobile_number }}</li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Email ID:</strong>
-                            {{ $item->email_id }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Date:</strong> {{ $item->date }}
+                            {{ $item?->email_id }}</li>
+                        <li><strong style="font-weight: 700; margin-right: 10px;">Date:</strong> {{ $item?->date }}
                         </li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Vehicle Type:</strong>
-                            {{ $item->vehicle_type }}</li>
+                            {{ $item?->vehicle_type }}</li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Brand Name:</strong>
-                            {{ $item->brand_name }}</li>
+                            {{ $item?->brand_name }}</li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Vehicle Number:</strong>
-                            {{ $item->vehicle_number }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Color:</strong> {{ $item->color }}
+                            {{ $item?->vehicle_number }}</li>
+                        <li><strong style="font-weight: 700; margin-right: 10px;">Color:</strong> {{ $item?->color }}
                         </li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Kilometres:</strong>
-                            {{ $item->kilometres }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">PUC:</strong> {{ $item->puc }}
+                            {{ $item?->kilometres }}</li>
+                        <li><strong style="font-weight: 700; margin-right: 10px;">PUC:</strong> {{ $item?->puc }}
                         </li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">RC:</strong> {{ $item->rc }}
+                        <li><strong style="font-weight: 700; margin-right: 10px;">RC:</strong> {{ $item?->rc }}
                         </li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Insurance:</strong>
-                            {{ $item->insurance }}</li>
+                            {{ $item?->insurance }}</li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Dent/Other Details:</strong>
-                            {{ $item->dent_or_other_details }}</li>
+                            {{ $item?->dent_or_other_details }}</li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Owner Note:</strong>
-                            {{ $item->owner_note }}</li>
+                            {{ $item?->owner_note }}</li>
                         <li><strong style="font-weight: 700; margin-right: 10px;">Status:</strong>
-                            {{ $item->status }}
+                            {{ $item?->status }}
                         </li>
 
                     </ul>
@@ -1887,15 +1887,15 @@
                     @foreach ($data?->review as $item)
                         <div class="card p-3 mb-2">
                             <div class="d-flex justify-content-between align-items-center">
-                                <span class="fw-bold">{{ $item->created_at->format('Y-m-d') }}</span>
-                                <span class="text-primary">{{ $item->booking->status }}</span>
+                                <span class="fw-bold">{{ $item?->created_at->format('Y-m-d') }}</span>
+                                <span class="text-primary">{{ $item?->booking?->status }}</span>
                             </div>
                             <div class="text-muted">
-                                <strong>{{ $item->user->name }}</strong>
+                                <strong>{{ $item?->user?->name }}</strong>
                             </div>
                             <div>
                                 @for ($i = 1; $i <= 5; $i++)
-                                    @if ($i <= $item->star)
+                                    @if ($i <= $item?->star)
                                         <i class="bi bi-star-fill" style="color: gold;"></i>
                                     @else
                                         <i class="bi bi-star text-muted"></i>
@@ -1903,7 +1903,7 @@
                                 @endfor
                             </div>
                             <div class="mt-2">
-                                <p class="mb-0">{{ $item->message }}</p>
+                                <p class="mb-0">{{ $item?->message }}</p>
                             </div>
                         </div>
                     @endforeach
