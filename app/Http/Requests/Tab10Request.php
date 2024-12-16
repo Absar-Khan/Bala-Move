@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Helper\BookingStatus;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Validation\ValidationException;
@@ -25,7 +26,10 @@ class Tab10Request extends FormRequest
         return [
             'booking_id' => 'required|exists:bookings,id',
             'company_id' => 'required|exists:companies,id',
-            'save_or_quote' => 'required|in:save,quote',
+            'save_or_quote' => 'required|in:' . implode(',', [
+                BookingStatus::SAVED->value,
+                BookingStatus::QUOTED->value
+            ]),
             'particulars.*' => 'nullable|string|max:255',
             'units.*' => 'nullable|string|max:50',
             'amounts.*' => 'nullable|numeric',

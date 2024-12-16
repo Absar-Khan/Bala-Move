@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('tab10s', function (Blueprint $table) {
             $table->UUID('id')->primary();
             $table->foreignUuid('booking_id')->references('id')->on('bookings')->onDelete('cascade')->onUpdate('cascade');
-            $table->enum('save_or_quote', ['save', 'quote'])->default('quote');
+            $table->enum('save_or_quote', ['saved', 'quoted'])->default('quoted');
             $table->json('particulars')->nullable();
             $table->json('units')->nullable();
             $table->json('amounts')->nullable();

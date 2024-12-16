@@ -5,6 +5,8 @@ namespace App\Http\Controllers\BookingForm;
 use App\Models\Company;
 use Illuminate\Http\Request;
 use App\Dto\BookingForm\Tab10Dto;
+use App\Events\SubmitQuotedForm;
+use App\Helper\BookingStatus;
 use App\Http\Requests\Tab10Request;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
@@ -57,9 +59,8 @@ class Tab10Controller extends Controller
     public function store(Tab10Request $request)
     {
         try {
-            $this->_repo->store(Tab10Dto::fromRequest($request->validated()));
+            $data=$this->_repo->store(Tab10Dto::fromRequest($request->validated()));
             return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
-
         } catch (\Throwable $th) {
             return redirect()->back()->with('error', 'Something went wrong. Please try again.');
         }
@@ -87,7 +88,7 @@ class Tab10Controller extends Controller
      * @param $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id,$company_id,$booking_id)
+    public function edit($id, $company_id, $booking_id)
     {
         $company = Company::whereId($company_id)->first();
         $data = $this->_repo->show($id);
@@ -96,9 +97,9 @@ class Tab10Controller extends Controller
         if ($data == null) {
             abort(404);
         }
-// dd($data);
+        // dd($data);
         // return view($this->_directory . '.edit', compact('data'));
-        return view('auth.pages.bookings.new_bookings.edit_booking.tab10', compact('data', 'company','data'));
+        return view('auth.pages.bookings.new_bookings.edit_booking.tab10', compact('data', 'company', 'data'));
     }
 
     /**

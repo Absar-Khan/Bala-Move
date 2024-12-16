@@ -28,11 +28,11 @@
         $permissionData = json_decode($permissions['permissions'] ?? '[]', true);
 @endphp
 @if($booking?->tab4?->full_address_from != null || $booking?->tab4?->size != null || $booking?->tab4?->floor_from != null || $booking?->tab4?->lift_from != null || $booking?->tab4?->distance_from != null)
-@if (is_array($permissionData) || in_array('address', $permissionData)||in_array('stop', $permissionData))
+@if (is_array($permissionData) ||in_array('stop', $permissionData))
 ### From Details:
 @if (is_array($booking?->tab4?->full_address_from))
 @foreach ($booking?->tab4?->full_address_from as $index => $fullAddressFrom)
-@if ($loop->first && in_array('address', $permissionData))
+@if ($loop->first)
 - **Full Address**: {{ $fullAddressFrom }}
 - **Size**: {{ $booking?->tab4?->size[$index] ?? '---' }}
 - **Floor**: {{ $booking?->tab4?->floor_from[$index] ?? '---' }}
@@ -52,8 +52,11 @@
 @endif
 @endif
 @if($booking?->tab5?->full_address_to != null || $booking?->tab5?->size != null || $booking?->tab5?->floor_to != null || $booking?->tab5?->lift_to != null || $booking?->tab5?->distance_to != null)
-@if (is_array($permissionData) && in_array('address', $permissionData) || in_array('stop', $permissionData))
+@if (is_array($permissionData) && in_array('address', $permissionData) || in_array('stop', $permissionData) | in_array('none', $permissionData))
+@if (!in_array('none', $permissionData))
 ### To Details:
+@endif
+
 @if (is_array($booking?->tab5?->full_address_to))
 @foreach ($booking?->tab5?->full_address_to as $index => $fullAddressTo)
 @if ($loop->first && in_array('address', $permissionData))
@@ -1138,10 +1141,21 @@ $booking?->plant?->big_plants > 0)
 
 
 @endif
-
+{{-- Dispatch note --}}
+@if($booking?->dispatch_note!=null)
+@if (!in_array('none', $permissionData) &&  in_array('dispatch', $permissionData))
+### Dispatch Note:
+@endif
+    @if (is_array($permissionData) && in_array('dispatch', $permissionData))
+- **Dispatch Note**: {{ $booking?->dispatch_note }}
+    @endif
+@endif
 {{-- Customer note --}}
 @if($booking?->tab8?->note_for_customer!=null)
+@if (in_array('customer_note', $permissionData))
 ### Notes :
+@endif
+
     @if (is_array($permissionData) && in_array('customer_note', $permissionData))
 - **Note for Customer**: {{ $booking?->tab8?->note_for_customer }}
     @endif
