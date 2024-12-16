@@ -1705,6 +1705,24 @@
             @endif
         @endif
 
+        <!-- Dispatch section Section -->
+        @if ($data?->dispatch_note != null)
+            @if (in_array('dispatch', $permissions))
+                <div class="card mb-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0 text-white">Dispatch Note</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="fw-bold text-dark">{{ __('Dispatch Note') }}</label>
+                            <p>{{ $data?->dispatch_note ?? __('-') }}</p>
+
+                        </div>
+
+                    </div>
+                </div>
+            @endif
+        @endif
         <!-- Notes Section -->
         @if ($data?->tab8?->note_for_customer != null || $data?->tab8?->note_for_company != null)
             @if (in_array('customer_note', $permissions))

@@ -1138,7 +1138,13 @@ $booking?->plant?->big_plants > 0)
 
 
 @endif
-
+{{-- Dispatch note --}}
+@if($booking?->dispatch_note!=null)
+### Dispatch Note:
+    @if (is_array($permissionData) && in_array('dispatch', $permissionData))
+- **Dispatch Note**: {{ $booking?->dispatch_note }}
+    @endif
+@endif
 {{-- Customer note --}}
 @if($booking?->tab8?->note_for_customer!=null)
 ### Notes :
