@@ -16,6 +16,11 @@
                                 label="{{ __('Reminder Date') }}" />
                         </div>
                     </div> --}}
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <x-auth.employee-list label="" />
+                        </div>
+                    </div>
                       <div class="row mt-3">
                         <div class="col-md-12">
                             <label for="date"><strong>{{ __('Reminder Date') }}</strong></label>
@@ -57,7 +62,7 @@
                       <div class="row mt-3">
                         <div class="col-md-12">
                             <label for="time"><strong>{{ __('Reminder Time') }}</strong></label>
-                            <input type="time" class="form-control" id="time" name="time" required
+                            <input type="time" class="form-control" id="time" name="time"
                                 placeholder="{{ __('Reminder Time') }}" value="" onclick="this.showPicker()">
                         </div>
                     </div>

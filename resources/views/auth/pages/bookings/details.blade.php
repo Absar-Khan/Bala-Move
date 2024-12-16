@@ -1532,13 +1532,12 @@
                                         </div>
                                         <div class="mb-2"><strong>Distance:
                                             </strong>{{ $data?->tab4?->distance_from[$index] ?? '---' }}</div>
-                                        {{-- <hr> --}}
-                                        @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
-                                            <div class="mb-2"><strong>Note:
-                                                </strong>{{ $data?->tab4?->note ?? '---' }}
-                                            </div>
-                                        @endif
                                     </div>
+                                    @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
+                                    <div class="col-12">
+                                        <div class="mb-2"><strong class="text-danger">Note: </strong>{{ $data?->tab4?->note ?? '---' }}</div>
+                                    </div>
+                                @endif
                                 @endforeach
                             @endif
                         @endif
@@ -1573,14 +1572,12 @@
                                             </div>
                                             <div class="mb-2"><strong>Distance:
                                                 </strong>{{ $data?->tab5?->distance_to[$index] ?? '---' }}</div>
-                                            {{-- <hr> --}}
-
-                                            @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
-                                                <div class="mb-2"><strong>Note:
-                                                    </strong>{{ $data?->tab5?->note ?? '---' }}
-                                                </div>
-                                            @endif
                                         </div>
+                                        @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
+                                        <div class="col-12">
+                                            <div class="mb-2"><strong class="text-danger">Note: </strong>{{ $data?->tab5?->note ?? '---' }}</div>
+                                        </div>
+                                    @endif
                                     @endforeach
                                 </div>
                             @endif
@@ -1677,7 +1674,6 @@
                 </div>
             </div>
         @endif
-
         <!-- Notes Section -->
         @if ($data?->tab8?->note_for_customer != null || $data?->tab8?->note_for_company != null)
             <div class="card mb-4">
@@ -1685,17 +1681,19 @@
                     <h5 class="mb-0 text-white">Note Details</h5>
                 </div>
                 <div class="card-body">
+                    @if($data?->tab8?->note_for_customer)
                     <div class="mb-3">
                         <label class="fw-bold text-dark">{{ __('Note for Customer') }}</label>
                         <p>{{ $data?->tab8?->note_for_customer ?? __('---') }}</p>
                         <!-- Displaying the note for customer -->
                     </div>
-
+                    @else
                     <div class="mb-3">
                         <label class="fw-bold text-dark">{{ __('Note for Company') }}</label>
                         <p>{{ $data?->tab8?->note_for_company ?? __('---') }}</p>
                         <!-- Displaying the note for company -->
                     </div>
+                    @endif
                 </div>
             </div>
         @endif

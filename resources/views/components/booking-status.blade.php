@@ -3,8 +3,8 @@
 @endphp
 
 @if (isset($changedate))
-    <button type="button" class="btn btn-primary"  data-bs-toggle="modal"
-        data-bs-target="#changeMovingDateModal-{{ $itemdata->id }}" >
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+        data-bs-target="#changeMovingDateModal-{{ $itemdata->id }}">
         {{ $itemdata->tab2?->moving_date }}
     </button>
 @else
@@ -42,9 +42,9 @@
                     </select>
                 </div>
                 <div class="modal-footer">
-                    <button type="button"
-                     data-bs-toggle="modal" data-bs-target="#changeMovingDateModal-{{ $itemdata->id }}"
-                        class="btn btn-primary">Change Status</button>
+                    <button type="button" data-bs-toggle="modal"
+                        data-bs-target="#changeMovingDateModal-{{ $itemdata->id }}" class="btn btn-primary">Change
+                        Status</button>
                 </div>
             </div>
         </div>
@@ -61,7 +61,7 @@
 
                 <div class="modal-body">
                     <input type="date" name="moving_date" value="{{ $itemdata->tab2?->moving_date }}"
-                        class="form-control" onclick="this.showPicker()">
+                        class="form-control" onclick="this.showPicker()" >
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary" id="changeMovingDateButton">Change</button>
@@ -70,38 +70,3 @@
         </div>
     </div>
 </x-auth.form>
-{{-- <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
-<script>
-    $('#changeMovingDateButton').on('click', function(e) {
-    e.preventDefault();
-
-    let formData = {
-        booking_id: '{{ $itemdata->id }}',
-        moving_date: $('input[name="moving_date"]').val(),
-        status_change: $('#status_change').val(),
-        _token: "{{ csrf_token() }}"
-    };
-
-    $.ajax({
-        url: '{{ route('bookings.change_status') }}',
-        type: 'POST',
-        data: formData,
-        success: function(response) {
-            $('#changeMovingDateModal-{{ $itemdata->id }}').modal('hide');
-            alert('Moving date changed successfully!');
-            location.reload();
-        },
-        error: function(xhr) {
-            alert('Error: ' + xhr.statusText);
-        }
-    });
-});
-
-</script> --}}
-
-{{-- <script>
-    function changeStatusButton(id) {
-        $('#statusModal-' + id).modal('hide')
-        $('#changeMovingDateModal-' + id).modal('show')
-    }
-</script> --}}

@@ -1827,13 +1827,12 @@
                                     </div>
                                 </div>
                                 @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="fw-bold">{{ __('Note') }}</label>
-                                            <p>{{ $data?->tab4?->note ?? __('---') }}</p>
-                                        </div>
-                                    </div>
-                                @endif
+
+                                <div class="col-12">
+                                    <div class="mb-2"><strong class="text-danger">Note: </strong>{{ $data?->tab4?->note ?? '---' }}</div>
+                                </div>
+                                 @endif
+
                             </div>
                         </div>
                         <br><br>
@@ -1923,12 +1922,9 @@
                                 </div>
 
                                 @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="fw-bold">{{ __('Note') }}</label>
-                                            <p>{{ $data?->tab5?->note ?? __('---') }}</p>
-                                        </div>
-                                    </div>
+                                <div class="col-12">
+                                    <div class="mb-2"><strong class="text-danger">Note: </strong>{{ $data?->tab5?->note ?? '---' }}</div>
+                                </div>
                                 @endif
                             </div>
                         </div>

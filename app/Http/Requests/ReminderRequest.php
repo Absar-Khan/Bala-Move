@@ -26,7 +26,8 @@ class ReminderRequest extends FormRequest
             'reminder_date' => ['required', 'date', 'max:200'],
             'action' => ['required', 'string', 'max:200'],
             'reminder_note' => ['required', 'string', 'max:255'],
-            'time' => ['required', 'string', 'max:255'],
+            'time' => ['nullable', 'string', 'max:255'],
+            'represantative' => 'required|array|exists:users,id',
         ];
     }
 

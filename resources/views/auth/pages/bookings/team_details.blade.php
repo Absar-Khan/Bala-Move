@@ -1559,10 +1559,13 @@
                                                 <div class="mb-2">
                                                     <strong>Distance:</strong>{{ $data?->tab4?->distance_from[$index] ?? '---' }}
                                                 </div>
-                                                <div class="mb-2"><strong>Note:
-                                                    </strong>{{ $data?->tab4?->note ?? '---' }}</div>
                                             @endif
                                         </div>
+                                        @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
+                                            <div class="col-12">
+                                                <div class="mb-2"><strong class="text-danger">Note: </strong>{{ $data?->tab4?->note ?? '---' }}</div>
+                                            </div>
+                                        @endif
                                     @endforeach
                                 @endif
                             @endif
@@ -1608,10 +1611,13 @@
                                                 <div class="mb-2">
                                                     <strong>Distance:</strong>{{ $data?->tab5?->distance_to[$index] ?? '---' }}
                                                 </div>
-                                                <div class="mb-2"><strong>Note:
-                                                    </strong>{{ $data?->tab5?->note ?? '---' }}</div>
                                             @endif
                                         </div>
+                                        @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
+                                            <div class="col-12">
+                                                <div class="mb-2"><strong class="text-danger">Note: </strong>{{ $data?->tab5?->note ?? '---' }}</div>
+                                            </div>
+                                        @endif
                                     @endforeach
                                 </div>
                             @endif

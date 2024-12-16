@@ -12,8 +12,8 @@
                 <x-auth.datatable>
                     <thead>
                         <tr>
+                            <th>Job No</th>
                             <th>Q No</th>
-                            <th>Job Id</th>
                             <th>Date</th>
                             <th>From</th>
                             <th>To</th>
@@ -26,13 +26,12 @@
                     <tbody>
                         @foreach ($data['all'] as $key => $item)
                             <tr>
+                                <td><a href="{{ route('bookings.show', $item?->id) }}">{{ $item?->job_no }}</a></td>
                                 <td>
                                     <span class="badge bg-primary">
                                         {{ 'Quot-' . ($item?->user?->defaultvalue?->quotation_value ?? $loop->iteration) }}
                                     </span>
                                 </td>
-
-                                <td><a href="{{ route('bookings.show', $item?->id) }}">{{ $item?->job_no }}</a></td>
                                 <td>{{ $item?->created_date }}</td>
                                 <td>{{ $item?->from }}</td>
                                 <td>{{ $item?->to }}</td>

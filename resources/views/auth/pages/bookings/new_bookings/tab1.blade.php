@@ -24,7 +24,7 @@
 
         <div class="row">
             <div class="col-md-6">
-                <x-auth.input-field type="text" name="whatsaap" id="whatsaap" required=""
+                <x-auth.input-field type="number" name="whatsaap" id="whatsaap" required=""
                     place="{{ __('What’s App No') }}" val="{{ $booking?->whatsaap }}" extraclasses="mb-3"
                     label="{{ __('What’s App No') }}" />
             </div>
@@ -95,3 +95,12 @@
 
     </x-auth.form>
 </x-new-bookings>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const mobileInput = document.getElementById('mobile_number');
+        const whatsappInput = document.getElementById('whatsaap');
+        mobileInput.addEventListener('input', function () {
+            whatsappInput.value = mobileInput.value;
+        });
+    });
+</script>
