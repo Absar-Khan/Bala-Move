@@ -23,7 +23,7 @@ class OnsiteCreateRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255', 'regex:/^[a-zA-Z\s]+$/'],
-            'email' => ['required', 'email', 'max:255'],
+            'email' => ['nullable', 'email', 'max:255'],
             'mobile' => ['required', 'string', 'max:15', 'regex:/^\+?[0-9\- ]{7,15}$/'],
             'represantative' => 'required|array|exists:users,id',
             'to' => ['required', 'string', 'max:255'],

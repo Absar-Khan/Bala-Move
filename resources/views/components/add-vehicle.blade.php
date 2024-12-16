@@ -22,7 +22,7 @@
             <div class="modal-body">
                 <input type="hidden" name="booking_id" value="{{ $booking_id }}">
                 <input type="hidden" name="type" value="{{ $type }}">
-                <input type="number" name="vehicle_number" min="0" class="form-control" placeholder="Enter number">
+                <input type="text" name="vehicle_number"  class="form-control" placeholder="Enter Vehicle Number">
             </div>
             <div class="modal-footer">
                 <button type="submit" class="btn btn-primary">Add</button>
