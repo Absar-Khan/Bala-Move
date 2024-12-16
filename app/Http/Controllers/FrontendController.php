@@ -161,6 +161,7 @@ class FrontendController extends Controller
             $data = $this->_repo->show($id);
 
             $permissions = BookingPermission::where('booking_id', $id)->first();
+            // dd($permissions);
             if (!$data) {
                 return redirect()->route('welcome')->with('error', 'Booking not found');
             }

@@ -1,6 +1,5 @@
 <x-new-bookings page-title="WhatsApp Details">
     <div class="container my-4">
-
         @php
             $permissions = json_decode($data?->bookings_permissions?->permissions, true);
             // dd($permissions);
@@ -268,6 +267,7 @@
                 $data?->plant?->medium_plants > 0 ||
                 $data?->plant?->big_plants > 0 ||
                 $data?->invertor?->invertor > 0)
+
             @if (in_array('items', $permissions))
                 <div class="card mb-4">
                     <div class="card-header bg-secondary  text-white">
@@ -1524,7 +1524,7 @@
         @endif
         <!-- From Details Section -->
         @if ($data?->tab4 != null)
-            @if (in_array('address', $permissions) || in_array('stop', $permissions))
+            @if (in_array('address', $permissions) || in_array('stop', $permissions) || in_array('none', $permissions))
                 <div class="card mb-4">
                     <div class="card-header bg-secondary text-white">
                         <h5 class="mb-0 text-white">From Details</h5>
@@ -1535,7 +1535,7 @@
                                 @if (is_array($data?->tab4?->full_address_from))
                                     @foreach ($data?->tab4?->full_address_from as $index => $fullAddressFrom)
                                         <div class="col-5">
-                                            @if ($loop->first && in_array('address', $permissions))
+                                            @if ($loop->first)
                                                 <h5 class="heading text-danger">From</h5>
                                                 <div><strong>Full Address: </strong>{{ $fullAddressFrom }}</div>
                                                 <div><strong>Size: </strong>{{ $data?->tab4?->size[$index] ?? '---' }}
