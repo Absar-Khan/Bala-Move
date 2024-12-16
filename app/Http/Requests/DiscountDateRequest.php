@@ -23,7 +23,7 @@ class DiscountDateRequest extends FormRequest
     {
         return [
             'company_id' => 'required|uuid|exists:companies,id',
-            'discount_date' => 'required|string|max:255',
+            'discount_date' => 'required|array|max:255',
         ];
     }
 }

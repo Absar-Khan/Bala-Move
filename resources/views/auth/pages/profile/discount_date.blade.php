@@ -25,9 +25,10 @@
                     type="date"
                     id="discountDate"
                     class="form-control datepicker"
-                    name="discount_date"
-                    value="{{ old('discount_date', $date->discount_date ?? '') }}"
+                    name="discount_date[]"
+                    {{-- value="{{ old('discount_date', $date->discount_date ?? '') }}" --}}
                     placeholder="Enter Discount Date"
+                    multiple
                 />
             </div>
             <div>
@@ -47,5 +48,6 @@
         dateFormat: "Y-m-d",
         disableMobile: "true",
         minDate: "today",
+        mode:'multiple'
     });
 </script>
