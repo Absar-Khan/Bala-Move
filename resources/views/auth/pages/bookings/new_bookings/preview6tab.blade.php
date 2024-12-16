@@ -19,9 +19,10 @@
 </style>
 @php
     use App\Constants\Constants;
+    use App\Helper\BookingStatus;
 @endphp
 <x-new-bookings page-title="Preview" :company="$company">
-<x-auth.form form-action="{{ route('booking.submit', ['booking_id' => $data->id]) }}" enctype="">
+    <x-auth.form form-action="{{ route('booking.submit', ['booking_id' => $data->id]) }}" enctype="">
 
 
         <h3 style="color: red;" class="mb-4 text-center">{{ __('Kindly Review Your Booking Details') }}</h3>
@@ -169,7 +170,8 @@
                                             id="service_type_<?= strtolower($value) ?>" class="form-check-input" checked
                                             disabled>
                                         <label for="service_type_<?= strtolower($value) ?>"
-                                            class="form-check-label ms-2" style="white-space: nowrap"><?= $option['label'] ?></label>
+                                            class="form-check-label ms-2"
+                                            style="white-space: nowrap"><?= $option['label'] ?></label>
                                     </div>
                                 </div>
                                 <?php
@@ -1762,7 +1764,7 @@
                         <div class="stop-section">
 
                             @if ($loop->iteration == 2)
-                            <hr>
+                                <hr>
                                 <h5 class="heading text-danger">Add Stop</h5>
                             @endif
 
@@ -1816,7 +1818,8 @@
                                 <!-- Distance from Vehicle to Stairs Dropdown -->
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="fw-bold" for="distance">{{ __('Distance from vehicle to stairs') }}</label>
+                                        <label class="fw-bold"
+                                            for="distance">{{ __('Distance from vehicle to stairs') }}</label>
                                         <p>
                                             {{ $data?->tab4?->distance_from[$index] ?? __('---') }}
                                             <!-- Displaying distance -->
@@ -1830,7 +1833,7 @@
                                             <p>{{ $data?->tab4?->note ?? __('---') }}</p>
                                         </div>
                                     </div>
-                                 @endif
+                                @endif
                             </div>
                         </div>
                         <br><br>
@@ -1894,7 +1897,8 @@
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Floor') }}</label> <!-- Bold label -->
 
-                                        <p>{{ $data?->tab5?->floor_to[$index] ?? __('---') }}</p> <!-- Displaying floor -->
+                                        <p>{{ $data?->tab5?->floor_to[$index] ?? __('---') }}</p>
+                                        <!-- Displaying floor -->
 
                                     </div>
                                 </div>
@@ -1903,15 +1907,18 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="fw-bold">{{ __('Lift Available') }}</label> <!-- Bold label -->
-                                        <p>{{ $data?->tab5?->lift_to[$index] ?? __('---') }}</p> <!-- Displaying lift option -->
+                                        <p>{{ $data?->tab5?->lift_to[$index] ?? __('---') }}</p>
+                                        <!-- Displaying lift option -->
                                     </div>
                                 </div>
 
                                 <!-- Distance from Vehicle to Stairs Display -->
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="fw-bold">{{ __('Distance from vehicle to stairs') }}</label> <!-- Bold label -->
-                                        <p>{{ $data?->tab5?->distance_to[$index] ?? __('---') }}</p> <!-- Displaying distance -->
+                                        <label class="fw-bold">{{ __('Distance from vehicle to stairs') }}</label>
+                                        <!-- Bold label -->
+                                        <p>{{ $data?->tab5?->distance_to[$index] ?? __('---') }}</p>
+                                        <!-- Displaying distance -->
                                     </div>
                                 </div>
 
@@ -2127,8 +2134,8 @@
                     <?php
     // Define the options for the radio buttons
     $options = [
-        'save' => __('Save'),
-        'quote' => __('Quote'),
+        BookingStatus::SAVED->value => __('Save'),
+       BookingStatus::QUOTED->value => __('Quote'),
     ];
 
     // Loop through the options and render only the checked one
@@ -2169,7 +2176,7 @@
                 </style>
 
                 <div id="quote_form"
-                    style="display: {{ $data->tab10->save_or_quote === 'quote' ? 'block' : 'none' }};">
+                    style="display: {{ $data->tab10->save_or_quote === BookingStatus::QUOTED->value ? 'block' : 'none' }};">
                     <div class="row mb-3">
                         <div class="col text-center">
                             <label class="label-bold-black">{{ __('SR#') }}</label>
@@ -2178,10 +2185,10 @@
                             <label class="label-bold-black">{{ __('Particular') }}</label>
                         </div>
                         <div class="col text-center">
-                            <label class="label-bold-black">{{ __('Amount') }}</label>
+                            <label class="label-bold-black">{{ __('Unit') }}</label>
                         </div>
                         <div class="col text-center">
-                            <label class="label-bold-black">{{ __('Unit') }}</label>
+                            <label class="label-bold-black">{{ __('Amount') }}</label>
                         </div>
                     </div>
 
@@ -2197,11 +2204,11 @@
                             </div>
                             <div class="col text-center">
                                 <p class="form-control" style="border: none; background: transparent;">
-                                    {{ $data?->tab10?->units[$index] ?? '-' }}</p>
+                                    {{ $data?->tab10?->amounts[$index] ?? '-' }}</p>
                             </div>
                             <div class="col text-center">
                                 <p class="form-control" style="border: none; background: transparent;">
-                                    {{ $data?->tab10?->amounts[$index] ?? '-' }}</p>
+                                    {{ $data?->tab10?->units[$index] ?? '-' }}</p>
                             </div>
                         </div>
                     @endforeach
