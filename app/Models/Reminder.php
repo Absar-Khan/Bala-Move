@@ -28,7 +28,7 @@ class Reminder extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['booking_id', 'date', 'note', 'time', 'status', 'user_id'];
+    protected $fillable = ['booking_id', 'date', 'note', 'time', 'status', 'user_id','represantative'];
 
     public function booking()
     {

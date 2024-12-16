@@ -2,7 +2,7 @@
     use App\Helper\BookingStatus;
 @endphp
 <x-layouts.auth page-title="Booking Details" sub-title="This is the booking details of Mr./Miss {{ $data?->name }}">
-    <x-auth.card card-header="{{ $data?->company?->name }}">
+    <x-auth.card card-header="{{ $data?->company?->name }}" card-title-class="text-danger">
         <x-slot:header-custom>
             <div class="d-flex justify-content-start gap-2">
                 <x-booking-status :itemdata="$data" />
@@ -50,7 +50,7 @@
         </div>
     </x-auth.card>
 
-    <x-auth.card card-header="Tagging Representatives">
+    <x-auth.card card-header="Tagging Representatives" card-title-class="text-danger">
         @foreach ($data?->representative as $item)
             <div class="d-flex align-items-center mb-2 representative-item">
                 <div class="text-muted ">{{ $item?->user?->name }}</div>
@@ -76,7 +76,7 @@
 
     </x-auth.card>
 
-    <x-auth.card card-header="Shifting Date">
+    <x-auth.card card-header="Shifting Date" card-title-class="text-danger">
         <div class="row">
             @if ($data->status !== BookingStatus::ONSITE->value)
                 <div class="col-md-3">
@@ -107,7 +107,7 @@
     @if ($data->status !== BookingStatus::ONSITE->value)
 
 
-        <x-auth.card card-header="Inventory">
+        <x-auth.card card-header="Inventory" card-title-class="text-danger">
             @if (
                 $data?->sofa?->twoseatersofa > 0 ||
                     $data?->sofa?->threeseatersofa > 0 ||
@@ -1341,12 +1341,12 @@
                                 <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? '---' }}</div>
                                 <div class="mb-2"><strong>Distance:
                                     </strong>{{ $data?->tab4?->distance_from[$index] ?? '---' }}</div>
-                                    {{-- <hr> --}}
-                                @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
-                                    <div class="mb-2"><strong>Note: </strong>{{ $data?->tab4?->note ?? '---' }}
-                                    </div>
-                                @endif
                             </div>
+                            @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
+                                <div class="col-12">
+                                    <div class="mb-2"><strong class="text-danger">Note: </strong>{{ $data?->tab4?->note ?? '---' }}</div>
+                                </div>
+                            @endif
                         @endforeach
                     @endif
                 @endif
@@ -1371,21 +1371,19 @@
                                 <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? '---' }}</div>
                                 <div class="mb-2"><strong>Distance:
                                     </strong>{{ $data?->tab5?->distance_to[$index] ?? '---' }}</div>
-                                    {{-- <hr> --}}
-
-                                @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
-                                    <div class="mb-2"><strong>Note: </strong>{{ $data?->tab5?->note ?? '---' }}
-                                    </div>
-                                @endif
                             </div>
-
+                            @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
+                            <div class="col-12">
+                                <div class="mb-2"><strong class="text-danger">Note: </strong>{{ $data?->tab5?->note ?? '---' }}</div>
+                            </div>
+                        @endif
                         @endforeach
                     </div>
                 @endif
             @endif
         </x-auth.card>
 
-        <x-auth.card card-header="Additional Details">
+        <x-auth.card card-header="Additional Details" card-title-class="text-danger">
             <div class="row">
                 <div class="col-md-3">
                     <div class="text-muted">Special Items</div>
@@ -1402,7 +1400,7 @@
             </div>
         </x-auth.card>
 
-        <x-auth.card card-header="Additional Services">
+        <x-auth.card card-header="Additional Services" card-title-class="text-danger">
             <div class="row">
                 @if (!empty($data?->tab7['services']))
                     @foreach ($data?->tab7['services'] as $index => $service)
@@ -1439,7 +1437,7 @@
             </div>
         </x-auth.card>
 
-        <x-auth.card card-header="Notes">
+        <x-auth.card card-header="Notes" card-title-class="text-danger">
             <div class="row">
                 <div class="col-md-12 mb-3">
                     <div class="bg-light p-2 rounded">
@@ -1457,7 +1455,7 @@
             </div>
         </x-auth.card>
 
-        <x-auth.card card-header="Insurance Details">
+        <x-auth.card card-header="Insurance Details" card-title-class="text-danger">
             <div class="row">
                 <div class="col-md-3">
                     <div class="text-muted">Amount</div>
@@ -1474,7 +1472,7 @@
             </div>
         </x-auth.card>
 
-        <x-auth.card card-header="Quotation">
+        <x-auth.card card-header="Quotation" card-title-class="text-danger">
             <div class="mb-3">
                 @if (!empty($data?->tab10?->particulars))
                     <div id="quote_form"
@@ -1530,7 +1528,7 @@
         </x-auth.card>
     @endif
 
-    <x-auth.card card-header="Booking Reminder">
+    <x-auth.card card-header="Booking Reminder" card-title-class="text-danger">
         <x-slot:header-custom>
             <a href="{{ route('reminder.create', $data->id) }}" class="btn btn-primary text-white"
                 rel="noopener noreferrer">
@@ -1568,7 +1566,7 @@
         </x-auth.datatable>
     </x-auth.card>
     @if ($data->status === BookingStatus::CONFIRM->value)
-        <x-auth.card card-header="Crew and Vehicle Information">
+        <x-auth.card card-header="Crew and Vehicle Information" card-title-class="text-danger">
             <x-slot:header-custom>
                 <div class="d-flex align-items-center">
                     <x-add-vehicle referid="{{ $data?->id }}" type="Booking" :bookingdata="$data" class="me-3" />
@@ -1622,7 +1620,7 @@
         $data->status === BookingStatus::COMPLETED->value ||
             $data->status === BookingStatus::QUOTED->value ||
             $data->status === BookingStatus::CONFIRM->value)
-        <x-auth.card card-header="Payment Details">
+        <x-auth.card card-header="Payment Details" card-title-class="text-danger">
 
             @foreach ($data?->bilty as $item)
                 <h3 style="margin-top: 0;">Payment Details</h3>
@@ -1650,7 +1648,7 @@
         </x-auth.card>
     @endif
     @if ($data->status === BookingStatus::COMPLETED->value || $data->status === BookingStatus::CONFIRM->value)
-        <x-auth.card card-header="Bill">
+        <x-auth.card card-header="Bill" card-title-class="text-danger">
             {{-- <h3>Bill</h3>
             <hr/> --}}
             @if (isset($data->bill))
@@ -1685,7 +1683,7 @@
             @endif
         </x-auth.card>
 
-        <x-auth.card card-header="Bilty">
+        <x-auth.card card-header="Bilty" card-title-class="text-danger">
             {{-- <h3>Bilty</h3>
             <hr/> --}}
             @if (isset($data->bilty))
@@ -1821,7 +1819,7 @@
             @endif
         </x-auth.card>
 
-        <x-auth.card card-header="Car Condition">
+        <x-auth.card card-header="Car Condition" card-title-class="text-danger">
             {{-- <h3>Car Condition</h3>
             <hr/> --}}
             @if (isset($data->carcondition))
@@ -1871,7 +1869,7 @@
     @endif
 
     @if ($data->status === BookingStatus::SAVED->value || $data->status === BookingStatus::QUOTED->value)
-        <x-auth.card card-header="*Discount">
+        <x-auth.card card-header="*Discount" card-title-class="text-danger">
             <x-slot:header-custom>
                 <div class="d-flex justify-content-start gap-2">
                     <x-discount :itemdata="$data" />
@@ -1881,7 +1879,7 @@
     @endif
 
     @if ($data->status === BookingStatus::COMPLETED->value)
-        <x-auth.card card-header="Reviews">
+        <x-auth.card card-header="Reviews" card-title-class="text-danger">
             @if ($data?->review->isNotEmpty())
                 <div class="mb-3">
                     @foreach ($data?->review as $item)

@@ -12,6 +12,7 @@
         <x-auth.datatable>
             <thead>
                 <tr>
+                    <th>Job No</th>
                     <th>{{ ucfirst($type) }} Number</th>
                     <th>Date</th>
                     <th>Name</th>
@@ -29,6 +30,7 @@
             <tbody>
                 @foreach ($data['all'] as $key => $item)
                     <tr>
+                        <td><a href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a></td>
                         <td>
                             <span class="badge bg-warning text-dark">
                                 {{ ($type) . '-' . $item?->number }}

@@ -34,7 +34,7 @@ class BookingRequest extends FormRequest
             'user_id' => 'nullable|integer|exists:users,id',
             'booking_id' => 'nullable|uuid',
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
+            'email' => 'nullable|email|max:255',
             'mobile_number' => 'required|string|max:20',
             'whatsaap' => 'required|string|max:20',
             'from' => 'required|string|max:255',

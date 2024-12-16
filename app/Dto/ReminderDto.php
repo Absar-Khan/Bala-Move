@@ -9,6 +9,7 @@ class ReminderDto
     public ?string $action;
     public ?string $reminder_note;
     public ?string $time;
+    public array $represantative;
 
     /**
      * Create a new controller instance.
@@ -22,6 +23,7 @@ class ReminderDto
         $this->action = isset($request['action']) ? $request['action'] : null;
         $this->reminder_note = isset($request['reminder_note']) ? $request['reminder_note'] : null;
         $this->time = isset($request['time']) ? $request['time'] : null;
+        $this->represantative = isset($request['represantative']) ? $request['represantative'] : null;
     }
 
     public static function fromRequest($request)
@@ -37,6 +39,7 @@ class ReminderDto
         $this->action == null ?: $data['status'] = $this->action;
         $this->reminder_note == null ?: $data['note'] = $this->reminder_note;
         $this->time == null ?: $data['time'] = $this->time;
+        $this->represantative == null ?: $data['represantative'] = json_encode($this->represantative);
         return $data;
     }
 }

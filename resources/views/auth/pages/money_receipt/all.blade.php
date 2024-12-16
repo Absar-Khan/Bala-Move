@@ -90,7 +90,7 @@
         <x-auth.datatable>
             <thead>
                 <tr>
-                    {{-- <th>SR#</th> --}}
+                    <th>job No</th>
                     <th>Receipt Number</th>
                     <th>Shifting Date</th>
                     <th>Payment Type</th>
@@ -104,7 +104,7 @@
             <tbody>
                 @foreach ($data['all'] as $key => $item)
                     <tr>
-                        {{-- <td><span class="badge bg-primary">{{ $loop->iteration }}</span></td> --}}
+                        <td><a href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a></td>
                         <td><span class="badge bg-primary">{{ $item?->receipt_number }}</span></td>
                         <td><span class="badge bg-warning text-dark">{{ $item?->shifting_date }}</span></td>
                         <td>{{ $item?->payment_type }}</td>

@@ -63,7 +63,7 @@
                                             <select name="lift_to[]" id="lift_to_{{ $index }}"
                                                 class="form-control">
                                                 <option value="" {{ $booking?->tab5?->lift_to[$index] ? 'selected' : '' }}>
-                                                    No Lift</option>
+                                                    Select Lift</option>
                                                 @foreach (['No Lift','All Items', 'Only Small Items', 'All item except all furniture', 'All item except 1 to 5 items', 'All item except 5 to 10 items'] as $liftOption)
                                                     <option value="{{ $liftOption }}"
                                                         {{ $booking?->tab5?->lift_to[$index] === $liftOption ? 'selected' : '' }}>
@@ -82,8 +82,8 @@
                                                 class="form-control">
                                                 <option value=""
                                                     {{ $booking?->tab5?->distance_to[$index] ? 'selected' : '' }}>
-                                                    Very Close</option>
-                                                @foreach (['50MT', '100MT', '100MT+'] as $distanceOption)
+                                                    Select Distance</option>
+                                                @foreach (['Very Close','50MT', '100MT', '100MT+'] as $distanceOption)
                                                     <option value="{{ $distanceOption }}"
                                                         {{ $booking?->tab5?->distance_to[$index] === $distanceOption ? 'selected' : '' }}>
                                                         {{ $distanceOption }}</option>
@@ -115,7 +115,7 @@
                             <div class="mb-3">
                                 <label for="size_new">{{ __('Size') }}</label>
                                 <select name="size[]" id="size_new" class="form-control">
-                                    <option value="size" selected>{{ __('Select Size') }}</option>
+                                    <option value="">{{ __('Select Size') }}</option>
                                     @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+','N/A'] as $size)
                                         <option value="{{ $size }}">{{ $size }}</option>
                                     @endforeach
@@ -127,7 +127,7 @@
                             <div class="mb-3">
                                 <label for="floor_from">{{ __('Floor') }}</label>
                                 <select name="floor_to[]" id="floor_from" class="form-control">
-                                    <option value="floor">
+                                    <option value="">
                                         {{ __('Floor') }}
                                     </option>
                                     @foreach (range(1, 50) as $floor)
@@ -143,10 +143,10 @@
                             <div class="mb-3">
                                 <label for="lift_to">{{ __('Lift Available') }}</label>
                                 <select name="lift_to[]" id="lift_to" class="form-control">
-                                    <option value="no lift">
-                                        {{ __('No Lift') }}
+                                    <option value="">
+                                        {{ __('Select Lift') }}
                                     </option>
-                                    @foreach (['All Items', 'Only Small Items', 'All item except all furniture', 'All item except 1 to 5 items', 'All item except 5 to 10 items'] as $liftOption)
+                                    @foreach (['No Lift','All Items', 'Only Small Items', 'All item except all furniture', 'All item except 1 to 5 items', 'All item except 5 to 10 items'] as $liftOption)
                                         <option value="{{ $liftOption }}">
                                             {{ $liftOption }}
                                         </option>
@@ -159,10 +159,10 @@
                             <div class="mb-3">
                                 <label for="distance_to">{{ __('Distance from vehicle to stairs') }}</label>
                                 <select name="distance_to[]" id="distance_to" class="form-control">
-                                    <option value="very close" >
-                                        {{ __('Very Close') }}
+                                    <option value="" >
+                                        {{ __('Select Distance') }}
                                     </option>
-                                    @foreach (['50MT', '100MT', '100MT+'] as $distanceOption)
+                                    @foreach (['Very Close','50MT', '100MT', '100MT+'] as $distanceOption)
                                         <option value="{{ $distanceOption }}">
                                             {{ $distanceOption }}
                                         </option>

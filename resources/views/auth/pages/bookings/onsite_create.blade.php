@@ -11,7 +11,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <x-auth.input-field type="email" name="email" id="email" required="true"
+                            <x-auth.input-field type="email" name="email" id="email" required=""
                                 place="{{ __('e-Mail') }}" val="" extraclasses="mb-3"
                                 label="{{ __('e-Mail') }}" />
                         </div>

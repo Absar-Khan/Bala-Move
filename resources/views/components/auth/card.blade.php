@@ -23,7 +23,7 @@
                     {{ $headerCustom }}
                 @endif
             </div>
-            <h5 class="card-title">{{ $cardHeader }}</h5>
+            <h5 class="card-title {{ $cardTitleClass }}">{{ $cardHeader }}</h5>
         </div>
     @endif
 

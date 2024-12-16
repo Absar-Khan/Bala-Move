@@ -14,8 +14,8 @@
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="booking_id" value="{{ $booking->id }}">
-                    <x-auth.input-field type="date" name="completed" id="completed" required="ture"
-                        val="{{ $booking->tab2?->moving_date }}" place="" />
+                    <input type="date" name="completed" id="completed" value="{{ $booking?->tab2?->moving_date }}"
+                        class="form-control" max="{{ now()->format('Y-m-d') }}" required>
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Update</button>

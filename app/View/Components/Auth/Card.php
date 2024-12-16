@@ -11,15 +11,17 @@ class Card extends Component
     public $cardHeader = null;
     public $headerButton = null;
     public $extraBodyClass = null;
+    public $cardTitleClass = null;
 
     /**
      * Create a new component instance.
      */
-    public function __construct($cardHeader = null, $headerButton = null, $extraBodyClass = null)
+    public function __construct($cardHeader = null, $headerButton = null, $extraBodyClass = null, $cardTitleClass = null)
     {
         $this->cardHeader = $cardHeader;
         $this->headerButton = $headerButton;
         $this->extraBodyClass = $extraBodyClass;
+        $this->cardTitleClass = $cardTitleClass;
     }
 
     /**
