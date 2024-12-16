@@ -5,7 +5,7 @@ namespace App\Dto;
 class DiscountDateDto
 {
     public ?string $company_id;
-    public ?string $discount_date;
+    public ?array $discount_date;
 
 
     /**
@@ -28,7 +28,7 @@ class DiscountDateDto
     {
         return [
             'company_id' => $this->company_id,
-            'discount_date' => $this->discount_date,
+            'discount_date' =>json_encode( $this->discount_date),
         ];
     }
 }

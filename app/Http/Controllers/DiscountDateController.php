@@ -44,8 +44,8 @@ class DiscountDateController extends Controller
      */
     public function create()
     {
-        $date=DiscountDate::first();
-        return view($this->_directory . '.discount_date',compact('date'));
+        // $date=DiscountDate::first();
+        return view($this->_directory . '.discount_date');
     }
 
     /**
@@ -60,7 +60,7 @@ class DiscountDateController extends Controller
             $this->_repo->store(DiscountDateDto::fromRequest($request->validated()));
             return back()->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
-            // dd($th);
+            dd($th);
             return back()->with('error', 'Something went wrong..');
         }
     }
