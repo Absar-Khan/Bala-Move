@@ -98,7 +98,8 @@
             @if ($data->status === BookingStatus::ONSITE->value)
                 <div class="col-md-3 text-md-end">
                     <div class="text-muted" style="font-size: 20px;">Visit Date</div>
-                    <strong style="font-size: 20px;"><x-change-visit-date :itemdata="$data" changevisitdate="true"/></strong>
+                    <strong style="font-size: 20px;"><x-change-visit-date :itemdata="$data"
+                            changevisitdate="true" /></strong>
                 </div>
             @endif
         </div>
@@ -1341,7 +1342,7 @@
                                 <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? '---' }}</div>
                                 <div class="mb-2"><strong>Distance:
                                     </strong>{{ $data?->tab4?->distance_from[$index] ?? '---' }}</div>
-                                    {{-- <hr> --}}
+                                {{-- <hr> --}}
                                 @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
                                     <div class="mb-2"><strong>Note: </strong>{{ $data?->tab4?->note ?? '---' }}
                                     </div>
@@ -1371,14 +1372,13 @@
                                 <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? '---' }}</div>
                                 <div class="mb-2"><strong>Distance:
                                     </strong>{{ $data?->tab5?->distance_to[$index] ?? '---' }}</div>
-                                    {{-- <hr> --}}
+                                {{-- <hr> --}}
 
                                 @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
                                     <div class="mb-2"><strong>Note: </strong>{{ $data?->tab5?->note ?? '---' }}
                                     </div>
                                 @endif
                             </div>
-
                         @endforeach
                     </div>
                 @endif
@@ -1581,7 +1581,7 @@
                 <div class="col-md-6 mb-3">
                     <div class="bg-light p-2 rounded">
                         <div class="text-muted">Vehicle</div>
-                        <strong>{{$data?->vehicle_number}}</strong>
+                        <strong>{{ $data?->vehicle_number }}</strong>
                     </div>
                 </div>
 
@@ -1624,64 +1624,149 @@
             $data->status === BookingStatus::CONFIRM->value)
         <x-auth.card card-header="Payment Details">
 
-            @foreach ($data?->bilty as $item)
-                <h3 style="margin-top: 0;">Payment Details</h3>
-                <ul>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Freight:</strong> {{ $item?->freight }}
-                    </li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">To Pay:</strong> {{ $item?->to_pay }}
-                    </li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Payable At:</strong>
-                        {{ $item->payable_at }}</li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Packing Charges:</strong>
-                        {{ $item->packing }}</li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Loading Charges:</strong>
-                        {{ $item->loading }}</li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Unloading Charges:</strong>
-                        {{ $item->unloading }}</li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Other Charges:</strong>
-                        {{ $item->other_charges }}</li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">GST Payable:</strong>
-                        {{ $item->gst_payable }}</li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Status:</strong> {{ $item->status }}
-                    </li>
-                </ul>
-            @endforeach
+            {{-- Money Receipt Payment Details --}}
+            @if ($data?->moneyReceipt)
+                <div class="payment-section">
+                    <h3 class="section-title text-danger">Money Receipt Payment Details</h3>
+                    <div class="payment-details">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Payment Type:</strong> {{ $data?->moneyReceipt?->payment_type }}</p>
+                                <p><strong>Payment Mode:</strong> {{ $data?->moneyReceipt?->payment_mode }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Payment Amount:</strong> {{ $data?->moneyReceipt?->payment_amount }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- Bill Details --}}
+            @if ($data?->bill && $data?->bill?->type == 'bill')
+                <div class="payment-section">
+                    <h3 class="section-title text-danger">Bill Payment Details</h3>
+                    <div class="payment-details">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Bill Number:</strong> {{ $data?->bill?->number ?? 'N/A' }}</p>
+                                <p><strong>Date:</strong> {{ $data?->bill?->date ?? 'N/A' }}</p>
+                                <p><strong>Amount:</strong> {{ $data?->bill?->amount ?? 'N/A' }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Freight Visibility:</strong>
+                                    {{ $data?->bill?->freight_visibility ?? 'N/A' }}</p>
+                                <p><strong>Freight Value:</strong> {{ $data?->bill?->freight_value ?? 'N/A' }}</p>
+                                <p><strong>Packing Visibility:</strong>
+                                    {{ $data?->bill?->packing_visibility ?? 'N/A' }}</p>
+                                <p><strong>Packing Value:</strong> {{ $data?->bill?->packing_value ?? 'N/A' }}</p>
+                            </div>
+                        </div>
+                        <!-- Additional rows for Loading, Unloading, Unpacking, etc. -->
+                    </div>
+                </div>
+            @endif
+
+            {{-- Invoice Details --}}
+            @if ($data?->invoice && $data?->invoice?->type == 'invoice')
+                <div class="payment-section">
+                    <h3 class="section-title text-danger">Invoice Payment Details</h3>
+                    <div class="payment-details">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Invoice Number:</strong> {{ $data?->invoice?->number ?? 'N/A' }}</p>
+                                <p><strong>Date:</strong> {{ $data?->invoice?->date ?? 'N/A' }}</p>
+                                <p><strong>Amount:</strong> {{ $data?->invoice?->amount ?? 'N/A' }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Freight Visibility:</strong>
+                                    {{ $data?->invoice?->freight_visibility ?? 'N/A' }}</p>
+                                <p><strong>Freight Value:</strong> {{ $data?->invoice?->freight_value ?? 'N/A' }}</p>
+                                <p><strong>Packing Visibility:</strong>
+                                    {{ $data?->invoice?->packing_visibility ?? 'N/A' }}</p>
+                                <p><strong>Packing Value:</strong> {{ $data?->invoice?->packing_value ?? 'N/A' }}</p>
+                            </div>
+                        </div>
+                        <!-- Additional rows for Loading, Unloading, Unpacking, GST, etc. -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Total Amount:</strong> {{ $data?->invoice?->total_amount ?? 'N/A' }}</p>
+                                <p><strong>Tax:</strong> {{ $data?->invoice?->tax ?? 'N/A' }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>GST Visibility:</strong> {{ $data?->invoice?->gst_visibility ?? 'N/A' }}
+                                </p>
+                                <p><strong>GST Percentage:</strong> {{ $data?->invoice?->gst_percentage ?? 'N/A' }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- Bilty Details --}}
+            @if ($data?->bilty)
+                <div class="payment-section">
+                    <h3 class="section-title text-danger">Bilty Payment Details</h3>
+                    @foreach ($data?->bilty as $item)
+                        <div class="payment-details">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Freight:</strong> {{ $item?->freight }}</p>
+                                    <p><strong>To Pay:</strong> {{ $item?->to_pay }}</p>
+                                    <p><strong>Payable At:</strong> {{ $item->payable_at }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Packing Charges:</strong> {{ $item->packing }}</p>
+                                    <p><strong>Loading Charges:</strong> {{ $item->loading }}</p>
+                                    <p><strong>Unloading Charges:</strong> {{ $item->unloading }}</p>
+                                    <p><strong>Other Charges:</strong> {{ $item->other_charges }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+
         </x-auth.card>
     @endif
+
+
     @if ($data->status === BookingStatus::COMPLETED->value || $data->status === BookingStatus::CONFIRM->value)
         <x-auth.card card-header="Bill">
             {{-- <h3>Bill</h3>
             <hr/> --}}
-            @if (isset($data->bill))
-                @foreach ($data?->bill as $item)
-                    <ul>
+            @if (isset($data?->bill))
+                {{-- @foreach ($data?->bill as $item) --}}
+                <ul>
 
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong> {{ $item?->name }}
-                        </li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Receipt Number:</strong>
-                            {{ $item?->receipt_number }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Move From:</strong>
-                            {{ $item?->move_from }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Move To:</strong>
-                            {{ $item?->move_to }}
-                        </li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Payment Type:</strong>
-                            {{ $item?->payment_type }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Payment Amount:</strong>
-                            {{ $item?->payment_amount }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Balance:</strong>
-                            {{ $item?->blance }}
-                        </li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Total:</strong> {{ $item->total }}
-                        </li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Shifting Date:</strong>
-                            {{ $item?->shifting_date }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Payment Mode:</strong>
-                            {{ $item?->payment_mode }}</li>
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong>
+                        {{ $data?->bill?->name }}
+                    </li>
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Receipt Number:</strong>
+                        {{ $data?->bill?->receipt_number }}</li>
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Move From:</strong>
+                        {{ $data?->bill?->move_from }}</li>
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Move To:</strong>
+                        {{ $data?->bill?->move_to }}
+                    </li>
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Payment Type:</strong>
+                        {{ $data?->bill?->payment_type }}</li>
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Payment Amount:</strong>
+                        {{ $data?->bill?->payment_amount }}</li>
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Balance:</strong>
+                        {{ $data?->bill?->blance }}
+                    </li>
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Total:</strong>
+                        {{ $data?->bill?->total }}
+                    </li>
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Shifting Date:</strong>
+                        {{ $data?->bill?->shifting_date }}</li>
+                    <li><strong style="font-weight: 700; margin-right: 10px;">Payment Mode:</strong>
+                        {{ $data?->bill?->payment_mode }}</li>
 
-                    </ul>
-                @endforeach
+                </ul>
+                {{-- @endforeach --}}
             @endif
         </x-auth.card>
 

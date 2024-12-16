@@ -326,13 +326,22 @@ class Booking extends Model
     {
         return $this->hasMany(Reviews::class);
     }
-    public function bilty()
-    {
-        return $this->hasMany(Bilty::class);
-    }
+
     public function bill()
     {
         return $this->hasOne(Bill::class);
+    }
+    public function invoice()
+    {
+        return $this->hasOne(Bill::class);
+    }
+    public function moneyReceipt()
+    {
+        return $this->hasOne(MoneyReceipt::class);
+    }
+    public function bilty()
+    {
+        return $this->hasMany(Bilty::class);
     }
 
     public function carcondition()
