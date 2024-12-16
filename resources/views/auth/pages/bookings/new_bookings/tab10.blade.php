@@ -1,3 +1,6 @@
+  @php
+  use App\Helper\BookingStatus;
+  @endphp
 <x-new-bookings page-title="Tab 10">
 
     <x-auth.form form-action="{{ route('tab10s.store') }}" enctype="">
@@ -6,11 +9,11 @@
         <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
         <input type="hidden" name="company_id" value="{{ request()->company_id }}">
         <div class="mb-3">
-            <input type="radio" id="save_option" name="save_or_quote" value="save"
+            <input type="radio" id="save_option" name="save_or_quote" value="{{BookingStatus::SAVED->value}}"
                 {{ $booking?->tab10?->save_or_quote == 'save' ? 'checked' : '' }}>
             <label for="save_option">{{ __('Save') }}</label>
 
-            <input type="radio" id="quote_option" name="save_or_quote" value="quote"
+            <input type="radio" id="quote_option" name="save_or_quote" value="{{BookingStatus::QUOTED->value}}"
                 {{ $booking?->tab10?->save_or_quote == 'quote' ? 'checked' : '' }}>
             <label for="quote_option">{{ __('Quote') }}</label>
         </div>

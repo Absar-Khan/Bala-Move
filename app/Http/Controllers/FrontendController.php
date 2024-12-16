@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Dto\BookingDto;
+use App\Events\SubmitQuotedForm;
+use App\Helper\BookingStatus;
 use App\Http\Requests\BookingRequest;
 use App\Models\Booking;
 use App\Models\BookingPermission;
@@ -68,9 +70,17 @@ class FrontendController extends Controller
         }
     }
 
-    public function success()
+    public function success($booking_id=null)
     {
-        return view('auth.pages.bookings.success');
+        $data = $this->_repo->show($booking_id);
+
+        if ($data == null) {
+            abort(404);
+        }
+        if ($data?->tab10?->save_or_quote == BookingStatus::QUOTED->value) {
+            event(new SubmitQuotedForm($data));
+        }
+        return view('auth.pages.bookings.success',compact('data'));
     }
 
     public function booking_search($search)

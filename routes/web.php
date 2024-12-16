@@ -20,9 +20,12 @@ use App\Http\Controllers\DemoController;
 
 use App\Http\Controllers\RepresentativeController;
 use App\Http\Controllers\ReviewsController;
+use App\Models\Booking;
 use App\Models\MoneyReceipt;
+use GuzzleHttp\Psr7\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
+use Barryvdh\DomPDF\Facade as PDF;
 
 Route::get('/clear', function () {
     Artisan::call('config:cache');
@@ -43,7 +46,7 @@ Route::controller(FrontendController::class)->group(function () {
     Route::get('booking/team/details/{booking_id}', 'team_details')->name('team_details');
     Route::get('booking/{tab}/{company_id}/{booking_id?}', 'create_booking')->middleware('check_booking_tab')->name('create_booking');
     Route::post('booking/preview/{booking_id}', 'preview')->name('booking.success');
-    Route::any('booking/success', 'success')->name('booking.success');
+    Route::any('booking/success/{booking_id?}', 'success')->name('booking.submit');
     Route::post('booking-search/{search}', 'booking_search')->name('booking_search');
 });
 
@@ -150,3 +153,7 @@ Route::prefix('moneyreceipts')->as('moneyreceipts.')->controller(MoneyReceiptCon
 Route::prefix('billty')->as('bilties.')->controller(BiltyController::class)->group(function () {
     Route::get('bilty/share/{id}/{type?}', 'shareBiltyViaWhatsApp')->name('bilty.share_whatsapp');
 });
+
+
+Route::any('quotation/{id}/view-pdf', [BiltyController::class, 'quotation'])->name('quotation');
+

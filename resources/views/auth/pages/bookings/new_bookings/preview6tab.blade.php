@@ -21,7 +21,8 @@
     use App\Constants\Constants;
 @endphp
 <x-new-bookings page-title="Preview" :company="$company">
-    <x-auth.form form-action="{{ route('booking.success') }}" enctype="">
+<x-auth.form form-action="{{ route('booking.submit', ['booking_id' => $data->id]) }}" enctype="">
+
 
         <h3 style="color: red;" class="mb-4 text-center">{{ __('Kindly Review Your Booking Details') }}</h3>
         {{-- ====================================== Tab 1 ================================= --}}

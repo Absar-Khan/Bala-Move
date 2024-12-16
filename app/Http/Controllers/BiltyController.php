@@ -215,13 +215,13 @@ class BiltyController extends Controller
     }
     public function generateBiltyPDF($id, $type)
     {
-        $data = $this->_repo->show($id,$type);
+        $data = $this->_repo->show($id, $type);
 
         if (!$data) {
             throw new \Exception('Booking not found');
         }
         try {
-            $pdf = Pdf::loadView($this->_directory . '.share_bilty_pdf', compact('data','type'));
+            $pdf = Pdf::loadView($this->_directory . '.share_bilty_pdf', compact('data', 'type'));
         } catch (\Exception $e) {
             throw new \Exception('Error loading PDF view: ' . $e->getMessage());
         }
@@ -240,5 +240,8 @@ class BiltyController extends Controller
 
         return $filePath;
     }
-
+    public function  quotation($id)
+    {
+        dd('working on Quotation');
+    }
 }

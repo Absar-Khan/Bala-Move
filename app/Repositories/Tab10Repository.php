@@ -51,13 +51,14 @@ class Tab10Repository
 
     public function store(Tab10Dto $data)
     {
+        // dd($data);
         $dataArray = $data->toArray();
 
         $existingRecord = $this->_model->where('booking_id', $dataArray['booking_id'])->first();
 
         if ($existingRecord) {
-            if ($existingRecord->save_or_quote === 'save') {
-                $existingRecord->update(['save_or_quote' => 'save', 'quote' => null]);
+            if ($existingRecord->save_or_quote === BookingStatus::SAVED->value) {
+                $existingRecord->update(['save_or_quote' => 'saved', 'quoted' => null]);
             }
 
             $existingRecord->update($dataArray);
@@ -65,14 +66,13 @@ class Tab10Repository
         } else {
             $dataResult = $this->add($this->_model, $dataArray);
         }
-
-        if ($dataArray['save_or_quote'] === 'save') {
+        if ($dataArray['save_or_quote'] === BookingStatus::SAVED->value) {
             $dataResult->booking->update(['status' => BookingStatus::SAVED->value]);
-        } elseif ($dataArray['save_or_quote'] === 'quote') {
+        } elseif ($dataArray['save_or_quote'] === BookingStatus::QUOTED->value) {
             $dataResult->booking->update(['status' => BookingStatus::QUOTED->value]);
         }
 
-        return true;
+        return $dataResult;
     }
 
 
