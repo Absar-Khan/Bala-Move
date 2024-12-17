@@ -50,10 +50,9 @@
                                 value="{{ $data->amounts[$key] }}" readonly>
                         @elseif ($particular == 'Total')
 
-                            <input type="number" class="form-control" id="total_amount" name="amounts[]"
-                                value="{{ $data->amounts[$key] }}" readonly>
+
                         @else
-                            <input type="number" class="form-control amount-field" name="amounts[]" placeholder="Unit" value="{{ $data->amounts[$key] }}">
+                            <input type="text" class="form-control amount-field" name="amounts[]" placeholder="Unit" value="{{ $data->amounts[$key] }}">
                         @endif
                     </div>
                     <div class="col">
@@ -83,12 +82,11 @@
         const quoteOption = document.getElementById('quote_option');
         const quoteForm = document.getElementById('quote_form');
         const dynamicButton = document.getElementById('dynamic_button');
-        // const amountFields = document.querySelectorAll('input[name="amounts[]"]');
+
         const unitFields = document.querySelectorAll('input[name="units[]"]');
-        // const totalAmountField = document.getElementById('total_amount');
+
         const totalUnitsField = document.getElementById('total_units');
-        // const totalAmountInput = document.querySelector(
-        //     'input[name="amounts[]"][value="{{ $data->amounts[$key] }}"]');
+
         const totalUnitsInput = document.querySelector(
             'input[name="units[]"][value="{{ $data->units[$key] }}"]');
 
@@ -111,16 +109,7 @@
         }
 
 
-        // function calculateTotalAmounts() {
-        //     let total = 0;
-        //     amountFields.forEach(field => {
-        //         if (field.id !== 'total_amount') {
-        //             const value = parseFloat(field.value) || 0;
-        //             total += value;
-        //         }
-        //     });
-        //     totalAmountField.value = total.toFixed(2);
-        // }
+
 
 
         function calculateTotalUnits() {
@@ -136,18 +125,13 @@
 
 
         function setTotalRowValues() {
-            // if (totalAmountInput) {
-            //     totalAmountInput.value = "{{ $data->amounts[$key] }}";
-            // }
+
             if (totalUnitsInput) {
                 totalUnitsInput.value = "{{ $data->units[$key] }}";
             }
         }
 
 
-        // amountFields.forEach(field => {
-        //     field.addEventListener('input', calculateTotalAmounts);
-        // });
 
         unitFields.forEach(field => {
             field.addEventListener('input', calculateTotalUnits);
