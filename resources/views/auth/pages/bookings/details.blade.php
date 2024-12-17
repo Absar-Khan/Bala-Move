@@ -1688,11 +1688,11 @@
                         <!-- Displaying the note for customer -->
                     </div>
                     @else
-                    <div class="mb-3">
+                    {{-- <div class="mb-3">
                         <label class="fw-bold text-dark">{{ __('Note for Company') }}</label>
                         <p>{{ $data?->tab8?->note_for_company ?? __('---') }}</p>
                         <!-- Displaying the note for company -->
-                    </div>
+                    </div> --}}
                     @endif
                 </div>
             </div>

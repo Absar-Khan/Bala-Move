@@ -1,6 +1,6 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-<style>
+{{-- <style>
     .flatpickr-day.selected {
         background-color: red !important;
         color: white !important;
@@ -14,12 +14,16 @@
         background-color: red !important;
         color: white !important;
     }
-</style>
+</style> --}}
 <x-new-bookings page-title="Tab 2">
     @php
         $currentTab = 2;
         $nextTab = 3;
-        $date=App\Models\DiscountDate::where('company_id',request()->company_id)->first();
+        $dates = App\Models\DiscountDate::where('company_id', request()->company_id)->first();
+        $discount_dates = [];
+    if ($dates && $dates->discount_date) {
+        $discount_dates = explode(',', str_replace(['[', ']', '"'], '', $dates->discount_date));
+    }
     @endphp
 
     <x-auth.form form-action="{{ route('tab2s.store') }}" enctype="">
@@ -38,7 +42,7 @@
                         id="moving_date"
                         class="form-control datepicker"
                         placeholder="{{ __('Moving Date') }}"
-                        value="{{ $date?->discount_date }}"
+                        {{-- value="{{ now()->format('Y-m-d') }}" --}}
                     >
                 </div>
             </div>
@@ -94,12 +98,54 @@
         </div>
     </x-auth.form>
 </x-new-bookings>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
 <script>
+    var discountDates = [];
+
+        var dateStr = "December 17, 2024";
+        var date = new Date(dateStr);
+        date.setDate(date.getDate() + 1);
+
+        discountDates.push(date.toISOString().slice(0, 10));
+        var dateStr = "December 18, 2024";
+        var date = new Date(dateStr);
+
+        date.setDate(date.getDate() + 1);
+
+        discountDates.push(date.toISOString().slice(0, 10));
+        var dateStr = "December 19, 2024";
+        var date = new Date(dateStr);
+
+        date.setDate(date.getDate() + 1);
+
+        discountDates.push(date.toISOString().slice(0, 10));
+
     flatpickr("#moving_date", {
         dateFormat: "Y-m-d",
-        disableMobile: "true",
-        minDate: "today",
-        defaultDate: "{{ $date?->discount_date ?? 'today' }}",
+        // minDate: "today",
+        // disable: discountDates // Disable the discounted dates
     });
+    document.addEventListener("DOMContentLoaded", function() {
+const dateInput = document.getElementById('moving_date');
+
+flatpickr(dateInput, {
+    enableTime: false,
+    dateFormat: "Y-m-d",
+    defaultDate: dateInput.value || null
+});
+
+dateInput.focus();
+});
+
 </script>
+
+<style>
+@foreach ($discount_dates as $dt)
+
+     span[aria-label="{{\Carbon\Carbon::parse($dt)->format('F d, Y')}}"] {
+            background-color: red;
+        }
+@endforeach
+</style>
+
+

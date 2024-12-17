@@ -38,6 +38,14 @@ class DiscountDateRepository
     public function store(DiscountDateDto $data)
     {
         $dataArray = $data->toArray();
+
+        $existingRecord = $this->_model->where('company_id', $dataArray['company_id'])->first();
+
+        if ($existingRecord) {
+
+            $existingRecord->update($dataArray);
+            return $existingRecord;
+        }
         return $this->add($this->_model, $dataArray);
     }
 
