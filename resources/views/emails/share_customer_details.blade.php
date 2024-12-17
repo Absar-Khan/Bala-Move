@@ -1147,7 +1147,7 @@ $booking?->plant?->big_plants > 0)
 @if($booking?->tab8?->note_for_customer!=null||$booking?->tab8?->note_for_company!=null)
 ### Notes :
 - **Note for Customer**: {{ $booking?->tab8?->note_for_customer }}
-- **Note for Company**: {{ $booking?->tab8?->note_for_company }}
+{{-- - **Note for Company**: {{ $booking?->tab8?->note_for_company }} --}}
 
 ---
 @endif
