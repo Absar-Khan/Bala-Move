@@ -21,10 +21,12 @@ class CompanyPolicyRequest extends FormRequest
      */
     public function rules(): array
     {
+        // dd(request()->all());
         return [
             'user_id' => 'nullable|integer|exists:users,id',
             'company_id' => 'required|exists:companies,id',
             'content' => ['required'],
+            'status' => ['nullable'],
         ];
     }
 }

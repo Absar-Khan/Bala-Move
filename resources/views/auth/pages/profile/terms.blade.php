@@ -8,68 +8,79 @@
                 <input type="hidden" name="company_id" value="{{ auth()->user()->company->id }}" />
             @endif
 
-            <!-- Add Terms Dynamically -->
-            <div id="terms-container">
-                @if (isset($terms) && count($terms) > 0)
-                    @foreach ($terms as $index => $term)
-                        <div class="term-item mb-2" data-term-id="{{ $index }}">
-                            <label for="term_{{ $index }}">Term {{ $index }}</label>
-                            <div class="d-flex align-items-center">
-                                <input type="text" name="content[]" id="term_{{ $index }}"
-                                    class="form-control me-2"
-                                    value="{{ $term }}"
-                                    placeholder="Enter a term or condition">
-                                <button type="button" class="btn btn-danger remove-term" onclick="removeTerm(this)">Remove</button>
-                            </div>
-                        </div>
-                    @endforeach
-                @endif
-            </div>
-
-            <button type="button" class="btn  mt-2" style="background-color: #01054C" onclick="addNewTerm()"><span class="text-white">Add New Term</span></button>
+            <x-auth.input-field type="text" name="content" id="content" required="true"
+                place="{{ __('Add Terms and Condition') }}" val="" extraclasses="mb-3"
+                label="Terms and Condition" />
 
             <x-auth.input-button btn-class="btn btn-primary w-100 mb-3 mt-2" btn-type="submit"
                 btn-value="{{ __('Save') }}" />
         </x-auth.form>
+
+        <h4 class="mt-4">All Terms & Conditions</h4>
+        <ul class="list-group">
+            @foreach ($data->filter(function ($terms) { return $terms->terms !== null; }) as $terms)
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ $terms?->company?->name }}: </strong>{{ $terms?->terms }}
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-success me-1 toggle-status" data-id="{{ $terms?->id }}" data-status="1" {{ $terms->status == 1 ? 'disabled' : '' }}>Show</button>
+                        <button class="btn btn-sm btn-danger toggle-status" data-id="{{ $terms?->id }}" data-status="0" {{ $terms?->status == 0 ? 'disabled' : '' }}>Hide</button>
+                    </div>
+                </li>
+            @endforeach
+        </ul>
     </x-auth.card>
 </x-my-profile>
-
 <script>
-    // JavaScript for adding/removing terms dynamically
-    let termIndex = document.querySelectorAll('.term-item').length || 0;
+    document.addEventListener('DOMContentLoaded', function() {
+        const buttons = document.querySelectorAll('.toggle-status');
+        buttons.forEach(button => {
+            button.addEventListener('click', function() {
+                const status = this.getAttribute('data-status');
+                const id = this.getAttribute('data-id');
 
-   function addNewTerm() {
-    const container = document.getElementById('terms-container');
-    const currentItems = container.querySelectorAll('.term-item');
-    const newIndex = currentItems.length; // Calculate new index based on current items
+                const url = `{{ route('companypolicies.update_status', ['id' => '__id__', 'status' => '__status__']) }}`;
+                const routeUrl = url.replace('__id__', id).replace('__status__', status);
 
-    const termHTML = `
-        <div class="term-item mb-2" data-term-id="${newIndex}">
-            <label for="term_${newIndex}">Term ${newIndex + 1}</label>
-            <div class="d-flex align-items-center">
-                <input type="text" name="content[]" id="term_${newIndex}" class="form-control me-2" placeholder="Enter a term or condition">
-                <button type="button" class="btn btn-danger remove-term" onclick="removeTerm(this)">Remove</button>
-            </div>
-        </div>
-    `;
+                fetch(routeUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    },
+                    body: JSON.stringify({
+                        status: status
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.success);
 
-    container.insertAdjacentHTML('beforeend', termHTML);
-    updateTermLabels();
-}
+                        if (status === '1') {
+                            this.classList.remove('btn-danger');
+                            this.classList.add('btn-success');
+                            this.textContent = 'Show';
+                            this.disabled = true;
 
-function removeTerm(button) {
-    button.closest('.term-item').remove();
-    updateTermLabels();
-}
+                            this.parentElement.querySelector('.btn-danger').disabled = false;
+                        } else {
+                            this.classList.remove('btn-success');
+                            this.classList.add('btn-danger');
+                            this.textContent = 'Hide';
+                            this.disabled = true;
 
-function updateTermLabels() {
-    const items = document.querySelectorAll('.term-item');
-    items.forEach((item, index) => {
-        const label = item.querySelector('label');
-        const input = item.querySelector('input');
-        label.textContent = `Term ${index + 1}`;
-        input.id = `term_${index}`;
+                            this.parentElement.querySelector('.btn-success').disabled = false;
+                        }
+                    } else {
+                        alert(data.error);
+                    }
+                })
+                .catch(error => {
+                    alert('Something went wrong!');
+                });
+            });
+        });
     });
-}
-
 </script>

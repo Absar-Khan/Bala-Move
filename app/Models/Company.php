@@ -58,4 +58,8 @@ class Company extends Model
     {
         return $this->hasOne(CompanyPolicy::class);
     }
+    public function policies()
+    {
+        return $this->hasMany(CompanyPolicy::class, 'company_id');
+    }
 }

@@ -213,6 +213,7 @@ Route::group(
             Route::put('update_terms', 'update_terms')->name('update_terms');
             Route::get('privacy-policy', 'edit_privacy')->name('edit_privacy');
             Route::put('update_privacy', 'update_privacy')->name('update_privacy');
+            Route::put('{id}/status/{status}', 'updateStatus')->name('update_status');
         });
     }
 );
