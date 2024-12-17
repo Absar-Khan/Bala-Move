@@ -3352,13 +3352,9 @@
             const allTabs = document.querySelectorAll('.tab-pane');
             let matchFound = false;
 
-
             allTabs.forEach(tab => {
                 const itemsInTab = tab.querySelectorAll('.row');
-
                 let subTabMatchFound = false;
-
-
                 itemsInTab.forEach(item => {
                     const bTag = item.querySelector('b');
                     if (bTag) {
@@ -3377,11 +3373,11 @@
                     }
                 });
 
-                if (subTabMatchFound) {
-                    tab.classList.add('active', 'show');
-                } else {
-                    tab.classList.remove('active', 'show');
-                }
+                // if (subTabMatchFound) {
+                //     tab.classList.add('active', 'show');
+                // } else {
+                //     tab.classList.remove('active', 'show');
+                // }
             });
 
             // if (!matchFound) {

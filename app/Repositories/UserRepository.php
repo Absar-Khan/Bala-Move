@@ -193,7 +193,7 @@ class UserRepository
         }
 
         $dataResult->update($dataArray);
-
+        $dataResult->company()->update(['name' => $dataArray['name']]);
         return $dataResult;
     }
 

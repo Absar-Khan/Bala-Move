@@ -197,7 +197,10 @@ class BookingRepository
         $booking->tab2()->create($tab2Dto->toArray());
 
         $reminderDto = ReminderDto::fromRequest($dataArr);
-        $booking->reminder()->create($reminderDto->toArray());
+        if($reminderDto->reminder_date!=null&&$reminderDto->reminder_note!=null)
+        {
+            $booking->reminder()->create($reminderDto->toArray());
+        }
 
         return true;
     }
@@ -265,7 +268,12 @@ class BookingRepository
         }
 
         $booking->update();
-        $booking->tab2->update(['moving_date' => $data['moving_date']]);
+        $tab2 = $booking->tab2;
+        if ($tab2) {
+            $tab2->update(['moving_date' => $data['moving_date']]);
+        } else {
+            $booking->tab2()->create(['moving_date' => $data['moving_date']]);
+        }
         return $data['moving_date'];
     }
 

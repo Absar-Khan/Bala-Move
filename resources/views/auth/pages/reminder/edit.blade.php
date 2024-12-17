@@ -11,7 +11,11 @@
                             <x-auth.booking-list label="Job Number" existing="{{ $data?->booking_id }}" />
                         </div>
                     </div>
-
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <x-auth.employee-list label="" />
+                        </div>
+                    </div>
                     <div class="row mt-3">
                         <div class="col-md-12">
                             <x-auth.input-field type="date" name="reminder_date" id="date" required="true"
