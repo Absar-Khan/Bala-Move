@@ -38,6 +38,7 @@ return new class extends Migration
             $table->string('crew_name')->nullable();
             $table->string('vehicle_number')->nullable();
             $table->integer('discount')->nullable();
+            $table->string('address')->nullable();
             $table->string('status')->default(BookingStatus::NEW);
             $table->string('stage')->default(1);
             $table->boolean('email_sent')->default(false);

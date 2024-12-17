@@ -49,6 +49,7 @@ class Booking extends Model
         'crew_name',
         'vehicle_number',
         'dispatch_note',
+        'address',
     ];
 
     protected $casts = [
@@ -329,12 +330,13 @@ class Booking extends Model
 
     public function bill()
     {
-        return $this->hasOne(Bill::class);
+        return $this->hasone(Bill::class);
     }
-    public function invoice()
+    public function billinvoice()
     {
-        return $this->hasOne(Bill::class);
+        return $this->hasMany(Bill::class);
     }
+
     public function moneyReceipt()
     {
         return $this->hasOne(MoneyReceipt::class);

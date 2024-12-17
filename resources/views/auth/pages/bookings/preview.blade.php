@@ -7,8 +7,22 @@
                     <h5 class="mb-0 text-white">Company & Job Details</h5>
                 </div>
                 <div class="card-body">
-                    <p><strong>Company Name:</strong> {{ $data?->company->name }}</p>
-                    <p><strong>Job No:</strong> {{ $data?->job_no }}</p>
+                    <div class="d-flex justify-content-between mb-2">
+                        <strong>Company Name:
+                            <span class="fw-light">{{ $data?->company->name ?? 'N/A' }}</span>
+                        </strong>
+                        <div class="cart-item">
+
+                            <span class="badge text-white"
+                                style="background-color: {{ $data?->status == 'confirm' ? '#28a745' : '#dc3545' }}">
+                                Status: {{ $data?->status ?? 'N/A' }}
+                            </span>
+                        </div>
+
+
+
+                    </div>
+                    <p><strong></strong> {{ $data?->job_no }}</p>
                     <p><strong>Name:</strong> {{ $data?->name }}</p>
                     <p><strong>Phone Number:</strong> {{ $data?->mobile_number }}</p>
                     <p><strong>WhatsApp Number:</strong> {{ $data?->whatsaap }}</p>
@@ -1285,72 +1299,81 @@
 
         <!-- From Details Section -->
         @if (isset($data) && isset($data->tab4))
-        <div class="card mb-4">
-            <div class="card-header btn-primary text-white">
-                <h5 class="mb-0 text-white">From Details</h5>
-            </div>
-            <div class="card-body">
-                <div class="row">
-            @if ($data->tab4 !== null)
-                @if (is_array($data?->tab4?->full_address_from))
-                    @foreach ($data?->tab4?->full_address_from as $index => $fullAddressFrom)
-                        <div class="col-5">
-                            @if ($loop->first)
-                                <h5 class="heading text-danger">From</h5>
-                            @elseif ($loop->iteration == 2)
-                                <h5 class="heading text-danger">Add Stop</h5>
-                            @endif
+            <div class="card mb-4">
+                <div class="card-header btn-primary text-white">
+                    <h5 class="mb-0 text-white">From Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        @if ($data->tab4 !== null)
+                            @if (is_array($data?->tab4?->full_address_from))
+                                @foreach ($data?->tab4?->full_address_from as $index => $fullAddressFrom)
+                                    <div class="col-5">
+                                        @if ($loop->first)
+                                            <h5 class="heading text-danger">From</h5>
+                                        @elseif ($loop->iteration == 2)
+                                            <h5 class="heading text-danger">Add Stop</h5>
+                                        @endif
 
-                            <div><strong>Full Address: </strong>{{ $fullAddressFrom }}</div>
-                            <div><strong>Size: </strong>{{ $data?->tab4?->size[$index] ?? '---' }}</div>
-                            <div><strong>Floor: </strong>{{ $data?->tab4?->floor_from[$index] ?? '---' }}</div>
-                            <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? '---' }}</div>
-                            <div class="mb-2"><strong>Distance: </strong>{{ $data?->tab4?->distance_from[$index] ?? '---' }}</div>
-                            @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
-                                <div class="mb-2"><strong>Note: </strong>{{ $data?->tab4?->note ?? '---' }}</div>
+                                        <div><strong>Full Address: </strong>{{ $fullAddressFrom }}</div>
+                                        <div><strong>Size: </strong>{{ $data?->tab4?->size[$index] ?? '---' }}</div>
+                                        <div><strong>Floor: </strong>{{ $data?->tab4?->floor_from[$index] ?? '---' }}
+                                        </div>
+                                        <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? '---' }}
+                                        </div>
+                                        <div class="mb-2"><strong>Distance:
+                                            </strong>{{ $data?->tab4?->distance_from[$index] ?? '---' }}</div>
+                                        @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
+                                            <div class="mb-2"><strong>Note:
+                                                </strong>{{ $data?->tab4?->note ?? '---' }}</div>
+                                        @endif
+                                    </div>
+                                @endforeach
                             @endif
-                        </div>
-                    @endforeach
-                 @endif
-            @endif
+                        @endif
+                    </div>
                 </div>
             </div>
-        </div>
         @endif
         <!-- Stops Section -->
         @if (isset($data) && isset($data->tab5))
-        <div class="card mb-4">
-            <div class="card-header btn-primary text-white">
-                <h5 class="mb-0 text-white">To Details</h5>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                @if ($data?->tab5 !== null)
-                 @if (is_array($data?->tab5?->full_address_to))
-                        @foreach ($data?->tab5?->full_address_to ?? [] as $index => $fullAddressTo)
-                        <div class="col-5">
-                            @if ($loop->first)
-                                <h5 class="heading text-danger">To</h5>
-                            @elseif ($loop->iteration == 2)
-                                <h5 class="heading text-danger">Add Stop</h5>
-                            @endif
+            <div class="card mb-4">
+                <div class="card-header btn-primary text-white">
+                    <h5 class="mb-0 text-white">To Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        @if ($data?->tab5 !== null)
+                            @if (is_array($data?->tab5?->full_address_to))
+                                @foreach ($data?->tab5?->full_address_to ?? [] as $index => $fullAddressTo)
+                                    <div class="col-5">
+                                        @if ($loop->first)
+                                            <h5 class="heading text-danger">To</h5>
+                                        @elseif ($loop->iteration == 2)
+                                            <h5 class="heading text-danger">Add Stop</h5>
+                                        @endif
 
-                            <div><strong>Full Address: </strong>{{ $fullAddressTo }}</div>
-                            <div><strong>Size: </strong>{{ $data?->tab5?->size_to[$index] ?? '---' }}</div>
-                            <div><strong>Floor: </strong>{{ $data?->tab5?->floor_to[$index] ?? '---' }}</div>
-                            <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? '---' }}</div>
-                            <div class="mb-2"><strong>Distance: </strong>{{ $data?->tab5?->distance_to[$index] ?? '---' }}</div>
+                                        <div><strong>Full Address: </strong>{{ $fullAddressTo }}</div>
+                                        <div><strong>Size: </strong>{{ $data?->tab5?->size_to[$index] ?? '---' }}
+                                        </div>
+                                        <div><strong>Floor: </strong>{{ $data?->tab5?->floor_to[$index] ?? '---' }}
+                                        </div>
+                                        <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? '---' }}
+                                        </div>
+                                        <div class="mb-2"><strong>Distance:
+                                            </strong>{{ $data?->tab5?->distance_to[$index] ?? '---' }}</div>
 
-                            @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
-                                <div class="mb-2"><strong>Note: </strong>{{ $data?->tab5?->note ?? '---' }}</div>
+                                        @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
+                                            <div class="mb-2"><strong>Note:
+                                                </strong>{{ $data?->tab5?->note ?? '---' }}</div>
+                                        @endif
+                                    </div>
+                                @endforeach
                             @endif
-                        </div>
-                    @endforeach
-                 @endif
-            @endif
+                        @endif
+                    </div>
                 </div>
             </div>
-        </div>
         @endif
 
 
@@ -1406,7 +1429,7 @@
         @endif
         @if (isset($data) && isset($data->tab7))
 
-           <div class="row">
+            <div class="row">
                 @if (!empty($data?->tab7['services']))
                     @foreach ($data?->tab7['services'] as $index => $service)
                         <div class="row mb-2">

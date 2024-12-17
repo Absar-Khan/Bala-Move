@@ -13,6 +13,7 @@ class BookingDto
     public ?string $mobile_number;
     public ?string $whatsaap;
     public ?string $from;
+    public ?string $address;
     public ?string $to;
     public ?string $status;
     public ?array $service_type;
@@ -27,6 +28,7 @@ class BookingDto
     {
         $this->user_id = isset($request['user_id']) ? $request['user_id'] : null;
         $this->booking_id = isset($request['booking_id']) ? $request['booking_id'] : null;
+        $this->address = isset($request['address']) ? $request['address'] : null;
         $this->name = isset($request['name']) ? $request['name'] : null;
 
         if (isset(request()->company_id)) {
@@ -57,6 +59,7 @@ class BookingDto
             'user_id' => $this->user_id,
             'name' => $this->name,
             'company_id' => $this->company_id,
+            'address' => $this->address,
             'email' => $this->email,
             'mobile_number' => $this->mobile_number,
             'whatsaap' => $this->whatsaap,

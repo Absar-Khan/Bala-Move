@@ -179,10 +179,12 @@ class BookingRepository
 
     public function onsite_store(OnsiteDto $data)
     {
+        // dd($data);
         $dataArr = $data->toArray();
         $dataArr['status'] = BookingStatus::ONSITE->value;
 
         $booking = $this->store(BookingDto::fromRequest($dataArr));
+        // dd($booking);
         $representativeData = [
             'represantative' => $dataArr['represantative'],
             'booking_id' => $booking->id,

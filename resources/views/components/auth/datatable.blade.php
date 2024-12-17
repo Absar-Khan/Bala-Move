@@ -20,9 +20,9 @@
             let id = "{{ $tableId }}";
             $("#" + id).DataTable({
                 responsive: true,
-                order: [
-                    [1, "asc"]
-                ]
+                // order: [
+                //     [1, "asc"]
+                // ]
             });
             // });
         </script>

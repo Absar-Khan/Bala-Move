@@ -143,6 +143,7 @@ class CompanyPolicyController extends Controller
     }
     public function update_terms(CompanyPolicyRequest $request)
     {
+        // dd($request->all());
         try {
             $this->_repo->updateContent($request->validated(), 'terms');
             return redirect()->back()->with('success', 'Updated successfully');

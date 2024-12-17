@@ -23,6 +23,7 @@ class Tab10Request extends FormRequest
      */
     public function rules(): array
     {
+        // dd(request()->all());
         return [
             'booking_id' => 'required|exists:bookings,id',
             'company_id' => 'required|exists:companies,id',
@@ -31,8 +32,8 @@ class Tab10Request extends FormRequest
                 BookingStatus::QUOTED->value
             ]),
             'particulars.*' => 'nullable|string|max:255',
-            'units.*' => 'nullable|string|max:50',
-            'amounts.*' => 'nullable|numeric',
+            'units.*' => 'nullable|numeric',
+            'amounts.*' => 'nullable|string|max:255',
         ];
     }
 
