@@ -134,6 +134,7 @@ class BookingController extends Controller
             // ]);
             return redirect()->back()->with('success', 'Status updated');
         } catch (\Throwable $th) {
+            dd($th);
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage();
                 return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', $message);

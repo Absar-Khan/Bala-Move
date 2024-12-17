@@ -1552,7 +1552,6 @@
             </div>
         </x-auth.card>
     @endif
-
     <x-auth.card card-header="Booking Reminder" card-title-class="text-danger">
         <x-slot:header-custom>
             <a href="{{ route('reminder.create', $data->id) }}" class="btn btn-primary text-white"
