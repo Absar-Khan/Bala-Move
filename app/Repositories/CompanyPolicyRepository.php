@@ -94,25 +94,17 @@ class CompanyPolicyRepository
     {
         return $this->_model->pluck($column)->first();
     }
+    public function getAllTerms()
+    {
+        return $this->_model->with('company')->get();
+    }
     public function updateContent(array $data, $column)
     {
-        // Convert content array to JSON format
-        $data['content'] = json_encode($data['content']);
-
-        // Find the record by company_id
-        $record = $this->_model->where('company_id', $data['company_id'])->first();
-
-        if ($record) {
-            // Update the existing record
-            $record->update([$column => $data['content']]);
-        } else {
-            // Create a new record
             $this->_model->create([
                 'company_id' => $data['company_id'],
                 'user_id' => $data['user_id'],
-                $column => $data['content'],
+                $column => $data['content']
             ]);
-        }
 
         return true;
     }

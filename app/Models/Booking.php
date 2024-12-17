@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Helper\DateFormat;
+use App\Helpers\DateFormatHelper;
 use App\Models\Scopes\CompanyBasedScope;
 use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -51,7 +52,10 @@ class Booking extends Model
         'dispatch_note',
         'address',
     ];
-
+    public function getCreatedDateAttribute()
+    {
+        return DateFormatHelper::format($this->created_at);
+    }
     protected $casts = [
         'service_type' => 'array',
     ];
@@ -110,10 +114,10 @@ class Booking extends Model
         return json_decode($value, true) ?? [];
     }
 
-    public function getCreatedDateAttribute()
-    {
-        return DateFormat::format($this->attributes['created_at']);
-    }
+    // public function getCreatedDateAttribute()
+    // {
+    //     return DateFormat::format($this->attributes['created_at']);
+    // }
 
     public function getServicesAttribute()
     {

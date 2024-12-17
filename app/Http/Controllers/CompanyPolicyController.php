@@ -138,12 +138,30 @@ class CompanyPolicyController extends Controller
     }
     public function edit_terms()
     {
-        $data = $this->_repo->getSingleColumn('terms');
+        $data = $this->_repo->getAllTerms();
+
         return view($this->_directory . '.terms', compact('data'));
     }
+    public function updateStatus($id, $status)
+    {
+        try {
+            $data = $this->_repo->show($id);
+
+            if (!$data) {
+                return response()->json(['error' => 'Data not found'], 404);
+            }
+            $data->status = $status;
+            $data->save();
+
+            return response()->json(['success' => 'Updated successfully'], 200);
+        } catch (\Throwable $th) {
+            return response()->json(['error' => $th->getMessage() ?: 'Something went wrong.'], 500);
+        }
+    }
+
+
     public function update_terms(CompanyPolicyRequest $request)
     {
-        // dd($request->all());
         try {
             $this->_repo->updateContent($request->validated(), 'terms');
             return redirect()->back()->with('success', 'Updated successfully');
@@ -154,12 +172,11 @@ class CompanyPolicyController extends Controller
 
     public function edit_privacy()
     {
-        $data = $this->_repo->getSingleColumn('privacy');
+        $data = $this->_repo->getAllTerms();
         return view($this->_directory . '.privacy', compact('data'));
     }
     public function update_privacy(CompanyPolicyRequest $request)
     {
-
         try {
             $this->_repo->updateContent($request->validated(), 'privacy');
             return redirect()->back()->with('success', 'Updated succesfully');
