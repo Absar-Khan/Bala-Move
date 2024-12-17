@@ -49,6 +49,7 @@ class Booking extends Model
         'crew_name',
         'vehicle_number',
         'dispatch_note',
+        'address',
     ];
 
     protected $casts = [

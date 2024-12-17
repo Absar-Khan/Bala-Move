@@ -81,7 +81,8 @@
             @if ($data->status !== BookingStatus::ONSITE->value)
                 <div class="col-md-3">
                     <div class="text-muted">Service Type</div>
-                    <strong class="text-black">{{ is_array($data?->service_type) ? implode(', ', $data?->service_type) : $data?->service_type }}</strong>
+                    <strong
+                        class="text-black">{{ is_array($data?->service_type) ? implode(', ', $data?->service_type) : $data?->service_type }}</strong>
 
                 </div>
                 <div class="col-md-3 text-md-end">
@@ -103,6 +104,16 @@
                 </div>
             @endif
         </div>
+        @if ($data->status === BookingStatus::ONSITE->value)
+            <div class="row mt-3">
+                <div class="col-md-12">
+                    <div class="text-muted">Full Address</div>
+                    <strong class="text-black">
+                        {{ $data?->address ?? '-' }}
+                    </strong>
+                </div>
+            </div>
+        @endif
     </x-auth.card>
 
     @if ($data->status !== BookingStatus::ONSITE->value)
@@ -1337,9 +1348,12 @@
                                 @endif
 
                                 <div><strong class="text-black">Full Address: </strong>{{ $fullAddressFrom }}</div>
-                                <div><strong class="text-black">Size: </strong>{{ $data?->tab4?->size[$index] ?? '---' }}</div>
-                                <div><strong class="text-black">Floor: </strong>{{ $data?->tab4?->floor_from[$index] ?? '---' }}</div>
-                                <div><strong class="text-black">Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? '---' }}</div>
+                                <div><strong class="text-black">Size:
+                                    </strong>{{ $data?->tab4?->size[$index] ?? '---' }}</div>
+                                <div><strong class="text-black">Floor:
+                                    </strong>{{ $data?->tab4?->floor_from[$index] ?? '---' }}</div>
+                                <div><strong class="text-black">Lift:
+                                    </strong>{{ $data?->tab4?->lift_from[$index] ?? '---' }}</div>
                                 <div class="mb-2"><strong class="text-black">Distance:
                                     </strong>{{ $data?->tab4?->distance_from[$index] ?? '---' }}</div>
 
@@ -1370,9 +1384,12 @@
                                 @endif
 
                                 <div><strong class="text-black">Full Address: </strong>{{ $fullAddressTo }}</div>
-                                <div><strong class="text-black">Size: </strong>{{ $data?->tab5?->size_to[$index] ?? '---' }}</div>
-                                <div><strong class="text-black">Floor: </strong>{{ $data?->tab5?->floor_to[$index] ?? '---' }}</div>
-                                <div><strong class="text-black">Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? '---' }}</div>
+                                <div><strong class="text-black">Size:
+                                    </strong>{{ $data?->tab5?->size_to[$index] ?? '---' }}</div>
+                                <div><strong class="text-black">Floor:
+                                    </strong>{{ $data?->tab5?->floor_to[$index] ?? '---' }}</div>
+                                <div><strong class="text-black">Lift:
+                                    </strong>{{ $data?->tab5?->lift_to[$index] ?? '---' }}</div>
                                 <div class="mb-2"><strong class="text-black">Distance:
                                     </strong>{{ $data?->tab5?->distance_to[$index] ?? '---' }}</div>
 
@@ -1514,11 +1531,13 @@
                                         </div>
                                         <div class="col-md-3 text-center">
 
-                                            <strong class="text-black">{{ $data?->tab10?->units[$index] ?? '-' }}</strong>
+                                            <strong
+                                                class="text-black">{{ $data?->tab10?->units[$index] ?? '-' }}</strong>
                                         </div>
                                         <div class="col-md-3 text-center">
 
-                                            <strong class="text-black">{{ $data?->tab10?->amounts[$index] ?? '-' }}</strong>
+                                            <strong
+                                                class="text-black">{{ $data?->tab10?->amounts[$index] ?? '-' }}</strong>
                                         </div>
                                     </div>
                                 @endforeach
@@ -1619,11 +1638,14 @@
                     <div class="payment-details">
                         <div class="row">
                             <div class="col-md-6">
-                                <p><strong class="text-black">Payment Type:</strong> {{ $data?->moneyReceipt?->payment_type }}</p>
-                                <p><strong class="text-black">Payment Mode:</strong> {{ $data?->moneyReceipt?->payment_mode }}</p>
+                                <p><strong class="text-black">Payment Type:</strong>
+                                    {{ $data?->moneyReceipt?->payment_type }}</p>
+                                <p><strong class="text-black">Payment Mode:</strong>
+                                    {{ $data?->moneyReceipt?->payment_mode }}</p>
                             </div>
                             <div class="col-md-6">
-                                <p><strong class="text-black">Payment Amount:</strong> {{ $data?->moneyReceipt?->payment_amount }}</p>
+                                <p><strong class="text-black">Payment Amount:</strong>
+                                    {{ $data?->moneyReceipt?->payment_amount }}</p>
                             </div>
                         </div>
                     </div>
@@ -1640,65 +1662,86 @@
                             @if ($bill->type == 'bill')
                                 <div class="row mb-4">
                                     <div class="col-md-3">
-                                        <p><strong class="text-black">Bill Number:</strong> {{ $bill?->number ?? '-' }}</p>
+                                        <p><strong class="text-black">Bill Number:</strong>
+                                            {{ $bill?->number ?? '-' }}</p>
                                         <p><strong class="text-black">Date:</strong> {{ $bill?->date ?? '-' }}</p>
                                     </div>
 
                                     <div class="col-md-3">
-                                        <p><strong class="text-black">Freight Visibility:</strong> {{ $bill?->freight_visibility ?? '-' }}
+                                        <p><strong class="text-black">Freight Visibility:</strong>
+                                            {{ $bill?->freight_visibility ?? '-' }}
                                         </p>
-                                        <p><strong class="text-black">Freight Value:</strong> {{ $bill?->freight_value ?? '-' }}</p>
-                                        <p><strong class="text-black">Packing Visibility:</strong> {{ $bill?->packing_visibility ?? '-' }}
+                                        <p><strong class="text-black">Freight Value:</strong>
+                                            {{ $bill?->freight_value ?? '-' }}</p>
+                                        <p><strong class="text-black">Packing Visibility:</strong>
+                                            {{ $bill?->packing_visibility ?? '-' }}
                                         </p>
-                                        <p><strong class="text-black">Packing Value:</strong> {{ $bill?->packing_value ?? '-' }}</p>
-                                        <p><strong class="text-black">Loading Visibility:</strong> {{ $bill?->loading_visibility ?? '-' }}
+                                        <p><strong class="text-black">Packing Value:</strong>
+                                            {{ $bill?->packing_value ?? '-' }}</p>
+                                        <p><strong class="text-black">Loading Visibility:</strong>
+                                            {{ $bill?->loading_visibility ?? '-' }}
                                         </p>
-                                        <p><strong class="text-black">Loading Value:</strong> {{ $bill?->loading_value ?? '-' }}</p>
+                                        <p><strong class="text-black">Loading Value:</strong>
+                                            {{ $bill?->loading_value ?? '-' }}</p>
                                     </div>
 
                                     <div class="col-md-3">
                                         <p><strong class="text-black">Unpacking Visibility:</strong>
                                             {{ $bill?->unpacking_visibility ?? '-' }}</p>
-                                        <p><strong class="text-black">Unpacking Value:</strong> {{ $bill?->unpacking_value ?? '-' }}</p>
+                                        <p><strong class="text-black">Unpacking Value:</strong>
+                                            {{ $bill?->unpacking_value ?? '-' }}</p>
                                         <p><strong class="text-black">Insurance Visibility:</strong>
                                             {{ $bill?->insurance_visibility ?? '-' }}</p>
-                                        <p><strong class="text-black">Insurance Value:</strong> {{ $bill?->insurance_value ?? '-' }}</p>
+                                        <p><strong class="text-black">Insurance Value:</strong>
+                                            {{ $bill?->insurance_value ?? '-' }}</p>
                                     </div>
                                 </div>
                                 <hr>
                             @elseif($bill->type == 'invoice')
-                             <h3 class="section-title text-black">Invoice Payment Details</h3>
+                                <h3 class="section-title text-black">Invoice Payment Details</h3>
                                 <div class="row mb-4">
                                     <div class="col-md-3">
-                                        <p><strong class="text-black">Bill Number:</strong> {{ $bill?->number ?? '-' }}</p>
+                                        <p><strong class="text-black">Bill Number:</strong>
+                                            {{ $bill?->number ?? '-' }}</p>
                                         <p><strong class="text-black">Date:</strong> {{ $bill?->date ?? '-' }}</p>
                                     </div>
 
                                     <div class="col-md-3">
-                                        <p><strong class="text-black">Freight Visibility:</strong> {{ $bill?->freight_visibility ?? '-' }}
+                                        <p><strong class="text-black">Freight Visibility:</strong>
+                                            {{ $bill?->freight_visibility ?? '-' }}
                                         </p>
-                                        <p><strong class="text-black">Freight Value:</strong> {{ $bill?->freight_value ?? '-' }}</p>
-                                        <p><strong class="text-black">Packing Visibility:</strong> {{ $bill?->packing_visibility ?? '-' }}
+                                        <p><strong class="text-black">Freight Value:</strong>
+                                            {{ $bill?->freight_value ?? '-' }}</p>
+                                        <p><strong class="text-black">Packing Visibility:</strong>
+                                            {{ $bill?->packing_visibility ?? '-' }}
                                         </p>
-                                        <p><strong class="text-black">Packing Value:</strong> {{ $bill?->packing_value ?? '-' }}</p>
-                                        <p><strong class="text-black">Loading Visibility:</strong> {{ $bill?->loading_visibility ?? '-' }}
+                                        <p><strong class="text-black">Packing Value:</strong>
+                                            {{ $bill?->packing_value ?? '-' }}</p>
+                                        <p><strong class="text-black">Loading Visibility:</strong>
+                                            {{ $bill?->loading_visibility ?? '-' }}
                                         </p>
-                                        <p><strong class="text-black">Loading Value:</strong> {{ $bill?->loading_value ?? '-' }}</p>
+                                        <p><strong class="text-black">Loading Value:</strong>
+                                            {{ $bill?->loading_value ?? '-' }}</p>
                                     </div>
 
                                     <div class="col-md-3">
                                         <p><strong class="text-black">Unpacking Visibility:</strong>
                                             {{ $bill?->unpacking_visibility ?? '-' }}</p>
-                                        <p><strong class="text-black">Unpacking Value:</strong> {{ $bill?->unpacking_value ?? '-' }}</p>
+                                        <p><strong class="text-black">Unpacking Value:</strong>
+                                            {{ $bill?->unpacking_value ?? '-' }}</p>
                                         <p><strong class="text-black">Insurance Visibility:</strong>
                                             {{ $bill?->insurance_visibility ?? '-' }}</p>
-                                        <p><strong class="text-black">Insurance Value:</strong> {{ $bill?->insurance_value ?? '-' }}</p>
+                                        <p><strong class="text-black">Insurance Value:</strong>
+                                            {{ $bill?->insurance_value ?? '-' }}</p>
                                     </div>
 
                                     <div class="col-md-3">
-                                        <p><strong class="text-black">GST Visibility:</strong> {{ $bill?->gst_visibility ?? '-' }}</p>
-                                        <p><strong class="text-black">GST Percentage:</strong> {{ $bill?->gst_percentage ?? '-' }}</p>
-                                        <p><strong class="text-black">Payment Type:</strong> {{ $bill?->payment_type ?? '-' }}</p>
+                                        <p><strong class="text-black">GST Visibility:</strong>
+                                            {{ $bill?->gst_visibility ?? '-' }}</p>
+                                        <p><strong class="text-black">GST Percentage:</strong>
+                                            {{ $bill?->gst_percentage ?? '-' }}</p>
+                                        <p><strong class="text-black">Payment Type:</strong>
+                                            {{ $bill?->payment_type ?? '-' }}</p>
                                     </div>
                                 </div>
                                 <hr>
@@ -1718,18 +1761,26 @@
                                 <div class="col-md-6">
                                     <p><strong class="text-black">Freight:</strong> {{ $item?->freight ?? '-' }}</p>
                                     <p><strong class="text-black">To Pay:</strong> {{ $item?->to_pay ?? '-' }}</p>
-                                    <p><strong class="text-black">To Be Paid At:</strong> {{ $item?->payable_at ?? '-' }}</p>
+                                    <p><strong class="text-black">To Be Paid At:</strong>
+                                        {{ $item?->payable_at ?? '-' }}</p>
                                     <p><strong class="text-black">Paid:</strong> {{ $item?->paid ?? '-' }}</p>
-                                    <p><strong class="text-black">Packing Charges:</strong> {{ $item?->packing ?? '-' }}</p>
-                                    <p><strong class="text-black">Loading Charges:</strong> {{ $item?->loading ?? '-' }}</p>
+                                    <p><strong class="text-black">Packing Charges:</strong>
+                                        {{ $item?->packing ?? '-' }}</p>
+                                    <p><strong class="text-black">Loading Charges:</strong>
+                                        {{ $item?->loading ?? '-' }}</p>
                                 </div>
                                 <div class="col-md-6">
 
-                                    <p><strong class="text-black">Unloading Charges:</strong> {{ $item?->unloading ?? '-' }}</p>
-                                    <p><strong class="text-black">ST Charges:</strong> {{ $item?->st_charge ?? '-' }}</p>
-                                    <p><strong class="text-black">GST Charges:</strong> {{ $item?->gst_charge ?? '-' }}</p>
-                                    <p><strong class="text-black">Other Charges:</strong> {{ $item?->other_charges ?? '-' }}</p>
-                                    <p><strong class="text-black">GST Payable By:</strong> {{ $item?->gst_payable ?? '-' }}</p>
+                                    <p><strong class="text-black">Unloading Charges:</strong>
+                                        {{ $item?->unloading ?? '-' }}</p>
+                                    <p><strong class="text-black">ST Charges:</strong> {{ $item?->st_charge ?? '-' }}
+                                    </p>
+                                    <p><strong class="text-black">GST Charges:</strong>
+                                        {{ $item?->gst_charge ?? '-' }}</p>
+                                    <p><strong class="text-black">Other Charges:</strong>
+                                        {{ $item?->other_charges ?? '-' }}</p>
+                                    <p><strong class="text-black">GST Payable By:</strong>
+                                        {{ $item?->gst_payable ?? '-' }}</p>
                                 </div>
                             </div>
                         </div>
