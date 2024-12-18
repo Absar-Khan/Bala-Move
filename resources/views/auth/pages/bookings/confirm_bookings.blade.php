@@ -1,5 +1,6 @@
 @php
     use Carbon\Carbon;
+    use App\Helpers\DateFormatHelper;
 @endphp
 
 <x-layouts.auth page-title="Confirm bookings" sub-title="All confirm bookings according to date">
@@ -22,7 +23,8 @@
                             <tr onclick="window.location='{{ route('bookings.confirm_date', $item['date']) }}'"
                                 style="cursor: pointer;"
                                 class="{{ $item['count'] > 0 ? 'fw-bold' : '' }} {{ $item['date'] == Carbon::today()->toDateString() ? 'bg-warning' : '' }}">
-                                <td class="text-center">{{ $item['date'] }}</td>
+                               <td class="text-center">{{ DateFormatHelper::format($item['date']) }}</td>
+
                                 <td class="text-center">{{ $item['count'] }}</td>
                             </tr>
                         @endforeach

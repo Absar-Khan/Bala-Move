@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Constants\Constants;
+use App\Helpers\DateFormatHelper;
 use App\Models\Scopes\RoleBasedScope;
 use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -29,7 +30,10 @@ class Reminder extends Model
      * @var array<int, string>
      */
     protected $fillable = ['booking_id', 'date', 'note', 'time', 'status', 'user_id','represantative'];
-
+    public function getDateAttribute()
+    {
+        return DateFormatHelper::format($this->attributes['date']);
+    }
     public function booking()
     {
         return $this->belongsTo(Booking::class, 'booking_id');

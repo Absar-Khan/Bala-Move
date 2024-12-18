@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Helpers\DateFormatHelper;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -32,6 +33,10 @@ class CarCondition extends Model
         'owner_note',
         'accessories',
     ];
+    public function getDateAttribute()
+    {
+        return DateFormatHelper::format($this->created_at);
+    }
     public function booking()
     {
         return $this->belongsTo(Booking::class, 'booking_id');

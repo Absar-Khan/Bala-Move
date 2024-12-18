@@ -56,6 +56,11 @@ class Booking extends Model
     {
         return DateFormatHelper::format($this->created_at);
     }
+    public function getDateAttribute()
+    {
+        return DateFormatHelper::format($this->attributes['date']);
+    }
+
     protected $casts = [
         'service_type' => 'array',
     ];

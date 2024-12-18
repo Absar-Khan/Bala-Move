@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Helper\FileUpload;
+use App\Helpers\DateFormatHelper;
 use App\Relationships\FileRelationship;
 use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -67,7 +68,10 @@ class Bilty extends Model
         'goods_value',
         'date',
     ];
-
+    public function getLrDateAttribute()
+    {
+        return DateFormatHelper::format($this->created_at);
+    }
     public function booking()
     {
         return $this->belongsTo(Booking::class, 'booking_id');
