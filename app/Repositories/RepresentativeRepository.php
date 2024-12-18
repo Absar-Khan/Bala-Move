@@ -68,7 +68,7 @@ class RepresentativeRepository
         $result = $this->checkRecord($id);
 
         $dataArray = $data->toArray();
-        return $result->update($dataArray);
+        $result->update($dataArray);
     }
 
     /**

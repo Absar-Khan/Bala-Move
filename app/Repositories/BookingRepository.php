@@ -35,16 +35,18 @@ class BookingRepository
     private $_imgPath = 'files/';
     private $_model = null;
     private $representativeRepository;
+    private $tab2Repository;
 
     /**
      * Create a new service instance.
      *
      * @return $reauest, $modal
      */
-    public function __construct(Booking $model, RepresentativeRepository $representativeRepository)
+    public function __construct(Booking $model, RepresentativeRepository $representativeRepository, Tab2Repository $tab2Repository)
     {
         $this->_model = $model;
         $this->representativeRepository = $representativeRepository;
+        $this->tab2Repository = $tab2Repository;
     }
 
     /**
@@ -178,12 +180,10 @@ class BookingRepository
 
     public function onsite_store(OnsiteDto $data)
     {
-        // dd($data);
         $dataArr = $data->toArray();
         $dataArr['status'] = BookingStatus::ONSITE->value;
 
         $booking = $this->store(BookingDto::fromRequest($dataArr));
-        // dd($booking);
         $representativeData = [
             'represantative' => $dataArr['represantative'],
             'booking_id' => $booking->id,
@@ -196,13 +196,80 @@ class BookingRepository
         $booking->tab2()->create($tab2Dto->toArray());
 
         $reminderDto = ReminderDto::fromRequest($dataArr);
-        if($reminderDto->reminder_date!=null&&$reminderDto->reminder_note!=null)
-        {
+        if ($reminderDto->reminder_date != null && $reminderDto->reminder_note != null) {
             $booking->reminder()->create($reminderDto->toArray());
         }
 
         return true;
     }
+
+    public function onsite_update(OnsiteDto $data, $id)
+    {
+        // dd($data,$id);
+        $dataArr = $this->checkRecord($id);
+
+        // dd($dataArr);
+        if (!$dataArr) {
+            throw new \Exception('Booking not found');
+        }
+        // dd($dataArr);
+        $dataArr['status'] = BookingStatus::ONSITE->value;
+        $bookingDto = BookingDto::fromRequest($dataArr);
+        // dd($dataArr);
+        $booking = $this->update($dataArr->id, $bookingDto);
+        // dd($booking);
+        // dd($booking);
+        // $representativeData = [
+        //     'represantative' => $dataArr['represantative'],
+        //     'booking_id' => $booking->id,
+        // ];
+        // $representativeDto = RepresentativeDto::fromRequest($representativeData);
+        // $representative = $dataArr->representative->first();
+        // $this->representativeRepository->update($representative->id, $representativeDto);
+        // dd($dataArr);
+        // // tab2 Update
+        // $tab2 = $dataArr->tab2()->first();
+        // if ($tab2) {
+        //     $tab2Dto = Tab2Dto::fromRequest([
+        //         'id' => $tab2->id,
+        //         'moving_date' => $data->shift_date,
+        //     ]);
+
+        //     $this->tab2Repository->update($tab2->id, $tab2Dto);
+        // } else {
+        //     $dataArr->tab2()->create([
+        //         'moving_date' => $data->shift_date,
+        //     ]);
+        // }
+        // $tab2 = $dataArr->tab2()->first();
+        // // dd($tab2);
+        // if ($tab2) {
+        //     $tab2->update([
+        //         'moving_date' => $data->shift_date,
+        //     ]);
+        // } else {
+        //     $dataArr->tab2()->create([
+        //         'moving_date' => $data->shift_date,
+        //     ]);
+        // }
+        // if ($data->reminder_date && $data->reminder_note) {
+        //     $reminder = $dataArr->reminder()->first();
+        //     if ($reminder) {
+        //         $reminder->update([
+        //             'reminder_date' => $data->reminder_date,
+        //             'reminder_note' => $data->reminder_note,
+        //         ]);
+        //     } else {
+        //         $dataArr->reminder()->create([
+        //             'reminder_date' => $data->reminder_date,
+        //             'reminder_note' => $data->reminder_note,
+        //         ]);
+        //     }
+        // }
+
+        return $dataArr;
+    }
+
 
     /**
      * Display the specified resource.
@@ -217,9 +284,11 @@ class BookingRepository
      */
     public function update($id, BookingDto $data)
     {
+        // dd($id,$data);
         $result = $this->checkRecord($id);
-
+// dd($result,$data);
         $dataArray = $data->toArray();
+// dd($dataArray);
 
         return $result->update($dataArray);
     }

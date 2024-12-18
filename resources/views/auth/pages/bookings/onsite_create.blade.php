@@ -83,7 +83,7 @@
                         <div class="col-md-3">
                             <x-auth.input-field type="date" name="reminder_date" id="reminder_date"
                                 required="" place="{{ __('Shifting Date') }}" val="" extraclasses="mb-3"
-                                label="{{ __('Shifting Date') }}"
+                                label="{{ __('Reminder Date') }}"
                                 extra-attributes="min={{ \Carbon\Carbon::today()->toDateString() }}" />
                         </div>
 

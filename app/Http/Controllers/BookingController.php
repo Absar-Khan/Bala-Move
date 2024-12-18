@@ -112,17 +112,36 @@ class BookingController extends Controller
     {
         return view($this->_directory . '.onsite_create');
     }
+    public function onsite_edit($id)
+    {
+        $data = $this->_repo->show($id);
+        $selectedRepresentativeIds = $data->representatives->pluck('id')->toArray();
+        if ($data == null) {
+            abort(404);
+        }
+
+        return view('auth.pages.bookings.onsite_edit', compact('data', 'selectedRepresentativeIds'));
+    }
 
     public function onsite_store(OnsiteCreateRequest $request)
     {
+
         try {
             $this->_repo->onsite_store(OnsiteDto::fromRequest($request->validated()));
-            return redirect()->route($this->_route . '.onsite_create')->with('success', 'Onsite form created');
+            return redirect()->route($this->_route . '.onsite')->with('success', 'Onsite form created');
         } catch (\Throwable $th) {
-            return redirect()->route($this->_route . '.onsite_create')->with('error', 'Something went wrong..');
+            return redirect()->route($this->_route . '.onsite')->with('error', 'Something went wrong..');
         }
     }
-
+    public function onsite_update(OnsiteCreateRequest $request,$id)
+    {
+        try {
+            $this->_repo->onsite_update(OnsiteDto::fromRequest($request->validated()),$id);
+            return redirect()->route($this->_route . '.onsite')->with('success', 'Onsite form Updated');
+        } catch (\Throwable $th) {
+            return redirect()->route($this->_route . '.onsite')->with('error', 'Something went wrong..');
+        }
+    }
     public function change_status(ChangeBookingStatusRequest $request)
     {
         // dd($request->validated());
@@ -402,7 +421,6 @@ class BookingController extends Controller
                 return redirect()->back()->with('success', 'Booking shared successfully via WhatsApp');
             }
         } catch (\Throwable $th) {
-            dd($th);
             return redirect()->back()->with('error', 'Something went wrong');
         }
     }

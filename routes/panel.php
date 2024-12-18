@@ -94,6 +94,8 @@ Route::group(
 
             Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
             Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');
+            Route::get('edit/onsite/edit/{id}', 'onsite_edit')->name('onsite_edit')->middleware('can:onsite_create');
+            Route::post('update/onsite/update/{id}', 'onsite_update')->name('onsite_update')->middleware('can:onsite_create');
             Route::post('change/status/booking', 'change_status')->name('change_status');
             Route::post('change/moving-date', 'change_date')->name('change_date');
             Route::post('change/visit-date', 'change_visit_date')->name('change_visit_date');

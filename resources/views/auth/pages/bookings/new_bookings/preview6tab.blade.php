@@ -164,7 +164,7 @@
                         foreach ($serviceOptions as $value => $option):
                             if ($option['checked']): // Only show checked options
                         ?>
-                                <div class="col-md-4 d-flex align-items-center mb-2">
+                                <div class="col-12 d-flex align-items-center mb-2">
                                     <div class="form-check">
                                         <input type="checkbox" name="service_type[]" value="<?= $value ?>"
                                             id="service_type_<?= strtolower($value) ?>" class="form-check-input" checked

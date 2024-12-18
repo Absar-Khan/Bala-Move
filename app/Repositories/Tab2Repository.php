@@ -69,7 +69,6 @@ class Tab2Repository
     public function update($id, Tab2Dto $data)
     {
         $result = $this->checkRecord($id);
-
         $dataArray = $data->toArray();
         return $result->update($dataArray);
     }
