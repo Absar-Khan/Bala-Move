@@ -3347,57 +3347,84 @@
     </script>
     <script>
         function highlightAndShowInTab(searchTerm) {
-            const term = searchTerm.toLowerCase().trim();
+        const term = searchTerm.toLowerCase().trim();
+        const allTabs = document.querySelectorAll('.tab-pane');
+        const allTabLinks = document.querySelectorAll('[data-bs-toggle="tab"]');
 
-            const allTabs = document.querySelectorAll('.tab-pane');
-            let matchFound = false;
-
+        if (!term) {
             allTabs.forEach(tab => {
                 const itemsInTab = tab.querySelectorAll('.row');
-                let subTabMatchFound = false;
+                let hasVisibleItems = false;
+
                 itemsInTab.forEach(item => {
                     const bTag = item.querySelector('b');
                     if (bTag) {
-                        const itemText = bTag.textContent.toLowerCase();
-
-                        if (itemText.includes(term)) {
-
-                            bTag.style.backgroundColor = 'white';
-                            bTag.style.color = 'black';
-                            item.style.display = 'flex';
-                            subTabMatchFound = true;
-                            matchFound = true;
-                        } else {
-                            item.style.display = 'none';
-                        }
+                        bTag.style.backgroundColor = '';
+                        bTag.style.color = '';
                     }
+                    item.style.display = '';
+                    hasVisibleItems = true;
                 });
-
-                // if (subTabMatchFound) {
-                //     tab.classList.add('active', 'show');
-                // } else {
-                //     tab.classList.remove('active', 'show');
-                // }
             });
 
-            // if (!matchFound) {
-            //     alert('Item not found'); // Optionally alert the user if no match is found
-            // }
+
+            for (let i = 0; i < allTabLinks.length; i++) {
+                const targetTabId = allTabLinks[i].getAttribute('href').replace('#', '');
+                const targetTab = document.getElementById(targetTabId);
+                if (targetTab && targetTab.querySelector('.row')) {
+                    allTabLinks[i].click();
+                    break;
+                }
+            }
+            return;
         }
 
-
-        function searchAndShowAll() {
-            const searchInput = document.getElementById('item-search'); // Get the search input element
-            const searchTerm = searchInput.value; // Get the search term
-
-            highlightAndShowInTab(searchTerm);
-        }
-
-
-        document.getElementById('search-link').addEventListener('click', function(event) {
-            event.preventDefault(); // Prevent the default link behavior
-            searchAndShowAll();
+        let matchFound = false;
+        allTabs.forEach(tab => {
+            const itemsInTab = tab.querySelectorAll('.row');
+            let tabHasMatch = false;
+            itemsInTab.forEach(item => {
+                const bTag = item.querySelector('b');
+                if (bTag) {
+                    const itemText = bTag.textContent.toLowerCase();
+                    if (itemText.includes(term)) {
+                        bTag.style.backgroundColor = 'white';
+                        bTag.style.color = 'black';
+                        item.style.display = 'flex';
+                        matchFound = true;
+                        tabHasMatch = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
         });
+
+        if (!matchFound) {
+            console.log('No matches found for the search term.');
+        }
+    }
+
+    function searchAndShowAll() {
+        const searchInput = document.getElementById('item-search');
+        const searchTerm = searchInput.value;
+
+        highlightAndShowInTab(searchTerm);
+    }
+
+
+    document.getElementById('search-link').addEventListener('click', function(event) {
+        event.preventDefault();
+        searchAndShowAll();
+    });
+
+
+    document.getElementById('item-search').addEventListener('input', function() {
+        if (this.value.trim() === '') {
+            searchAndShowAll();
+        }
+    });
+
     </script>
 
 

@@ -122,7 +122,7 @@
 
     flatpickr("#moving_date", {
         dateFormat: "Y-m-d",
-        // minDate: "today",
+        minDate: "today",
         // disable: discountDates // Disable the discounted dates
     });
     document.addEventListener("DOMContentLoaded", function() {
@@ -131,6 +131,7 @@ const dateInput = document.getElementById('moving_date');
 flatpickr(dateInput, {
     enableTime: false,
     dateFormat: "Y-m-d",
+    minDate: "today",
     defaultDate: dateInput.value || null
 });
 
