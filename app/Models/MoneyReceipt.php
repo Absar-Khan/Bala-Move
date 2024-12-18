@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Helper\FileUpload;
+use App\Helpers\DateFormatHelper;
 use App\Relationships\FileRelationship;
 use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -44,7 +45,10 @@ class MoneyReceipt extends Model
         'sig_email',
         'signature',
     ];
-
+    public function getShiftingDateAttribute()
+    {
+        return DateFormatHelper::format($this->created_at);
+    }
     public function booking()
     {
         return $this->belongsTo(Booking::class, 'booking_id');

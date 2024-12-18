@@ -29,7 +29,7 @@
                                 <td>{{ $item->created_date }}</td>
                                 <td>{{ $item->from }}</td>
                                 <td>{{ $item->to }}</td>
-                                <td>{{ $item->tab2?->moving }}</td>
+                                <td>{{ $item->tab2?->moving_date }}</td>
                                 <td>
                                     <x-change-visit-date :itemdata="$item" changevisitdate="true" />
                                 </td>
