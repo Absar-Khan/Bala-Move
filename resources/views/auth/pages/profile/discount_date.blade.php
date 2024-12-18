@@ -72,7 +72,7 @@
     flatpickr("#discountDate", {
         dateFormat: "Y-m-d",
         mode:'multiple',
-        // minDate: "today",
+        minDate: "today",
         // disable: discountDates // Disable the discounted dates
     });
     document.addEventListener("DOMContentLoaded", function() {
@@ -82,6 +82,7 @@ flatpickr(dateInput, {
     enableTime: false,
     mode:'multiple',
     dateFormat: "Y-m-d",
+    minDate: "today",
     defaultDate: dateInput.value || null
 });
 
