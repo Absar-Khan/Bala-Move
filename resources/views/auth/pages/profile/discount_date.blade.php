@@ -1,19 +1,4 @@
 
-{{-- <style>
-    .flatpickr-day.selected {
-        background-color: red !important;
-        color: white !important;
-    }
-    .flatpickr-day.today {
-        background-color: white !important;
-        color: black !important;
-        border-color: black !important;
-    }
-    .flatpickr-day.today.selected {
-        background-color: red !important;
-        color: white !important;
-    }
-</style> --}}
 @php
        $dates = App\Models\DiscountDate::where('company_id', auth()->user()->company->id)->first();
         $discount_dates = [];
@@ -47,55 +32,38 @@
     </x-auth.card>
 </x-my-profile>
 
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
 <script>
-    var discountDates = [];
-
-        var dateStr = "December 17, 2024";
-        var date = new Date(dateStr);
-        date.setDate(date.getDate() + 1);
-
-        discountDates.push(date.toISOString().slice(0, 10));
-        var dateStr = "December 18, 2024";
-        var date = new Date(dateStr);
-
-        date.setDate(date.getDate() + 1);
-
-        discountDates.push(date.toISOString().slice(0, 10));
-        var dateStr = "December 19, 2024";
-        var date = new Date(dateStr);
-
-        date.setDate(date.getDate() + 1);
-
-        discountDates.push(date.toISOString().slice(0, 10));
+    var discountDates = @json($discount_dates).map(function(date) {
+        return new Date(date).toISOString().slice(0, 10);
+    });
 
     flatpickr("#discountDate", {
         dateFormat: "Y-m-d",
-        mode:'multiple',
+        mode: 'multiple',
         minDate: "today",
-        // disable: discountDates // Disable the discounted dates
     });
+
     document.addEventListener("DOMContentLoaded", function() {
-const dateInput = document.getElementById('discountDate');
+        const dateInput = document.getElementById('discountDate');
 
-flatpickr(dateInput, {
-    enableTime: false,
-    mode:'multiple',
-    dateFormat: "Y-m-d",
-    minDate: "today",
-    defaultDate: dateInput.value || null
-});
+        flatpickr(dateInput, {
+            enableTime: false,
+            mode: 'multiple',
+            dateFormat: "Y-m-d",
+            minDate: "today",
+            defaultDate: dateInput.value || null
+        });
 
-dateInput.focus();
-});
-
+        dateInput.focus();
+    });
 </script>
 
 <style>
-@foreach ($discount_dates as $dt)
-
-     span[aria-label="{{\Carbon\Carbon::parse($dt)->format('F d, Y')}}"] {
+    @foreach ($discount_dates as $dt)
+        span[aria-label="{{ \Carbon\Carbon::parse($dt)->format('F j, Y') }}"] {
             background-color: red;
         }
-@endforeach
+    @endforeach
 </style>
+

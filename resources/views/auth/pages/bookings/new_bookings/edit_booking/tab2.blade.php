@@ -1,3 +1,11 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+@php
+         $dates = App\Models\DiscountDate::where('company_id', request()->company_id)->first();
+        $discount_dates = [];
+    if ($dates && $dates->discount_date) {
+        $discount_dates = explode(',', str_replace(['[', ']', '"'], '', $dates->discount_date));
+    }
+@endphp
 <x-new-bookings page-title="Tab 2" :company="$company">
     <x-auth.form form-action="{{ route('tab2s.update', ['id' => $data->id, 'company_id' => request()->company_id]) }}"
         enctype="">
@@ -13,8 +21,7 @@
                     <div class="mb-3">
                         <label for="moving_date">{{ __('Moving Date') }}</label>
                         <input type="date" name="moving_date" id="moving_date" class="form-control"
-                            value="{{ $data?->moving_date }}" placeholder="{{ __('Moving Date') }}"
-                            onclick="this.showPicker()">
+                            value="{{ $data?->moving_date }}" placeholder="{{ __('Moving Date') }}">
                     </div>
                 </div>
 
@@ -76,3 +83,35 @@
     </x-auth.form>
 
 </x-new-bookings>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+<script>
+    var discountDates = @json($discount_dates).map(function(date) {
+        return new Date(date).toISOString().slice(0, 10);
+    });
+
+    flatpickr("#moving_date", {
+        dateFormat: "Y-m-d",
+        minDate: "today",
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const dateInput = document.getElementById('moving_date');
+
+        flatpickr(dateInput, {
+            enableTime: false,
+            dateFormat: "Y-m-d",
+            minDate: "today",
+            defaultDate: dateInput.value || null
+        });
+
+        dateInput.focus();
+    });
+</script>
+
+<style>
+    @foreach ($discount_dates as $dt)
+        span[aria-label="{{ \Carbon\Carbon::parse($dt)->format('F j, Y') }}"] {
+            background-color: red;
+        }
+    @endforeach
+</style>
