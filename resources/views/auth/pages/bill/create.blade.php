@@ -56,7 +56,7 @@
 
                             <div class="mb-3">
                                 <label for="billName" class="form-label">Name</label>
-                                <input type="text" class="form-control"  name="name">
+                                <input type="text" class="form-control"  name="name" id="name">
                             </div>
                             <div class="mb-3">
                                 <label for="billCo" class="form-label">C/o</label>
@@ -92,7 +92,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="fromDetails" class="form-label">From Address</label>
-                                <textarea class="form-control" id="fromDetails" name="from_details"></textarea>
+                                <textarea class="form-control" id="from_address" name="from_details"></textarea>
                             </div>
                         </div>
 
@@ -104,7 +104,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="toDetails" class="form-label">To Address</label>
-                                <textarea class="form-control" id="toDetails" name="to_details"></textarea>
+                                <textarea class="form-control" id="to_address" name="to_details"></textarea>
                             </div>
                         </div>
 

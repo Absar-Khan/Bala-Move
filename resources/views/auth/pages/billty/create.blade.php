@@ -64,11 +64,11 @@
                             </div>
                             <div class="mb-3">
                                 <label for="fromLocation" class="form-label">From</label>
-                                <input type="text" class="form-control" id="fromLocation" name="from_location">
+                                <input type="text" class="form-control" id="move_from" name="from_location">
                             </div>
                             <div class="mb-3">
                                 <label for="toLocation" class="form-label">To</label>
-                                <input type="text" class="form-control" id="toLocation" name="to_location">
+                                <input type="text" class="form-control" id="move_to" name="to_location">
                             </div>
                             <div class="mb-3">
                                 <label for="vehicleNumber" class="form-label">Vehicle Number</label>
