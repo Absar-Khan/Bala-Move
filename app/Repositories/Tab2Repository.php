@@ -69,7 +69,17 @@ class Tab2Repository
     public function update($id, Tab2Dto $data)
     {
         $result = $this->checkRecord($id);
+        $records = $this->get_by_column_single($this->_model, ['booking_id' => $id]);
         $dataArray = $data->toArray();
+
+        if (isset($records)) {
+            $updateData = [
+                'moving_date' => $dataArray['moving_date'],
+                'visit_date' => $dataArray['visit_date'],
+            ];
+            return $records->update($updateData);
+        }
+
         return $result->update($dataArray);
     }
 

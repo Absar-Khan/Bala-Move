@@ -36,17 +36,19 @@ class BookingRepository
     private $_model = null;
     private $representativeRepository;
     private $tab2Repository;
+    private $reminder;
 
     /**
      * Create a new service instance.
      *
      * @return $reauest, $modal
      */
-    public function __construct(Booking $model, RepresentativeRepository $representativeRepository, Tab2Repository $tab2Repository)
+    public function __construct(Booking $model, RepresentativeRepository $representativeRepository, Tab2Repository $tab2Repository, ReminderRepository $reminder)
     {
         $this->_model = $model;
         $this->representativeRepository = $representativeRepository;
         $this->tab2Repository = $tab2Repository;
+        $this->reminder = $reminder;
     }
 
     /**
@@ -206,64 +208,20 @@ class BookingRepository
     public function onsite_update(OnsiteDto $data, $id)
     {
         $dataArr = $data->toArray();
-        // dd($dataArr);
         $dataArr['status'] = BookingStatus::ONSITE->value;
         $booking = $this->update($id, $data);
-        // dd($data);
-        // dd($booking);
-        // dd($dataArr);
         $representativeData = [
             'represantative' => isset($dataArr['represantative']) ? $dataArr['represantative'] : null,
             'booking_id' => $booking->id,
         ];
-
-        // dd($representativeData);
         $representativeDto = RepresentativeDto::fromRequest($representativeData);
-        // dd($representativeDto);
         $representative = $this->representativeRepository->show($id);
-        // dd($representative);
         $updatedRecord = $this->representativeRepository->update($id, $representativeDto);
-        // dd($updatedRecord);
-        // // tab2 Update
-        // $tab2 = $dataArr->tab2()->first();
-        // if ($tab2) {
-        //     $tab2Dto = Tab2Dto::fromRequest([
-        //         'id' => $tab2->id,
-        //         'moving_date' => $data->shift_date,
-        //     ]);
-
-        //     $this->tab2Repository->update($tab2->id, $tab2Dto);
-        // } else {
-        //     $dataArr->tab2()->create([
-        //         'moving_date' => $data->shift_date,
-        //     ]);
-        // }
-        // $tab2 = $dataArr->tab2()->first();
-        // // dd($tab2);
-        // if ($tab2) {
-        //     $tab2->update([
-        //         'moving_date' => $data->shift_date,
-        //     ]);
-        // } else {
-        //     $dataArr->tab2()->create([
-        //         'moving_date' => $data->shift_date,
-        //     ]);
-        // }
-        // if ($data->reminder_date && $data->reminder_note) {
-        //     $reminder = $dataArr->reminder()->first();
-        //     if ($reminder) {
-        //         $reminder->update([
-        //             'reminder_date' => $data->reminder_date,
-        //             'reminder_note' => $data->reminder_note,
-        //         ]);
-        //     } else {
-        //         $dataArr->reminder()->create([
-        //             'reminder_date' => $data->reminder_date,
-        //             'reminder_note' => $data->reminder_note,
-        //         ]);
-        //     }
-        // }
-
+        $dataArr['moving_date'] = $dataArr['shift_date'];
+        $tab2Dto = Tab2Dto::fromRequest($dataArr);
+        $updatedRecord = $this->tab2Repository->update($id, $tab2Dto);
+        $reminderDto = ReminderDto::fromRequest($dataArr);
+        $updatedRecord = $this->reminder->update($id, $reminderDto);
         return true;
     }
 

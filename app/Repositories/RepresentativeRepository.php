@@ -74,20 +74,16 @@ class RepresentativeRepository
 
     public function update($id, RepresentativeDto $data)
     {
-// dd($data);
         $records = $this->get_by_column($this->_model, ['booking_id' => $id]);
-// dd($records);
+
         if ($records->isEmpty()) {
             throw new \Exception('No records found for the given booking_id');
         }
 
         $dataArray = $data->toArray();
-        // dd($dataArray);
-        foreach ($records as $index => $record) {
-            // Check if the representative value exists and is not empty
-            $representativeValue = isset($dataArray['represantative'][$index]) ? $dataArray['represantative'][$index] : null;
 
-            // Update the record with the correct representative value
+        foreach ($records as $index => $record) {
+            $representativeValue = isset($dataArray['represantative'][$index]) ? $dataArray['represantative'][$index] : null;
             $record->update([
                 'booking_id' => $dataArray['booking_id'],
                 'represantative' => $representativeValue,

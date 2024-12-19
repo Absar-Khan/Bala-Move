@@ -9,7 +9,7 @@ class ReminderDto
     public ?string $action;
     public ?string $reminder_note;
     public ?string $time;
-    public array $represantative;
+    public ?array $represantative;
 
     /**
      * Create a new controller instance.
