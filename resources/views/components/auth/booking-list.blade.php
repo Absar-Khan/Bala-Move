@@ -19,6 +19,10 @@
                       $('#fromname').val(data.name);
                       $('#toname').val(data.name);
                       $('#mobile_number').val(data.mobile_number);
+                      $('#from_address').val(data.from_address);
+                      $('#to_address').val(data.to_address);
+                      $('#email').val(data.email);
+                      $('#vehicle_number').val(data.vehicle_number);
                 },
                 error: function(xhr, status, error) {
                     let errorMessage =

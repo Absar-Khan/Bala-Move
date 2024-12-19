@@ -14,15 +14,15 @@
             </div>
             <div class="mb-3">
                 <label for="from" class="form-label">From</label>
-                <input type="text" class="form-control" id="from" name="from" value="{{ old('from') }}">
+                <input type="text" class="form-control" id="move_from" name="from" value="{{ old('from') }}">
             </div>
             <div class="mb-3">
                 <label for="to" class="form-label">To</label>
-                <input type="text" class="form-control" id="to" name="to" value="{{ old('to') }}">
+                <input type="text" class="form-control" id="move_to" name="to" value="{{ old('to') }}">
             </div>
             <div class="mb-3">
                 <label for="mobile" class="form-label">Mobile Number</label>
-                <input type="text" class="form-control" id="mobile" name="mobile_number"
+                <input type="text" class="form-control" id="mobile_number" name="mobile_number"
                     value="{{ old('mobile_number') }}" >
             </div>
             <div class="mb-3">
