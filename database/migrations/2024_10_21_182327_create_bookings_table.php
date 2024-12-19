@@ -34,6 +34,7 @@ return new class extends Migration
 
             $table->string('reminder_date')->nullable();
             $table->string('reminder_note')->nullable();
+            $table->string('note')->nullable();
             $table->string('dispatch_note')->nullable();
             $table->string('crew_name')->nullable();
             $table->string('vehicle_number')->nullable();

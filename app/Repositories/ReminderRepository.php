@@ -50,8 +50,17 @@ class ReminderRepository
     public function update($id, ReminderDto $data)
     {
         $result = $this->checkRecord($id);
-
+        $records = $this->get_by_column_single($this->_model, ['booking_id' => $id]);
         $dataArray = $data->toArray();
+        if (isset($records)) {
+            $updateData = [
+                'date' => $dataArray['date'],
+                'note' => $dataArray['note'],
+            ];
+
+            return $records->update($updateData);
+        }
+
         return $result->update($dataArray);
     }
 

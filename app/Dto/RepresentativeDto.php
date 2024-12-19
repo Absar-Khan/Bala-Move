@@ -14,8 +14,8 @@ class RepresentativeDto
      */
     public function __construct($request)
     {
-        $this->represantative = isset($request['represantative']) ? $request['represantative'] : null;
-        $this->booking_id = isset($request['booking_id']) ? $request['booking_id'] : null;
+        $this->represantative = $request['represantative'] ?? [];
+        $this->booking_id = $request['booking_id'] ?? null;
     }
 
     public static function fromRequest($request)

@@ -57,19 +57,43 @@ class RepresentativeRepository
      */
     public function show($id)
     {
-        return $this->get_by_id($this->_model, $id);
+        $relation = null;
+        return $this->get_by_column($this->_model, ['booking_id' => $id], $relation);
     }
 
     /**
      * Update the specified resource in storage.
      */
+    // public function update($id, RepresentativeDto $data)
+    // {
+    //     $result = $this->checkRecord($id);
+
+    //     $dataArray = $data->toArray();
+    //     $result->update($dataArray);
+    // }
+
     public function update($id, RepresentativeDto $data)
     {
-        $result = $this->checkRecord($id);
+        $records = $this->get_by_column($this->_model, ['booking_id' => $id]);
+
+        if ($records->isEmpty()) {
+            throw new \Exception('No records found for the given booking_id');
+        }
 
         $dataArray = $data->toArray();
-        return $result->update($dataArray);
+
+        foreach ($records as $index => $record) {
+            $representativeValue = isset($dataArray['represantative'][$index]) ? $dataArray['represantative'][$index] : null;
+            $record->update([
+                'booking_id' => $dataArray['booking_id'],
+                'represantative' => $representativeValue,
+            ]);
+        }
+
+        return $records->fresh();
     }
+
+
 
     /**
      * Remove the specified resource from storage.
@@ -82,6 +106,7 @@ class RepresentativeRepository
 
     private function checkRecord($id)
     {
+        dd($id);
         $result = $this->show($id);
 
         if ($result == null) {

@@ -35,16 +35,20 @@ class BookingRepository
     private $_imgPath = 'files/';
     private $_model = null;
     private $representativeRepository;
+    private $tab2Repository;
+    private $reminder;
 
     /**
      * Create a new service instance.
      *
      * @return $reauest, $modal
      */
-    public function __construct(Booking $model, RepresentativeRepository $representativeRepository)
+    public function __construct(Booking $model, RepresentativeRepository $representativeRepository, Tab2Repository $tab2Repository, ReminderRepository $reminder)
     {
         $this->_model = $model;
         $this->representativeRepository = $representativeRepository;
+        $this->tab2Repository = $tab2Repository;
+        $this->reminder = $reminder;
     }
 
     /**
@@ -178,14 +182,12 @@ class BookingRepository
 
     public function onsite_store(OnsiteDto $data)
     {
-        // dd($data);
         $dataArr = $data->toArray();
         $dataArr['status'] = BookingStatus::ONSITE->value;
 
         $booking = $this->store(BookingDto::fromRequest($dataArr));
-        // dd($booking);
         $representativeData = [
-            'represantative' => $dataArr['represantative'],
+            'represantative' => isset($dataArr['represantative']) ? $dataArr['represantative'] : null,
             'booking_id' => $booking->id,
         ];
         $representativeDto = RepresentativeDto::fromRequest($representativeData);
@@ -196,13 +198,40 @@ class BookingRepository
         $booking->tab2()->create($tab2Dto->toArray());
 
         $reminderDto = ReminderDto::fromRequest($dataArr);
-        if($reminderDto->reminder_date!=null&&$reminderDto->reminder_note!=null)
-        {
+        if ($reminderDto->reminder_date != null && $reminderDto->reminder_note != null) {
             $booking->reminder()->create($reminderDto->toArray());
         }
 
         return true;
     }
+
+    public function onsite_update(OnsiteDto $data, $id)
+    {
+        $dataArr = $data->toArray();
+        $dataArr['status'] = BookingStatus::ONSITE->value;
+        $booking = $this->update($id, $data);
+        $representativeData = [
+            'represantative' => isset($dataArr['represantative']) ? $dataArr['represantative'] : null,
+            'booking_id' => $booking->id,
+        ];
+        $representativeDto = RepresentativeDto::fromRequest($representativeData);
+        $representative = $this->representativeRepository->show($id);
+        if (isset($representative) && $representative->isNotEmpty()) {
+            $updatedRecord = $this->representativeRepository->update($id, $representativeDto);
+        } else {
+            $this->representativeRepository->store($representativeDto);
+        }
+        $dataArr['moving_date'] = $dataArr['shift_date'];
+        $tab2Dto = Tab2Dto::fromRequest($dataArr);
+        $updatedRecord = $this->tab2Repository->update($id, $tab2Dto);
+        $reminderDto = ReminderDto::fromRequest($dataArr);
+        if (isset($reminderDto) && !empty($reminderDto->booking_id) && !empty($reminderDto->reminder_date)) {
+            $updatedRecord = $this->reminder->update($id, $reminderDto);
+        }
+
+        return true;
+    }
+
 
     /**
      * Display the specified resource.
@@ -215,13 +244,14 @@ class BookingRepository
     /**
      * Update the specified resource in storage.
      */
-    public function update($id, BookingDto $data)
+    public function update($id, $data)
     {
+
         $result = $this->checkRecord($id);
-
         $dataArray = $data->toArray();
-
-        return $result->update($dataArray);
+        $booking = $result->update($dataArray);
+        $updatedData = $result->fresh();
+        return $updatedData;
     }
 
     public function change_status($data)
@@ -236,7 +266,32 @@ class BookingRepository
         ];
 
         $statusChange = $data['status_change'];
-
+        if ($booking->status === BookingStatus::SAVED->value && $statusChange === BookingStatus::QUOTED->value) {
+            // dd($booking->status, $statusChange === BookingStatus::QUOTED->value, $booking->stage);
+            throw new InvalidStageException(
+                "Cannot change status to QUOTED from SAVED.",
+                [
+                    'tab' => $booking->stage,
+                    'booking_id' => $booking->id,
+                    'company_id' => $booking->company_id
+                ]
+            );
+        }
+        if ($statusChange === BookingStatus::COMPLETED->value || $statusChange === BookingStatus::CONFIRM->value) {
+            if (!in_array($booking->status, [BookingStatus::QUOTED->value, BookingStatus::CONFIRM->value])) {
+                throw new InvalidStageException(
+                    "Cannot change status to COMPLETED unless the status is QUOTED or CONFIRM.",
+                    [
+                        'tab' => $booking->stage + 1,
+                        'booking_id' => $booking->id,
+                        'company_id' => $booking->company_id
+                    ]
+                );
+            }
+            if (empty($data['moving_date'])) {
+                throw new \InvalidArgumentException("Shifting date (moving_date) is required to change the status to COMPLETED.");
+            }
+        }
         if (isset($requiredStages[$statusChange])) {
             $requiredStage['tab'] = $booking->stage + 1;
             $requiredStage['booking_id'] = $booking->id;
@@ -254,6 +309,7 @@ class BookingRepository
         if (isset($data['discount'])) {
             $booking->discount = $data['discount'];
         }
+
         if ($booking->status === BookingStatus::LOST->value || $booking->status === BookingStatus::BOGUS->value) {
             event(new BookingCanceledEvent($booking));
         }
@@ -267,6 +323,14 @@ class BookingRepository
         }
 
         $booking->update();
+
+        if ($booking->status === BookingStatus::ONSITE->value) {
+            return [
+                'status' => BookingStatus::ONSITE->value,
+                'booking' => $booking,
+                'id' => $booking->id
+            ];
+        }
         $tab2 = $booking->tab2;
         if ($tab2) {
             $tab2->update(['moving_date' => $data['moving_date']]);

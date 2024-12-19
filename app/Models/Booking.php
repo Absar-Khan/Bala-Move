@@ -51,6 +51,7 @@ class Booking extends Model
         'vehicle_number',
         'dispatch_note',
         'address',
+        'note',
     ];
     public function getCreatedDateAttribute()
     {

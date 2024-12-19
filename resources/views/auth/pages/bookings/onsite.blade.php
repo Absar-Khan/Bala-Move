@@ -19,6 +19,7 @@
                             <th>Moving Date</th>
                             <th>Visit Date</th>
                             <th>Status</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -26,18 +27,49 @@
                             <tr>
                                 {{-- <td>{{ $loop->iteration }}</td> --}}
                                 <td><a href="{{ route('bookings.show', $item->id) }}">{{ $item->job_no }}</a></td>
-                                <td>{{ $item->created_date }}</td>
-                                <td>{{ $item->from }}</td>
-                                <td>{{ $item->to }}</td>
-                                <td>{{ $item->tab2?->moving_date }}</td>
+                                <td>{{ $item?->created_date }}</td>
+                                <td>{{ $item?->from }}</td>
+                                <td>{{ $item?->to }}</td>
+                                <td>{{ $item?->tab2?->moving_date }}</td>
                                 <td>
                                     <x-change-visit-date :itemdata="$item" changevisitdate="true" />
                                 </td>
                                 <td>
                                     <x-booking-status :itemdata="$item" />
                                 </td>
+                                <td>
+                                    <a href="{{ route('bookings.onsite_edit', ['id' => $item->id]) }}"
+                                        class="btn btn-secondary">
+                                        Edit
+                                    </a>
+
+
+                                </td>
 
                             </tr>
+                            {{-- <div class="modal fade" id="moreOptionsModal__{{ $item->id }}" tabindex="-1"
+                                aria-labelledby="moreOptionsLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="moreOptionsLabel">Options</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="d-flex flex-wrap justify-content-center"
+                                                style="background-color: #ffff; padding: 20px;">
+                                                <a href="{{ route('bookings.onsite_edit', $item->id) }}"
+                                                    class="btn btn-light m-2">
+                                                    <i class="fa fa-edit"></i>
+                                                    Edit</a>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> --}}
                         @endforeach
                     </tbody>
                 </x-auth.datatable>

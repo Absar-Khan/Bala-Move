@@ -62,20 +62,20 @@
 
                         <div class="col">
                             @if ($particular == 'Insurance')
-                                <input type="number" class="form-control" name="amounts[]"
+                                <input type="text" class="form-control" name="amounts[]"
                                     value="{{ $booking?->tab10?->amounts[$key] }}" >
                             @else
                                 <input type="text" class="form-control" name="amounts[]"
-                                    value="{{ $booking?->tab10?->amounts[$key] }}" placeholder="Unit">
+                                    value="{{ $booking?->tab10?->amounts[$key] ?? '0' }}" placeholder="Unit">
                             @endif
                         </div>
 
                         <div class="col">
                             @if ($particular == 'Insurance')
-                                <input type="text" class="form-control" name="units[]"  id="total_units"
+                                <input type="number" class="form-control" name="units[]"  id="total_units"
                                     value="{{ $booking?->tab10?->units[$key] }}" >
                             @else
-                                <input type="text" class="form-control"  id="total_units" name="units[]"
+                                <input type="number" class="form-control"  id="total_units" name="units[]"
                                     value="{{ $booking?->tab10?->units[$key] }}" placeholder="Amount">
                             @endif
                         </div>
@@ -93,7 +93,7 @@
                         </div>
                         <div class="col">
                             @if ($particular == 'Insurance')
-                                <input type="number" class="form-control" name="amounts[]"
+                                <input type="text" class="form-control" name="amounts[]"
                                     value="{{ $booking?->tab9?->amount ?? 0 }}" >
                             @elseif ($particular == 'Total')
                                 {{-- <input type="number" class="form-control" id="total_amount" name="amounts[]"

@@ -82,6 +82,7 @@ Route::group(
         });
 
         Route::controller(BookingController::class)->as('bookings.')->group(function () {
+            // dd('dfg');
             Route::get('onsite-bookings', 'onsite_bookings')->name('onsite')->middleware('can:all_bookings');
             Route::get('confirm/{date}/bookings', 'confirm_bookings_date')->name('confirm_date')->middleware('can:all_bookings');
             Route::get('confirm-bookings', 'confirm_bookings')->name('confirm')->middleware('can:all_bookings');
@@ -94,6 +95,8 @@ Route::group(
 
             Route::get('create/onsite', 'onsite_create')->name('onsite_create')->middleware('can:onsite_create');
             Route::post('create/onsite/store', 'onsite_store')->name('onsite_store')->middleware('can:onsite_create');
+            Route::get('edit/onsite/edit/{id}', 'onsite_edit')->name('onsite_edit');
+            Route::post('update/onsite/update/{id}', 'onsite_update')->name('onsite_update')->middleware('can:onsite_create');
             Route::post('change/status/booking', 'change_status')->name('change_status');
             Route::post('change/moving-date', 'change_date')->name('change_date');
             Route::post('change/visit-date', 'change_visit_date')->name('change_visit_date');
@@ -217,3 +220,8 @@ Route::group(
         });
     }
 );
+
+Route::get('/test', function(){
+    dd('dfg');
+    return true;
+})->name('test');
