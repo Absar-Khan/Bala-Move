@@ -19,7 +19,7 @@
                             <th>Moving Date</th>
                             <th>Visit Date</th>
                             <th>Status</th>
-                            <th>More Option</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -40,7 +40,6 @@
                                 <td>
                                     <a href="{{ route('bookings.onsite_edit', ['id' => $item->id]) }}"
                                         class="btn btn-secondary">
-                                        <i class="fa fa-plus"></i>
                                         Edit
                                     </a>
 

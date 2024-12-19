@@ -27,15 +27,7 @@
 
                         <div class="col-md-6">
                             <x-auth.employee-list label="" />
-                            @foreach ($data?->representative as $item)
-                                <div class="d-flex align-items-center mb-2 representative-item">
-                                    <div class="text-muted ">{{ $item?->user?->name }}</div>
-                                    <button type="button" class="btn btn-danger btn-sm delete-representative ms-2"
-                                        data-url="{{ route('representatives.destroy', $item->id) }}">
-                                        <i class="fas fa-times"></i>
-                                    </button>
-                                </div>
-                            @endforeach
+
                         </div>
                     </div>
 
@@ -122,37 +114,4 @@
         </div>
     </div>
 </x-layouts.auth>
-<script>
-    // Delete Functionality
-    document.addEventListener('click', function(e) {
-        if (e.target.matches('.delete-representative')) {
-            e.preventDefault();
 
-            const deleteUrl = e.target.dataset.url;
-
-            if (confirm('Are you sure you want to delete this representative?')) {
-                fetch(deleteUrl, {
-                        method: 'DELETE',
-                        headers: {
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute(
-                                'content'),
-                            'Accept': 'application/json'
-                        },
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            alert(data.message);
-                            e.target.closest('.representative-item').remove();
-                        } else {
-                            alert(data.message);
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        alert('An unexpected error occurred.');
-                    });
-            }
-        }
-    });
-</script>

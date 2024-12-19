@@ -18,6 +18,7 @@ class BookingDto
     public ?string $status;
     public ?array $service_type;
     public $booking_id;
+    public ?string $note;
 
     /**
      * Create a new controller instance.
@@ -30,7 +31,7 @@ class BookingDto
         $this->booking_id = isset($request['booking_id']) ? $request['booking_id'] : null;
         $this->address = isset($request['address']) ? $request['address'] : null;
         $this->name = isset($request['name']) ? $request['name'] : null;
-
+        $this->note = isset($request['note']) ? $request['note'] : null;
         if (isset(request()->company_id)) {
             $this->company_id = request()->company_id;
         } else {
@@ -67,6 +68,8 @@ class BookingDto
             'to' => $this->to,
             'status' => $this->status,
             'service_type' => $this->service_type,
+            'note' => $this->note,
+
         ];
     }
 }

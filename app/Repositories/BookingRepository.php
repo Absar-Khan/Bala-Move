@@ -185,7 +185,7 @@ class BookingRepository
 
         $booking = $this->store(BookingDto::fromRequest($dataArr));
         $representativeData = [
-            'represantative' => $dataArr['represantative'],
+            'represantative' => isset($dataArr['represantative']) ? $dataArr['represantative'] : null,
             'booking_id' => $booking->id,
         ];
         $representativeDto = RepresentativeDto::fromRequest($representativeData);
@@ -205,28 +205,25 @@ class BookingRepository
 
     public function onsite_update(OnsiteDto $data, $id)
     {
-        // dd($data,$id);
-        $dataArr = $this->checkRecord($id);
-
-        // dd($dataArr);
-        if (!$dataArr) {
-            throw new \Exception('Booking not found');
-        }
+        $dataArr = $data->toArray();
         // dd($dataArr);
         $dataArr['status'] = BookingStatus::ONSITE->value;
-        $bookingDto = BookingDto::fromRequest($dataArr);
-        // dd($dataArr);
-        $booking = $this->update($dataArr->id, $bookingDto);
+        $booking = $this->update($id, $data);
+        // dd($data);
         // dd($booking);
-        // dd($booking);
-        // $representativeData = [
-        //     'represantative' => $dataArr['represantative'],
-        //     'booking_id' => $booking->id,
-        // ];
-        // $representativeDto = RepresentativeDto::fromRequest($representativeData);
-        // $representative = $dataArr->representative->first();
-        // $this->representativeRepository->update($representative->id, $representativeDto);
         // dd($dataArr);
+        $representativeData = [
+            'represantative' => isset($dataArr['represantative']) ? $dataArr['represantative'] : null,
+            'booking_id' => $booking->id,
+        ];
+
+        // dd($representativeData);
+        $representativeDto = RepresentativeDto::fromRequest($representativeData);
+        // dd($representativeDto);
+        $representative = $this->representativeRepository->show($id);
+        // dd($representative);
+        $updatedRecord = $this->representativeRepository->update($id, $representativeDto);
+        // dd($updatedRecord);
         // // tab2 Update
         // $tab2 = $dataArr->tab2()->first();
         // if ($tab2) {
@@ -267,7 +264,7 @@ class BookingRepository
         //     }
         // }
 
-        return $dataArr;
+        return true;
     }
 
 
@@ -282,15 +279,14 @@ class BookingRepository
     /**
      * Update the specified resource in storage.
      */
-    public function update($id, BookingDto $data)
+    public function update($id, $data)
     {
-        // dd($id,$data);
-        $result = $this->checkRecord($id);
-// dd($result,$data);
-        $dataArray = $data->toArray();
-// dd($dataArray);
 
-        return $result->update($dataArray);
+        $result = $this->checkRecord($id);
+        $dataArray = $data->toArray();
+        $booking = $result->update($dataArray);
+        $updatedData = $result->fresh();
+        return $updatedData;
     }
 
     public function change_status($data)
