@@ -54,6 +54,7 @@ class CarConditionController extends Controller
      */
     public function store(CarConditionRequest $request)
     {
+        // dd($request->validated());
         try {
             $this->_repo->store(CarConditionDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');

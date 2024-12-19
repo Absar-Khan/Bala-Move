@@ -299,11 +299,11 @@ class BookingController extends Controller
             return response()->json(['error' => 'Booking not found'], 404);
         }
         return response()->json([
-            'name' => $data->name,
-            'move_from' => $data->from,
-            'move_to' => $data->to,
-            'shifting_date' => $data->tab2->moving_date,
-            'mobile_number' => $data->mobile_number,
+            'name' => $data?->name,
+            'move_from' => $data?->from,
+            'move_to' => $data?->to,
+            'shifting_date' => $data?->tab2?->moving_date,
+            'mobile_number' => $data?->mobile_number,
         ]);
     }
 

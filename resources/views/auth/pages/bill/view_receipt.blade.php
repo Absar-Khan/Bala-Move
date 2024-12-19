@@ -169,6 +169,14 @@
                             <span class="blank-line">{{ $data?->moving_date }}</span>
                         </td>
                     </tr>
+                    @if($type == 'invoice')
+                    <tr style="margin: 0; padding: 0;">
+                        <td class="no-border" colspan="2" style="padding: 0; border: none;">
+                            <strong>C/O:</strong>
+                            <span class="blank-line">{{ $data?->co }}</span>
+                        </td>
+                    </tr>
+                    @endif
                 </table>
 
             </td>
@@ -438,7 +446,12 @@
                             style="width: 70% ; height: 100px; border-top: none; border-bottom: none;
                                     border-left: none; margin-top: 15px;
                                     border-right: none;">
-                            &nbsp;</td>
+                            &nbsp;
+                            @if($type=='invoice')
+                            <strong>Remark:</strong>
+                            {{$data?->remarks}}
+                            @endif
+                        </td>
                         <td
                             style="width: 30%; text-align: center; border-top: none; border-bottom: none; border-right: none; margin-top: 15px;">
                             <br>

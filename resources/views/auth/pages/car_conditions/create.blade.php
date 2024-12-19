@@ -10,33 +10,33 @@
             <!-- Owner Details -->
             <div class="mb-3">
                 <label for="name" class="form-label">Name</label>
-                <input type="text" class="form-control" id="name" name="name" value="{{ old('name') }}"
-                    required>
+                <input type="text" class="form-control" id="name" name="name" value="{{ old('name') }}">
             </div>
             <div class="mb-3">
                 <label for="from" class="form-label">From</label>
-                <input type="text" class="form-control" id="from" name="from" value="{{ old('from') }}"
-                    required>
+                <input type="text" class="form-control" id="from" name="from" value="{{ old('from') }}">
             </div>
             <div class="mb-3">
                 <label for="to" class="form-label">To</label>
-                <input type="text" class="form-control" id="to" name="to" value="{{ old('to') }}"
-                    required>
+                <input type="text" class="form-control" id="to" name="to" value="{{ old('to') }}">
             </div>
             <div class="mb-3">
                 <label for="mobile" class="form-label">Mobile Number</label>
                 <input type="text" class="form-control" id="mobile" name="mobile_number"
-                    value="{{ old('mobile_number') }}" required>
+                    value="{{ old('mobile_number') }}" >
             </div>
             <div class="mb-3">
                 <label for="email" class="form-label">Email ID</label>
-                <input type="email" class="form-control" id="email" name="email_id" value="{{ old('email_id') }}"
-                    required>
+                <input type="email" class="form-control" id="email" name="email_id" value="{{ old('email_id') }}">
             </div>
             <div class="mb-3">
                 <label for="date" class="form-label">Date</label>
                 <input type="date" class="form-control" id="date" name="date" value="{{ old('date') }}"
-                 onclick="this.showPicker()"    required >
+                 onclick="this.showPicker()" >
+            </div>
+            <div class="mb-3">
+                <label for="number" class="form-label">Number</label>
+                <input type="number" class="form-control" id="number" min="0" name="number"  value="{{ old('number') }}">
             </div>
 
             <!-- Vehicle Details -->
@@ -44,27 +44,26 @@
             <div class="mb-3">
                 <label for="vehicle_type" class="form-label">Vehicle Type</label>
                 <input type="text" class="form-control" id="vehicle_type" name="vehicle_type"
-                    value="{{ old('vehicle_type') }}" required>
+                    value="{{ old('vehicle_type') }}" >
             </div>
             <div class="mb-3">
                 <label for="brand_name" class="form-label">Brand Name</label>
                 <input type="text" class="form-control" id="brand_name" name="brand_name"
-                    value="{{ old('brand_name') }}" required>
+                    value="{{ old('brand_name') }}" >
             </div>
             <div class="mb-3">
                 <label for="vehicle_number" class="form-label">Vehicle Number</label>
                 <input type="text" class="form-control" id="vehicle_number" name="vehicle_number"
-                    value="{{ old('vehicle_number') }}" required>
+                    value="{{ old('vehicle_number') }}" >
             </div>
             <div class="mb-3">
                 <label for="colour" class="form-label">Colour</label>
-                <input type="text" class="form-control" id="color" name="color" value="{{ old('color') }}"
-                    required>
+                <input type="text" class="form-control" id="color" name="color" value="{{ old('color') }}" >
             </div>
             <div class="mb-3">
                 <label for="kilometres" class="form-label">Kilometres</label>
                 <input type="number" class="form-control" id="kilometres" name="kilometres"
-                    value="{{ old('kilometres') }}" required>
+                    value="{{ old('kilometres') }}" >
             </div>
 
             <!-- Documents -->
@@ -109,7 +108,7 @@
                     'Vacuum cleaner',
                 ];
             @endphp
-
+            <input type="hidden" name="accessories[]" value="null">
             @foreach ($accessories as $accessory)
                 <div class="mb-3 form-check">
                     <input type="checkbox" class="form-check-input"

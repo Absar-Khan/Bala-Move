@@ -4,21 +4,22 @@ namespace App\Dto;
 
 class CarConditionDto
 {
-    public $booking_id;
-    public $name;
-    public $from;
-    public $to;
-    public $mobile_number;
-    public $email_id;
-    public $date;
-    public $vehicle_type;
-    public $brand_name;
-    public $vehicle_number;
-    public $color;
-    public $kilometres;
-    public $dent_or_other_details;
-    public $owner_note;
-    public $accessories;
+    public  $booking_id;
+    public ?string $name;
+    public ?string $from;
+    public ?string $to;
+    public ?string $mobile_number;
+    public ?string $email_id;
+    public ?string $date;
+    public ?string $number;
+    public ?string $vehicle_type;
+    public ?string $brand_name;
+    public ?string $vehicle_number;
+    public ?string $color;
+    public ?string $kilometres;
+    public ?string $dent_or_other_details;
+    public ?string $owner_note;
+    public  $accessories;
 
     /**
      * Create a new instance from the request.
@@ -35,6 +36,7 @@ class CarConditionDto
         $this->mobile_number = $request['mobile_number'];
         $this->email_id = $request['email_id'];
         $this->date = $request['date'];
+        $this->number = $request['number'];
         $this->vehicle_type = $request['vehicle_type'];
         $this->brand_name = $request['brand_name'];
         $this->vehicle_number = $request['vehicle_number'];
@@ -71,6 +73,7 @@ class CarConditionDto
             'mobile_number' => $this->mobile_number,
             'email_id' => $this->email_id,
             'date' => $this->date,
+            'number' => $this->number,
             'vehicle_type' => $this->vehicle_type,
             'brand_name' => $this->brand_name,
             'vehicle_number' => $this->vehicle_number,

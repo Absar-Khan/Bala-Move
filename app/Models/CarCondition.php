@@ -24,6 +24,7 @@ class CarCondition extends Model
         'mobile_number',
         'email_id',
         'date',
+        'number',
         'vehicle_type',
         'brand_name',
         'vehicle_number',
@@ -33,9 +34,9 @@ class CarCondition extends Model
         'owner_note',
         'accessories',
     ];
-    public function getDateAttribute()
+    public function getDateAttribute($value)
     {
-        return DateFormatHelper::format($this->created_at);
+        return $value ? DateFormatHelper::format($value) : null;
     }
     public function booking()
     {

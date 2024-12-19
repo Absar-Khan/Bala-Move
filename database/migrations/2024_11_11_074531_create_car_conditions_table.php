@@ -17,19 +17,20 @@ return new class extends Migration
             $table->UUID('id')->primary();
             $table->foreignUuid('booking_id')->references('id')->on( 'bookings')->onDelete('cascade')->onUpdate('cascade');
             // Owner Information
-            $table->string('name');
-            $table->string('from');
-            $table->string('to');
-            $table->string('mobile_number');
-            $table->string('email_id');
-            $table->date('date');
+            $table->string('name')->nullable();
+            $table->string('from')->nullable();
+            $table->string('to')->nullable();
+            $table->string('mobile_number')->nullable();
+            $table->string('email_id')->nullable();
+            $table->date('date')->nullable();
+            $table->string('number')->nullable();
 
             // Vehicle Details
-            $table->string('vehicle_type');
-            $table->string('brand_name');
-            $table->string('vehicle_number');
-            $table->string('color');
-            $table->integer('kilometres');
+            $table->string('vehicle_type')->nullable();
+            $table->string('brand_name')->nullable();
+            $table->string('vehicle_number')->nullable();
+            $table->string('color')->nullable();
+            $table->integer('kilometres')->nullable();
 
             // Documents
             $table->boolean('puc')->default(false);
