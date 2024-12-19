@@ -170,6 +170,7 @@
                             <strong>Mobile No:</strong>
                             <span class="blank-line">{{ $data?->mobile }}</span>
                         </td>
+
                         @if ($data?->gst_number)
                             <td class="no-border11" style="padding-top: 7px; padding-bottom: 8px;">
                                 <strong>GST:</strong>
@@ -177,16 +178,22 @@
                             </td>
                         @endif
                     </tr>
+
                     <tr>
                         <td class="no-border" style="padding-top: 5px; padding-bottom: 13px;">
                             <strong>Vehicle No:</strong>
                             <span class="blank-line">{{ $data?->vehicle_number }}</span>
                         </td>
+
                         <td class="no-border" style="padding-top: 5px; padding-bottom: 13px;">
                             <strong>Moving Date:</strong>
                             <span class="blank-line">{{ $data?->moving_date }}</span>
                         </td>
                     </tr>
+                        @if($type=='invoice')
+                                <strong>C/O:</strong>
+                                <span class="blank-line">{{ $data?->co }}</span>
+                        @endif
                 </table>
 
             </td>
@@ -342,14 +349,15 @@
                                     $unloading = $data?->unloading_value ?? 0;
                                     $storage = $data?->storage_value ?? 0;
                                     $car = $data?->car_value ?? 0;
-                                    // Subtotal calculation
                                     $subtotal = $freight + $packing + $loading + $unloading + $storage + $car;
 
-                                    // GST calculation
                                     $gstPercentage = $data?->gst_percentage ?? 0;
                                     $gstAmount = ($subtotal * $gstPercentage) / 100;
-                                    // Total calculation
                                     $total = $subtotal + $gstAmount;
+
+                                    $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
+                                    $subtotalInWords = $formatter->format($subtotal);
+                                    $totalInwords=$formatter->format($total)
                                 @endphp
 
                                 <tr>
@@ -360,7 +368,7 @@
                  border-left: none;
                  border-right: none; border-bottom: none;
                    ">
-                                        <strong>Sub Total: {{ $subtotal }}</strong>
+                                        <strong>Sub Total: {{ $subtotalInWords }}</strong>
                                     </td>
                                 </tr>
                                 @if ($data?->gst_number)
@@ -399,7 +407,7 @@
                  border-right: none;
                  border-bottom: none;
                    ">
-                                        <strong>Total: {{ $total }}</strong>
+                                        <strong>Total: {{ $totalInwords }}</strong>
                                     </td>
                                 </tr>
                             </table>
@@ -456,7 +464,12 @@
                             style="width: 70% ; height: 100px; border-top: none; border-bottom: none;
                     border-left: none; margin-top: 15px;
                     border-right: none;">
-                            &nbsp;</td>
+                            &nbsp;
+                            @if($type=='invoice')
+                            <strong>Remark:</strong>
+                            {{$data?->remarks}}
+                            @endif
+                        </td>
                         <td
                             style="width: 30%; text-align: center; border-top: none; border-bottom: none; border-right: none; margin-top: 15px;">
                             <br>

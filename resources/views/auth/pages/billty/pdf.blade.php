@@ -964,6 +964,9 @@
         $gst = $data?->gst_charge;
         $others = $data?->other_charges;
         $total = $Freight + $loading + $unloading + $packing + $gst + $others;
+
+        $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
+         $totalInWords = $formatter->format($total);
     @endphp
 
     <table class="custom-table-invoices">
@@ -971,13 +974,13 @@
             <th class="col-goods-values" style="border-bottom: none;">Goods Values</th>
             <th class="col-invoice-number">Invoice Number</th>
             <th class="col-datee">Date</th>
-            <th class="col-totall" style="text-align: left;">Total</th>
+            <th class="col-totall" style="text-align:left;">Total</th>
         </tr>
         <tr>
             <td class="col-goods-values">{{ $data?->goods_value }}</td>
             <td class="col-invoice-number">{{ $data?->invoice_number }}</td>
             <td class="col-datee"> {{ $data?->date }}</td>
-            <td class="col-totall" style="text-align: left;">{{ $total }}</td>
+            <td class="col-totall" style="text-align: right;">{{ $totalInWords }}</td>
         </tr>
 
     </table>

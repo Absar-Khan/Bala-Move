@@ -1,7 +1,7 @@
 <x-layouts.auth page-title="Car Condition" sub-title="Car Condition">
     <x-auth.card>
         <div class="d-flex justify-content-between align-items-center">
-            <h5>Bills Details</h5>
+            <h5>Car Details</h5>
             <a href="{{ route('carconditions.create') }}" class="btn btn-primary">
                 <i class="fa fa-plus"></i>
                 Create
@@ -11,13 +11,12 @@
         <x-auth.datatable>
             <thead>
                 <tr>
-                    <th>Name</th>
+                    <th>Job No</th>
                     <th>From</th>
                     <th>To</th>
-                    <th>Mobile Number </th>
-                    <th>Email</th>
+                    <th>Name</th>
+                    <th>Car</th>
                     <th>Date</th>
-                    <th>Vehicle Type</th>
                     <th>More Option</th>
                 </tr>
             </thead>
@@ -25,16 +24,12 @@
                 @foreach ($data['all'] as $key => $item)
                     <tr>
 
-
+                        <td><a href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a></td>
                         <td>{{ $item?->name }}</td>
                         <td>{{ $item?->from }}</td>
                         <td>{{ $item?->to }}</td>
-                        <td>{{ $item?->mobile_number }}</td>
-                        <td>{{ $item?->email_id }}</td>
-                        <td>{{ $item?->date }}</td>
                         <td>{{ $item?->vehicle_type }}</td>
-
-
+                        <td>{{ $item?->date }}</td>
                         <td>
                             <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
                                 data-bs-target="#moreOptionsModal__{{ $item->id }}">

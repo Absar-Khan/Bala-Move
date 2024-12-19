@@ -9,22 +9,22 @@
             </a>
 
         </div>
+
         <x-auth.datatable>
             <thead>
                 <tr>
                     <th>Job No</th>
                     <th>{{ ucfirst($type) }} Number</th>
-                    <th>Date</th>
-                    <th>Name</th>
-                    <th>C/O</th>
-                    <th>Mobile Number</th>
-                    <th>Vehicle Number</th>
+                    <th>Created Date</th>
+                    <th>Mobile</th>
+                    <th>Moving Date</th>
+                    <th>Amount</th>
+                    <th>From</th>
+                    <th>To</th>
                     @if ($type == 'invoice')
                         <th>GST Number</th>
                     @endif
-                    <th>Moving Date</th>
-                    <th>Bill Detail</th>
-
+                    <th>More Option</th>
                 </tr>
             </thead>
             <tbody>
@@ -36,16 +36,15 @@
                                 {{ ($type) . '-' . $item?->number }}
                             </span>
                         </td>
-                        <td><span class="badge bg-primary">{{ $item?->date }}</span></td>
-
-                        <td>{{ $item?->name }}</td>
-                        <td>{{ $item?->co }}</td>
+                        <td>{{ $item?->created_at?->format('d-m-Y') }}</td>
                         <td>{{ $item?->mobile }}</td>
-                        <td>{{ $item?->vehicle_number }}</td>
+                        <td>{{ $item?->moving_date }}</td>
+                        <td>N/A</td>
+                        <td>{{$item?->from_name}}</td>
+                        <td>{{$item?->to_name}}</td>
                         @if ($type == 'invoice')
                             <td>{{ $item?->gst_number }}</td>
                         @endif
-                        <td>{{ $item?->moving_date }}</td>
 
                         <td>
                             <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
@@ -77,10 +76,17 @@
                                             class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
                                             DELETE</a>
+                                        @if ($type=='bill')
+                                        <a href=" {{ route('reminder.index', $item->id) }}"
+                                            class="btn btn-light m-2">
+                                            <i class="fa fa-eye"></i>
+                                            Remark View </a>
+                                        @else
                                         <a href="{{ route('bills.show', ['id' => $item->id, 'type' => $type]) }}"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             Details </a>
+                                         @endif
                                         <a href="{{ route('bills.receipt', ['id' => $item->id, 'type' => $type]) }}"target="_blank"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
