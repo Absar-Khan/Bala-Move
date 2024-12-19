@@ -75,7 +75,7 @@
                                         <a href="{{ route('bills.destroy', ['id' => $item->id, 'type' => $type]) }}"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
-                                            DELETE</a>
+                                            Cancel</a>
                                         @if ($type=='bill')
                                         <a href=" {{ route('reminder.index', $item->id) }}"
                                             class="btn btn-light m-2">

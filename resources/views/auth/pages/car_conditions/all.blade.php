@@ -58,7 +58,7 @@
                                         <a href="{{ route('carconditions.destroy', $item?->id) }}"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
-                                            DELETE</a>
+                                            Cancel</a>
                                         <a href="{{ route('carconditions.show', $item?->id) }}"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>

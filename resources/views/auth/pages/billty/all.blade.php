@@ -54,7 +54,7 @@
                                             Edit</a>
                                         <a href="{{ route('bilties.destroy', $item->id) }}" class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
-                                            DELETE</a>
+                                            Cancel</a>
                                         {{-- <a href="{{ route('bilties.receipt', $item->id) }}" target="_blank"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
