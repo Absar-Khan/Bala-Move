@@ -60,7 +60,7 @@
                 </div>
 
                 <div class="modal-body">
-                    <input type="date" name="moving_date" value="{{ $itemdata->tab2?->moving_date }}"
+                    <input type="date" name="moving_date" value="{{ $itemdata->tab2?->moving_date ? \Carbon\Carbon::parse($itemdata->tab2->moving_date)->format('Y-m-d') : '' }}"
                         class="form-control" onclick="this.showPicker()" >
                 </div>
                 <div class="modal-footer">

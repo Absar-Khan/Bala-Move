@@ -216,12 +216,20 @@ class BookingRepository
         ];
         $representativeDto = RepresentativeDto::fromRequest($representativeData);
         $representative = $this->representativeRepository->show($id);
-        $updatedRecord = $this->representativeRepository->update($id, $representativeDto);
+        if (isset($representative) && $representative->isNotEmpty()) {
+            $updatedRecord = $this->representativeRepository->update($id, $representativeDto);
+        }
+        else{
+            $this->representativeRepository->store($representativeDto);
+        }
         $dataArr['moving_date'] = $dataArr['shift_date'];
         $tab2Dto = Tab2Dto::fromRequest($dataArr);
         $updatedRecord = $this->tab2Repository->update($id, $tab2Dto);
         $reminderDto = ReminderDto::fromRequest($dataArr);
-        $updatedRecord = $this->reminder->update($id, $reminderDto);
+        if (isset($reminderDto) && !empty($reminderDto->booking_id) && !empty($reminderDto->reminder_date)) {
+            $updatedRecord = $this->reminder->update($id, $reminderDto);
+        }
+
         return true;
     }
 
@@ -277,6 +285,7 @@ class BookingRepository
         if (isset($data['discount'])) {
             $booking->discount = $data['discount'];
         }
+
         if ($booking->status === BookingStatus::LOST->value || $booking->status === BookingStatus::BOGUS->value) {
             event(new BookingCanceledEvent($booking));
         }
@@ -290,6 +299,14 @@ class BookingRepository
         }
 
         $booking->update();
+
+        if ($booking->status === BookingStatus::ONSITE->value) {
+            return [
+                'status' => BookingStatus::ONSITE->value,
+                'booking' => $booking,
+                'id' => $booking->id
+            ];
+        }
         $tab2 = $booking->tab2;
         if ($tab2) {
             $tab2->update(['moving_date' => $data['moving_date']]);

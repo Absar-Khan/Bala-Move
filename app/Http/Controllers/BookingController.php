@@ -116,7 +116,6 @@ class BookingController extends Controller
 
     public function onsite_store(OnsiteCreateRequest $request)
     {
-// dd($request->all());
         try {
             $this->_repo->onsite_store(OnsiteDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.onsite')->with('success', 'Onsite form created');
@@ -137,7 +136,6 @@ class BookingController extends Controller
     }
     public function onsite_update(OnsiteCreateRequest $request, $id)
     {
-        // dd($request->all(),$id);
         try {
             $this->_repo->onsite_update(OnsiteDto::fromRequest($request->validated()), $id);
             return redirect()->route($this->_route . '.onsite')->with('success', 'Onsite form Updated');
@@ -148,10 +146,12 @@ class BookingController extends Controller
     }
     public function change_status(ChangeBookingStatusRequest $request)
     {
-        // dd($request->validated());
         try {
 
-            $date=$this->_repo->change_status($request->validated());
+            $result=$this->_repo->change_status($request->validated());
+            if (isset($result['status']) && $result['status'] === BookingStatus::ONSITE->value) {
+                return redirect()->route('bookings.onsite_edit', ['id' => $result['id']]);
+            }
             // return response()->json([
             //     'update_date' => $date
             // ]);
