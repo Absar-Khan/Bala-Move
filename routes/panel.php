@@ -222,6 +222,6 @@ Route::group(
 );
 
 Route::get('/test', function(){
-    dd('dfg');
+    dd('test');
     return true;
 })->name('test');
