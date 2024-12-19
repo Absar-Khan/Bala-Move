@@ -218,8 +218,7 @@ class BookingRepository
         $representative = $this->representativeRepository->show($id);
         if (isset($representative) && $representative->isNotEmpty()) {
             $updatedRecord = $this->representativeRepository->update($id, $representativeDto);
-        }
-        else{
+        } else {
             $this->representativeRepository->store($representativeDto);
         }
         $dataArr['moving_date'] = $dataArr['shift_date'];
@@ -267,7 +266,32 @@ class BookingRepository
         ];
 
         $statusChange = $data['status_change'];
-
+        if ($booking->status === BookingStatus::SAVED->value && $statusChange === BookingStatus::QUOTED->value) {
+            // dd($booking->status, $statusChange === BookingStatus::QUOTED->value, $booking->stage);
+            throw new InvalidStageException(
+                "Cannot change status to QUOTED from SAVED.",
+                [
+                    'tab' => $booking->stage,
+                    'booking_id' => $booking->id,
+                    'company_id' => $booking->company_id
+                ]
+            );
+        }
+        if ($statusChange === BookingStatus::COMPLETED->value || $statusChange === BookingStatus::CONFIRM->value) {
+            if (!in_array($booking->status, [BookingStatus::QUOTED->value, BookingStatus::CONFIRM->value])) {
+                throw new InvalidStageException(
+                    "Cannot change status to COMPLETED unless the status is QUOTED or CONFIRM.",
+                    [
+                        'tab' => $booking->stage + 1,
+                        'booking_id' => $booking->id,
+                        'company_id' => $booking->company_id
+                    ]
+                );
+            }
+            if (empty($data['moving_date'])) {
+                throw new \InvalidArgumentException("Shifting date (moving_date) is required to change the status to COMPLETED.");
+            }
+        }
         if (isset($requiredStages[$statusChange])) {
             $requiredStage['tab'] = $booking->stage + 1;
             $requiredStage['booking_id'] = $booking->id;
