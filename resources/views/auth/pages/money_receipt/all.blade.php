@@ -156,10 +156,10 @@
                                             <i class="fa fa-download"></i> Download PDF
                                         </a>
 
-                                        <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                        {{-- <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
                                             data-bs-target="#receiptModal__{{ $item->id }}">
                                             <i class="fa fa-signature"></i>
-                                            CUSTOMER SIGN</button>
+                                            CUSTOMER SIGN</button> --}}
 
                                     </div>
                                 </div>
@@ -204,7 +204,7 @@
         optionsPanel.style.display = optionsPanel.style.display === "none" ? "block" : "none";
     }
 </script>
-<script>
+{{-- <script>
     function shareViaWhatsAppCustomer(receiptId) {
         const domain = '{{ env('APP_URL') }}';
         const receiptUrl = `${domain}/moneyreceipts/signature/${receiptId}`; // Dynamic receipt URL
@@ -220,4 +220,4 @@ This is a request from Company. Please review the details and add your signature
         // Open WhatsApp with the formatted message
         window.open(whatsappUrl, '_blank');
     }
-</script>
+</script> --}}

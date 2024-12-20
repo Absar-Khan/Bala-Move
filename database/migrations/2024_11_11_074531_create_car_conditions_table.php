@@ -63,6 +63,7 @@ return new class extends Migration
             // Note by Owner
             $table->text('owner_note')->nullable();
             $table->string('status')->default(1);
+            $table->softDeletes();
 
             $table->timestamps();
         });
