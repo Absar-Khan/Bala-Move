@@ -1,8 +1,38 @@
 @php
     use App\Helper\BookingStatus;
 @endphp
+
 <x-layouts.auth page-title="Booking Details" sub-title="This is the booking details of Mr./Miss {{ $data?->name }}">
+
+    {{-- Header --}}
+    <div class="bg-light border-bottom py-2 mt-5">
+        <div class="container d-flex justify-content-center gap-3">
+            <button class="btn btn-primary d-flex align-items-center gap-2"
+                onclick="scrollToSection('tagging-representatives')">
+                <i class="bi bi-person-plus"></i> Tagging Representatives
+            </button>
+            <button class="btn btn-primary d-flex align-items-center gap-2" onclick="scrollToSection('moving-date')">
+                <i class="bi bi-calendar2-date"></i> Moving Date
+            </button>
+            @if ($data->status === BookingStatus::ONSITE->value)
+                <button class="btn btn-primary d-flex align-items-center gap-2" onclick="scrollToSection('visit-date')">
+                    <i class="bi bi-geo-alt"></i> Visit Date
+                </button>
+            @endif
+            <button class="btn btn-primary d-flex align-items-center gap-2"
+                onclick="scrollToSection('booking-reminder')">
+                <i class="bi bi-alarm"></i> Booking Reminder
+            </button>
+            @if ($data->status === BookingStatus::SAVED->value || $data->status === BookingStatus::QUOTED->value)
+                <button class="btn btn-primary d-flex align-items-center gap-2" onclick="scrollToSection('discount')">
+                    <i class="bi bi-tags"></i> Discount
+                </button>
+            @endif
+        </div>
+    </div>
+
     <x-auth.card card-header="{{ $data?->company?->name }}" card-title-class="text-danger">
+
         <x-slot:header-custom>
             <div class="d-flex justify-content-start gap-2">
                 <x-booking-status :itemdata="$data" />
@@ -49,73 +79,78 @@
             </div>
         </div>
     </x-auth.card>
+    <div id="tagging-representatives">
 
-    <x-auth.card card-header="Tagging Representatives" card-title-class="text-danger">
-        @foreach ($data?->representative as $item)
-            <div class="d-flex align-items-center mb-2 representative-item">
-                <div class="text-muted ">{{ $item?->user?->name }}</div>
-                <button type="button" class="btn btn-danger btn-sm delete-representative ms-2"
-                    data-url="{{ route('representatives.destroy', $item->id) }}">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-        @endforeach
+        <x-auth.card card-header="Tagging Representatives" card-title-class="text-danger">
+            @foreach ($data?->representative as $item)
+                <div class="d-flex align-items-center mb-2 representative-item">
+                    <div class="text-muted ">{{ $item?->user?->name }}</div>
+                    <button type="button" class="btn btn-danger btn-sm delete-representative ms-2"
+                        data-url="{{ route('representatives.destroy', $item->id) }}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            @endforeach
 
 
 
-        <x-slot:header-custom>
-            <form id="representativeForm">
-                <input type="hidden" name="booking_id" value="{{ $data->id }}">
-                <x-auth.employee-list label="" />
-                {{-- <x-auth.input-button btn-class="mb-3 mt-2" btn-type="button" btn-value="{{ __('Tag') }}"
+            <x-slot:header-custom>
+                <form id="representativeForm">
+                    <input type="hidden" name="booking_id" value="{{ $data->id }}">
+                    <x-auth.employee-list label="" />
+                    {{-- <x-auth.input-button btn-class="mb-3 mt-2" btn-type="button" btn-value="{{ __('Tag') }}"
                     id="submitBtn" /> --}}
-                <button class=" btn btn-primary mb-3 mt-2" type="button" id="submitBtn">{{ __('Tag') }}</button>
+                    <button class=" btn btn-primary mb-3 mt-2" type="button"
+                        id="submitBtn"><i class="bi bi-person-plus"></i>{{ __('Tag') }}</button>
 
-            </form>
-        </x-slot>
+                </form>
+            </x-slot>
 
-    </x-auth.card>
+        </x-auth.card>
+    </div>
+    <div id="moving-date">
+        <div id="visit-date">
+            <x-auth.card card-header="Shifting Date" card-title-class="text-danger">
+                <div class="row">
+                    @if ($data->status !== BookingStatus::ONSITE->value)
+                        <div class="col-md-3">
+                            <div class="text-muted">Service Type</div>
+                            <strong
+                                class="text-black">{{ is_array($data?->service_type) ? implode(', ', $data?->service_type) : $data?->service_type }}</strong>
 
-    <x-auth.card card-header="Shifting Date" card-title-class="text-danger">
-        <div class="row">
-            @if ($data->status !== BookingStatus::ONSITE->value)
-                <div class="col-md-3">
-                    <div class="text-muted">Service Type</div>
-                    <strong
-                        class="text-black">{{ is_array($data?->service_type) ? implode(', ', $data?->service_type) : $data?->service_type }}</strong>
+                        </div>
+                        <div class="col-md-3 text-md-end">
+                            <div class="text-muted">Time</div>
+                            <strong class="text-black">{{ $data?->tab2?->time }}</strong>
+                        </div>
+                    @endif
 
+                    <div class="col-md-3 text-center">
+                        <div class="text-muted"><i class="bi bi-calendar2-date"></i> Moving Date</div>
+                        <strong class="text-black"><x-booking-status :itemdata="$data" changedate="true" /> </strong>
+                    </div>
+
+                    @if ($data->status === BookingStatus::ONSITE->value)
+                        <div class="col-md-3 text-md-end">
+                            <div class="text-muted" style="font-size: 20px;"> <i class="bi bi-geo-alt"></i> Visit Date</div>
+                            <strong style="font-size: 20px;"><x-change-visit-date :itemdata="$data"
+                                    changevisitdate="true" /></strong>
+                        </div>
+                    @endif
                 </div>
-                <div class="col-md-3 text-md-end">
-                    <div class="text-muted">Time</div>
-                    <strong class="text-black">{{ $data?->tab2?->time }}</strong>
-                </div>
-            @endif
-
-            <div class="col-md-3 text-center">
-                <div class="text-muted">Moving Date</div>
-                <strong class="text-black"><x-booking-status :itemdata="$data" changedate="true" /> </strong>
-            </div>
-
-            @if ($data->status === BookingStatus::ONSITE->value)
-                <div class="col-md-3 text-md-end">
-                    <div class="text-muted" style="font-size: 20px;">Visit Date</div>
-                    <strong style="font-size: 20px;"><x-change-visit-date :itemdata="$data"
-                            changevisitdate="true" /></strong>
-                </div>
-            @endif
+                @if ($data->status === BookingStatus::ONSITE->value)
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <div class="text-muted">Full Address</div>
+                            <strong class="text-black">
+                                {{ $data?->address ?? '-' }}
+                            </strong>
+                        </div>
+                    </div>
+                @endif
+            </x-auth.card>
         </div>
-        @if ($data->status === BookingStatus::ONSITE->value)
-            <div class="row mt-3">
-                <div class="col-md-12">
-                    <div class="text-muted">Full Address</div>
-                    <strong class="text-black">
-                        {{ $data?->address ?? '-' }}
-                    </strong>
-                </div>
-            </div>
-        @endif
-    </x-auth.card>
-
+    </div>
     @if ($data->status !== BookingStatus::ONSITE->value)
 
 
@@ -1552,43 +1587,45 @@
             </div>
         </x-auth.card>
     @endif
-    <x-auth.card card-header="Booking Reminder" card-title-class="text-danger">
-        <x-slot:header-custom>
-            <a href="{{ route('reminder.create', $data->id) }}" class="btn btn-primary text-white"
-                rel="noopener noreferrer">
-                <i class="align-middle me-1 fas fa-plus"></i> New Reminder</a>
-        </x-slot>
+    <div id="booking-reminder">
+        <x-auth.card card-header="Booking Reminder" card-title-class="text-danger">
+            <x-slot:header-custom>
+                <a href="{{ route('reminder.create', $data->id) }}" class="btn btn-primary text-white"
+                    rel="noopener noreferrer">
+                   <i class="bi bi-alarm"></i> New Reminder</a>
+            </x-slot>
 
-        <x-auth.datatable>
-            <thead>
-                <tr>
-                    <th>SR#</th>
-                    <th>Note</th>
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th>Action</th>
-                    <th>Created By</th>
-                    <th>Edit</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($data?->reminder as $alert)
+            <x-auth.datatable>
+                <thead>
                     <tr>
-                        <td>{{ $loop?->iteration }}</td>
-                        <td>{{ $alert?->note }}</td>
-                        <td>{{ $alert?->date }}</td>
-                        <td>{{ $alert?->time }}</td>
-                        <td>{{ $alert?->status }}</td>
-                        <td>{{ $alert?->created }}</td>
-                        <td> <a href="{{ route('reminder.edit', $alert?->id) }}" class="btn btn-warning btn-sm"> <i
-                                    class="fa fa-edit"></i>
-                            </a>
-                        </td>
+                        <th>SR#</th>
+                        <th>Note</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Action</th>
+                        <th>Created By</th>
+                        <th>Edit</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </x-auth.datatable>
-    </x-auth.card>
+                </thead>
+                <tbody>
+                    @foreach ($data?->reminder as $alert)
+                        <tr>
+                            <td>{{ $loop?->iteration }}</td>
+                            <td>{{ $alert?->note }}</td>
+                            <td>{{ $alert?->date }}</td>
+                            <td>{{ $alert?->time }}</td>
+                            <td>{{ $alert?->status }}</td>
+                            <td>{{ $alert?->created }}</td>
+                            <td> <a href="{{ route('reminder.edit', $alert?->id) }}" class="btn btn-warning btn-sm">
+                                    <i class="fa fa-edit"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </x-auth.datatable>
+        </x-auth.card>
+    </div>
     @if ($data->status === BookingStatus::CONFIRM->value)
         <x-auth.card card-header="Crew and Vehicle Information" card-title-class="text-danger">
             <x-slot:header-custom>
@@ -2016,13 +2053,16 @@
     @endif
 
     @if ($data->status === BookingStatus::SAVED->value || $data->status === BookingStatus::QUOTED->value)
-        <x-auth.card card-header="*Discount" card-title-class="text-danger">
-            <x-slot:header-custom>
-                <div class="d-flex justify-content-start gap-2">
-                    <x-discount :itemdata="$data" />
-                </div>
-            </x-slot>
-        </x-auth.card>
+        <div id="discount">
+            <x-auth.card card-header="*Discount" card-title-class="text-danger">
+                <x-slot:header-custom>
+                    <div class="d-flex justify-content-start gap-2">
+                        <x-discount :itemdata="$data" />
+                    </div>
+                </x-slot>
+
+            </x-auth.card>
+        </div>
     @endif
 
     @if ($data->status === BookingStatus::COMPLETED->value)
@@ -2126,4 +2166,18 @@
             }
         }
     });
+
+    function scrollToSection(sectionId) {
+        console.log("Section ID:", sectionId);
+        const section = document.getElementById(sectionId);
+        console.log("Found Section:", section);
+        if (section) {
+            window.scrollTo({
+                top: section.offsetTop,
+                behavior: 'auto',
+            });
+        } else {
+            alert(`No matching ID for: ${sectionId}`);
+        }
+    }
 </script>
