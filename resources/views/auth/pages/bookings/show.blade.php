@@ -1680,12 +1680,12 @@
 
                     @foreach ($data?->moneyReceipt as $item)
                     <tr>
-                    <td>{{$item?->receipt_number}}</td>
-                    <td>{{$item?->created_at->format('Y-m-d')}}</td>
-                    <td>{{$item?->payment_type}}</td>
-                    <td>{{$item?->booking?->tab10->units[9]}}</td>
+                    <td>{{$item?->receipt_number ? $item?->receipt_number : '--'}}</td>
+                    <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
+                    <td>{{$item?->payment_type ? $item?->payment_type : '--'}}</td>
+                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
                     @foreach ($item?->booking?->representative as $item)
-                    <td>{{$item?->user?->name}}</td>
+                    <td>{{$item?->user?->name ? $item?->user?->name : '--'}}</td>
                     @endforeach
                     <td><a href="#" class="btn btn-primary">Share</a></td>
                     </tr>
@@ -1710,11 +1710,11 @@
                     @foreach ($data->billinvoice as $item)
                     @if($item?->type=='bill')
                     <tr>
-                    <td>{{$item?->number}}</td>
-                    <td>{{$item?->created_at->format('Y-m-d')}}</td>
-                    <td>{{$item?->booking?->tab10->units[9]}}</td>
+                    <td>{{$item?->number ? $item?->number : '--'}}</td>
+                    <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
+                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
                     @foreach ($item?->booking?->representative as $item)
-                    <td>{{$item?->user?->name}}</td>
+                    <td>{{$item?->user?->name ? $item?->user?->name : '--'}}</td>
                     @endforeach
                     <td><a href="#" class="btn btn-primary">Share</a></td>
                 </tr>
@@ -1740,11 +1740,11 @@
                     @foreach ($data->billinvoice as $item)
                     @if($item?->type=='invoice')
                     <tr>
-                    <td>{{$item?->number}}</td>
-                    <td>{{$item?->created_at->format('Y-m-d')}}</td>
-                    <td>{{$item?->booking?->tab10->units[9]}}</td>
+                    <td>{{$item?->number ? $item?->number : '--'}}</td>
+                    <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
+                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] ? '--'}}</td>
                     @foreach ($item?->booking?->representative as $item)
-                    <td>{{$item?->user?->name}}</td>
+                    <td>{{$item?->user?->name ? $item?->user?->name : '--'}}</td>
                     @endforeach
                     <td><a href="#" class="btn btn-primary">Share</a></td>
                 </tr>
@@ -1769,11 +1769,11 @@
 
                     @foreach ($data?->bilty as $item)
                     <tr>
-                    <td>{{$item?->lr_number}}</td>
-                    <td>{{$item?->created_at->format('Y-m-d')}}</td>
-                    <td>{{$item?->booking?->tab10->units[9]}}</td>
+                    <td>{{$item?->lr_number ? $item?->lr_number : '--'}}</td>
+                    <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
+                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
                     @foreach ($item?->booking?->representative as $item)
-                    <td>{{$item?->user?->name}}</td>
+                    <td>{{$item?->user?->name ? $item?->user?->name : '--'}}</td>
                     @endforeach
                     <td><a href="#" class="btn btn-primary">Share</a></td>
                 </tr>
@@ -1782,7 +1782,37 @@
             </x-auth.datatable>
         </x-auth.card>
 
-        <x-auth.card>
+        <x-auth.card card-header="Car Conditation Details" card-title-class="text-danger">
+            <x-auth.datatable>
+                <thead>
+                    <tr>
+                        <th>Number</th>
+                        <th>Date</th>
+                        <th>Car</th>
+                        <th>Amount</th>
+                        <th>Representative</th>
+                        <th>More Option</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach ($data?->carcondition as $item)
+                    <tr>
+                    <td>{{$item?->number ? $item?->number : '--'}}</td>
+                    <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
+                    <td>{{$item?->vehicle_type ? $item?->vehicle_type : '--'}}</td>
+                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
+                    @foreach ($item?->booking?->representative as $item)
+                    <td>{{$item?->user?->name ? $item?->user?->name : '--'}}</td>
+                    @endforeach
+                    <td><a href="#" class="btn btn-primary">Share</a></td>
+                </tr>
+                    @endforeach
+                </tbody>
+            </x-auth.datatable>
+        </x-auth.card>
+
+        {{-- <x-auth.card> --}}
             {{-- Bill Details --}}
             {{-- @if ($data?->billinvoice && $data?->billinvoice->count())
                 <div class="payment-section">
@@ -1918,16 +1948,13 @@
                 </div>
             @endif --}}
 
-        </x-auth.card>
+        {{-- </x-auth.card> --}}
     @endif
 
 
-    @if ($data->status === BookingStatus::COMPLETED->value || $data->status === BookingStatus::CONFIRM->value)
-        <x-auth.card card-header="Bill" card-title-class="text-danger">
-            {{-- <h3>Bill</h3>
-            <hr/> --}}
+    {{-- @if ($data->status === BookingStatus::COMPLETED->value || $data->status === BookingStatus::CONFIRM->value) --}}
+        {{-- <x-auth.card card-header="Bill" card-title-class="text-danger">
             @if (isset($data?->bill))
-                {{-- @foreach ($data?->bill as $item) --}}
                 <ul>
 
                     <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong>
@@ -1956,13 +1983,10 @@
                         {{ $data?->bill?->payment_mode }}</li>
 
                 </ul>
-                {{-- @endforeach --}}
             @endif
-        </x-auth.card>
+        </x-auth.card> --}}
 
-        <x-auth.card card-header="Bilty" card-title-class="text-danger">
-            {{-- <h3>Bilty</h3>
-            <hr/> --}}
+        {{-- <x-auth.card card-header="Bilty" card-title-class="text-danger">
             @if (isset($data->bilty))
                 @foreach ($data?->bilty as $item)
                     <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
@@ -2094,11 +2118,9 @@
                     </div>
                 @endforeach
             @endif
-        </x-auth.card>
+        </x-auth.card> --}}
 
-        <x-auth.card card-header="Car Condition" card-title-class="text-danger">
-            {{-- <h3>Car Condition</h3>
-            <hr/> --}}
+        {{-- <x-auth.card card-header="Car Condition" card-title-class="text-danger">
             @if (isset($data->carcondition))
                 @foreach ($data?->carcondition as $item)
                     <ul>
@@ -2142,8 +2164,8 @@
                     </ul>
                 @endforeach
             @endif
-        </x-auth.card>
-    @endif
+        </x-auth.card> --}}
+    {{-- @endif --}}
 
     @if ($data->status === BookingStatus::SAVED->value || $data->status === BookingStatus::QUOTED->value)
         <div id="discount">

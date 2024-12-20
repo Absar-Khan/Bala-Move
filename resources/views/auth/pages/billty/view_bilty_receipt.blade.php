@@ -714,7 +714,7 @@
 
                                     <tr style=" border: none  !important;">
                                         <td style=" border: none  !important;">
-                                            <span style="float:right;margin-top:-23px;margin-right:90px;">{{ $totalInWords }}</span>
+                                            <span style="float:right;margin-top:-23px;margin-right:90px;">{{$total}} {{ $totalInWords }} only</span>
                                         </td>
                                     </tr>
                                 </tbody>

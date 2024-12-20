@@ -383,7 +383,7 @@
                  border-left: none;
                  border-right: none; border-bottom: none;
                    ">
-                                        <strong>Sub Total: {{ $subtotalInWords }}</strong>
+                                        <strong>Sub Total:{{$subtotal}} {{ $subtotalInWords }} only</strong>
                                     </td>
                                 </tr>
                                 @if ($data?->gst_number)
@@ -423,7 +423,7 @@
                  border-right: none;
                  border-bottom: none;
                    ">
-                                        <strong>Total: {{ $totalInwords }}</strong>
+                                        <strong>Total:{{$total}} {{ $totalInwords }} only</strong>
                                     </td>
                                 </tr>
                             </table>
