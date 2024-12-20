@@ -313,7 +313,12 @@
 
 
             </div>
-            <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Save') }}" />
+            {{-- <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Save') }}" /> --}}
+            <div class="d-flex justify-content-end mb-3">
+                <button type="button" class="btn btn-primary me-2" id="previousBtn">Previous</button>
+                <button type="button" class="btn btn-primary me-2"  id="nextBtn" >Next</button>
+                <button type="submit" class="btn btn-success d-none" id="saveBtn">Save</button>
+            </div>
         </x-auth.form>
 
     </x-auth.card>
@@ -331,5 +336,46 @@
 
     haltingPerDayInput.addEventListener('input', () => {
         daysDisplay.textContent = haltingPerDayInput.value || '------';
+    });
+</script>
+
+<script>
+    const tabs = Array.from(document.querySelectorAll('#billTabs .nav-link'));
+    const nextBtn = document.getElementById('nextBtn');
+    const previousBtn = document.getElementById('previousBtn');
+    const saveBtn = document.getElementById('saveBtn');
+
+    function activateTab(index) {
+        if (index >= 0 && index < tabs.length) {
+            const tabTrigger = new bootstrap.Tab(tabs[index]);
+            tabTrigger.show();
+            toggleSaveButton(index);
+        }
+    }
+
+    function toggleSaveButton(index) {
+        if (index === tabs.length - 1) {
+            saveBtn.classList.remove('d-none');
+            nextBtn.classList.add('d-none');
+        } else {
+            saveBtn.classList.add('d-none');
+            nextBtn.classList.remove('d-none');
+        }
+    }
+
+    nextBtn.addEventListener('click', () => {
+        const activeIndex = tabs.findIndex(tab => tab.classList.contains('active'));
+        activateTab(activeIndex + 1);
+    });
+
+    previousBtn.addEventListener('click', () => {
+        const activeIndex = tabs.findIndex(tab => tab.classList.contains('active'));
+        activateTab(activeIndex - 1);
+    });
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('shown.bs.tab', () => {
+            toggleSaveButton(index);
+        });
     });
 </script>

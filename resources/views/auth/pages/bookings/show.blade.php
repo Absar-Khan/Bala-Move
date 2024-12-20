@@ -1623,37 +1623,131 @@
             </div>
         </x-auth.card>
     @endif
-
     @if (
         $data->status === BookingStatus::COMPLETED->value ||
             $data->status === BookingStatus::QUOTED->value ||
             $data->status === BookingStatus::CONFIRM->value)
-        <x-auth.card card-header="Payment Details" card-title-class="text-danger">
+        <x-auth.card card-header="Money Receipt Details" card-title-class="text-danger">
+            <x-auth.datatable>
+                <thead>
+                    <tr>
+                        <th>Bill Number</th>
+                        <th>Date</th>
+                        <th>Bill Type</th>
+                        <th>Amount</th>
+                        <th>Representative</th>
+                        <th>More Option</th>
+                    </tr>
+                </thead>
+                <tbody>
 
-            {{-- Money Receipt Payment Details --}}
-            @if ($data?->moneyReceipt)
-                <div class="payment-section">
-                    <h3 class="section-title text-black">Money Receipt Payment Details</h3>
-                    <div class="payment-details">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <p><strong class="text-black">Payment Type:</strong>
-                                    {{ $data?->moneyReceipt?->payment_type }}</p>
-                                <p><strong class="text-black">Payment Mode:</strong>
-                                    {{ $data?->moneyReceipt?->payment_mode }}</p>
-                            </div>
-                            <div class="col-md-6">
-                                <p><strong class="text-black">Payment Amount:</strong>
-                                    {{ $data?->moneyReceipt?->payment_amount }}</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @endif
-            <hr>
+                    @foreach ($data?->moneyReceipt as $item)
+                    <tr>
+                    <td>{{$item?->receipt_number}}</td>
+                    <td>{{$item?->created_at->format('Y-m-d')}}</td>
+                    <td>{{$item?->payment_type}}</td>
+                    <td>{{$item?->booking?->tab10->units[9]}}</td>
+                    @foreach ($item?->booking?->representative as $item)
+                    <td>{{$item?->user?->name}}</td>
+                    @endforeach
+                    <td><a href="#" class="btn btn-primary">Share</a></td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </x-auth.datatable>
+        </x-auth.card>
 
+        <x-auth.card card-header="Bill Details" card-title-class="text-danger">
+            <x-auth.datatable>
+                <thead>
+                    <tr>
+                        <th>Bill Number</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Representative</th>
+                        <th>More Option</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach ($data->billinvoice as $item)
+                    @if($item?->type=='bill')
+                    <tr>
+                    <td>{{$item?->number}}</td>
+                    <td>{{$item?->created_at->format('Y-m-d')}}</td>
+                    <td>{{$item?->booking?->tab10->units[9]}}</td>
+                    @foreach ($item?->booking?->representative as $item)
+                    <td>{{$item?->user?->name}}</td>
+                    @endforeach
+                    <td><a href="#" class="btn btn-primary">Share</a></td>
+                </tr>
+                @endif
+                    @endforeach
+                </tbody>
+            </x-auth.datatable>
+        </x-auth.card>
+
+        <x-auth.card card-header="Invoice Details" card-title-class="text-danger">
+            <x-auth.datatable>
+                <thead>
+                    <tr>
+                        <th>Invoice Number</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Representative</th>
+                        <th>More Option</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach ($data->billinvoice as $item)
+                    @if($item?->type=='invoice')
+                    <tr>
+                    <td>{{$item?->number}}</td>
+                    <td>{{$item?->created_at->format('Y-m-d')}}</td>
+                    <td>{{$item?->booking?->tab10->units[9]}}</td>
+                    @foreach ($item?->booking?->representative as $item)
+                    <td>{{$item?->user?->name}}</td>
+                    @endforeach
+                    <td><a href="#" class="btn btn-primary">Share</a></td>
+                </tr>
+                @endif
+                    @endforeach
+                </tbody>
+            </x-auth.datatable>
+        </x-auth.card>
+
+        <x-auth.card card-header="Bilty Details" card-title-class="text-danger">
+            <x-auth.datatable>
+                <thead>
+                    <tr>
+                        <th>Bilty Number</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Representative</th>
+                        <th>More Option</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach ($data?->bilty as $item)
+                    <tr>
+                    <td>{{$item?->lr_number}}</td>
+                    <td>{{$item?->created_at->format('Y-m-d')}}</td>
+                    <td>{{$item?->booking?->tab10->units[9]}}</td>
+                    @foreach ($item?->booking?->representative as $item)
+                    <td>{{$item?->user?->name}}</td>
+                    @endforeach
+                    <td><a href="#" class="btn btn-primary">Share</a></td>
+                </tr>
+                    @endforeach
+                </tbody>
+            </x-auth.datatable>
+        </x-auth.card>
+
+        <x-auth.card>
             {{-- Bill Details --}}
-            @if ($data?->billinvoice && $data?->billinvoice->count())
+            {{-- @if ($data?->billinvoice && $data?->billinvoice->count())
                 <div class="payment-section">
                     <h3 class="section-title text-black">Bill Payment Details</h3>
                     <div class="payment-details">
@@ -1748,10 +1842,10 @@
                         @endforeach
                     </div>
                 </div>
-            @endif
+            @endif --}}
 
             {{-- Bilty Details --}}
-            @if ($data?->bilty)
+            {{-- @if ($data?->bilty)
                 <div class="payment-section">
                     <h3 class="section-title text-black">Bilty Payment Details</h3>
                     @foreach ($data?->bilty as $item)
@@ -1785,8 +1879,7 @@
                         </div>
                     @endforeach
                 </div>
-            @endif
-            <hr>
+            @endif --}}
 
         </x-auth.card>
     @endif
@@ -2057,7 +2150,7 @@
                 <div class="text-muted">No reviews available.</div>
             @endif
         </x-auth.card>
-    @endif
+     @endif
 </x-layouts.auth>
 <script>
     document.addEventListener('DOMContentLoaded', function() {

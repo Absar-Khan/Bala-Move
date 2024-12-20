@@ -68,7 +68,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function getCompanyIdAttribute()
     {
-        return $this->company->id;
+        return $this->company?->id;
     }
 
     public function defaultvalue()
