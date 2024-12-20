@@ -155,6 +155,19 @@ class FrontendController extends Controller
             return redirect()->route('welcome')->with('error', 'Something went wrong..');
         }
     }
+    public function bill_details($type, $id, $booking_type)
+    {
+        try {
+            $data = $this->_repo->show($id);
+            if (!$data) {
+                return redirect()->route('welcome')->with('error', 'Booking not found');
+            }
+            return view('share_pdf.bill-pdf', compact('data', 'type', 'booking_type'));
+        } catch (\Throwable $th) {
+            return redirect()->route('welcome')->with('error', 'Something went wrong..');
+        }
+    }
+
     public function team_details($id)
     {
         try {

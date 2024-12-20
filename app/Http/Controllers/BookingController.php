@@ -11,6 +11,7 @@ use App\Dto\CancelBookingDto;
 use App\Dto\CompleteBookingDto;
 use App\Dto\DispatchNoteDto;
 use App\Dto\OnsiteDto;
+use App\Events\ShareBillDetail;
 use App\Events\ShareWithCustomer;
 use App\Events\ShareWithTeam;
 use App\Helper\BookingStatus;
@@ -418,6 +419,7 @@ class BookingController extends Controller
     }
     public function shareWithCustomer(ShareWithCustomerRequest $request)
     {
+        // dd($request->all());
         try {
             $booking = $this->_repo->show($request->booking_id);
 
@@ -426,7 +428,12 @@ class BookingController extends Controller
                 if ($request->type === 'team') {
 
                     event(new ShareWithTeam($booking));
-                } else {
+                }
+
+                elseif ($request->type === 'billing') {
+                    event(new ShareBillDetail($booking));
+                }
+                else {
                     event(new ShareWithCustomer($booking));
                 }
                 return redirect()->back()->with('success', 'Booking shared successfully via email');
@@ -435,6 +442,7 @@ class BookingController extends Controller
                 return redirect()->back()->with('success', 'Booking shared successfully via WhatsApp');
             }
         } catch (\Throwable $th) {
+            dd($th);
             return redirect()->back()->with('error', 'Something went wrong');
         }
     }

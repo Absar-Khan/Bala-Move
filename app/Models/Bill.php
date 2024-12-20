@@ -9,10 +9,15 @@ use App\Scopes\CreatedByScope;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Bill extends Model
 {
-    use HasFactory, HasUuids, FileUpload, FileRelationship;
+    use HasFactory,
+        HasUuids,
+        FileUpload,
+        FileRelationship,
+        SoftDeletes;
 
     protected static function boot()
     {
@@ -68,9 +73,7 @@ class Bill extends Model
         return DateFormatHelper::format($this->created_at);
     }
     public function booking()
-{
-    return $this->belongsTo(Booking::class,'booking_id');
+    {
+        return $this->belongsTo(Booking::class, 'booking_id');
+    }
 }
-}
-
-
