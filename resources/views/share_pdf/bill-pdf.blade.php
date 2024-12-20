@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ ucfirst($type) }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin: 20px;
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .header {
+            text-align: center;
+            font-size: 14px;
+            background-color: #ED1C24;
+            color: #fff;
+        }
+
+        .spacer {
+            height: 10px;
+        }
+
+        .breakheight strong {
+            display: inline-block;
+            width: 18%;
+        }
+
+        .breakheight div {
+            display: inline-block;
+            width: 70%;
+            border-bottom: 1px solid black;
+        }
+
+        td {
+            /* padding: 5px; */
+            vertical-align: top;
+        }
+
+        .checkbox-group td {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .bordered-cell {
+            border-top: 1px solid black;
+            border-bottom: 1px solid black;
+        }
+
+        .no-border {
+            border-bottom: none !important;
+            border-right: none !important;
+        }
+
+        .blank-line {
+            display: inline-block;
+            width: 50%;
+            border-bottom: 1px solid black;
+            margin-left: 5px;
+        }
+
+        /* Target specific table using the id */
+        #unique-invoice-table tr:nth-child(3) td,
+        #unique-invoice-table tr:nth-child(4) td,
+        #unique-invoice-table tr:nth-child(5) td {
+            border: none;
+        }
+
+        #unique-invoice-table .header {
+            border-left: none;
+            border-right: none;
+        }
+
+
+        .blank-line {
+            display: inline-block;
+            /* Makes the line an inline element */
+            width: 50%;
+            /* Adjust the width of the blank line */
+            border-bottom: 1px solid black;
+            /* Draws the blank line */
+            margin-left: 5px;
+        }
+
+        table {
+            border-collapse: collapse;
+            /* Ensures borders collapse */
+            border: 1px solid black;
+            /* Default border for tables */
+        }
+
+        .no-border11-table {
+            border: none;
+            /* Removes the table's main borders */
+        }
+
+        .no-border11-table td {
+            border: none;
+            /* Ensures no inner borders in the specific table */
+        }
+    </style>
+</head>
+
+<body>
+    @php
+        $stampBase64 = null;
+
+        if ($data) {
+            $stampPath = $data?->booking?->company?->user->stamp();
+
+            if (filter_var($stampPath, FILTER_VALIDATE_URL)) {
+                try {
+                    $stampContent = file_get_contents($stampPath); // Fetch the content from the URL
+                    $stampBase64 = 'data:image/png;base64,' . base64_encode($stampContent); // Encode it as Base64
+                } catch (\Exception $e) {
+                    $stampBase64 = null; // Handle the case where the URL is not accessible
+                }
+            } else {
+                $stampBase64 = null; // Handle invalid URL
+            }
+        }
+    @endphp
+    <table style="border: none; margin-top: 60px;">
+        <tr>
+            <td>
+                <table id="unique-invoice-table" style="border: none;">
+                    <tr>
+                        <td colspan="2" class="header"
+                            style="border-left: none; border-right: none; border-top: none; padding-top: 5px; padding-bottom: 6px; margin-top: 15px;  ">
+                            <strong>{{ ucfirst($type) }}</strong>
+                        </td>
+                    </tr>
+                    <tr style="padding-top: 5px; padding-bottom: 6px;">
+                        <td style="border-left: none; border-right: none; padding-top: 5px; padding-bottom: 6px;">
+                            <strong>Bill No:</strong>&nbsp;{{ $data?->bill?->number }}
+                        </td>
+                        <td style="border-right: none; border-left: none; padding-top: 5px; padding-bottom: 6px;">
+                            <strong>Date:</strong>&nbsp;{{ $data?->bill?->date }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="no-border11" style="padding-top: 7px; padding-bottom: 8px;">
+                            <strong>Name:</strong>
+                            <span class="blank-line">{{ $data?->bill?->name }}</span>
+                        </td>
+                        <td style="padding-top: 7px; padding-bottom: 8px;">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="no-border11" style="padding-top: 7px; padding-bottom: 8px;">
+                            <strong>Mobile No:</strong>
+                            <span class="blank-line">{{ $data?->bill?->mobile }}</span>
+                        </td>
+
+                        @if ($data?->gst_number)
+                            <td class="no-border11" style="padding-top: 7px; padding-bottom: 8px;">
+                                <strong>GST:</strong>
+                                <span class="blank-line">{{ $data?->bill?->gst_number }}</span>
+                            </td>
+                        @endif
+                    </tr>
+
+                    <tr>
+                        <td class="no-border" style="padding-top: 5px; padding-bottom: 13px;">
+                            <strong>Vehicle No:</strong>
+                            <span class="blank-line">{{ $data?->bill?->vehicle_number }}</span>
+                        </td>
+
+                        <td class="no-border" style="padding-top: 5px; padding-bottom: 13px;">
+                            <strong>Moving Date:</strong>
+                            <span class="blank-line">{{ $data?->bill?->moving_date }}</span>
+                        </td>
+                    </tr>
+                        @if($type=='invoice')
+                                <strong>C/O:</strong>
+                                <span class="blank-line">{{ $data?->bill?->co }}</span>
+                        @endif
+                </table>
+
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <!-- Parent table -->
+                <table style="border: none; border-collapse: collapse; border-spacing: 0">
+                    <tr>
+                        <td
+                            style=" width: 50%;  vertical-align: top; border-left: none;  border-right: none;  border-top: none; border-bottom: none;  ">
+                            <!-- Left child table -->
+                            <table style=" border: none; border-collapse: collapse;  border-spacing: 0;">
+
+                                <!-- From -->
+                                <tr>
+                                    <td
+                                        style="height: 85px; border-left: none; border-right: none; border-top: none; border-bottom: none; padding-top: 8px;  padding-bottom: 6px;">
+                                        <strong>From:</strong>
+                                    </td>
+                                    <td
+                                        style="border-left: none; border-right: none; border-top: none; border-bottom: none; padding-top: 10px; padding-bottom: 6px;">
+                                        <div class="breakheight" style="padding-bottom: 6px;">
+                                            <strong>Name:</strong>
+                                            <div>{{ $data?->bill?->from_name }}</div>
+                                        </div>
+                                        <div class="breakheight" style="padding-top: 7px;">
+                                            <strong>Address:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
+                                            <div>&nbsp;&nbsp;&nbsp;{{ $data?->bill?->from_details }}</div>
+                                        </div>
+                                        <div class="breakheight">
+                                            <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
+                                            <div>&nbsp;&nbsp;&nbsp;</div>
+                                        </div>
+                                        <div class="breakheight">
+                                            <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
+                                            <div>&nbsp;&nbsp;&nbsp;</div>
+                                        </div>
+                                        <div class="breakheight">
+                                            <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
+                                            <div>&nbsp;&nbsp;&nbsp;</div>
+                                        </div>
+                                        <div class="breakheight">
+                                            <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
+                                            <div>&nbsp;&nbsp;&nbsp;</div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- To -->
+                                <tr>
+                                    <td
+                                        style="height: 50px; border-left: none; padding-top: 25px; border-right: none; border-top: none; border-bottom: none;">
+                                        <strong>To:</strong>
+                                    </td>
+                                    <td
+                                        style="border-left: none; border-right: none; padding-top: 16px; border-top: none; border-bottom: none;">
+                                        <div class="breakheight" style="padding-bottom: 6px; padding-top: 12px;">
+                                            <strong>Name:</strong>
+                                            <div>{{ $data?->bill?->to_name }}</div>
+                                        </div>
+                                        <div class="breakheight" style="padding-top: 7px;">
+                                            <strong>Address:</strong>
+                                            <div>&nbsp;&nbsp;&nbsp;{{ $data?->bill?->to_details }}</div>
+                                        </div>
+                                        <div class="breakheight">
+                                            <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
+                                            <div>&nbsp;&nbsp;&nbsp;</div>
+                                        </div>
+                                        <div class="breakheight">
+                                            <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
+                                            <div>&nbsp;&nbsp;&nbsp;</div>
+                                        </div>
+                                        <div class="breakheight">
+                                            <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
+                                            <div>&nbsp;&nbsp;&nbsp;</div>
+                                        </div>
+                                        <div class="breakheight">
+                                            <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
+                                            <div>&nbsp;&nbsp;&nbsp;</div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            </table>
+                        </td>
+                        <td
+                            style=" width: 50%; vertical-align: top;  border-right: none;  border-top: none; border-bottom: none;">
+                            <!-- Right child table -->
+                            <table style=" border: none; border-collapse: collapse; border-spacing: 0;">
+                                <tr>
+                                    <td
+                                        style="
+                        padding-top: 6px;
+                                    padding-bottom: 6px;
+                        border-left: none;
+                        border-right: none;
+                        border-top: none;
+                        border-bottom: none;  ">
+                                        FREIGHT: {{ $data?->bill?->freight_value }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style=" padding-top: 6px;
+                                    padding-bottom: 6px;   border-left: none; border-right: none; ">
+                                        PACKING: {{ $data?->bill?->packing_value }} </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="
+                  padding-top: 6px;
+                                    padding-bottom: 6px;
+                 border-left: none;
+                 border-right: none;
+                   ">
+                                        LOADING: {{ $data?->bill?->loading_value }}</td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="
+                  padding-top: 6px;
+                                    padding-bottom: 6px;
+                 border-left: none;
+                 border-right: none;
+                   ">
+                                        UNLOADING: {{ $data?->bill?->unloading_value }}</td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="
+                  padding-top: 6px;
+                                    padding-bottom: 6px;
+                 border-left: none;
+                 border-right: none;
+                   ">
+                                        STORAGE: {{ $data?->bill?->storage_value }}</td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="   padding-top: 6px;
+                                    padding-bottom: 6px;
+                 border-left: none;
+                 border-right: none;
+                   ">
+                                        CAR: {{ $data?->bill?->car_value }}</td>
+                                </tr>
+                                @php
+                                    $freight = $data?->freight_value ?? 0;
+                                    $packing = $data?->packing_value ?? 0;
+                                    $loading = $data?->loading_value ?? 0;
+                                    $unloading = $data?->unloading_value ?? 0;
+                                    $storage = $data?->storage_value ?? 0;
+                                    $car = $data?->car_value ?? 0;
+                                    $subtotal = $freight + $packing + $loading + $unloading + $storage + $car;
+
+                                    $gstPercentage = $data?->gst_percentage ?? 0;
+                                    $gstAmount = ($subtotal * $gstPercentage) / 100;
+                                    $total = $subtotal + $gstAmount;
+
+                                    $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
+                                    $subtotalInWords = $formatter->format($subtotal);
+                                    $totalInwords=$formatter->format($total)
+                                @endphp
+
+                                <tr>
+                                    <td
+                                        style="
+                  padding-top: 6px;
+                                    padding-bottom: 6px;
+                 border-left: none;
+                 border-right: none; border-bottom: none;
+                   ">
+                                        <strong>Sub Total: {{ $subtotalInWords }}</strong>
+                                    </td>
+                                </tr>
+                                @if ($data?->gst_number)
+                                    <tr>
+                                        <td
+                                            style=" text-align: center;
+                  padding-top: 6px;
+                                    padding-bottom: 6px;
+                 border-left: none;
+                 border-right: none; border-bottom: none;
+                   ">
+                                            GST Number: {{ $data?->bill?->gst_number }}</td>
+                                    </tr>
+                                @endif
+                                <tr>
+                                    <td
+                                        style=" padding-top: 6px;
+                                    padding-bottom: 6px;
+                 border-top: none;
+                 border-left: none;
+                 border-right: none;
+                   ">
+                                        @if ($data?->gst_percentage)
+                                            GST Percentage: <strong>{{ $data?->bill?->gst_percentage }} %</strong>
+                                        @endif
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td
+                                        style="
+                 padding-top: 10px;
+                                  padding-bottom: 10px;
+
+                 border-left: none;
+                 border-right: none;
+                 border-bottom: none;
+                   ">
+                                        <strong>Total: {{ $totalInwords }}</strong>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        @if ($data?->payment_type)
+            <tr>
+                <td>
+                    <table style="border: none;">
+                        <tr style="">
+                            <td colspan="3" class="header"
+                                style=" border-top: none; padding-top: 5px; padding-bottom: 6px;
+                    border-left: none;
+                    border-right: none;">
+                                <strong> Payment Methods </strong>
+                            </td>
+                        </tr>
+                        <tr class="checkbox-group">
+                            <td style="border: none; padding-top: 8px; padding-bottom: 4px; ">
+                                <div style="vertical-align: middle; text-align: center;">
+                                    <label for="cash" style="display: inline-block;">CASH</label>
+                                    <input type="checkbox" id="cash" style="vertical-align: middle;"
+                                        {{ $data?->bill?->payment_type == 'cash' ? 'checked' : '' }} />
+                                </div>
+                            </td>
+
+                            <td style="border: none; padding-top: 8px; padding-bottom: 4px;">
+                                <div style="vertical-align: middle; text-align: center;">
+                                    <label for="cash" style="display: inline-block;">BANK TRANSFER</label>
+                                    <input type="checkbox" id="cash" style="vertical-align: middle;"
+                                        {{ $data?->bill?->payment_type == 'bank' ? 'checked' : '' }} />
+                                </div>
+                            </td>
+                            <td style="border: none; padding-top: 8px; padding-bottom: 4px;">
+                                <div style="vertical-align: middle; text-align: center;">
+                                    <label for="cash" style="display: inline-block;">ONLINE UPI</label>
+                                    <input type="checkbox" id="cash"
+                                        style="vertical-align: middle;"{{ $data?->bill?->payment_type == 'upi' ? 'checked' : '' }} />
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        @endif
+        <tr>
+            <td>
+                <table style="border: none;">
+                    <tr>
+                        <td
+                            style="width: 70% ; height: 100px; border-top: none; border-bottom: none;
+                    border-left: none; margin-top: 15px;
+                    border-right: none;">
+                            &nbsp;
+                            @if($type=='invoice')
+                            <strong>Remark:</strong>
+                            {{$data?->remarks}}
+                            @endif
+                        </td>
+                        <td
+                            style="width: 30%; text-align: center; border-top: none; border-bottom: none; border-right: none; margin-top: 15px;">
+                            <br>
+                            <strong>Signature:</strong>&nbsp;
+                            @if (isset($data->file))
+                                <img src="#" alt="Signature"
+                                    style="max-width: 100px; max-height: 50px;">
+                            @else
+                                No Signature
+                            @endif
+                            <br /><br><br>
+
+                            @if ($type == 'invoice')
+                                <strong>Stamp:</strong>&nbsp;
+                                @if ($data)
+                                    <img src="{{ $stampBase64 }}" alt="Stamp"
+                                        style="max-width: 100px; max-height: 50px;">
+                                @else
+                                    No Stamp
+                                @endif
+                            @endif
+
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td class="footer">
+                <strong>Company Name:</strong>&nbsp;{{ $data?->bill?->booking?->company?->name }}<br />
+                <strong>Contact No:</strong>&nbsp;{{ $data?->bill?->booking?->company?->ph_no }}<br />
+                <strong>Address:</strong>&nbsp;{{ $data?->bill?->booking?->company?->address }}<br />
+                @if ($data?->gst_number)
+                    <strong>GST No:</strong>&nbsp;{{ $data?->bill?->gst_number }}<br />
+                @endif
+            </td>
+        </tr>
+        <tr>
+            <td class="footer">
+                <p>This receipt is computer-generated and does not require a physical signature.!</p>
+            </td>
+        </tr>
+    </table>
+
+</body>
+
+</html>

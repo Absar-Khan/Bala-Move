@@ -30,18 +30,20 @@
             <tbody>
                 @foreach ($data['all'] as $key => $item)
                     <tr>
-                        <td><a href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a></td>
+                        <td><a
+                                href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a>
+                        </td>
                         <td>
                             <span class="badge bg-warning text-dark">
-                                {{ ($type) . '-' . $item?->number }}
+                                {{ $type . '-' . $item?->number }}
                             </span>
                         </td>
                         <td>{{ $item?->created_at?->format('d-m-Y') }}</td>
                         <td>{{ $item?->mobile }}</td>
                         <td>{{ $item?->moving_date }}</td>
                         <td>N/A</td>
-                        <td>{{$item?->from_name}}</td>
-                        <td>{{$item?->to_name}}</td>
+                        <td>{{ $item?->from_name }}</td>
+                        <td>{{ $item?->to_name }}</td>
                         @if ($type == 'invoice')
                             <td>{{ $item?->gst_number }}</td>
                         @endif
@@ -76,17 +78,17 @@
                                             class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
                                             Cancel</a>
-                                        @if ($type=='bill')
-                                        <a href=" {{ route('reminder.index', $item->id) }}"
-                                            class="btn btn-light m-2">
-                                            <i class="fa fa-eye"></i>
-                                            Remark View </a>
+                                        @if ($type == 'bill')
+                                            <a href=" {{ route('reminder.index', $item->id) }}"
+                                                class="btn btn-light m-2">
+                                                <i class="fa fa-eye"></i>
+                                                Remark View </a>
                                         @else
-                                        <a href="{{ route('bills.show', ['id' => $item->id, 'type' => $type]) }}"
-                                            class="btn btn-light m-2">
-                                            <i class="fa fa-eye"></i>
-                                            Details </a>
-                                         @endif
+                                            <a href="{{ route('bills.show', ['id' => $item->id, 'type' => $type]) }}"
+                                                class="btn btn-light m-2">
+                                                <i class="fa fa-eye"></i>
+                                                Details </a>
+                                        @endif
                                         <a href="{{ route('bills.receipt', ['id' => $item->id, 'type' => $type]) }}"target="_blank"
                                             class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
@@ -99,10 +101,12 @@
                                             class="btn btn-light m-2">
                                             <i class="fa fa-download"></i> Download {{ ucfirst($type) }} PDF
                                         </a>
-                                        {{-- <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
-                                            data-bs-target="#signatureModal__{{ $item->id }}">
-                                            <i class="fa fa-signature"></i>
-                                            CUSTOMER SIGN</button> --}}
+                                        @if (isset($item?->id))
+                                            <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                                data-bs-target="#shareModal__{{ $item->id }}">
+                                                <i class="bi bi-share"></i> Share
+                                            </button>
+                                        @endif
 
                                     </div>
                                 </div>
@@ -141,5 +145,50 @@
 
         </x-auth.datatable>
     </x-auth.card>
+    @if (isset($item?->id))
+        <!-- Modal -->
+        <div class="modal fade" id="shareModal__{{ $item->id }}" tabindex="-1" aria-labelledby="shareModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="shareModalLabel">Share Via</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="d-flex flex-wrap gap-2">
+                            <form action="{{ route('bookings.share_with_customer') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="booking_id" value="{{ $item?->booking?->id }}">
+                                <input type="hidden" name="share_option_customer" value="email">
+                                <input type="hidden" name="type" value="billing">
+                                <button type="submit" class="btn btn-primary mb-2">
+                                    <i class="fas fa-envelope"></i> Email
+                                </button>
+                            </form>
 
+
+                            <button type="button" class="btn btn-success mb-2"
+                                onclick="shareViaWhatsAppCustomer('{{ $item?->booking?->id }}')">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
 </x-layouts.auth>
+<script>
+    @if(isset($item) && isset($item->id))
+        function shareViaWhatsAppCustomer(bookingId) {
+            const domain = '{{ env('APP_URL') }}';
+            const bookingUrl = `${domain}/{{ $type }}/details/{{ $item->booking->id }}/{{ $type }}`;
+const whatsappUrl = `https://wa.me/?text=Check%20Out%20{{ $type }}%20Details%20${encodeURIComponent(bookingUrl)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    @else
+        console.log('Item or item.id is not set.');
+    @endif
+</script>
+
