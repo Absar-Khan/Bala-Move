@@ -691,6 +691,18 @@
                                 </tbody>
                             </table>
                         </td>
+                        @php
+                        $Freight = $data?->freight;
+                        $loading = $data?->loadind;
+                        $unloading = $data?->unloading;
+                        $packing = $data?->packing;
+                        $gst = $data?->gst_charge;
+                        $others = $data?->other_charges;
+                        $total = $Freight + $loading + $unloading + $packing + $gst + $others;
+
+                        $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
+                        $totalInWords = $formatter->format($total);
+                    @endphp
                         <td style="width: 30%;  ">
                             <table class="innertablee " style=" height: 100%;  border: none  !important;">
                                 <thead>
@@ -699,18 +711,10 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @php
-                                        $Freight = $data?->freight;
-                                        $loading = $data?->loadind;
-                                        $unloading = $data?->unloading;
-                                        $packing = $data?->packing;
-                                        $gst = $data?->gst_charge;
-                                        $others = $data?->other_charges;
-                                        $total = $Freight + $loading + $unloading + $packing + $gst + $others;
-                                    @endphp
+
                                     <tr style=" border: none  !important;">
                                         <td style=" border: none  !important;">
-                                            {{ $total }}
+                                            <span style="float:right;margin-top:-23px;margin-right:90px;">{{ $totalInWords }}</span>
                                         </td>
                                     </tr>
                                 </tbody>

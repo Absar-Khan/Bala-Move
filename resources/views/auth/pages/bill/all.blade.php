@@ -78,11 +78,13 @@
                                             class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
                                             Cancel</a>
-                                        @if ($type == 'bill')
-                                            <a href=" {{ route('reminder.index', $item->id) }}"
-                                                class="btn btn-light m-2">
-                                                <i class="fa fa-eye"></i>
-                                                Remark View </a>
+
+                                        @if ($type=='bill')
+                                        <a href=" {{ route('reminder.index', $item->id) }}"
+                                            class="btn btn-light m-2">
+                                            <i class="fa fa-eye"></i>
+                                            Reminder View </a>
+
                                         @else
                                             <a href="{{ route('bills.show', ['id' => $item->id, 'type' => $type]) }}"
                                                 class="btn btn-light m-2">

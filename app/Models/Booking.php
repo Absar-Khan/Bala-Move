@@ -349,7 +349,7 @@ class Booking extends Model
 
     public function moneyReceipt()
     {
-        return $this->hasOne(MoneyReceipt::class);
+        return $this->hasMany(MoneyReceipt::class);
     }
     public function bilty()
     {
