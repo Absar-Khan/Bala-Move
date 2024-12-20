@@ -35,6 +35,7 @@ return new class extends Migration
             $table->string('payment_mode')->nullable();
             $table->string('mobile_no')->nullable();
             $table->string('status')->default(1);
+            $table->softDeletes();
 
             $table->timestamps();
         });

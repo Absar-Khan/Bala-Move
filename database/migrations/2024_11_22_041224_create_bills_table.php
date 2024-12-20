@@ -57,6 +57,7 @@ return new class extends Migration
             $table->enum('gst_visibility', ['include', 'exclude'])->nullable();
             $table->enum('gst_percentage', ['0', '5', '12', '18'])->default('0')->nullable();
             $table->string('status')->default(1);
+            $table->softDeletes();
 
             $table->timestamps();
         });
