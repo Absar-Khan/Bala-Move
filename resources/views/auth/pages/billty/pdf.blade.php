@@ -980,7 +980,7 @@
             <td class="col-goods-values">{{ $data?->goods_value }}</td>
             <td class="col-invoice-number">{{ $data?->invoice_number }}</td>
             <td class="col-datee"> {{ $data?->date }}</td>
-            <td> <span style="float:right;margin-top:-20px;margin-right:0px;">{{ $totalInWords }}</span></td>
+            <td> <span style="float:right;margin-top:-20px;margin-right:0px;">{{$total}} {{ $totalInWords }} only</span></td>
         </tr>
 
     </table>
