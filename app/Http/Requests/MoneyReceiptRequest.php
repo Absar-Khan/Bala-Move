@@ -23,15 +23,15 @@ class MoneyReceiptRequest extends FormRequest
     {
         return [
             'booking_id' => 'required|string|max:255|exists:bookings,id',
-            'name' => 'required|string|max:255',
-            'move_from' => 'required|string|max:255',
-            'move_to' => 'required|string|max:255',
-            'payment_type' => 'required|string|in:advance,part,full',
-            'payment_amount' => 'required|numeric|min:0',
+            'name' => 'nullable|string|max:255',
+            'move_from' => 'nullable|string|max:255',
+            'move_to' => 'nullable|string|max:255',
+            'payment_type' => 'nullable|string|in:advance,part,full',
+            'payment_amount' => 'nullable|numeric|min:0',
             'blance' => 'nullable|numeric|min:0',
-            'total' => 'required|numeric|min:0',
-            'shifting_date' => 'required|date',
-            'payment_mode' => 'required|string|in:cash,card,banktransfer,upi',
+            'total' => 'nullable|numeric|min:0',
+            'shifting_date' => 'nullable|date',
+            'payment_mode' => 'nullable|string|in:cash,card,banktransfer,upi',
             'mobile_no' => 'nullable|string|max:15',
 
         ];
