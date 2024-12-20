@@ -19,15 +19,10 @@
                             <th>To</th>
                             <th>Moving Date</th>
                             <th>Status</th>
-<<<<<<< HEAD
+
                             <th>Action</th>
 
-                            {{-- <th>Make Signature</th>
-=======
-                            <th>Make Signature</th>
->>>>>>> a8dba96 (Set Bill, and Other pages Multiple data aallow to company)
-                            <th>PreView</th>
-                            <th>Download</th> --}}
+
                         </tr>
 
 
@@ -53,7 +48,7 @@
                                     </button>
                                 </td>
                                 <td>
-<<<<<<< HEAD
+
                                     <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
                                         data-bs-target="#moreOptionsModal__{{ $item->id }}">
                                         <i class="fa fa-plus"></i>
@@ -137,46 +132,19 @@
                                     </div>
                                 </div>
                             </div>
-                            {{-- <td>
-=======
-                                    <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
-                                        data-bs-target="#receiptModal__{{ $item->id }}">
-                                        <i class="fa fa-signature"></i>
-                                        CUSTOMER SIGN</button>
-                                </td>
-                                <div class="modal fade" id="receiptModal__{{ $item->id }}" tabindex="-1"
-                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                    <div class="modal-dialog">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h5 class="modal-title" id="exampleModalLabel">Share Money Receipt</h5>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                    aria-label="Close"></button>
-                                            </div>
-                                            <div class="modal-body">
 
-                                                <a href="#" class="btn btn-success"
-                                                    onclick="shareViaWhatsAppCustomer('{{ $item->id }}')">
-                                                    <i class="fab fa-whatsapp"></i>
-                                                    WhatsApp
-                                                </a>
-
-                                                {{-- <a href="#" class="btn btn-secondary">
-                                        <i class="fas fa-envelope"></i>
-                                        Email</a> --}}
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                                 <td>
->>>>>>> a8dba96 (Set Bill, and Other pages Multiple data aallow to company)
                                     <a href="{{ route('quotations.viewPdf', $item?->id) }}" target="_blank"
                                         class="btn btn-info">PreView</a>
                                 </td>
                                 <td>
                                     <a href="{{ route('quotations.downloadPdf', $item?->id) }}" target="_blank"
                                         class="btn btn-secondary">Download</a>
-                                </td> --}}
+                                </td>
                         @endforeach
                     </tbody>
                 </x-auth.datatable>
@@ -210,7 +178,7 @@
             });
     </script>
     <script>
-<<<<<<< HEAD
+
         function shareViaWhatsAppCustomer(receiptId) {
             const domain = '{{ env('APP_URL') }}';
             const receiptUrl = `${domain}/moneyreceipts/signature/${receiptId}`; // Dynamic receipt URL
@@ -227,24 +195,8 @@ This is a request from Company. Please review the details and add your signature
             window.open(whatsappUrl, '_blank');
         }
     </script>
-=======
-    function shareViaWhatsAppCustomer(receiptId) {
-        const domain = '{{ env('APP_URL') }}';
-        const receiptUrl = `${domain}/moneyreceipts/signature/${receiptId}`;
 
-        // Custom message with the link clearly separated
-        const message =
-            `"Hello! We hope this message finds you well.
-This is a request from Company. Please review the details and add your signature at the following link: \n\n${receiptUrl}\n\nThank you for your time and cooperation!`;
 
-        // Encode the message to make it URL safe for WhatsApp
-        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
-
-        // Open WhatsApp with the formatted message
-        window.open(whatsappUrl, '_blank');
-    }
-</script>
->>>>>>> a8dba96 (Set Bill, and Other pages Multiple data aallow to company)
 
 
 </x-layouts.auth>
