@@ -23,7 +23,7 @@ class NewBookings extends Component
         if ($receiptId != null) {
             $bill = MoneyReceipt::whereId($receiptId)->first();
 
-            $companyId = $bill->booking->company->id;
+            $companyId = $bill?->booking?->company?->id;
         } else {
             $companyId = request()->company_id;
         }
