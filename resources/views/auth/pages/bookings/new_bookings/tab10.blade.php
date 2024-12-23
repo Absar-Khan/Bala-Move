@@ -2,7 +2,6 @@
   use App\Helper\BookingStatus;
   @endphp
 <x-new-bookings page-title="Tab 10">
-
     <x-auth.form form-action="{{ route('tab10s.store') }}" enctype="">
 
         <h3 style="color: red;">{{ __('Save or Quote') }}</h3>
@@ -142,17 +141,12 @@
         const quoteOption = document.getElementById('quote_option');
         const quoteForm = document.getElementById('quote_form');
         const dynamicButton = document.getElementById('dynamic_button');
-        // const amountFields = document.querySelectorAll('input[name="amounts[]"]');
         const unitFields = document.querySelectorAll('input[name="units[]"]');
-        // const totalAmountField = document.getElementById('total_amount');
         const totalUnitsField = document.getElementById('total_units');
 
-        // Initialize the form display and calculate totals
         toggleFormAndButton();
-        // calculateTotalAmounts();
         calculateTotalUnits();
 
-        // Toggle the form display and button label based on the selected option
         function toggleFormAndButton() {
             if (saveOption.checked) {
                 quoteForm.style.display = 'none';
@@ -164,47 +158,25 @@
                 localStorage.setItem('saveOrQuote', 'quote');
             }
         }
-
-        // Calculate the total for all "amounts[]" fields
-        // function calculateTotalAmounts() {
-        //     let total = 0;
-
-        //     amountFields.forEach(field => {
-        //         if (field.id !== 'total_amount') { // Skip the "Total" row
-        //             const value = parseFloat(field.value) ||
-        //             0; // Convert value to number or default to 0
-        //             total += value; // Add each value to the total
-        //         }
-        //     });
-
-        //     totalAmountField.value = total.toFixed(2);
-        // }
-
-        // Calculate the total for all "units[]" fields
         function calculateTotalUnits() {
             let total = 0;
 
             unitFields.forEach(field => {
-                if (field.id !== 'total_units') { // Skip the "Total" row
+                if (field.id !== 'total_units') {
                     const value = parseFloat(field.value) ||
-                    0; // Convert value to number or default to 0
-                    total += value; // Add each value to the total
+                    0;
+                    // alert(value)
+                    total += value;
                 }
             });
 
             totalUnitsField.value = total.toFixed(2);
         }
 
-        // Add event listeners to recalculate totals whenever an input changes
-        // amountFields.forEach(field => {
-        //     field.addEventListener('input', calculateTotalAmounts);
-        // });
-
         unitFields.forEach(field => {
             field.addEventListener('input', calculateTotalUnits);
         });
 
-        // Handle previously selected radio option
         const savedChoice = localStorage.getItem('saveOrQuote');
         if (savedChoice === 'save') {
             saveOption.checked = true;

@@ -65,7 +65,7 @@
                             <x-auth.input-field type="date" name="visit_date" id="visit_date" required="true"
                                 place="{{ __('Visit Date') }}" val="" extraclasses="mb-3"
                                 label="{{ __('Visit Date') }}"
-                                extra-attributes="min={{ \Carbon\Carbon::today()->toDateString() }}" />
+                                extra-attributes="max={{ now()->format('Y-m-d') }}" />
                         </div>
                     </div>
 

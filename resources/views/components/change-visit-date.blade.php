@@ -16,7 +16,7 @@
                 <input type="hidden" name="booking_id" id="booking_id" value="{{$itemdata->id}}">
                 <div class="modal-body">
                     <input type="date" name="visit_date" id="visit_date" value="{{ $itemdata->tab2?->visit_date }}"
-                        class="form-control" onclick="this.showPicker()" required>
+                        class="form-control" max="{{ now()->format('Y-m-d') }}" required>
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary" id="changevisitedate">Change</button>
