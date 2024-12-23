@@ -21,6 +21,7 @@ class OnsiteCreateRequest extends FormRequest
      */
     public function rules(): array
     {
+        // dd(request()->all());
         return [
             'name' => ['required', 'string', 'max:255', 'regex:/^[a-zA-Z\s]+$/'],
             'email' => ['nullable', 'email', 'max:255'],

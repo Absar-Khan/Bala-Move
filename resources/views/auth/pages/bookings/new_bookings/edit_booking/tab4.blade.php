@@ -30,7 +30,7 @@
                                     <option value="" {{ $data?->size[$index] ? 'selected' : '' }}>
                                         {{ __('Select Size') }}
                                     </option>
-                                    @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+','N/A'] as $size)
+                                    @foreach (['N/A','1BHK', '2BHK', '3BHK', '4BHK', '4BHK+'] as $size)
                                         <option value="{{ $size }}"
                                             {{ $data?->size[$index] == $size ? 'selected' : '' }}>
                                             {{ $size }}</option>

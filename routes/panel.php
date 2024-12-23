@@ -110,6 +110,7 @@ Route::group(
                 Route::post('discount/booking', 'discount')->name('discount');
                 Route::post('share', 'shareWithCustomer')->name('share_with_customer');
                 Route::post('set-permission', 'storePermissions')->name('store_permissions');
+                Route::get('destroy/{id}', 'destroy')->name('destroy');
 
 
                 Route::middleware(['booking_status'])->group(function () {
