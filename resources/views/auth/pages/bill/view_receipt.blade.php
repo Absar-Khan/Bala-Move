@@ -268,6 +268,7 @@
                             style=" width: 50%; vertical-align: top;  border-right: none;  border-top: none; border-bottom: none;">
                             <!-- Right child table -->
                             <table style=" border: none; border-collapse: collapse; border-spacing: 0;">
+                                @if($data?->freight_visibility=='exclude')
                                 <tr>
                                     <td
                                         style="
@@ -280,12 +281,18 @@
                                         FREIGHT: {{ $data?->freight_value }}
                                     </td>
                                 </tr>
+                                @endif
+
+                                @if($data?->packing_visibility=='exclude')
                                 <tr>
                                     <td
                                         style=" padding-top: 6px;
                                     padding-bottom: 6px;   border-left: none; border-right: none; ">
                                         PACKING: {{ $data?->packing_value }} </td>
                                 </tr>
+                                @endif
+
+                                @if($data?->loading_visibility=='exclude')
                                 <tr>
                                     <td
                                         style="
@@ -296,6 +303,9 @@
                    ">
                                         LOADING: {{ $data?->loading_value }}</td>
                                 </tr>
+                                @endif
+
+                                @if($data?->unloading_visibilit=='exclude')
                                 <tr>
                                     <td
                                         style="
@@ -306,6 +316,9 @@
                    ">
                                         UNLOADING: {{ $data?->unloading_value }}</td>
                                 </tr>
+                                @endif
+
+                                @if($data?->storage_visibility=='exclude')
                                 <tr>
                                     <td
                                         style="
@@ -316,6 +329,9 @@
                    ">
                                         STORAGE: {{ $data?->storage_value }}</td>
                                 </tr>
+                                @endif
+
+                                @if($data?->car_visibility=='exclude')
                                 <tr>
                                     <td
                                         style="   padding-top: 6px;
@@ -325,6 +341,7 @@
                    ">
                                         CAR: {{ $data?->car_value }}</td>
                                 </tr>
+                                @endif
                                 @php
                                     $freight = $data?->freight_value ?? 0;
                                     $packing = $data?->packing_value ?? 0;
@@ -332,14 +349,16 @@
                                     $unloading = $data?->unloading_value ?? 0;
                                     $storage = $data?->storage_value ?? 0;
                                     $car = $data?->car_value ?? 0;
-                                    // Subtotal calculation
                                     $subtotal = $freight + $packing + $loading + $unloading + $storage + $car;
 
-                                    // GST calculation
+                                    $percentage=($data?->gst_percentage ?? 0)/100;
                                     $gstPercentage = $data?->gst_percentage ?? 0;
                                     $gstAmount = ($subtotal * $gstPercentage) / 100;
-                                    // Total calculation
                                     $total = $subtotal + $gstAmount;
+
+                                    $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
+                                    $subtotalInWords = $formatter->format($subtotal);
+                                    $totalInwords=$formatter->format($total)
                                 @endphp
 
                                 <tr>
@@ -350,7 +369,7 @@
                  border-left: none;
                  border-right: none; border-bottom: none;
                    ">
-                                        <strong>Sub Total: {{ $subtotal }}</strong>
+                                        <strong>Sub Total:{{$subtotal}} {{ $subtotalInWords }} only</strong>
                                     </td>
                                 </tr>
                                 @if ($data?->gst_number)
@@ -375,6 +394,7 @@
                    ">
                                         @if ($data?->gst_percentage)
                                            GST Percentage: <strong>{{ $data?->gst_percentage }} %</strong>
+                                           <span style="float: right">{{$percentage}}</span>
                                         @endif
                                     </td>
                                 </tr>
@@ -389,7 +409,7 @@
                  border-right: none;
                  border-bottom: none;
                    ">
-                                        <strong>Total: {{ $total }}</strong>
+                                        <strong>Total:{{$total}} {{ $totalInwords }} only</strong>
                                     </td>
                                 </tr>
                             </table>

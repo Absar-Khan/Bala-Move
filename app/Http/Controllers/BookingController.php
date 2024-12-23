@@ -246,6 +246,7 @@ class BookingController extends Controller
             $bookingId = $this->_repo->store(BookingDto::fromRequest($request->validated()));
             return redirect()->route('create_booking', ['tab' => '2', 'company_id' => $company_id, 'booking_id' => $bookingId->id])->with('success', 'Booking successfully created.');
         } catch (\Throwable $th) {
+            dd($th);
             return redirect()->route('create_booking', ['tab' => "1", 'company_id' => $company_id])->with('error', 'Something went wrong. Please try again.');
         }
     }
