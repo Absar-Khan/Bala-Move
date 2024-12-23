@@ -16,10 +16,11 @@
                             <x-auth.employee-list label="" />
                         </div>
                     </div>
+                    {{-- @dd($data->date) --}}
                     <div class="row mt-3">
                         <div class="col-md-12">
                             <x-auth.input-field type="date" name="reminder_date" id="date" required="true"
-                                place="{{ __('Reminder Date') }}" val="{{ $data?->date }}" extraclasses=""
+                                place="{{ __('Reminder Date') }}" val="{{\Carbon\Carbon::parse($data->date)->format('Y-m-d')}}" extraclasses=""
                                 label="{{ __('Reminder Date') }}" />
                         </div>
                     </div>

@@ -82,6 +82,7 @@ class BookingController extends Controller
         try {
             $data['all'] = $this->_repo->getBookingsCountByDate();
             $bookingsCount = $this->_repo->getBookingsCountByDate();
+            // dd($bookingsCount);
 
             return view($this->_directory . '.confirm_bookings', compact('data', 'bookingsCount'));
         } catch (\Throwable $th) {

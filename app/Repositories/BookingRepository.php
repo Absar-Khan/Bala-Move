@@ -102,7 +102,7 @@ class BookingRepository
 
         for ($i = -1; $i <= 5; $i++) {
             $date = Carbon::today()->addDays($i);
-            $formattedDate = $date->format('d-m-Y');
+            $formattedDate = $date->format('Y-m-d');
 
             $count = $this->_model
                 ->where('status', BookingStatus::CONFIRM->value)
