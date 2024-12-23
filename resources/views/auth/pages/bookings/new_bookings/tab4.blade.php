@@ -37,7 +37,7 @@
                                     <option value="" {{ $booking?->tab4?->size[$index] ? 'selected' : '' }}>
                                         {{ __('Select Size') }}
                                     </option>
-                                    @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+','N/A'] as $size)
+                                    @foreach (['N/A','1BHK', '2BHK', '3BHK', '4BHK', '4BHK+'] as $size)
                                         <option value="{{ $size }}" {{ $booking?->tab4?->size[$index] == $size ? 'selected' : '' }}>
                                             {{ $size }}
                                         </option>
@@ -120,7 +120,7 @@
                                 <label for="size_new">{{ __('Size') }}</label>
                                 <select name="size[]" id="size_new" class="form-control">
                                     <option value="" selected>{{ __('Select Size') }}</option>
-                                    @foreach (['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+','N/A'] as $size)
+                                    @foreach (['N/A','1BHK', '2BHK', '3BHK', '4BHK', '4BHK+'] as $size)
                                         <option value="{{ $size }}">{{ $size }}</option>
                                     @endforeach
                                 </select>

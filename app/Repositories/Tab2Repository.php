@@ -71,7 +71,9 @@ class Tab2Repository
         $result = $this->checkRecord($id);
         $records = $this->get_by_column_single($this->_model, ['booking_id' => $id]);
         $dataArray = $data->toArray();
-
+        if(!isset($records)){
+        return null;
+        }
         if (isset($records)) {
             $updateData = [
                 'moving_date' => $dataArray['moving_date'],
@@ -79,6 +81,7 @@ class Tab2Repository
             ];
             return $records->update($updateData);
         }
+
 
         return $result->update($dataArray);
     }

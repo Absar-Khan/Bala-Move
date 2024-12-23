@@ -32,7 +32,9 @@
     </div>
 
     <x-auth.card card-header="{{ $data?->company?->name }}" card-title-class="text-danger">
-
+        <p>
+        <strong class="text-danger">Company Owner:</strong> {{ $data?->company?->owner_name ?? 'N/A' }}
+    </p>
         <x-slot:header-custom>
             <div class="d-flex justify-content-start gap-2">
                 <x-booking-status :itemdata="$data" />
@@ -100,8 +102,8 @@
                     <x-auth.employee-list label="" />
                     {{-- <x-auth.input-button btn-class="mb-3 mt-2" btn-type="button" btn-value="{{ __('Tag') }}"
                     id="submitBtn" /> --}}
-                    <button class=" btn btn-primary mb-3 mt-2" type="button"
-                        id="submitBtn"><i class="bi bi-person-plus"></i>{{ __('Tag') }}</button>
+                    <button class=" btn btn-primary mb-3 mt-2" type="button" id="submitBtn"><i
+                            class="bi bi-person-plus"></i>{{ __('Tag') }}</button>
 
                 </form>
             </x-slot>
@@ -132,25 +134,32 @@
 
                     @if ($data->status === BookingStatus::ONSITE->value)
                         <div class="col-md-3 text-md-end">
-                            <div class="text-muted" style="font-size: 20px;"> <i class="bi bi-geo-alt"></i> Visit Date</div>
+                            <div class="text-muted" style="font-size: 20px;"> <i class="bi bi-geo-alt"></i> Visit Date
+                            </div>
                             <strong style="font-size: 20px;"><x-change-visit-date :itemdata="$data"
                                     changevisitdate="true" /></strong>
                         </div>
                     @endif
                 </div>
-                @if ($data->status === BookingStatus::ONSITE->value)
-                    <div class="row mt-3">
-                        <div class="col-md-12">
-                            <div class="text-muted">Full Address</div>
-                            <strong class="text-black">
-                                {{ $data?->address ?? '-' }}
-                            </strong>
-                        </div>
-                    </div>
-                @endif
+
             </x-auth.card>
         </div>
     </div>
+    @if ($data->status === BookingStatus::ONSITE->value)
+        <x-auth.card card-header="Full Address" card-title-class="text-danger">
+
+
+            <div class="row mt-3">
+                <div class="col-md-12">
+
+                    <strong class="text-black">
+                        {{ $data?->address ?? '-' }}
+                    </strong>
+                </div>
+            </div>
+
+        </x-auth.card>
+    @endif
     @if ($data->status !== BookingStatus::ONSITE->value)
 
 
@@ -1534,7 +1543,7 @@
             <div class="mb-3">
                 @if (!empty($data?->tab10?->particulars))
                     <div id="quote_form"
-                        style="display: {{ $data?->tab10?->save_or_quote === 'quote' ? 'block' : 'none' }};">
+                        style="display: {{ $data?->tab10?->save_or_quote === BookingStatus::QUOTED->value ? 'block' : 'none' }};">
                         <div class="row">
                             <div id="quote-wrapper">
 
@@ -1548,11 +1557,11 @@
 
                                     </div>
                                     <div class="col-md-3 text-center">
-                                        <div class="text-muted">{{ __('Amount') }}</div>
+                                        <div class="text-muted">{{ __('Unit') }}</div>
 
                                     </div>
                                     <div class="col-md-3 text-center">
-                                        <div class="text-muted">{{ __('Unit') }}</div>
+                                        <div class="text-muted">{{ __('Amount') }}</div>
 
                                     </div>
                                 </div>
@@ -1567,12 +1576,12 @@
                                         <div class="col-md-3 text-center">
 
                                             <strong
-                                                class="text-black">{{ $data?->tab10?->units[$index] ?? '-' }}</strong>
+                                                class="text-black">{{ $data?->tab10?->amounts[$index] ?? '-' }}</strong>
                                         </div>
                                         <div class="col-md-3 text-center">
 
                                             <strong
-                                                class="text-black">{{ $data?->tab10?->amounts[$index] ?? '-' }}</strong>
+                                                class="text-black">{{ $data?->tab10?->units[$index] ?? '-' }}</strong>
                                         </div>
                                     </div>
                                 @endforeach
@@ -1592,7 +1601,7 @@
             <x-slot:header-custom>
                 <a href="{{ route('reminder.create', $data->id) }}" class="btn btn-primary text-white"
                     rel="noopener noreferrer">
-                   <i class="bi bi-alarm"></i> New Reminder</a>
+                    <i class="bi bi-alarm"></i> New Reminder</a>
             </x-slot>
 
             <x-auth.datatable>
@@ -1679,6 +1688,7 @@
                 <tbody>
 
                     @foreach ($data?->moneyReceipt as $item)
+
                     <tr>
                     <td>{{$item?->receipt_number ? $item?->receipt_number : '--'}}</td>
                     <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
@@ -1691,6 +1701,7 @@
                         <x-share-job-number-detail :itemdatacustomer="$item" type="moneyreceipt"/>
                     </td>
                     </tr>
+
                     @endforeach
                 </tbody>
             </x-auth.datatable>
@@ -1710,17 +1721,19 @@
                 <tbody>
 
                     @foreach ($data->billinvoice as $item)
-                    @if($item?->type=='bill')
-                    <tr>
-                    <td>{{$item?->number ? $item?->number : '--'}}</td>
-                    <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
-                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
-                    @foreach ($item?->booking?->representative as $item)
-                    <td>{{$item?->user?->name ? $item?->user?->name : '--'}}</td>
-                    @endforeach
-                    <td><a href="#" class="btn btn-primary">Share</a></td>
-                </tr>
-                @endif
+                        @if ($item?->type == 'bill')
+                            <tr>
+                                <td>{{ $item?->number ? $item?->number : '--' }}</td>
+                                <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
+                                </td>
+                                <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
+                                </td>
+                                @foreach ($item?->booking?->representative as $item)
+                                    <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
+                                @endforeach
+                                <td><a href="#" class="btn btn-primary">Share</a></td>
+                            </tr>
+                        @endif
                     @endforeach
                 </tbody>
             </x-auth.datatable>
@@ -1740,6 +1753,7 @@
                 <tbody>
 
                     @foreach ($data->billinvoice as $item)
+
                     @if($item?->type=='invoice')
                     <tr>
                     <td>{{$item?->number ? $item?->number : '--'}}</td>
@@ -1751,6 +1765,7 @@
                     <td><a href="#" class="btn btn-primary">Share</a></td>
                 </tr>
                 @endif
+
                     @endforeach
                 </tbody>
             </x-auth.datatable>
@@ -1770,15 +1785,17 @@
                 <tbody>
 
                     @foreach ($data?->bilty as $item)
-                    <tr>
-                    <td>{{$item?->lr_number ? $item?->lr_number : '--'}}</td>
-                    <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
-                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
-                    @foreach ($item?->booking?->representative as $item)
-                    <td>{{$item?->user?->name ? $item?->user?->name : '--'}}</td>
-                    @endforeach
-                    <td><a href="#" class="btn btn-primary">Share</a></td>
-                </tr>
+                        <tr>
+                            <td>{{ $item?->lr_number ? $item?->lr_number : '--' }}</td>
+                            <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
+                            </td>
+                            <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
+                            </td>
+                            @foreach ($item?->booking?->representative as $item)
+                                <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
+                            @endforeach
+                            <td><a href="#" class="btn btn-primary">Share</a></td>
+                        </tr>
                     @endforeach
                 </tbody>
             </x-auth.datatable>
@@ -1799,375 +1816,28 @@
                 <tbody>
 
                     @foreach ($data?->carcondition as $item)
-                    <tr>
-                    <td>{{$item?->number ? $item?->number : '--'}}</td>
-                    <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
-                    <td>{{$item?->vehicle_type ? $item?->vehicle_type : '--'}}</td>
-                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
-                    @foreach ($item?->booking?->representative as $item)
-                    <td>{{$item?->user?->name ? $item?->user?->name : '--'}}</td>
-                    @endforeach
-                    <td><a href="#" class="btn btn-primary">Share</a></td>
-                </tr>
+                        <tr>
+                            <td>{{ $item?->number ? $item?->number : '--' }}</td>
+                            <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
+                            </td>
+                            <td>{{ $item?->vehicle_type ? $item?->vehicle_type : '--' }}</td>
+                            <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
+                            </td>
+                            @foreach ($item?->booking?->representative as $item)
+                                <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
+                            @endforeach
+                            <td><a href="#" class="btn btn-primary">Share</a></td>
+                        </tr>
                     @endforeach
                 </tbody>
             </x-auth.datatable>
         </x-auth.card>
 
-        {{-- <x-auth.card> --}}
-            {{-- Bill Details --}}
-            {{-- @if ($data?->billinvoice && $data?->billinvoice->count())
-                <div class="payment-section">
-                    <h3 class="section-title text-black">Bill Payment Details</h3>
-                    <div class="payment-details">
-                        @foreach ($data->billinvoice as $bill)
-                            @if ($bill->type == 'bill')
-                                <div class="row mb-4">
-                                    <div class="col-md-3">
-                                        <p><strong class="text-black">Bill Number:</strong>
-                                            {{ $bill?->number ?? '-' }}</p>
-                                        <p><strong class="text-black">Date:</strong> {{ $bill?->date ?? '-' }}</p>
-                                    </div>
 
-                                    <div class="col-md-3">
-                                        <p><strong class="text-black">Freight Visibility:</strong>
-                                            {{ $bill?->freight_visibility ?? '-' }}
-                                        </p>
-                                        <p><strong class="text-black">Freight Value:</strong>
-                                            {{ $bill?->freight_value ?? '-' }}</p>
-                                        <p><strong class="text-black">Packing Visibility:</strong>
-                                            {{ $bill?->packing_visibility ?? '-' }}
-                                        </p>
-                                        <p><strong class="text-black">Packing Value:</strong>
-                                            {{ $bill?->packing_value ?? '-' }}</p>
-                                        <p><strong class="text-black">Loading Visibility:</strong>
-                                            {{ $bill?->loading_visibility ?? '-' }}
-                                        </p>
-                                        <p><strong class="text-black">Loading Value:</strong>
-                                            {{ $bill?->loading_value ?? '-' }}</p>
-                                    </div>
-
-                                    <div class="col-md-3">
-                                        <p><strong class="text-black">Unpacking Visibility:</strong>
-                                            {{ $bill?->unpacking_visibility ?? '-' }}</p>
-                                        <p><strong class="text-black">Unpacking Value:</strong>
-                                            {{ $bill?->unpacking_value ?? '-' }}</p>
-                                        <p><strong class="text-black">Insurance Visibility:</strong>
-                                            {{ $bill?->insurance_visibility ?? '-' }}</p>
-                                        <p><strong class="text-black">Insurance Value:</strong>
-                                            {{ $bill?->insurance_value ?? '-' }}</p>
-                                    </div>
-                                </div>
-                                <hr>
-                            @elseif($bill->type == 'invoice')
-                                <h3 class="section-title text-black">Invoice Payment Details</h3>
-                                <div class="row mb-4">
-                                    <div class="col-md-3">
-                                        <p><strong class="text-black">Bill Number:</strong>
-                                            {{ $bill?->number ?? '-' }}</p>
-                                        <p><strong class="text-black">Date:</strong> {{ $bill?->date ?? '-' }}</p>
-                                    </div>
-
-                                    <div class="col-md-3">
-                                        <p><strong class="text-black">Freight Visibility:</strong>
-                                            {{ $bill?->freight_visibility ?? '-' }}
-                                        </p>
-                                        <p><strong class="text-black">Freight Value:</strong>
-                                            {{ $bill?->freight_value ?? '-' }}</p>
-                                        <p><strong class="text-black">Packing Visibility:</strong>
-                                            {{ $bill?->packing_visibility ?? '-' }}
-                                        </p>
-                                        <p><strong class="text-black">Packing Value:</strong>
-                                            {{ $bill?->packing_value ?? '-' }}</p>
-                                        <p><strong class="text-black">Loading Visibility:</strong>
-                                            {{ $bill?->loading_visibility ?? '-' }}
-                                        </p>
-                                        <p><strong class="text-black">Loading Value:</strong>
-                                            {{ $bill?->loading_value ?? '-' }}</p>
-                                    </div>
-
-                                    <div class="col-md-3">
-                                        <p><strong class="text-black">Unpacking Visibility:</strong>
-                                            {{ $bill?->unpacking_visibility ?? '-' }}</p>
-                                        <p><strong class="text-black">Unpacking Value:</strong>
-                                            {{ $bill?->unpacking_value ?? '-' }}</p>
-                                        <p><strong class="text-black">Insurance Visibility:</strong>
-                                            {{ $bill?->insurance_visibility ?? '-' }}</p>
-                                        <p><strong class="text-black">Insurance Value:</strong>
-                                            {{ $bill?->insurance_value ?? '-' }}</p>
-                                    </div>
-
-                                    <div class="col-md-3">
-                                        <p><strong class="text-black">GST Visibility:</strong>
-                                            {{ $bill?->gst_visibility ?? '-' }}</p>
-                                        <p><strong class="text-black">GST Percentage:</strong>
-                                            {{ $bill?->gst_percentage ?? '-' }}</p>
-                                        <p><strong class="text-black">Payment Type:</strong>
-                                            {{ $bill?->payment_type ?? '-' }}</p>
-                                    </div>
-                                </div>
-                                <hr>
-                            @endif
-                        @endforeach
-                    </div>
-                </div>
-            @endif --}}
-
-            {{-- Bilty Details --}}
-            {{-- @if ($data?->bilty)
-                <div class="payment-section">
-                    <h3 class="section-title text-black">Bilty Payment Details</h3>
-                    @foreach ($data?->bilty as $item)
-                        <div class="payment-details">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <p><strong class="text-black">Freight:</strong> {{ $item?->freight ?? '-' }}</p>
-                                    <p><strong class="text-black">To Pay:</strong> {{ $item?->to_pay ?? '-' }}</p>
-                                    <p><strong class="text-black">To Be Paid At:</strong>
-                                        {{ $item?->payable_at ?? '-' }}</p>
-                                    <p><strong class="text-black">Paid:</strong> {{ $item?->paid ?? '-' }}</p>
-                                    <p><strong class="text-black">Packing Charges:</strong>
-                                        {{ $item?->packing ?? '-' }}</p>
-                                    <p><strong class="text-black">Loading Charges:</strong>
-                                        {{ $item?->loading ?? '-' }}</p>
-                                </div>
-                                <div class="col-md-6">
-
-                                    <p><strong class="text-black">Unloading Charges:</strong>
-                                        {{ $item?->unloading ?? '-' }}</p>
-                                    <p><strong class="text-black">ST Charges:</strong> {{ $item?->st_charge ?? '-' }}
-                                    </p>
-                                    <p><strong class="text-black">GST Charges:</strong>
-                                        {{ $item?->gst_charge ?? '-' }}</p>
-                                    <p><strong class="text-black">Other Charges:</strong>
-                                        {{ $item?->other_charges ?? '-' }}</p>
-                                    <p><strong class="text-black">GST Payable By:</strong>
-                                        {{ $item?->gst_payable ?? '-' }}</p>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            @endif --}}
-
-        {{-- </x-auth.card> --}}
     @endif
 
 
-    {{-- @if ($data->status === BookingStatus::COMPLETED->value || $data->status === BookingStatus::CONFIRM->value) --}}
-        {{-- <x-auth.card card-header="Bill" card-title-class="text-danger">
-            @if (isset($data?->bill))
-                <ul>
 
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong>
-                        {{ $data?->bill?->name }}
-                    </li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Receipt Number:</strong>
-                        {{ $data?->bill?->receipt_number }}</li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Move From:</strong>
-                        {{ $data?->bill?->move_from }}</li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Move To:</strong>
-                        {{ $data?->bill?->move_to }}
-                    </li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Payment Type:</strong>
-                        {{ $data?->bill?->payment_type }}</li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Payment Amount:</strong>
-                        {{ $data?->bill?->payment_amount }}</li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Balance:</strong>
-                        {{ $data?->bill?->blance }}
-                    </li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Total:</strong>
-                        {{ $data?->bill?->total }}
-                    </li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Shifting Date:</strong>
-                        {{ $data?->bill?->shifting_date }}</li>
-                    <li><strong style="font-weight: 700; margin-right: 10px;">Payment Mode:</strong>
-                        {{ $data?->bill?->payment_mode }}</li>
-
-                </ul>
-            @endif
-        </x-auth.card> --}}
-
-        {{-- <x-auth.card card-header="Bilty" card-title-class="text-danger">
-            @if (isset($data->bilty))
-                @foreach ($data?->bilty as $item)
-                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
-                        <div style="flex: 1; min-width: 300px;">
-                            <h3 style="margin-top: 0;">Bilty</h3>
-                            <ul>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">LR Number:</strong>
-                                    {{ $item?->lr_number }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">LR Date:</strong>
-                                    {{ $item?->lr_date }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Move From:</strong>
-                                    {{ $item?->from_location }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Move To:</strong>
-                                    {{ $item?->to_location }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Vehicle Number:</strong>
-                                    {{ $item?->vehicle_number }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Risk Carrier:</strong>
-                                    {{ $item?->risk_carrier }}</li>
-
-                            </ul>
-                        </div>
-                        <div style="flex: 1; min-width: 300px;">
-                            <h3 style="margin-top: 0;">Consignor</h3>
-                            <ul>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong>
-                                    {{ $item?->consignor_name }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Pincode:</strong>
-                                    {{ $item?->consignor_pincode }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Address:</strong>
-                                    {{ $item?->consignor_address }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Mobile:</strong>
-                                    {{ $item?->consignor_mobile }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">GST:</strong>
-                                    {{ $item?->consignor_gst }}</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
-                        <div style="flex: 1; min-width: 300px;">
-                            <h3 style="margin-top: 0;">Consignee</h3>
-                            <ul>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Consignee Name:</strong>
-                                    {{ $item?->consignee_name }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Pincode:</strong>
-                                    {{ $item?->consignee_pincode }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Address:</strong>
-                                    {{ $item?->consignee_address }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">City:</strong>
-                                    {{ $item?->consignee_city }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Mobile:</strong>
-                                    {{ $item?->consignee_mobile }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">GST:</strong>
-                                    {{ $item?->consignee_gst }}</li>
-                            </ul>
-                        </div>
-                        <div style="flex: 1; min-width: 300px;">
-                            <h3 style="margin-top: 0;">Good Details</h3>
-                            <ul>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Description:</strong>
-                                    {{ $item?->goods_description }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Actual Weight:</strong>
-                                    {{ $item?->actual_weight }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Charged Weight:</strong>
-                                    {{ $item?->charged_weight }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Weight Unit:</strong>
-                                    {{ $item?->weight_unit }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Private Marks:</strong>
-                                    {{ $item?->private_marks }}</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
-                        <div style="flex: 1; min-width: 300px;">
-                            <h3 style="margin-top: 0;">Insurance</h3>
-                            <ul>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Insurance Company:</strong>
-                                    {{ $item?->insurance_company }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Policy Number:</strong>
-                                    {{ $item?->policy_number }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Policy Date:</strong>
-                                    {{ $item?->policy_date }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Insurance Amount:</strong>
-                                    {{ $item?->insurance_amount }}</li>
-                            </ul>
-                        </div>
-
-                        <div style="flex: 1; min-width: 300px;">
-                            <h3 style="margin-top: 0;">Halting Charges</h3>
-                            <ul>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Halting Amount:</strong>
-                                    {{ $item?->halting_amount }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Halting Per Day:</strong>
-                                    {{ $item?->halting_per_day }}</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
-                        <div style="flex: 1; min-width: 300px;">
-                            <h3 style="margin-top: 0;">Payment</h3>
-                            <ul>
-
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong>
-                                    {{ $item?->name }}
-                                </li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Receipt Number:</strong>
-                                    {{ $item?->receipt_number }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Move From:</strong>
-                                    {{ $item?->move_from }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Move To:</strong>
-                                    {{ $item?->move_to }}
-                                </li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Payment Type:</strong>
-                                    {{ $item?->payment_type }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Payment Amount:</strong>
-                                    {{ $item?->payment_amount }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Balance:</strong>
-                                    {{ $item?->blance }}
-                                </li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Total:</strong>
-                                    {{ $item?->total }}
-                                </li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Shifting Date:</strong>
-                                    {{ $item?->shifting_date }}</li>
-                                <li><strong style="font-weight: 700; margin-right: 10px;">Payment Mode:</strong>
-                                    {{ $item?->payment_mode }}</li>
-
-                            </ul>
-                        </div>
-                    </div>
-                @endforeach
-            @endif
-        </x-auth.card> --}}
-
-        {{-- <x-auth.card card-header="Car Condition" card-title-class="text-danger">
-            @if (isset($data->carcondition))
-                @foreach ($data?->carcondition as $item)
-                    <ul>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Name:</strong> {{ $item->name }}
-                        </li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Receipt Number:</strong>
-                            {{ $item?->from }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Move From:</strong>
-                            {{ $item?->to }}
-                        </li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Move To:</strong>
-                            {{ $item?->mobile_number }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Email ID:</strong>
-                            {{ $item?->email_id }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Date:</strong> {{ $item?->date }}
-                        </li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Vehicle Type:</strong>
-                            {{ $item?->vehicle_type }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Brand Name:</strong>
-                            {{ $item?->brand_name }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Vehicle Number:</strong>
-                            {{ $item?->vehicle_number }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Color:</strong> {{ $item?->color }}
-                        </li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Kilometres:</strong>
-                            {{ $item?->kilometres }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">PUC:</strong> {{ $item?->puc }}
-                        </li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">RC:</strong> {{ $item?->rc }}
-                        </li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Insurance:</strong>
-                            {{ $item?->insurance }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Dent/Other Details:</strong>
-                            {{ $item?->dent_or_other_details }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Owner Note:</strong>
-                            {{ $item?->owner_note }}</li>
-                        <li><strong style="font-weight: 700; margin-right: 10px;">Status:</strong>
-                            {{ $item?->status }}
-                        </li>
-
-                    </ul>
-                @endforeach
-            @endif
-        </x-auth.card> --}}
-    {{-- @endif --}}
 
     @if ($data->status === BookingStatus::SAVED->value || $data->status === BookingStatus::QUOTED->value)
         <div id="discount">
@@ -2214,7 +1884,7 @@
                 <div class="text-muted">No reviews available.</div>
             @endif
         </x-auth.card>
-     @endif
+    @endif
 </x-layouts.auth>
 <script>
     document.addEventListener('DOMContentLoaded', function() {

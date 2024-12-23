@@ -224,6 +224,9 @@ class BookingRepository
         $dataArr['moving_date'] = $dataArr['shift_date'];
         $tab2Dto = Tab2Dto::fromRequest($dataArr);
         $updatedRecord = $this->tab2Repository->update($id, $tab2Dto);
+        if($updatedRecord== null){
+            $booking->tab2()->create($tab2Dto->toArray());
+        }
         $reminderDto = ReminderDto::fromRequest($dataArr);
         if (isset($reminderDto) && !empty($reminderDto->booking_id) && !empty($reminderDto->reminder_date)) {
             $updatedRecord = $this->reminder->update($id, $reminderDto);
@@ -246,7 +249,6 @@ class BookingRepository
      */
     public function update($id, $data)
     {
-
         $result = $this->checkRecord($id);
         $dataArray = $data->toArray();
         $booking = $result->update($dataArray);
@@ -256,6 +258,7 @@ class BookingRepository
 
     public function change_status($data)
     {
+        // dd($data);
         $booking = $this->checkRecord($data['booking_id']);
 
         $requiredStages = [
@@ -282,7 +285,7 @@ class BookingRepository
                 throw new InvalidStageException(
                     "Cannot change status to COMPLETED unless the status is QUOTED or CONFIRM.",
                     [
-                        'tab' => $booking->stage + 1,
+                        'tab' => $booking->stage,
                         'booking_id' => $booking->id,
                         'company_id' => $booking->company_id
                     ]
@@ -304,7 +307,6 @@ class BookingRepository
                 );
             }
         }
-
         $booking->status = $statusChange;
         if (isset($data['discount'])) {
             $booking->discount = $data['discount'];
@@ -430,6 +432,7 @@ class BookingRepository
      */
     public function destroy($id)
     {
+        // dd($id);
         $result = $this->checkRecord($id);
         return $result->delete();
     }
