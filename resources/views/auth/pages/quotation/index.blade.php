@@ -26,7 +26,9 @@
                     </thead>
                     <tbody>
                         @foreach ($data['all'] as $key => $item)
-                            <tr>
+                        {{-- @dd($item?->status) --}}
+                            @if ($item?->status != BookingStatus::NEW || $item?->status == BookingStatus::ONSITE)
+                               <tr>
                                 <td><a href="{{ route('bookings.show', $item?->id) }}">{{ $item?->job_no }}</a></td>
                                 <td>
                                     <span class="badge bg-primary">
@@ -81,6 +83,9 @@
                                         class="btn btn-secondary">Download</a>
                                 </td>
                             </tr>
+
+                            @endif
+
                         @endforeach
                     </tbody>
                 </x-auth.datatable>
@@ -119,17 +124,14 @@
         const domain = '{{ env('APP_URL') }}';
         const receiptUrl = `${domain}/moneyreceipts/signature/${receiptId}`;
 
-        // Custom message with the link clearly separated
         const message =
             `"Hello! We hope this message finds you well.
 
 This is a request from Company. Please review the details and add your signature at the following link: \n\n${receiptUrl}\n\nThank you for your time and cooperation!`;
 
-        // Encode the message to make it URL safe for WhatsApp
         const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
 
 
-        // Open WhatsApp with the formatted message
         window.open(whatsappUrl, '_blank');
     }
 </script>

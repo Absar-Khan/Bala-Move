@@ -19,7 +19,7 @@
                             <th>Moving Date</th>
                             <th>Visit Date</th>
                             <th>Status</th>
-                            {{-- <th>Action</th> --}}
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -37,14 +37,14 @@
                                 <td>
                                     <x-booking-status :itemdata="$item" />
                                 </td>
-                                {{-- <td>
+                                <td>
                                     <a href="{{ route('bookings.onsite_edit', ['id' => $item->id]) }}"
                                         class="btn btn-secondary">
                                         Edit
                                     </a>
 
 
-                                </td> --}}
+                                </td>
 
                             </tr>
                             {{-- <div class="modal fade" id="moreOptionsModal__{{ $item->id }}" tabindex="-1"

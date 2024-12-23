@@ -40,7 +40,7 @@
                                           details.</h3>
                                       <label style="color: #FA4216">
                                         Please close this window to <a
-                                              href="{{ route('welcome') }}"
+                                              href="{{ route('auth') }}"
                                               style="color: #FA4216; text-decoration: underline;">exit</a>
 
                                       </label>

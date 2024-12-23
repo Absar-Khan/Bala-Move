@@ -1428,40 +1428,46 @@
 
         @endif
         @if (isset($data) && isset($data->tab7))
-
-            <div class="row">
-                @if (!empty($data?->tab7['services']))
-                    @foreach ($data?->tab7['services'] as $index => $service)
-                        <div class="row mb-2">
-                            <div class="col-md-3">
-                                <div class="text-muted">Service Type</div>
-                                <strong>
-                                    {{ ucfirst(str_replace('_', ' ', $service)) }}
-                                </strong>
-                            </div>
-                            <div class="col-md-3 text-center">
-                                <div class="text-muted">Amount</div>
-                                <strong>
-                                    {{ $data?->tab7['amounts'][$index] ?? '---' }}
-                                </strong>
-                            </div>
-                            <div class="col-md-3 text-md-end">
-                                <div class="text-muted">Quantity</div>
-                                <strong>
-                                    {{ $data?->tab7['quantities'][$index] ?? '---' }}
-                                </strong>
-                            </div>
-                            <div class="col-md-3 text-md-end">
-                                <div class="text-muted">Notes</div>
-                                <strong>
-                                    {{ $data?->tab7['notes'][$index] ?? '---' }}
-                                </strong>
-                            </div>
-                        </div>
-                    @endforeach
-                @else
-                    <div class="text-muted">No additional services selected.</div>
-                @endif
+            <div class="card mb-4">
+                <div class="card-header btn-primary text-white">
+                    <h5 class="mb-0 text-white">Additional Services</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        @if (!empty($data?->tab7['services']))
+                            @foreach ($data?->tab7['services'] as $index => $service)
+                                <div class="row mb-2">
+                                    <div class="col-md-3">
+                                        <div class="text-muted">Service Type</div>
+                                        <strong>
+                                            {{ ucfirst(str_replace('_', ' ', $service)) }}
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-3 text-center">
+                                        <div class="text-muted">Amount</div>
+                                        <strong>
+                                            {{ $data?->tab7['amounts'][$index] ?? '---' }}
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-3 text-md-end">
+                                        <div class="text-muted">Quantity</div>
+                                        <strong>
+                                            {{ $data?->tab7['quantities'][$index] ?? '---' }}
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-3 text-md-end">
+                                        <div class="text-muted">Notes</div>
+                                        <strong>
+                                            {{ $data?->tab7['notes'][$index] ?? '---' }}
+                                        </strong>
+                                    </div>
+                                </div>
+                            @endforeach
+                        @else
+                            <div class="text-muted">No additional services selected.</div>
+                        @endif
+                    </div>
+                </div>
             </div>
         @endif
 

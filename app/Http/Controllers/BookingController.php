@@ -137,11 +137,11 @@ class BookingController extends Controller
     }
     public function onsite_update(OnsiteCreateRequest $request, $id)
     {
+        // dd($request->validated());
         try {
             $this->_repo->onsite_update(OnsiteDto::fromRequest($request->validated()), $id);
             return redirect()->route($this->_route . '.onsite')->with('success', 'Onsite form Updated');
         } catch (\Throwable $th) {
-            dd($th);
             return redirect()->route($this->_route . '.onsite')->with('error', 'Something went wrong..');
         }
     }
@@ -246,7 +246,6 @@ class BookingController extends Controller
             $bookingId = $this->_repo->store(BookingDto::fromRequest($request->validated()));
             return redirect()->route('create_booking', ['tab' => '2', 'company_id' => $company_id, 'booking_id' => $bookingId->id])->with('success', 'Booking successfully created.');
         } catch (\Throwable $th) {
-            dd($th);
             return redirect()->route('create_booking', ['tab' => "1", 'company_id' => $company_id])->with('error', 'Something went wrong. Please try again.');
         }
     }
@@ -408,11 +407,11 @@ class BookingController extends Controller
     {
         try {
             $this->_repo->destroy($id);
-            return redirect()->route($this->_route . '.index')->with('success', 'Deleted succesfully');
+            return redirect()->back()->with('success', 'Deleted succesfully');
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage(); // Get the exception message
-                return redirect()->route($this->_route . '.index')->with('error', $message);
+                return redirect()->back()->with('error', $message);
             } else {
                 return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
             }
