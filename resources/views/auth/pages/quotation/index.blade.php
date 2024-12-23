@@ -19,15 +19,10 @@
                             <th>To</th>
                             <th>Moving Date</th>
                             <th>Status</th>
-
-                            <th>Action</th>
-
-
+                            <th>Make Signature</th>
+                            <th>PreView</th>
+                            <th>Download</th>
                         </tr>
-
-
-
-
                     </thead>
                     <tbody>
                         @foreach ($data['all'] as $key => $item)
@@ -48,91 +43,31 @@
                                     </button>
                                 </td>
                                 <td>
-
-                                    <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
-                                        data-bs-target="#moreOptionsModal__{{ $item->id }}">
-                                        <i class="fa fa-plus"></i>
-                                        MORE OPTIONS
-                                    </button>
+                                    <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                        data-bs-target="#receiptModal__{{ $item->id }}">
+                                        <i class="fa fa-signature"></i>
+                                        CUSTOMER SIGN</button>
                                 </td>
-                            </tr>
-                            {{-- more options modal --}}
-                            <div class="modal fade" id="moreOptionsModal__{{ $item->id }}" tabindex="-1"
-                                aria-labelledby="moreOptionsLabel" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="moreOptionsLabel">Options</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <div class="d-flex flex-wrap justify-content-center"
-                                                style="background-color: #ffff; padding: 20px;">
-                                                <a href="{{ route('moneyreceipts.edit', $item->id) }}"
-                                                    class="btn btn-light m-2">
-                                                    <i class="fa fa-edit"></i>
-                                                    Edit</a>
-                                                <a href="{{ route('moneyreceipts.destroy', $item->id) }}"
-                                                    class="btn btn-light m-2">
-                                                    <i class="fa fa-trash"></i>
-                                                    Cancel</a>
-                                                <a href="{{ route('moneyreceipts.show', $item->id) }}"
-                                                    class="btn btn-light m-2">
-                                                    <i class="fa fa-eye"></i>
-                                                    Details</a>
-
-                                                <a href="{{ route('moneyreceipts.receipt', $item->id) }}"
-                                                    class="btn btn-light m-2">
-                                                    <i class="fa fa-eye"></i>
-                                                    view receipt</a>
-
-                                                <a href="{{ route('moneyreceipts.viewPdf', $item->id) }}"
-                                                    target="_blank" class="btn btn-light m-2">
-                                                    <i class="fa fa-eye"></i> View PDF
-                                                </a>
-                                                <a href="{{ route('moneyreceipts.downloadPdf', $item->id) }}"
-                                                    class="btn btn-light m-2">
-                                                    <i class="fa fa-download"></i> Download PDF
-                                                </a>
-
-                                                <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
-                                                    data-bs-target="#receiptModal__{{ $item->id }}">
-                                                    <i class="fa fa-signature"></i>
-                                                    CUSTOMER SIGN</button>
-
+                                <div class="modal fade" id="receiptModal__{{ $item->id }}" tabindex="-1"
+                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="exampleModalLabel">Share Money Receipt</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="Close"></button>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- signature modal --}}
+                                            <div class="modal-body">
 
-                            <div class="modal fade" id="receiptModal__{{ $item->id }}" tabindex="-1"
-                                aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="exampleModalLabel">Share Money Receipt</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body">
+                                                <a href="#" class="btn btn-success"
+                                                    onclick="shareViaWhatsAppCustomer('{{ $item->id }}')">
+                                                    <i class="fab fa-whatsapp"></i>
+                                                    WhatsApp
+                                                </a>
 
-                                            <a href="#" class="btn btn-success"
-                                                onclick="shareViaWhatsAppCustomer('{{ $item->id }}')">
-                                                <i class="fab fa-whatsapp"></i>
-                                                WhatsApp
-                                            </a>
-
-                                            {{-- <a href="#" class="btn btn-secondary">
+                                                {{-- <a href="#" class="btn btn-secondary">
                                         <i class="fas fa-envelope"></i>
                                         Email</a> --}}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
                                             </div>
                                         </div>
                                     </div>
@@ -145,6 +80,7 @@
                                     <a href="{{ route('quotations.downloadPdf', $item?->id) }}" target="_blank"
                                         class="btn btn-secondary">Download</a>
                                 </td>
+                            </tr>
                         @endforeach
                     </tbody>
                 </x-auth.datatable>
@@ -178,25 +114,22 @@
             });
     </script>
     <script>
+    function shareViaWhatsAppCustomer(receiptId) {
+        const domain = '{{ env('APP_URL') }}';
+        const receiptUrl = `${domain}/moneyreceipts/signature/${receiptId}`;
 
-        function shareViaWhatsAppCustomer(receiptId) {
-            const domain = '{{ env('APP_URL') }}';
-            const receiptUrl = `${domain}/moneyreceipts/signature/${receiptId}`; // Dynamic receipt URL
-
-            // Custom message with the link clearly separated
-            const message =
-                `"Hello! We hope this message finds you well.
+        // Custom message with the link clearly separated
+        const message =
+            `"Hello! We hope this message finds you well.
 This is a request from Company. Please review the details and add your signature at the following link: \n\n${receiptUrl}\n\nThank you for your time and cooperation!`;
 
-            // Encode the message to make it URL safe for WhatsApp
-            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        // Encode the message to make it URL safe for WhatsApp
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
 
-            // Open WhatsApp with the formatted message
-            window.open(whatsappUrl, '_blank');
-        }
-    </script>
-
-
+        // Open WhatsApp with the formatted message
+        window.open(whatsappUrl, '_blank');
+    }
+</script>
 
 
 </x-layouts.auth>
