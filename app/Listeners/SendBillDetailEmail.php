@@ -24,8 +24,9 @@ class SendBillDetailEmail
     public function handle(ShareBillDetail $event): void
     {
         $booking = $event->booking;
+        $type = $event->type;
 
         Mail::to($booking?->email)
-            ->send(new ShareBillDetailEmail($booking));
+            ->send(new ShareBillDetailEmail($booking,$type));
     }
 }

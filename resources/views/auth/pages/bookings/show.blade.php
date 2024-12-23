@@ -1688,18 +1688,20 @@
                 <tbody>
 
                     @foreach ($data?->moneyReceipt as $item)
-                        <tr>
-                            <td>{{ $item?->receipt_number ? $item?->receipt_number : '--' }}</td>
-                            <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
-                            </td>
-                            <td>{{ $item?->payment_type ? $item?->payment_type : '--' }}</td>
-                            <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
-                            </td>
-                            @foreach ($item?->booking?->representative as $item)
-                                <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
-                            @endforeach
-                            <td><a href="#" class="btn btn-primary">Share</a></td>
-                        </tr>
+
+                    <tr>
+                    <td>{{$item?->receipt_number ? $item?->receipt_number : '--'}}</td>
+                    <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
+                    <td>{{$item?->payment_type ? $item?->payment_type : '--'}}</td>
+                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
+                    @foreach ($item?->booking?->representative as $rep)
+                    <td>{{$rep?->user?->name ? $rep?->user?->name : '--'}}</td>
+                    @endforeach
+                    <td>
+                        <x-share-job-number-detail :itemdatacustomer="$item" type="moneyreceipt"/>
+                    </td>
+                    </tr>
+
                     @endforeach
                 </tbody>
             </x-auth.datatable>
@@ -1751,19 +1753,19 @@
                 <tbody>
 
                     @foreach ($data->billinvoice as $item)
-                        @if ($item?->type == 'invoice')
-                            <tr>
-                                <td>{{ $item?->number ? $item?->number : '--' }}</td>
-                                <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
-                                </td>
-                                <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
-                                </td>
-                                @foreach ($item?->booking?->representative as $item)
-                                    <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
-                                @endforeach
-                                <td><a href="#" class="btn btn-primary">Share</a></td>
-                            </tr>
-                        @endif
+
+                    @if($item?->type=='invoice')
+                    <tr>
+                    <td>{{$item?->number ? $item?->number : '--'}}</td>
+                    <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
+                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
+                    @foreach ($item?->booking?->representative as $item)
+                    <td>{{$item?->user?->name ? $item?->user?->name : '--'}}</td>
+                    @endforeach
+                    <td><a href="#" class="btn btn-primary">Share</a></td>
+                </tr>
+                @endif
+
                     @endforeach
                 </tbody>
             </x-auth.datatable>

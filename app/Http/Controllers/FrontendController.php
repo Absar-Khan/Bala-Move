@@ -162,6 +162,10 @@ class FrontendController extends Controller
             if (!$data) {
                 return redirect()->route('welcome')->with('error', 'Booking not found');
             }
+            if($type=='moneyreceipt')
+            {
+            return view('share_pdf.money-receipt-pdf', compact('data', 'type', 'booking_type'));
+            }
             return view('share_pdf.bill-pdf', compact('data', 'type', 'booking_type'));
         } catch (\Throwable $th) {
             return redirect()->route('welcome')->with('error', 'Something went wrong..');

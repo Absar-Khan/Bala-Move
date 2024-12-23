@@ -16,13 +16,16 @@ class ShareBillDetail
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     /**
-     * Create a new event instance.
+     * Create a new event instance.'
      */
     public $booking;
+    public $type;
 
-    public function __construct(Booking $booking)
+    public function __construct(Booking $booking ,$type)
     {
+        // dd($type);
         $this->booking = $booking;
+        $this->type = $type;
     }
 
     /**

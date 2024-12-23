@@ -19,10 +19,12 @@ class ShareBillDetailEmail extends Mailable
      * Create a new message instance.
      */
     public $booking;
+    public $type;
 
-    public function __construct(Booking $booking)
+    public function __construct(Booking $booking, $type)
     {
         $this->booking = $booking;
+        $this->type = $type;
     }
 
 
@@ -31,21 +33,24 @@ class ShareBillDetailEmail extends Mailable
      */
     public function build()
     {
-        $pdf = PDF::loadView('emails.billDetail', ['booking' => $this->booking]);
-        $directory = storage_path('app/public/pdf');
-        if (!file_exists($directory)) {
-            mkdir($directory, 0755, true);
+        if ($this->type == 'moneyreceipt') {
+
+            $pdf = PDF::loadView('emails.billDetail', ['booking' => $this->booking]);
+            $directory = storage_path('app/public/pdf');
+            if (!file_exists($directory)) {
+                mkdir($directory, 0755, true);
+            }
+
+            $pdfPath = $directory . '/bill-details.pdf';
+            file_put_contents($pdfPath, $pdf->output());
+
+            return $this->view('emails.shareBillDetail',['type' => $this->type])
+                ->subject('Your'.' '. ucfirst($this->type) . ' '.  'Details')
+                ->attach($pdfPath, [
+                        'as' => 'bill-details.pdf',
+                        'mime' => 'application/pdf',
+                    ]);
         }
-
-        $pdfPath = $directory . '/bill-details.pdf';
-        file_put_contents($pdfPath, $pdf->output());
-
-        return $this->view('emails.shareBillDetail')
-        ->subject('Your Booking Bill Details')
-        ->attach($pdfPath, [
-            'as' => 'bill-details.pdf',
-            'mime' => 'application/pdf',
-        ]);
     }
 
 
