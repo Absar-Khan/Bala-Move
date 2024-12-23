@@ -26,66 +26,64 @@
                     </thead>
                     <tbody>
                         @foreach ($data['all'] as $key => $item)
-                        {{-- @dd($item?->status) --}}
-                            @if ($item?->status != BookingStatus::NEW || $item?->status == BookingStatus::ONSITE)
-                               <tr>
-                                <td><a href="{{ route('bookings.show', $item?->id) }}">{{ $item?->job_no }}</a></td>
-                                <td>
-                                    <span class="badge bg-primary">
-                                        {{ 'Quot-' . ($item?->user?->defaultvalue?->quotation_value ?? $loop->iteration) }}
-                                    </span>
-                                </td>
-                                <td>{{ $item?->created_date }}</td>
-                                <td>{{ $item?->from }}</td>
-                                <td>{{ $item?->to }}</td>
-                                <td>{{ $item?->tab2?->moving }}</td>
-                                <td>
-                                    <button type="button" class="btn btn-primary">
-                                        {{ $item?->status }}
-                                    </button>
-                                </td>
-                                <td>
-                                    <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
-                                        data-bs-target="#receiptModal__{{ $item->id }}">
-                                        <i class="fa fa-signature"></i>
-                                        CUSTOMER SIGN</button>
-                                </td>
-                                <div class="modal fade" id="receiptModal__{{ $item->id }}" tabindex="-1"
-                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                    <div class="modal-dialog">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h5 class="modal-title" id="exampleModalLabel">Share Money Receipt</h5>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                    aria-label="Close"></button>
-                                            </div>
-                                            <div class="modal-body">
+                            @if ($item?->status != BookingStatus::NEW->value && $item?->status != BookingStatus::ONSITE->value)
+                                <tr>
+                                    <td><a href="{{ route('bookings.show', $item?->id) }}">{{ $item?->job_no }}</a></td>
+                                    <td>
+                                        <span class="badge bg-primary">
+                                            {{ 'Quot-' . ($item?->user?->defaultvalue?->quotation_value ?? $loop->iteration) }}
+                                        </span>
+                                    </td>
+                                    <td>{{ $item?->created_date }}</td>
+                                    <td>{{ $item?->from }}</td>
+                                    <td>{{ $item?->to }}</td>
+                                    <td>{{ $item?->tab2?->moving }}</td>
+                                    <td>
+                                        <button type="button" class="btn btn-primary">
+                                            {{ $item?->status }}
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                            data-bs-target="#receiptModal__{{ $item->id }}">
+                                            <i class="fa fa-signature"></i>
+                                            CUSTOMER SIGN</button>
+                                    </td>
+                                    <div class="modal fade" id="receiptModal__{{ $item->id }}" tabindex="-1"
+                                        aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="exampleModalLabel">Share Money Receipt
+                                                    </h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
 
-                                                <a href="#" class="btn btn-success"
-                                                    onclick="shareViaWhatsAppCustomer('{{ $item->id }}')">
-                                                    <i class="fab fa-whatsapp"></i>
-                                                    WhatsApp
-                                                </a>
+                                                    <a href="#" class="btn btn-success"
+                                                        onclick="shareViaWhatsAppCustomer('{{ $item->id }}')">
+                                                        <i class="fab fa-whatsapp"></i>
+                                                        WhatsApp
+                                                    </a>
 
-                                                {{-- <a href="#" class="btn btn-secondary">
+                                                    {{-- <a href="#" class="btn btn-secondary">
                                         <i class="fas fa-envelope"></i>
                                         Email</a> --}}
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <td>
-                                    <a href="{{ route('quotations.viewPdf', $item?->id) }}" target="_blank"
-                                        class="btn btn-info">PreView</a>
-                                </td>
-                                <td>
-                                    <a href="{{ route('quotations.downloadPdf', $item?->id) }}" target="_blank"
-                                        class="btn btn-secondary">Download</a>
-                                </td>
-                            </tr>
-
+                                    <td>
+                                        <a href="{{ route('quotations.viewPdf', $item?->id) }}" target="_blank"
+                                            class="btn btn-info">PreView</a>
+                                    </td>
+                                    <td>
+                                        <a href="{{ route('quotations.downloadPdf', $item?->id) }}" target="_blank"
+                                            class="btn btn-secondary">Download</a>
+                                    </td>
+                                </tr>
                             @endif
-
                         @endforeach
                     </tbody>
                 </x-auth.datatable>
@@ -119,22 +117,21 @@
             });
     </script>
     <script>
+        function shareViaWhatsAppCustomer(receiptId) {
+            const domain = '{{ env('APP_URL') }}';
+            const receiptUrl = `${domain}/moneyreceipts/signature/${receiptId}`;
 
-    function shareViaWhatsAppCustomer(receiptId) {
-        const domain = '{{ env('APP_URL') }}';
-        const receiptUrl = `${domain}/moneyreceipts/signature/${receiptId}`;
-
-        const message =
-            `"Hello! We hope this message finds you well.
+            const message =
+                `"Hello! We hope this message finds you well.
 
 This is a request from Company. Please review the details and add your signature at the following link: \n\n${receiptUrl}\n\nThank you for your time and cooperation!`;
 
-        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
 
 
-        window.open(whatsappUrl, '_blank');
-    }
-</script>
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
 
 
 </x-layouts.auth>

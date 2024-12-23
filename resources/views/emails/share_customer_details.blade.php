@@ -1161,7 +1161,7 @@ $booking?->plant?->big_plants > 0)
 @endif
 @if($booking?->tab10?->save_or_quote!=null||$booking?->tab10?->particulars!=null||$booking?->tab10?->units!=null||$booking?->tab10?->amounts!=null)
 ### Shifting Quote :
-@if ($booking?->tab10?->save_or_quote === 'quote')
+@if ($booking?->tab10?->save_or_quote === BookingStatus::QUOTED->value )
     @php
         $particulars = is_string($booking?->tab10?->particulars) ? json_decode($booking?->tab10?->particulars, true) : $booking?->tab10?->particulars;
         $units = is_string($booking?->tab10?->units) ? json_decode($booking?->tab10?->units, true) : $booking?->tab10?->units;

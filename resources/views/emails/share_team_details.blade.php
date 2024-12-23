@@ -1174,7 +1174,10 @@ $booking?->plant?->big_plants > 0)
 @endif
 @endif
 @endif
-{{-- Dispatch Note --}}
+@if ($booking?->tab6?->special_items === 'yes' && !is_null($booking?->tab6?->special_item_details))
+### Additional Details :
+- **Special Handling/Storage Required**: {{ is_array($booking?->tab6?->special_item_details) ? implode(', ', $booking?->tab6?->special_item_details) : $booking?->tab6?->special_item_details }}
+@endif
 
     Best regards,
     {{ $booking?->company?->name }}

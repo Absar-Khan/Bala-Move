@@ -54,6 +54,7 @@ class RepresentativeController extends Controller
      */
     public function store(RepresentativeRequest $request)
     {
+        // dd($request->all());
         try {
            $data= $this->_repo->store(RepresentativeDto::fromRequest($request->validated()));
 

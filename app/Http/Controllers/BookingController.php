@@ -430,10 +430,9 @@ class BookingController extends Controller
                     event(new ShareWithTeam($booking));
                 }
 
-                elseif ($request->type === 'billing' || $request->type === 'money_receipt') {
-                    event(new ShareBillDetail($booking, $request->type));
+                elseif ($request->type === 'billing') {
+                    event(new ShareBillDetail($booking));
                 }
-
                 else {
                     event(new ShareWithCustomer($booking));
                 }

@@ -1563,7 +1563,8 @@
                                         </div>
                                         @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
                                             <div class="col-12">
-                                                <div class="mb-2"><strong class="text-danger">Note: </strong>{{ $data?->tab4?->note ?? '---' }}</div>
+                                                <div class="mb-2"><strong class="text-danger">Note:
+                                                    </strong>{{ $data?->tab4?->note ?? '---' }}</div>
                                             </div>
                                         @endif
                                     @endforeach
@@ -1615,7 +1616,8 @@
                                         </div>
                                         @if ($loop->iteration == 2 && ($data?->tab5?->note[$index] ?? false))
                                             <div class="col-12">
-                                                <div class="mb-2"><strong class="text-danger">Note: </strong>{{ $data?->tab5?->note ?? '---' }}</div>
+                                                <div class="mb-2"><strong class="text-danger">Note:
+                                                    </strong>{{ $data?->tab5?->note ?? '---' }}</div>
                                             </div>
                                         @endif
                                     @endforeach
@@ -1679,7 +1681,7 @@
                     <div class="card-header bg-secondary text-white">
                         <h5 class="mb-0 text-white">Additional Services</h5>
                     </div>
-                    <div id="additional-services-wrapper">
+                    <div id="additional-services-wrapper ms-2">
                         @foreach ($data?->tab7['services'] ?? [] as $index => $service)
                             <div class="row mb-3 additional-service">
                                 <div class="col">
@@ -1709,6 +1711,55 @@
                     </div>
                 </div>
             @endif
+        @endif
+        @if ($data?->tab6?->special_items != null)
+            <div class="card mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0 text-white">Additional Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label
+                                class="fw-bold">{{ __('Do you have any specific items that may require special packing/handling/storage packing?') }}</label>
+
+                            @php
+                                $isSpecialItemsYes = $data?->tab6?->special_items === 'yes';
+                                $isSpecialItemsNo = $data?->tab6?->special_items === 'no';
+                            @endphp
+
+                            @if ($isSpecialItemsYes)
+                                <div class="form-check">
+                                    <input type="radio" name="special_items" id="special_items_yes"
+                                        class="form-check-input" value="yes" checked disabled>
+                                    <label for="special_items_yes"
+                                        class="form-check-label">{{ __('Yes') }}</label>
+                                </div>
+                                <div id="additional-details" class="mb-3">
+                                    <label for="special_item_details"
+                                        class="fw-bold">{{ __('If Yes, please specify here') }}</label>
+                                    <textarea name="special_item_details" id="special_item_details" class="form-control"
+                                        placeholder="{{ __('Specify special items here') }}" rows="4" disabled>{{ $data?->tab6?->special_item_details ?? '' }}</textarea>
+                                </div>
+                            @elseif ($isSpecialItemsNo)
+                                <div class="form-check">
+                                    <input type="radio" name="special_items" id="special_items_no"
+                                        class="form-check-input" value="no" checked disabled>
+                                    <label for="special_items_no"
+                                        class="form-check-label">{{ __('No') }}</label>
+                                </div>
+                            @else
+                                <div class="form-check">
+                                    <input type="radio" name="special_items" id="special_items_no"
+                                        class="form-check-input" value="no" disabled>
+                                    <label for="special_items_no"
+                                        class="form-check-label">{{ __('No') }}</label>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
         @endif
 
         <!-- Dispatch section Section -->

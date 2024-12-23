@@ -55,19 +55,15 @@ class RepresentativeRepository
     {
         $tagArrays = [];
         $dataArray = $data->toArray();
-dd($dataArray);
-        // Check if 'representative' is empty
         if (empty($dataArray['represantative'])) {
-            // Store only booking_id with representative as null
             $tagArray = [
                 'booking_id' => $dataArray['booking_id'],
                 'represantative' => null,
             ];
             $this->add($this->_model, $tagArray);
-            return $tagArray; // Return the single entry
+            return $tagArray;
         }
 
-        // Handle cases where 'representative' has values
         foreach ($dataArray['represantative'] as $representative) {
             $tagArray = [
                 'booking_id' => $dataArray['booking_id'],

@@ -64,9 +64,10 @@
                                     <x-booking-status :itemdata="$item" />
                                 </td>
                                 <td>
-                                    <a href="{{ route('bookings.booking.preview', $item->id) }}"
-                                        class="btn btn-info">Preview</a>
+                                    <a href="{{ route('bookings.preview', ['company_id' => $item->company_id, 'booking_id' => $item->id]) }}"
+                                        class="btn btn-info" target="_blank" >Preview</a>
                                 </td>
+
                                 <td>
                                     <a href="{{ route('bookings.destroy', $item->id) }}" class="btn btn-delete">
                                         <i class="fas fa-trash-alt" style="color: red;"></i>
