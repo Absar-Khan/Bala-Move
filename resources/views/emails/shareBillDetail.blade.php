@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Your Booking Bill Details</title>
+    <title>Your {{ ucfirst($type) }} Details</title>
 </head>
 <body>
     <h1>Dear Customer,</h1>

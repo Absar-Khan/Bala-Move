@@ -1684,10 +1684,12 @@
                     <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
                     <td>{{$item?->payment_type ? $item?->payment_type : '--'}}</td>
                     <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
-                    @foreach ($item?->booking?->representative as $item)
-                    <td>{{$item?->user?->name ? $item?->user?->name : '--'}}</td>
+                    @foreach ($item?->booking?->representative as $rep)
+                    <td>{{$rep?->user?->name ? $rep?->user?->name : '--'}}</td>
                     @endforeach
-                    <td><a href="#" class="btn btn-primary">Share</a></td>
+                    <td>
+                        <x-share-job-number-detail :itemdatacustomer="$item" type="moneyreceipt"/>
+                    </td>
                     </tr>
                     @endforeach
                 </tbody>
@@ -1742,7 +1744,7 @@
                     <tr>
                     <td>{{$item?->number ? $item?->number : '--'}}</td>
                     <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
-                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] ? '--'}}</td>
+                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
                     @foreach ($item?->booking?->representative as $item)
                     <td>{{$item?->user?->name ? $item?->user?->name : '--'}}</td>
                     @endforeach
