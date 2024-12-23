@@ -1,3 +1,7 @@
+
+@php
+    use App\Helper\BookingStatus;
+@endphp
 <x-new-bookings page-title="WhatsApp Details">
     <div class="container my-4">
         <!-- Company Details Section -->
@@ -1644,7 +1648,7 @@
                 </div>
                 <div id="additional-services-wrapper">
                     @foreach ($data?->tab7['services'] ?? [] as $index => $service)
-                        <div class="row mb-3 additional-service">
+                        <div class="row mb-3 additional-service ms-2">
                             <div class="col">
                                 <label class="fw-bold" style="color: red;">{{ __('Service') }}</label>
                                 <p>{{ __('Remove and fitting of basic furniture') }}
@@ -1731,8 +1735,8 @@
                     <div class="mb-3">
                         <?php
                     $options = [
-                        'save' => __('Save'),
-                        'quote' => __('Quote'),
+                        BookingStatus::SAVED->value  => __('Save'),
+                        BookingStatus::QUOTED->value => __('Quote'),
                     ];
 
                     foreach ($options as $value => $label):
@@ -1745,7 +1749,7 @@
                     </div>
 
                     <div id="quote_form"
-                        style="display: {{ $data?->tab10?->save_or_quote === 'quote' ? 'block' : 'none' }};">
+                       style="display: {{ $data?->tab10?->save_or_quote === BookingStatus::QUOTED->value ? 'block' : 'none' }};">
                         <div class="row mb-3">
                             <div class="col text-center">
                                 <label><strong>{{ __('SR#') }}</strong></label>
@@ -1754,10 +1758,10 @@
                                 <label><strong>{{ __('Particular') }}</strong></label>
                             </div>
                             <div class="col text-center">
-                                <label><strong>{{ __('Amount') }}</strong></label>
+                                <label><strong>{{ __('Unit') }}</strong></label>
                             </div>
                             <div class="col text-center">
-                                <label><strong>{{ __('Unit') }}</strong></label>
+                                <label><strong>{{ __('Amount') }}</strong></label>
                             </div>
                         </div>
 
@@ -1770,10 +1774,10 @@
                                     <p>{{ $particular }}</p>
                                 </div>
                                 <div class="col text-center">
-                                    <p>{{ $data?->tab10?->units[$index] ?? '-' }}</p>
+                                    <p>{{ $data?->tab10?->amounts[$index] ?? '-' }}</p>
                                 </div>
                                 <div class="col text-center">
-                                    <p>{{ $data?->tab10?->amounts[$index] ?? '-' }}</p>
+                                    <p>{{ $data?->tab10?->units[$index] ?? '-' }}</p>
                                 </div>
                             </div>
                         @endforeach

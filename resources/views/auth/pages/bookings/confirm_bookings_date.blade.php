@@ -66,7 +66,9 @@
                                                         :bookingdata="$item" />
                                                     <x-add-crew referid="{{ $item->id }}" type="Booking"
                                                         :bookingdata="$item" />
+
                                                     <x-booking-status :itemdata="$item" changedate="true" />
+                                                     <label for="">Complete Booking</label>
                                                     <x-complete-booking :booking="$item" />
                                                     <x-cancel-booking bookingid="{{ $item->id }}" />
 

@@ -7,14 +7,13 @@
     {{-- Header --}}
     <div class="bg-light border-bottom py-2 mt-5">
         <div class="container d-flex justify-content-center gap-3">
+             @if ($data?->status === BookingStatus::CONFIRM->value)
             <button class="btn btn-primary d-flex align-items-center gap-2"
-                onclick="scrollToSection('tagging-representatives')">
-                <i class="bi bi-person-plus"></i> Tagging Representatives
+                onclick="scrollToSection('Crew-and-Vehicle-Information')">
+                <i class="bi bi-person-bounding-box"></i>Crew and Vehicle Information
             </button>
-            <button class="btn btn-primary d-flex align-items-center gap-2" onclick="scrollToSection('moving-date')">
-                <i class="bi bi-calendar2-date"></i> Moving Date
-            </button>
-            @if ($data->status === BookingStatus::ONSITE->value)
+              @endif
+            @if ($data?->status === BookingStatus::ONSITE->value)
                 <button class="btn btn-primary d-flex align-items-center gap-2" onclick="scrollToSection('visit-date')">
                     <i class="bi bi-geo-alt"></i> Visit Date
                 </button>
@@ -23,7 +22,7 @@
                 onclick="scrollToSection('booking-reminder')">
                 <i class="bi bi-alarm"></i> Booking Reminder
             </button>
-            @if ($data->status === BookingStatus::SAVED->value || $data->status === BookingStatus::QUOTED->value)
+            @if ($data?->status === BookingStatus::SAVED->value || $data?->status === BookingStatus::QUOTED->value)
                 <button class="btn btn-primary d-flex align-items-center gap-2" onclick="scrollToSection('discount')">
                     <i class="bi bi-tags"></i> Discount
                 </button>
@@ -33,8 +32,8 @@
 
     <x-auth.card card-header="{{ $data?->company?->name }}" card-title-class="text-danger">
         <p>
-        <strong class="text-danger">Company Owner:</strong> {{ $data?->company?->owner_name ?? 'N/A' }}
-    </p>
+            <strong class="text-danger">Company Owner:</strong> {{ $data?->company?->owner_name ?? 'N/A' }}
+        </p>
         <x-slot:header-custom>
             <div class="d-flex justify-content-start gap-2">
                 <x-booking-status :itemdata="$data" />
@@ -87,10 +86,14 @@
             @foreach ($data?->representative as $item)
                 <div class="d-flex align-items-center mb-2 representative-item">
                     <div class="text-muted ">{{ $item?->user?->name }}</div>
-                    <button type="button" class="btn btn-danger btn-sm delete-representative ms-2"
-                        data-url="{{ route('representatives.destroy', $item->id) }}">
-                        <i class="fas fa-times"></i>
-                    </button>
+                    @if (!is_null($item->represantative))
+                        <button type="button" class="btn btn-danger btn-sm delete-representative ms-2"
+                            data-url="{{ route('representatives.destroy', $item->id) }}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    @endif
+
+
                 </div>
             @endforeach
 
@@ -1636,6 +1639,7 @@
         </x-auth.card>
     </div>
     @if ($data->status === BookingStatus::CONFIRM->value)
+    <div id="Crew-and-Vehicle-Information"></div>
         <x-auth.card card-header="Crew and Vehicle Information" card-title-class="text-danger">
             <x-slot:header-custom>
                 <div class="d-flex align-items-center">
@@ -1688,20 +1692,20 @@
                 <tbody>
 
                     @foreach ($data?->moneyReceipt as $item)
-
-                    <tr>
-                    <td>{{$item?->receipt_number ? $item?->receipt_number : '--'}}</td>
-                    <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
-                    <td>{{$item?->payment_type ? $item?->payment_type : '--'}}</td>
-                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
-                    @foreach ($item?->booking?->representative as $rep)
-                    <td>{{$rep?->user?->name ? $rep?->user?->name : '--'}}</td>
-                    @endforeach
-                    <td>
-                        <x-share-job-number-detail :itemdatacustomer="$item" type="moneyreceipt"/>
-                    </td>
-                    </tr>
-
+                        <tr>
+                            <td>{{ $item?->receipt_number ? $item?->receipt_number : '--' }}</td>
+                            <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
+                            </td>
+                            <td>{{ $item?->payment_type ? $item?->payment_type : '--' }}</td>
+                            <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
+                            </td>
+                            @foreach ($item?->booking?->representative as $rep)
+                                <td>{{ $rep?->user?->name ? $rep?->user?->name : '--' }}</td>
+                            @endforeach
+                            <td>
+                                <x-share-job-number-detail :itemdatacustomer="$item" type="moneyreceipt" />
+                            </td>
+                        </tr>
                     @endforeach
                 </tbody>
             </x-auth.datatable>
@@ -1753,19 +1757,19 @@
                 <tbody>
 
                     @foreach ($data->billinvoice as $item)
-
-                    @if($item?->type=='invoice')
-                    <tr>
-                    <td>{{$item?->number ? $item?->number : '--'}}</td>
-                    <td>{{$item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--'}}</td>
-                    <td>{{$item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--'}}</td>
-                    @foreach ($item?->booking?->representative as $item)
-                    <td>{{$item?->user?->name ? $item?->user?->name : '--'}}</td>
-                    @endforeach
-                    <td><a href="#" class="btn btn-primary">Share</a></td>
-                </tr>
-                @endif
-
+                        @if ($item?->type == 'invoice')
+                            <tr>
+                                <td>{{ $item?->number ? $item?->number : '--' }}</td>
+                                <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
+                                </td>
+                                <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
+                                </td>
+                                @foreach ($item?->booking?->representative as $item)
+                                    <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
+                                @endforeach
+                                <td><a href="#" class="btn btn-primary">Share</a></td>
+                            </tr>
+                        @endif
                     @endforeach
                 </tbody>
             </x-auth.datatable>
