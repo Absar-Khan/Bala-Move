@@ -114,22 +114,25 @@
             });
     </script>
     <script>
-        function shareViaWhatsAppCustomer(receiptId) {
-            const domain = '{{ env('APP_URL') }}';
-            const receiptUrl = `${domain}/moneyreceipts/signature/${receiptId}`;
 
-            // Custom message with the link clearly separated
-            const message =
-                `"Hello! We hope this message finds you well.
+    function shareViaWhatsAppCustomer(receiptId) {
+        const domain = '{{ env('APP_URL') }}';
+        const receiptUrl = `${domain}/moneyreceipts/signature/${receiptId}`;
+
+        // Custom message with the link clearly separated
+        const message =
+            `"Hello! We hope this message finds you well.
+
 This is a request from Company. Please review the details and add your signature at the following link: \n\n${receiptUrl}\n\nThank you for your time and cooperation!`;
 
-            // Encode the message to make it URL safe for WhatsApp
-            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        // Encode the message to make it URL safe for WhatsApp
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
 
-            // Open WhatsApp with the formatted message
-            window.open(whatsappUrl, '_blank');
-        }
-    </script>
+
+        // Open WhatsApp with the formatted message
+        window.open(whatsappUrl, '_blank');
+    }
+</script>
 
 
 </x-layouts.auth>
