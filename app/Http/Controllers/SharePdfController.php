@@ -100,4 +100,67 @@ class SharePdfController extends Controller
             'Content-Disposition' => 'inline; filename="quotation.pdf"',
         ]);
     }
+    public function  share_data_on_whatsapp($type, $id)
+    {
+        $data = Booking::findOrFail($id);
+
+        if ($type == 'moneyreceipt') {
+
+            $pdf = PDF::loadView('share_pdf.money-receipt-pdf', compact('data','type'));
+
+            $path = storage_path('app/public/money_receipt/' . $id . '-money_receipt.pdf');
+            $pdf->save($path);
+
+            return response()->file($path, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="money_receipt.pdf"',
+            ]);
+
+        } elseif ($type == 'bill') {
+            $pdf = PDF::loadView('share_pdf.bill-pdf', compact('data','type'));
+
+            $path = storage_path('app/public/bills/' . $id . '-bill.pdf');
+            $pdf->save($path);
+
+            return response()->file($path, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="bill.pdf"',
+            ]);
+
+        } elseif ($type == 'invoice') {
+            $pdf = PDF::loadView('share_pdf.bill-pdf', compact('data','type'));
+
+            $path = storage_path('app/public/invoices/' . $id . '-invoice.pdf');
+            $pdf->save($path);
+
+            return response()->file($path, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="invoice.pdf"',
+            ]);
+        } elseif ($type == 'bilty') {
+            $pdf = PDF::loadView('share_pdf.bilty-pdf', compact('data'));
+
+            $path = storage_path('app/public/bilty/' . $id . '-bilty.pdf');
+            $pdf->save($path);
+
+            return response()->file($path, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="bilty.pdf"',
+            ]);
+        }elseif($type== 'carcondition'){
+            $pdf = PDF::loadView('share_pdf.car-condition', compact('data'));
+
+            $path = storage_path('app/public/carconditions/' . $id . '-carcondition.pdf');
+            $pdf->save($path);
+
+            return response()->file($path, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="carcondition.pdf"',
+            ]);
+
+        }
+
+
+
+    }
 }

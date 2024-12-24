@@ -7,12 +7,12 @@
     {{-- Header --}}
     <div class="bg-light border-bottom py-2 mt-5">
         <div class="container d-flex justify-content-center gap-3">
-             @if ($data?->status === BookingStatus::CONFIRM->value)
-            <button class="btn btn-primary d-flex align-items-center gap-2"
-                onclick="scrollToSection('Crew-and-Vehicle-Information')">
-                <i class="bi bi-person-bounding-box"></i>Crew and Vehicle Information
-            </button>
-              @endif
+            @if ($data?->status === BookingStatus::CONFIRM->value)
+                <button class="btn btn-primary d-flex align-items-center gap-2"
+                    onclick="scrollToSection('Crew-and-Vehicle-Information')">
+                    <i class="bi bi-person-bounding-box"></i>Crew and Vehicle Information
+                </button>
+            @endif
             @if ($data?->status === BookingStatus::ONSITE->value)
                 <button class="btn btn-primary d-flex align-items-center gap-2" onclick="scrollToSection('visit-date')">
                     <i class="bi bi-geo-alt"></i> Visit Date
@@ -1639,7 +1639,7 @@
         </x-auth.card>
     </div>
     @if ($data->status === BookingStatus::CONFIRM->value)
-    <div id="Crew-and-Vehicle-Information"></div>
+        <div id="Crew-and-Vehicle-Information"></div>
         <x-auth.card card-header="Crew and Vehicle Information" card-title-class="text-danger">
             <x-slot:header-custom>
                 <div class="d-flex align-items-center">
@@ -1699,9 +1699,17 @@
                             <td>{{ $item?->payment_type ? $item?->payment_type : '--' }}</td>
                             <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
                             </td>
-                            @foreach ($item?->booking?->representative as $rep)
-                                <td>{{ $rep?->user?->name ? $rep?->user?->name : '--' }}</td>
-                            @endforeach
+                            @if ($item?->booking?->representative && $item?->booking?->representative->isNotEmpty())
+                                @foreach ($item?->booking?->representative as $rep)
+                                    <td>{{ $rep?->user?->name ? $rep?->user?->name : '--' }}</td>
+                                @endforeach
+                            @else
+                                <td>--</td>
+                            @endif
+
+
+
+
                             <td>
                                 <x-share-job-number-detail :itemdatacustomer="$item" type="moneyreceipt" />
                             </td>
@@ -1732,10 +1740,20 @@
                                 </td>
                                 <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
                                 </td>
-                                @foreach ($item?->booking?->representative as $item)
-                                    <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
+                                @if ($item?->booking?->representative && $item?->booking?->representative->isNotEmpty())
+                                @foreach ($item?->booking?->representative as $rep)
+                                    <td>{{ $rep?->user?->name ? $rep?->user?->name : '--' }}</td>
                                 @endforeach
-                                <td><a href="" class="btn btn-primary">Share</a></td>
+                            @else
+                                <td>--</td>
+                            @endif
+
+
+
+
+                            <td>
+                                <x-share-job-number-detail :itemdatacustomer="$item" type="bill" />
+                            </td>
                             </tr>
                         @endif
                     @endforeach
@@ -1764,10 +1782,20 @@
                                 </td>
                                 <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
                                 </td>
-                                @foreach ($item?->booking?->representative as $item)
-                                    <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
+                                 @if ($item?->booking?->representative && $item?->booking?->representative->isNotEmpty())
+                                @foreach ($item?->booking?->representative as $rep)
+                                    <td>{{ $rep?->user?->name ? $rep?->user?->name : '--' }}</td>
                                 @endforeach
-                                <td><a href="" class="btn btn-primary">Share</a></td>
+                            @else
+                                <td>--</td>
+                            @endif
+
+
+
+
+                            <td>
+                                <x-share-job-number-detail :itemdatacustomer="$item" type="invoice" />
+                            </td>
                             </tr>
                         @endif
                     @endforeach
@@ -1795,10 +1823,20 @@
                             </td>
                             <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
                             </td>
-                            @foreach ($item?->booking?->representative as $item)
-                                <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
-                            @endforeach
-                            <td><a href="" class="btn btn-primary">Share</a></td>
+                            @if ($item?->booking?->representative && $item?->booking?->representative->isNotEmpty())
+                                @foreach ($item?->booking?->representative as $rep)
+                                    <td>{{ $rep?->user?->name ? $rep?->user?->name : '--' }}</td>
+                                @endforeach
+                            @else
+                                <td>--</td>
+                            @endif
+
+
+
+
+                            <td>
+                                <x-share-job-number-detail :itemdatacustomer="$item" type="bilty" />
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -1827,10 +1865,21 @@
                             <td>{{ $item?->vehicle_type ? $item?->vehicle_type : '--' }}</td>
                             <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
                             </td>
-                            @foreach ($item?->booking?->representative as $item)
-                                <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
-                            @endforeach
-                            <td><a href="" class="btn btn-primary">Share</a></td>
+                            @if ($item?->booking?->representative && $item?->booking?->representative->isNotEmpty())
+                                @foreach ($item?->booking?->representative as $rep)
+                                    <td>{{ $rep?->user?->name ? $rep?->user?->name : '--' }}</td>
+                                @endforeach
+                            @else
+                                <td>--</td>
+                            @endif
+
+
+
+
+                            <td>
+                                <x-share-job-number-detail :itemdatacustomer="$item" type="carcondition" />
+                            </td>
+
                         </tr>
                     @endforeach
                 </tbody>
