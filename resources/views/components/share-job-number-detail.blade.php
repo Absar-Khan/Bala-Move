@@ -20,9 +20,9 @@
                         @csrf
                         <input type="hidden" name="booking_id" value="{{ $itemdatacustomer->booking->id }}">
                         <input type="hidden" name="type" value="{{ $type }}">
-                        <button type="submit" class="btn btn-primary mb-2">
+                        {{-- <button type="submit" class="btn btn-primary mb-2">
                             <i class="fas fa-envelope"></i> Share via Email
-                        </button>
+                        </button> --}}
                     </form>
 
                     <button id="shareButton-{{ $itemdatacustomer->id }}-{{ $type }}" class="btn btn-success">
