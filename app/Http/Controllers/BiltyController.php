@@ -242,6 +242,6 @@ class BiltyController extends Controller
     }
     public function  quotation($id)
     {
-        dd('working on Quotation');
+        dd('jafkljlasj');
     }
 }

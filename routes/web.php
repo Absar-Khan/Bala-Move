@@ -20,6 +20,7 @@ use App\Http\Controllers\DemoController;
 
 use App\Http\Controllers\RepresentativeController;
 use App\Http\Controllers\ReviewsController;
+use App\Http\Controllers\SharePdfController;
 use App\Models\Booking;
 use App\Models\MoneyReceipt;
 use GuzzleHttp\Psr7\Request;
@@ -157,5 +158,5 @@ Route::prefix('billty')->as('bilties.')->controller(BiltyController::class)->gro
 });
 
 
-Route::any('quotation/{id}/view-pdf', [BiltyController::class, 'quotation'])->name('quotation');
+Route::any('quotation/{id}/view-pdf', [SharePdfController::class, 'quotation'])->name('quotation');
 

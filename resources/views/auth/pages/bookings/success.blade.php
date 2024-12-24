@@ -70,10 +70,9 @@
 
       <script>
 
-
           document.getElementById('shareButton').addEventListener('click', async () => {
               const bookingId = "{{ $data->id }}";
-              const fileUrl = `/quotation/${bookingId}/view-pdf`;
+              const fileUrl = `{{url('/')}}/quotation/${bookingId}/view-pdf`;
 
               const fileResponse = await fetch(fileUrl);
               const fileBlob = await fileResponse.blob();
@@ -97,56 +96,6 @@
                   alert('Sharing is not supported on this browser.');
               }
           });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//                 document.getElementById('shareButton').addEventListener('click', async () => {
-//     const bookingId = "{{ $data->id }}"; // Get the booking ID dynamically
-
-//     try {
-//         // Send a POST request to generate the PDF
-//         const response = await fetch('/generate-pdf', {
-//             method: 'POST',
-//             headers: {
-//                 'Content-Type': 'application/json',
-//                 'X-CSRF-TOKEN': '{{ csrf_token() }}', // Include CSRF token for security
-//             },
-//             body: JSON.stringify({ booking_id: bookingId }),
-//         });
-
-//         if (!response.ok) {
-//             throw new Error('Failed to generate PDF');
-//         }
-
-//         const fileBlob = await response.blob();
-//         const file = new File([fileBlob], 'quotation.pdf', { type: fileBlob.type });
-
-//         // Use the Share API to share the file
-//         if (navigator.share) {
-//             await navigator.share({
-//                 title: 'Booking Confirmation',
-//                 text: 'Check out your booking details!',
-//                 files: [file],
-//             });
-//             console.log('File shared successfully!');
-//         } else {
-//             alert('Sharing is not supported on this browser.');
-//         }
-//     } catch (error) {
-//         console.error('Error sharing file:', error);
-//     }
-// });
       </script>
 
 
