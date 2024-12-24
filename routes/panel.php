@@ -56,6 +56,8 @@ Route::group(
             Route::post('store', 'store')->name('store');
             Route::get('{id}/edit', 'edit')->name('edit');
             Route::put('{id}/update', 'update')->name('update');
+            Route::get('confirm/{date}/reminder', 'confirm_reminder_date')->name('confirm_date');
+
         });
 
         Route::get('password-change', [ResetPasswordController::class, 'changePassword'])->name('change_password');

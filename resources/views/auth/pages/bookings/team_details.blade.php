@@ -1737,7 +1737,7 @@
                                 </div>
                                 <div id="additional-details" class="mb-3">
                                     <label for="special_item_details"
-                                        class="fw-bold">{{ __('If Yes, please specify here') }}</label>
+                                        class="fw-bold">{{ __('') }}</label>
                                     <textarea name="special_item_details" id="special_item_details" class="form-control"
                                         placeholder="{{ __('Specify special items here') }}" rows="4" disabled>{{ $data?->tab6?->special_item_details ?? '' }}</textarea>
                                 </div>

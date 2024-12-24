@@ -8,7 +8,10 @@
         <div class="col-md-12 col-xl-12">
             <x-auth.card card-header="Confirm bookings" header-button="">
                 <x-slot:header-custom>
-                    <x-auth.date-filter route="bookings.confirm_date" />
+                    <div class="d-flex">
+                        <label for="date-filter" class="form-label mb-2 mx-1"><strong>Filter by Date:</strong></label>
+                        <x-auth.date-filter route="bookings.confirm_date" />
+                    </div>
                 </x-slot>
 
                 <x-auth.datatable>
@@ -23,7 +26,7 @@
                             <tr onclick="window.location='{{ route('bookings.confirm_date', $item['date']) }}'"
                                 style="cursor: pointer;"
                                 class="{{ $item['count'] > 0 ? 'fw-bold' : '' }} {{ $item['date'] == Carbon::today()->toDateString() ? 'bg-warning' : '' }}">
-                               <td class="text-center">{{ DateFormatHelper::format($item['date']) }}</td>
+                                <td class="text-center">{{ DateFormatHelper::format($item['date']) }}</td>
 
                                 <td class="text-center">{{ $item['count'] }}</td>
                             </tr>

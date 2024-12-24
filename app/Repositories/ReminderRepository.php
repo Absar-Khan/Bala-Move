@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Dto\ReminderDto;
 use App\Helper\BaseQuery;
+use App\Helper\BookingStatus;
 use App\Models\Reminder;
 
 class ReminderRepository
@@ -73,5 +74,13 @@ class ReminderRepository
         }
 
         return $result;
+    }
+    public function getReminderByDate($date)
+    {
+        return $this->_model
+            ->where('status', 'Reminder')
+            ->where('date', $date)
+            ->orderBy('created_at', 'asc')
+            ->get();
     }
 }

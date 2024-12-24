@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Dto\ReminderDto;
+use App\Helper\BookingStatus;
 use App\Http\Requests\ReminderRequest;
 use App\Repositories\ReminderRepository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -98,6 +99,15 @@ class ReminderController extends Controller
             } else {
                 return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
             }
+        }
+    }
+    public function confirm_reminder_date($date)
+    {
+        try {
+            $reminder = $this->_repo->getReminderByDate($date);
+            return view($this->_directory . '.all', compact('reminder'));
+        } catch (\Throwable $th) {
+            return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
         }
     }
 }
