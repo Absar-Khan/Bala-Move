@@ -1,50 +1,69 @@
-<button type="button" class="btn  btn-primary" data-bs-toggle="modal" data-bs-target="#customerModal-{{ $itemdatacustomer->id }}">
+<button type="button" class="btn btn-primary" data-bs-toggle="modal"
+    data-bs-target="#customerModal-{{ $itemdatacustomer->id }}-{{ $type }}">
     <i class="bi bi-share"></i> Share
 </button>
 
-<!-- Customer Modal -->
-<div class="modal fade" id="customerModal-{{ $itemdatacustomer->id }}" tabindex="-1"
-    aria-labelledby="customerModalLabel-{{ $itemdatacustomer->id }}" aria-hidden="true">
+<!-- Modal -->
+<div class="modal fade" id="customerModal-{{ $itemdatacustomer->id }}-{{ $type }}" tabindex="-1"
+    aria-labelledby="customerModalLabel-{{ $itemdatacustomer->id }}-{{ $type }}" aria-hidden="true">
     <div class="modal-dialog modal-dialog-top">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="customerModalLabel-{{ $itemdatacustomer->id }}">Share With Customer</h5>
+                <h5 class="modal-title" id="customerModalLabel-{{ $itemdatacustomer->id }}-{{ $type }}">
+                    Share {{ ucfirst($type) }}
+                </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <div class="d-flex flex-wrap gap-2">
-
                     <form action="{{ route('bookings.share_with_customer') }}" method="POST">
                         @csrf
                         <input type="hidden" name="booking_id" value="{{ $itemdatacustomer->booking->id }}">
-                        <input type="hidden" name="share_option_customer" value="email">
-                        <input type="hidden" name="type" value="{{$type}}">
-                        <button type="submit" class="btn btn-primary mb-2">
-                            <i class="fas fa-envelope"></i> Email
-                        </button>
+                        <input type="hidden" name="type" value="{{ $type }}">
+                        {{-- <button type="submit" class="btn btn-primary mb-2">
+                            <i class="fas fa-envelope"></i> Share via Email
+                        </button> --}}
                     </form>
 
-
-                    <button type="button" class="btn btn-success mb-2"
-                        onclick="shareViaWhatsAppCustomer('{{ $itemdatacustomer->id }}')">
-                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    <button id="shareButton-{{ $itemdatacustomer->id }}-{{ $type }}" class="btn btn-success">
+                        <i class="fab fa-whatsapp"></i> Share on WhatsApp
                     </button>
                 </div>
-
             </div>
         </div>
     </div>
 </div>
 
+
 <script>
-    @if(isset($itemdatacustomer) && isset($itemdatacustomer->id))
-        function shareViaWhatsAppCustomer(bookingId) {
-            const domain = '{{ env('APP_URL') }}';
-            const bookingUrl = `${domain}/{{ $type }}/details/{{ $itemdatacustomer->booking->id }}/{{ $type }}`;
-      const whatsappUrl = `https://wa.me/?text=Check%20Out%20{{ $type }}%20Details%20${encodeURIComponent(bookingUrl)}`;
-            window.open(whatsappUrl, '_blank');
-        }
-    @else
-        console.log('Item or item.id is not set.');
-    @endif
+    document.getElementById('shareButton-{{ $itemdatacustomer->id }}-{{ $type }}').addEventListener('click',
+        async () => {
+            const type = "{{ $type }}";
+            const bookingId = "{{ $itemdatacustomer->booking->id }}";
+            const fileUrl = `/${type}/${bookingId}/view-pdf`;
+            try {
+                const fileResponse = await fetch(fileUrl);
+                const fileBlob = await fileResponse.blob();
+                const file = new File([fileBlob], `${type}.pdf`, {
+                    type: fileBlob.type
+                });
+
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: `Share ${type}`,
+                            text: `Here is the ${type} for your booking.`,
+                            files: [file],
+                        });
+                        console.log('File shared successfully!');
+                    } catch (error) {
+                        console.error('Error sharing file:', error);
+                    }
+                } else {
+                    alert('Sharing is not supported on this browser.');
+                }
+            } catch (error) {
+                console.error('Error fetching PDF file:', error);
+            }
+        });
 </script>
