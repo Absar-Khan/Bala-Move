@@ -67,36 +67,37 @@
           </div>
       </div>
 
-
       <script>
+        document.getElementById('shareButton').addEventListener('click', async () => {
+            const bookingId = "{{ $data->id }}";
+            const fileUrl = `/quotation/${bookingId}/view-pdf`;
 
-          document.getElementById('shareButton').addEventListener('click', async () => {
-              const bookingId = "{{ $data->id }}";
-              const fileUrl = `{{url('/')}}/quotation/${bookingId}/view-pdf`;
+            try {
+                const fileResponse = await fetch(fileUrl);
+                const fileBlob = await fileResponse.blob();
+                const file = new File([fileBlob], 'quotation.pdf', {
+                    type: fileBlob.type
+                });
 
-              const fileResponse = await fetch(fileUrl);
-              const fileBlob = await fileResponse.blob();
-
-              const file = new File([fileBlob], 'quotation.pdf', {
-                  type: fileBlob.type
-              });
-
-              if (navigator.share) {
-                  try {
-                      await navigator.share({
-                          title: 'Booking Confirmation',
-                          text: 'Check out your booking details!',
-                          files: [file],
-                      });
-                      console.log('File shared successfully!');
-                  } catch (error) {
-                      console.error('Error sharing file:', error);
-                  }
-              } else {
-                  alert('Sharing is not supported on this browser.');
-              }
-          });
-      </script>
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: 'Booking Confirmation',
+                            text: 'Check out your booking details!',
+                            files: [file],
+                        });
+                        console.log('File shared successfully!');
+                    } catch (error) {
+                        console.error('Error sharing file:', error);
+                    }
+                } else {
+                    alert('Sharing is not supported on this browser.');
+                }
+            } catch (error) {
+                console.error('Error fetching PDF file:', error);
+            }
+        });
+    </script>
 
 
 

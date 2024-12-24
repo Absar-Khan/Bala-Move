@@ -95,13 +95,9 @@ class SharePdfController extends Controller
         $pdf->save($path);
         // dd(response()->file($path));
 
-    // return response()->file($path, [
-    //     'Content-Type' => 'application/pdf',
-    //     'Content-Disposition' => 'inline; filename="quotation.pdf"',
-    // ]);
-    // return response()->file($path);
-    return response()->json([
-        'fileUrl' => url('storage/quotations/' . $id . '-quotation.pdf')
-    ]);
+        return response()->file($path, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="quotation.pdf"',
+        ]);
     }
 }
