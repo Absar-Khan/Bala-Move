@@ -44,6 +44,7 @@ Route::controller(FrontendController::class)->group(function () {
     Route::get('book-demo', 'bookdemo')->name('bookdemo');
     Route::get('booking/details/{booking_id}', 'details')->name('details');
     Route::get('{type}/details/{id}/{booking_type}', 'bill_details')->name('bill_details');
+    Route::get('car-condition/details/{id}', 'car_condition_details')->name('bill_details');
     Route::get('booking/team/details/{booking_id}', 'team_details')->name('team_details');
     Route::get('booking/{tab}/{company_id}/{booking_id?}', 'create_booking')->middleware('check_booking_tab')->name('create_booking');
     Route::post('booking/preview/{booking_id}', 'preview')->name('booking.success');

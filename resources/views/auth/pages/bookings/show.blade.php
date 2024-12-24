@@ -1735,7 +1735,7 @@
                                 @foreach ($item?->booking?->representative as $item)
                                     <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
                                 @endforeach
-                                <td><a href="#" class="btn btn-primary">Share</a></td>
+                                <td><a href="" class="btn btn-primary">Share</a></td>
                             </tr>
                         @endif
                     @endforeach
@@ -1767,7 +1767,7 @@
                                 @foreach ($item?->booking?->representative as $item)
                                     <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
                                 @endforeach
-                                <td><a href="#" class="btn btn-primary">Share</a></td>
+                                <td><a href="" class="btn btn-primary">Share</a></td>
                             </tr>
                         @endif
                     @endforeach
@@ -1798,7 +1798,7 @@
                             @foreach ($item?->booking?->representative as $item)
                                 <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
                             @endforeach
-                            <td><a href="#" class="btn btn-primary">Share</a></td>
+                            <td><a href="" class="btn btn-primary">Share</a></td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -1830,7 +1830,7 @@
                             @foreach ($item?->booking?->representative as $item)
                                 <td>{{ $item?->user?->name ? $item?->user?->name : '--' }}</td>
                             @endforeach
-                            <td><a href="#" class="btn btn-primary">Share</a></td>
+                            <td><a href="" class="btn btn-primary">Share</a></td>
                         </tr>
                     @endforeach
                 </tbody>

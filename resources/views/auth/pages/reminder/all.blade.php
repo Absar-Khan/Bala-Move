@@ -7,11 +7,16 @@
         <div class="col-md-12 col-xl-12">
             <x-auth.card card-header="My reminder" header-button="">
                 <x-slot:header-custom>
+                    <div class="d-flex">
+                        <label for="date-filter" class="form-label mb-2 mx-1"><strong>Filter by Date:</strong></label>
+                        <x-auth.date-filter route="reminder.confirm_date" />
+
                     @if (auth()->user()->hasRole(Constants::COMPANY))
-                        <a href="{{ route('reminder.create') }}" class="btn btn-primary text-white"
+                        <a href="{{ route('reminder.create') }}" class="btn btn-primary text-white mx-2"
                             rel="noopener noreferrer">
                             <i class="align-middle me-1 fas fa-plus"></i> New Reminder</a>
                     @endif
+                       </div>
                 </x-slot>
 
                 <x-auth.datatable>
@@ -29,7 +34,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {{-- @dd($reminder) --}}
                         @foreach ($reminder as $alert)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>

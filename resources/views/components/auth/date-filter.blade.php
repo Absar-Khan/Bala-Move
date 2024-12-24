@@ -3,7 +3,6 @@
 
 <x-auth.input-field type="hidden" name="" id="baseUrl" required="true" place="" extraclasses="onclick='this.showPicker()'"
     val="{{ isset($route) ? $route : route('schedule', ['date' => '']) . '/' }}" label="" />
-
 <script>
     function changeDate() {
         let date = document.getElementById('datesearch').value;
