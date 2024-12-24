@@ -269,6 +269,18 @@ class BookingRepository
         ];
 
         $statusChange = $data['status_change'];
+        if (isset($requiredStages[$statusChange])) {
+            $requiredStage['tab'] = $booking->stage + 1;
+            $requiredStage['booking_id'] = $booking->id;
+            $requiredStage['company_id'] = $booking->company_id;
+
+            if ($booking->stage != $requiredStage['tab'] && $booking->stage != 10) {
+                throw new InvalidStageException(
+                    "Cannot change status to {$statusChange} unless stage is {$requiredStage['tab']}",
+                    $requiredStage
+                );
+            }
+        }
         if ($booking->status === BookingStatus::SAVED->value && $statusChange === BookingStatus::QUOTED->value) {
             // dd($booking->status, $statusChange === BookingStatus::QUOTED->value, $booking->stage);
             throw new InvalidStageException(
@@ -295,18 +307,7 @@ class BookingRepository
                 throw new \InvalidArgumentException("Shifting date (moving_date) is required to change the status to COMPLETED.");
             }
         }
-        if (isset($requiredStages[$statusChange])) {
-            $requiredStage['tab'] = $booking->stage + 1;
-            $requiredStage['booking_id'] = $booking->id;
-            $requiredStage['company_id'] = $booking->company_id;
 
-            if ($booking->stage != $requiredStage['tab'] && $booking->stage != 10) {
-                throw new InvalidStageException(
-                    "Cannot change status to {$statusChange} unless stage is {$requiredStage['tab']}",
-                    $requiredStage
-                );
-            }
-        }
         $booking->status = $statusChange;
         if (isset($data['discount'])) {
             $booking->discount = $data['discount'];

@@ -35,7 +35,7 @@ class ShareBillDetailEmail extends Mailable
     {
         if ($this->type == 'moneyreceipt') {
 
-            $pdf = PDF::loadView('emails.billDetail', ['booking' => $this->booking]);
+            $pdf = PDF::loadView('emails.bill_detail', ['booking' => $this->booking]);
             $directory = storage_path('app/public/pdf');
             if (!file_exists($directory)) {
                 mkdir($directory, 0755, true);
@@ -44,14 +44,29 @@ class ShareBillDetailEmail extends Mailable
             $pdfPath = $directory . '/bill-details.pdf';
             file_put_contents($pdfPath, $pdf->output());
 
-            return $this->view('emails.shareBillDetail',['type' => $this->type])
-                ->subject('Your'.' '. ucfirst($this->type) . ' '.  'Details')
+            return $this->view('emails.share_email_message_detail', ['type' => $this->type])
+                ->subject('Your' . ' ' . ucfirst($this->type) . ' ' .  'Details')
                 ->attach($pdfPath, [
-                        'as' => 'bill-details.pdf',
-                        'mime' => 'application/pdf',
-                    ]);
+                    'as' => 'bill-details.pdf',
+                    'mime' => 'application/pdf',
+                ]);
+        } elseif ($this->type == 'carcondition') {
+
+            $pdf = PDF::loadView('emails.car_condition', ['booking' => $this->booking]);
+            $directory = storage_path('app/public/pdf');
+            if (!file_exists($directory)) {
+                mkdir($directory, 0755, true);
+            }
+
+            $pdfPath = $directory . '/bill-details.pdf';
+            file_put_contents($pdfPath, $pdf->output());
+
+            return $this->view('emails.share_email_message_detail', ['type' => $this->type])
+                ->subject('Your' . ' ' . ucfirst($this->type) . ' ' .  'Details')
+                ->attach($pdfPath, [
+                    'as' => 'bill-details.pdf',
+                    'mime' => 'application/pdf',
+                ]);
         }
     }
-
-
 }
