@@ -422,13 +422,12 @@ class BookingController extends Controller
     {
         try {
             $booking = $this->_repo->show($request->booking_id);
-
             $shareOption = $request->share_option_customer;
             if ($shareOption == 'email') {
                 if ($request->type === 'team') {
 
                     event(new ShareWithTeam($booking));
-                } elseif ($request->type === 'billing' || $request->type === 'money_receipt' || $request->type === 'carcondition') {
+                } elseif ($request->type === 'bill' || $request->type === 'moneyreceipt' || $request->type === 'carcondition'||$request->type === 'invoice'||$request->type === 'bilty') {
                     event(new ShareBillDetail($booking, $request->type));
                 } else {
                     event(new ShareWithCustomer($booking));
@@ -439,6 +438,7 @@ class BookingController extends Controller
                 return redirect()->back()->with('success', 'Booking shared successfully via WhatsApp');
             }
         } catch (\Throwable $th) {
+            dd($th);
             return redirect()->back()->with('error', 'Something went wrong');
         }
     }
