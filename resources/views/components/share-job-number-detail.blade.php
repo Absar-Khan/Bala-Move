@@ -16,7 +16,8 @@
             </div>
             <div class="modal-body">
                 <div class="d-flex flex-wrap gap-2">
-                    <form action="{{ route('bookings.share_with_customer') }}" method="POST">
+                    <form action="{{ route('bookings.share_pdf_detail_on_email', ['id' => $itemdatacustomer->id]) }}"
+                        method="POST">
                         @csrf
                         <input type="hidden" name="booking_id" value="{{ $itemdatacustomer->booking->id }}">
                         <input type="hidden" name="share_option_customer" value="email">
@@ -40,8 +41,9 @@
     document.getElementById('shareButton-{{ $itemdatacustomer->id }}-{{ $type }}').addEventListener('click',
         async () => {
             const type = "{{ $type }}";
-            const bookingId = "{{ $itemdatacustomer->booking->id }}";
+            const bookingId = "{{ $itemdatacustomer->id }}";
             const fileUrl = `/${type}/${bookingId}/view-pdf`;
+            alert('Please wait while we prepare the file for sharing...');
             try {
                 const fileResponse = await fetch(fileUrl);
                 const fileBlob = await fileResponse.blob();

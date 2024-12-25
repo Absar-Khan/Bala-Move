@@ -20,12 +20,14 @@ class ShareBillDetail
      */
     public $booking;
     public $type;
+    public $id;
 
-    public function __construct(Booking $booking ,$type)
+    public function __construct(Booking $booking ,$type,$id)
     {
         // dd($type);
         $this->booking = $booking;
         $this->type = $type;
+        $this->id = $id;
     }
 
     /**
