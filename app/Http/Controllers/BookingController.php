@@ -418,10 +418,33 @@ class BookingController extends Controller
             }
         }
     }
+    public function shareDetailOnEmail(ShareWithCustomerRequest $request,$id)
+    {
+        try {
+            $booking= $this->_repo->show($request->booking_id);
+            $shareOption = $request->share_option_customer;
+            if ($shareOption == 'email') {
+                if ($request->type === 'team') {
+                    event(new ShareWithTeam($booking));
+                } elseif ($request->type === 'bill' || $request->type === 'moneyreceipt' || $request->type === 'carcondition'||$request->type === 'invoice'||$request->type === 'bilty') {
+                    event(new ShareBillDetail($booking, $request->type,$id));
+                } else {
+                    event(new ShareWithCustomer($booking));
+                }
+                return redirect()->back()->with('success', 'Booking shared successfully via email');
+            } elseif ($shareOption == 'whatsapp') {
+                $booking->notify(new ShareBookingWhatsApp($booking));
+                return redirect()->back()->with('success', 'Booking shared successfully via WhatsApp');
+            }
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', 'Something went wrong');
+        }
+    }
     public function shareWithCustomer(ShareWithCustomerRequest $request)
     {
         try {
             $booking = $this->_repo->show($request->booking_id);
+            dd($booking->moneyreceipt);
             $shareOption = $request->share_option_customer;
             if ($shareOption == 'email') {
                 if ($request->type === 'team') {
