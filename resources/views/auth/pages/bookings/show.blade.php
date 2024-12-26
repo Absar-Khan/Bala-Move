@@ -37,6 +37,7 @@
         <x-slot:header-custom>
             <div class="d-flex justify-content-start gap-2">
                 <x-booking-status :itemdata="$data" />
+                 {{-- <x-share-job-number-detail :itemdatacustomer="$item" type="sharewithcustomer" /> --}}
 
                 <x-share-with-customer-modal :itemdatacustomer="$data" />
                 <x-share-with-team-modal :itemdatateam="$data" />

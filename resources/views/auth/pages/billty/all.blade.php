@@ -22,7 +22,9 @@
             <tbody>
                 @foreach ($data['all'] as $key => $item)
                     <tr>
-                        <td><a href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a></td>
+                        <td><a
+                                href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a>
+                        </td>
                         <td><span class="badge bg-warning text-dark">{{ $item?->lr_number }}</span></td>
                         <td><span class="badge bg-primary">{{ $item?->lr_date }}</span></td>
                         <td>{{ $item?->from_location }}</td>
@@ -67,10 +69,12 @@
                                         </button>
 
                                         <!-- Share Button Triggering Modal -->
-                                        <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
-                                            data-bs-target="#shareModal__{{ $item->id }}">
-                                            <i class="bi bi-share"></i> Share
-                                        </button>
+                                        @if (isset($item?->id))
+                                            <button type="button" class="btn btn-light m-2"
+                                                onclick="handleBiltyShare('{{ $item->id }}', '{{ $type }}')">
+                                                <i class="bi bi-share"></i> Share
+                                            </button>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -131,72 +135,48 @@
     </x-auth.card>
 
     {{-- Share Modal --}}
-    @foreach ($data['all'] as $item)
-        <div class="modal fade" id="shareModal__{{ $item->id }}" tabindex="-1" aria-labelledby="shareModalLabel"
-            aria-hidden="true">
+    @if (isset($item?->id))
+        <div class="modal fade" id="pdfOptionsModal_{{ $item->id }}" tabindex="-1"
+            aria-labelledby="pdfOptionsLabel" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="shareModalLabel">Share Bilty</h5>
+                        <h5 class="modal-title" id="pdfOptionsLabel">Bill Options</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"
                             aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <p>Share the bilty details via the following options:</p>
-
-                        <x-auth.form form-action="{{ route('bilties.bilty_details', ['bilty_id' => $item->id]) }}"
-                            enctype="true">
-
-                            @csrf
-
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="options" value="transporter"
-                                    id="transporter{{ $item->id }}">
-                                <label class="form-check-label" for="transporter{{ $item->id }}">
-                                    Transporter Copy
-                                </label>
-                            </div>
-
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="options" value="driver"
-                                    id="driver{{ $item->id }}">
-                                <label class="form-check-label" for="driver{{ $item->id }}">
-                                    Driver Copy
-                                </label>
-                            </div>
-
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="options" value="consignee"
-                                    id="consignee{{ $item->id }}">
-                                <label class="form-check-label" for="consignee{{ $item->id }}">
-                                    Consignee Copy
-                                </label>
-                            </div>
-
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="options" value="consigner"
-                                    id="consigner{{ $item->id }}">
-                                <label class="form-check-label" for="consigner{{ $item->id }}">
-                                    Consigner Copy
-                                </label>
-                            </div>
-
-
-                            <div class="d-flex justify-content-end">
-                                {{-- <button type="submit" class="btn btn-primary mb-2 mx-2">
-                                    <i class="fas fa-envelope"></i> Email
-                                </button> --}}
-                                <button type="button" class="btn btn-success mb-2"
-                                    onclick="shareViaWhatsApp('{{ $item->id }}')">
-                                    <i class="fab fa-whatsapp"></i> WhatsApp
-                                </button>
-                            </div>
-                        </x-auth.form>
+                        <div>
+                            <input type="radio" id="driverCopy_{{ $item->id }}"
+                                name="pdfOption_{{ $item->id }}" value="transporter" class="pdf-option">
+                            <label for="driverCopy_{{ $item->id }}">Transporter Copy</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="customerCopy_{{ $item->id }}"
+                                name="pdfOption_{{ $item->id }}" value="driver" class="pdf-option">
+                            <label for="customerCopy_{{ $item->id }}">Driver Copy </label>
+                        </div>
+                        <div>
+                            <input type="radio" id="officeCopy_{{ $item->id }}"
+                                name="pdfOption_{{ $item->id }}" value="consignee" class="pdf-option">
+                            <label for="officeCopy_{{ $item->id }}">Consignee Copy</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="accountCopy_{{ $item->id }}"
+                                name="pdfOption_{{ $item->id }}" value="consigner" class="pdf-option">
+                            <label for="accountCopy_{{ $item->id }}">Consigner Copy</label>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <button id="shareButton_{{ $item->id }}_{{ $type }}"
+                                class="btn btn-success">
+                                   <i class="fab fa-whatsapp"></i> Share Document
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    @endforeach
+    @endif
 
 
 </x-layouts.auth>
@@ -228,6 +208,52 @@
 
         }
     }
+    function handleBiltyShare(id, type) {
+        if (type === 'bilty') {
+            const modalId = `#pdfOptionsModal_${id}`;
+            $(modalId).modal('show');
+
+            const shareButtonId = `shareButton_${id}_${type}`;
+            const shareButton = document.getElementById(shareButtonId);
+
+            shareButton.addEventListener('click', async () => {
+                const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
+                if (!selectedOption) {
+                    alert('Please select an option to proceed.');
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const fileUrl = `/${type}/${id}/view-pdf/${selectedValue}`;
+                alert('Please wait while we prepare the file for sharing...');
+                try {
+                    const fileResponse = await fetch(fileUrl);
+                    const fileBlob = await fileResponse.blob();
+                    const file = new File([fileBlob], `${type}.pdf`, {
+                        type: fileBlob.type
+                    });
+
+                    if (navigator.share) {
+                        try {
+                            await navigator.share({
+                                title: `Share ${type}`,
+                                text: `Here is the ${type} for your booking.`,
+                                files: [file],
+                            });
+                            console.log('File shared successfully!');
+                            location.reload();
+                        } catch (error) {
+                            console.error('Error sharing file:', error);
+                        }
+                    } else {
+                        alert('Sharing is not supported on this browser.');
+                    }
+                } catch (error) {
+                    console.error('Error fetching PDF file:', error);
+                }
+            });
+        }
+    }
 
     function DownloadBillPDF(id) {
         const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
@@ -243,36 +269,36 @@
         }
     }
 
-    function shareViaWhatsApp(bookingId) {
-        const domain = '{{ env('APP_URL') }}';
+    // function shareViaWhatsApp(bookingId) {
+    //     const domain = '{{ env('APP_URL') }}';
 
-        const selectedOption = document.querySelector(`#shareModal__${bookingId} input[name="options"]:checked`);
+    //     const selectedOption = document.querySelector(`#shareModal__${bookingId} input[name="options"]:checked`);
 
-        if (!selectedOption) {
-            alert('Please select an option before sharing.');
-            return;
-        }
+    //     if (!selectedOption) {
+    //         alert('Please select an option before sharing.');
+    //         return;
+    //     }
 
-        const selectedValue = selectedOption.value;
+    //     const selectedValue = selectedOption.value;
 
 
-        fetch(`${domain}/billty/bilty/share/${bookingId}/${selectedValue}`)
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    const pdfUrl = data.url;
+    //     fetch(`${domain}/billty/bilty/share/${bookingId}/${selectedValue}`)
+    //         .then(response => response.json())
+    //         .then(data => {
+    //             if (data.status === 'success') {
+    //                 const pdfUrl = data.url;
 
-                    const whatsappUrl =
-                        `https://wa.me/?text=Download%20the%20Bilty%20(${selectedValue})%20PDF%20at%20${encodeURIComponent(pdfUrl)}`;
+    //                 const whatsappUrl =
+    //                     `https://wa.me/?text=Download%20the%20Bilty%20(${selectedValue})%20PDF%20at%20${encodeURIComponent(pdfUrl)}`;
 
-                    window.open(whatsappUrl, '_blank');
-                } else {
-                    alert('Failed to generate PDF');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('An error occurred while sharing via WhatsApp');
-            });
-    }
+    //                 window.open(whatsappUrl, '_blank');
+    //             } else {
+    //                 alert('Failed to generate PDF');
+    //             }
+    //         })
+    //         .catch(error => {
+    //             console.error('Error:', error);
+    //             alert('An error occurred while sharing via WhatsApp');
+    //         });
+    // }
 </script>

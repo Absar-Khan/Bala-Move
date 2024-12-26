@@ -32,8 +32,9 @@ class CarConditionController extends Controller
      */
     public function index()
     {
+        $type= "carcondition";
         $data['all'] = $this->_repo->index();
-        return view($this->_directory . '.all', compact('data'));
+        return view($this->_directory . '.all', compact('data','type'));
     }
 
     /**

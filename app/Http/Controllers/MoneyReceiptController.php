@@ -35,8 +35,9 @@ class MoneyReceiptController extends Controller
      */
     public function index()
     {
+        $type= 'moneyreceipt';
         $data['all'] = $this->_repo->index();
-        return view($this->_directory . '.all', compact('data'));
+        return view($this->_directory . '.all', compact('data','type'));
     }
 
     /**
