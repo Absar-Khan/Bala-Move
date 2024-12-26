@@ -36,10 +36,12 @@ class ShareBillDetailEmail extends Mailable
      */
     public function build()
     {
+        $timestamp = now()->format('Y_m_d_H_i_s');
         if ($this->type == 'moneyreceipt') {
             $moneyReceipt = $this->booking->moneyreceipt()->where('id', $this->id)->first();
             $pdf = PDF::loadView('share_pdf.money-receipt-pdf', ['data' => $moneyReceipt]);
-            $path = storage_path('app/public/emails/money_receipt_detail/' . $this->booking->id . '-money_receipt.pdf');
+            $path = storage_path('app/public/emails/money_receipt_detail/'
+                . $this->booking->id . '-money_receipt_' . $timestamp . '.pdf');
             if (file_exists($path)) {
                 unlink($path);
             }
@@ -54,7 +56,8 @@ class ShareBillDetailEmail extends Mailable
         } elseif ($this->type == 'bill') {
             $billinvoice = $this->booking->billinvoice()->where('id', $this->id)->first();
             $pdf = PDF::loadView('share_pdf.bill-pdf', ['data' => $billinvoice, 'type' => $this->type]);
-            $path = storage_path('app/public/emails/bill_detail/' . $this->booking->id . '-bill_detail.pdf');
+            $path =
+                storage_path('app/public/emails/bill_detail/' . $this->booking->id . '-bill_detail_' . $timestamp . '.pdf');
             if (file_exists($path)) {
                 unlink($path);
             }
@@ -69,7 +72,8 @@ class ShareBillDetailEmail extends Mailable
         } elseif ($this->type == 'invoice') {
             $billinvoice = $this->booking->billinvoice()->where('id', $this->id)->first();
             $pdf = PDF::loadView('share_pdf.bill-pdf', ['data' => $billinvoice, 'type' => $this->type]);
-            $path = storage_path('app/public/emails/invoice_detail/' . $this->booking->id . '-invoice_detail.pdf');
+            $path =
+                storage_path('app/public/emails/invoice_detail/' . $this->booking->id . '-invoice_detail_' . $timestamp . '.pdf');
             if (file_exists($path)) {
                 unlink($path);
             }
@@ -85,7 +89,8 @@ class ShareBillDetailEmail extends Mailable
             $bilty = $this->booking->bilty()->where('id', $this->id)->first();
             $pdf = PDF::loadView('share_pdf.bilty-pdf', ['data' =>
             $bilty, 'type' => $this->type]);
-            $path = storage_path('app/public/emails/bilty_detail/' . $this->booking->id . '-bilty_detail.pdf');
+            $path
+                = storage_path('app/public/emails/bilty_detail/' . $this->booking->id . '-bilty_detail_' . $timestamp . '.pdf');
             if (file_exists($path)) {
                 unlink($path);
             }
@@ -100,7 +105,8 @@ class ShareBillDetailEmail extends Mailable
         } elseif ($this->type == 'carcondition') {
             $carCondition = $this->booking->carcondition()->where('id', $this->id)->first();
             $pdf = PDF::loadView('share_pdf.car-condition', ['data' => $carCondition]);
-            $path = storage_path('app/public/emails/car_condition_detail/' . $this->booking->id . '-car_condition.pdf');
+            $path
+                = storage_path('app/public/emails/car_condition_detail/' . $this->booking->id . '-car_condition_' . $timestamp . '.pdf');
             if (file_exists($path)) {
                 unlink($path);
             }
