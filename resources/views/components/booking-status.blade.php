@@ -61,7 +61,7 @@
 
                 <div class="modal-body">
                     <input type="date" name="moving_date" value="{{ $itemdata->tab2?->moving_date ? \Carbon\Carbon::parse($itemdata->tab2->moving_date)->format('Y-m-d') : '' }}"
-                        class="form-control" onclick="this.showPicker()" >
+                        class="form-control" min="{{ now()->format('Y-m-d') }}" >
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary" id="changeMovingDateButton">Change</button>

@@ -71,10 +71,16 @@
 
                         <div class="col">
                             @if ($particular == 'Insurance')
-                                <input type="number" class="form-control" name="units[]"  id="total_units"
+                                <input type="number" class="form-control" name="units[]"
+                                @if($key==9)
+                                id="total_units"
+                                @endif
                                     value="{{ $booking?->tab10?->units[$key] }}" >
                             @else
-                                <input type="number" class="form-control"  id="total_units" name="units[]"
+                                <input type="number" class="form-control"
+                                 @if($key==9)
+                                id="total_units"
+                                @endif name="units[]"
                                     value="{{ $booking?->tab10?->units[$key] }}" placeholder="Amount">
                             @endif
                         </div>
@@ -174,6 +180,7 @@
         }
 
         unitFields.forEach(field => {
+
             field.addEventListener('input', calculateTotalUnits);
         });
 

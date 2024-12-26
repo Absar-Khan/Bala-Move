@@ -1,21 +1,21 @@
 <div>
     @if (isset($changevisitdate))
     <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-        data-bs-target="#changevisitDateModal-{{ $itemdata->id }}">
-        {{ $itemdata->tab2?->visit_date }}
+        data-bs-target="#changevisitDateModal-{{ $itemdata?->id }}">
+        {{ $itemdata?->tab2?->visit_date }}
     </button>
     @endif
 <x-auth.form  form-action="{{route('bookings.change_visit_date')}}">
-    <div class="modal fade" id="changevisitDateModal-{{ $itemdata->id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="changevisitDateModal-{{ $itemdata?->id }}" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Change Visit Date</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <input type="hidden" name="booking_id" id="booking_id" value="{{$itemdata->id}}">
+                <input type="hidden" name="booking_id" id="booking_id" value="{{$itemdata?->id}}">
                 <div class="modal-body">
-                    <input type="date" name="visit_date" id="visit_date" value="{{ $itemdata->tab2?->visit_date }}"
+                    <input type="date" name="visit_date" id="visit_date" value="{{ $itemdata?->tab2?->visit_date ? \Carbon\Carbon::parse($itemdata?->tab2?->visit_date)->format('Y-m-d') : '' }}"
                         class="form-control" max="{{ now()->format('Y-m-d') }}" required>
                 </div>
                 <div class="modal-footer">
