@@ -35,8 +35,8 @@
                     </div>
                     <div class="d-flex justify-content-end">
                         <button id="shareButton_{{ $itemdatacustomer->id }}_{{ $type }}"
-                            class="btn btn-success">
-                            Share Document
+                            class="fab fa-whatsapp">
+                               <i class="fab fa-whatsapp"></i> Share Document
                         </button>
                     </div>
                 </div>
@@ -68,7 +68,7 @@
                             <input type="hidden" name="booking_id" value="{{ $itemdatacustomer->booking->id }}">
                             <input type="hidden" name="share_option_customer" value="email">
                             <input type="hidden" name="type" value="{{ $type }}">
-                            <button type="submit" class="btn btn-primary mb-2">
+                            <button type="submit" class="btn btn-primary">
                                 <i class="fas fa-envelope"></i> Share via Email
                             </button>
                         </form>

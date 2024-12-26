@@ -169,7 +169,7 @@
                         <div class="d-flex justify-content-end">
                             <button id="shareButton_{{ $item->id }}_{{ $type }}"
                                 class="btn btn-success">
-                                Share Document
+                                   <i class="fab fa-whatsapp"></i> Share Document
                             </button>
                         </div>
                     </div>

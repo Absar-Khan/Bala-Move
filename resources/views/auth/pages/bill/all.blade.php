@@ -141,7 +141,7 @@
                                 <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
                                 <input type="hidden" name="share_option_customer" value="email">
                                 <input type="hidden" name="type" value="{{ $type }}">
-                                <button type="submit" class="btn btn-primary mb-2">
+                                <button type="submit" class="btn btn-primary">
                                     <i class="fas fa-envelope"></i> Share via Email
                                 </button>
                             </form>
