@@ -79,12 +79,11 @@
                                             <i class="fa fa-trash"></i>
                                             Cancel</a>
 
-                                        @if ($type=='bill')
-                                        <a href=" {{ route('reminder.index', $item->id) }}"
-                                            class="btn btn-light m-2">
-                                            <i class="fa fa-eye"></i>
-                                            Reminder View </a>
-
+                                        @if ($type == 'bill')
+                                            <a href=" {{ route('reminder.index', $item->id) }}"
+                                                class="btn btn-light m-2">
+                                                <i class="fa fa-eye"></i>
+                                                Reminder View </a>
                                         @else
                                             <a href="{{ route('bills.show', ['id' => $item->id, 'type' => $type]) }}"
                                                 class="btn btn-light m-2">
@@ -104,39 +103,14 @@
                                             <i class="fa fa-download"></i> Download {{ ucfirst($type) }} PDF
                                         </a>
                                         @if (isset($item?->id))
+
                                             <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
-                                                data-bs-target="#shareModal__{{ $item->id }}">
+                                                data-bs-target="#customerModal_{{ $item->id }}_{{ $type }}">
                                                 <i class="bi bi-share"></i> Share
                                             </button>
                                         @endif
 
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {{-- signature modal --}}
-                    <div class="modal fade" id="signatureModal__{{ $item->id }}" tabindex="-1"
-                        aria-labelledby="exampleModalLabel" aria-hidden="true">
-                        <div class="modal-dialog">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="exampleModalLabel">Upload Stamp with Signature</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                        aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <form action="{{ route('bills.uploadSignature', $item->id) }}" method="POST"
-                                        enctype="multipart/form-data">
-                                        @csrf
-                                        <label for="signature">Please Upload Signature<span>*</span></label><br><br>
-                                        <input type="file" name="file" id="file" required>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary"
-                                        data-bs-dismiss="modal">Close</button>
-                                    <button type="submit" class="btn btn-primary">Submit</button>
-                                    </form>
                                 </div>
                             </div>
                         </div>
@@ -149,31 +123,34 @@
     </x-auth.card>
     @if (isset($item?->id))
         <!-- Modal -->
-        <div class="modal fade" id="shareModal__{{ $item->id }}" tabindex="-1" aria-labelledby="shareModalLabel"
-            aria-hidden="true">
-            <div class="modal-dialog">
+        <div class="modal fade" id="customerModal_{{ $item->id }}_{{ $type }}" tabindex="-1"
+            aria-labelledby="customerModalLabel_{{ $item->id }}_{{ $type }}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-top">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="shareModalLabel">Share Via</h5>
+                        <h5 class="modal-title" id="customerModalLabel_{{ $item->id }}_{{ $type }}">
+                            Share {{ ucfirst($type) }}
+                        </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <div class="d-flex flex-wrap gap-2">
-                            <form action="{{ route('bookings.share_with_customer') }}" method="POST">
+                            <form action="{{ route('bookings.share_pdf_detail_on_email', ['id' => $item->id]) }}"
+                                method="POST">
                                 @csrf
-                                <input type="hidden" name="booking_id" value="{{ $item?->booking?->id }}">
+                                <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
                                 <input type="hidden" name="share_option_customer" value="email">
-                                <input type="hidden" name="type" value="billing">
+                                <input type="hidden" name="type" value="{{ $type }}">
                                 <button type="submit" class="btn btn-primary mb-2">
-                                    <i class="fas fa-envelope"></i> Email
+                                    <i class="fas fa-envelope"></i> Share via Email
                                 </button>
                             </form>
 
-
-                            <button type="button" class="btn btn-success mb-2"
-                                onclick="shareViaWhatsAppCustomer('{{ $item?->booking?->id }}')">
-                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            <button id="shareButton_{{ $item->id }}_{{ strtolower($type) }}"
+                                class="btn btn-success">
+                                <i class="fab fa-whatsapp"></i> Share on WhatsApp
                             </button>
+
                         </div>
                     </div>
                 </div>
@@ -182,15 +159,48 @@
     @endif
 </x-layouts.auth>
 <script>
-    @if(isset($item) && isset($item->id))
-        function shareViaWhatsAppCustomer(bookingId) {
-            const domain = '{{ env('APP_URL') }}';
-            const bookingUrl = `${domain}/{{ $type }}/details/{{ $item->booking->id }}/{{ $type }}`;
-const whatsappUrl = `https://wa.me/?text=Check%20Out%20{{ $type }}%20Details%20${encodeURIComponent(bookingUrl)}`;
-            window.open(whatsappUrl, '_blank');
-        }
+    @if (isset($item) && isset($item->id))
+        document.addEventListener('DOMContentLoaded', () => {
+            const type = "{{ strtolower($type) }}";
+            const bookingId = "{{ $item->id }}";
+            const buttonId = `shareButton_${bookingId}_${type}`;
+            const shareButton = document.getElementById(buttonId);
+
+            if (shareButton) {
+                shareButton.addEventListener('click', async () => {
+                    const fileUrl = `/${type}/${bookingId}/view-pdf`;
+                    alert('Please wait while we prepare the file for sharing...');
+                    try {
+                        const fileResponse = await fetch(fileUrl);
+                        const fileBlob = await fileResponse.blob();
+                        const file = new File([fileBlob], `${type}.pdf`, {
+                            type: fileBlob.type
+                        });
+
+                        if (navigator.share) {
+                            try {
+                                await navigator.share({
+                                    title: `Share ${type}`,
+                                    text: `Here is the ${type} for your booking.`,
+                                    files: [file],
+                                });
+                                console.log('File shared successfully!');
+                                location.reload();
+                            } catch (error) {
+                                console.error('Error sharing file:', error);
+                            }
+                        } else {
+                            alert('Sharing is not supported on this browser.');
+                        }
+                    } catch (error) {
+                        console.error('Error fetching PDF file:', error);
+                    }
+                });
+            } else {
+                console.error(`Button with ID "${buttonId}" not found.`);
+            }
+        });
     @else
         console.log('Item or item.id is not set.');
     @endif
 </script>
-

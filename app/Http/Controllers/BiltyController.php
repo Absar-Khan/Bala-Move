@@ -37,8 +37,9 @@ class BiltyController extends Controller
      */
     public function index()
     {
+        $type = "bilty";
         $data['all'] = $this->_repo->index();
-        return view($this->_directory . '.all', compact('data'));
+        return view($this->_directory . '.all', compact('data','type'));
     }
 
     /**

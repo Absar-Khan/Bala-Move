@@ -104,7 +104,9 @@
             <tbody>
                 @foreach ($data['all'] as $key => $item)
                     <tr>
-                        <td><a href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a></td>
+                        <td><a
+                                href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a>
+                        </td>
                         <td><span class="badge bg-primary">{{ $item?->receipt_number }}</span></td>
                         <td><span class="badge bg-warning text-dark">{{ $item?->shifting_date }}</span></td>
                         <td>{{ $item?->payment_type }}</td>
@@ -133,17 +135,21 @@
                                 <div class="modal-body">
                                     <div class="d-flex flex-wrap justify-content-center"
                                         style="background-color: #ffff; padding: 20px;">
-                                        <a href="{{ route('moneyreceipts.edit', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('moneyreceipts.edit', $item->id) }}"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-edit"></i>
                                             Edit</a>
-                                        <a href="{{ route('moneyreceipts.destroy', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('moneyreceipts.destroy', $item->id) }}"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-trash"></i>
                                             Cancel</a>
-                                        <a href="{{ route('moneyreceipts.show', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('moneyreceipts.show', $item->id) }}"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             Details</a>
 
-                                        <a href="{{ route('moneyreceipts.receipt', $item->id) }}" class="btn btn-light m-2">
+                                        <a href="{{ route('moneyreceipts.receipt', $item->id) }}"
+                                            class="btn btn-light m-2">
                                             <i class="fa fa-eye"></i>
                                             view receipt</a>
 
@@ -156,10 +162,13 @@
                                             <i class="fa fa-download"></i> Download PDF
                                         </a>
 
-                                        {{-- <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
-                                            data-bs-target="#receiptModal__{{ $item->id }}">
-                                            <i class="fa fa-signature"></i>
-                                            CUSTOMER SIGN</button> --}}
+
+
+                                        <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                            data-bs-target="#customerModal_{{ $item->id }}_{{ $type }}">
+                                            <i class="bi bi-share"></i> Share
+                                        </button>
+
 
                                     </div>
                                 </div>
@@ -196,28 +205,91 @@
             </tbody>
         </x-auth.datatable>
     </x-auth.card>
+    @if (isset($item?->id))
+        <!-- Modal -->
+        <div class="modal fade" id="customerModal_{{ $item->id }}_{{ $type }}" tabindex="-1"
+            aria-labelledby="customerModalLabel_{{ $item->id }}_{{ $type }}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-top">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="customerModalLabel_{{ $item->id }}_{{ $type }}">
+                            Share {{ ucfirst($type) }}
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="d-flex flex-wrap gap-2">
+                            <form action="{{ route('bookings.share_pdf_detail_on_email', ['id' => $item->id]) }}"
+                                method="POST">
+                                @csrf
+                                <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
+                                <input type="hidden" name="share_option_customer" value="email">
+                                <input type="hidden" name="type" value="{{ $type }}">
+                                <button type="submit" class="btn btn-primary mb-2">
+                                    <i class="fas fa-envelope"></i> Share via Email
+                                </button>
+                            </form>
 
+                            <button id="shareButton_{{ $item->id }}_{{ strtolower($type) }}"
+                                class="btn btn-success">
+                                <i class="fab fa-whatsapp"></i> Share on WhatsApp
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
 </x-layouts.auth>
 <script>
     function toggleOptions() {
         const optionsPanel = document.getElementById("optionsPanel");
         optionsPanel.style.display = optionsPanel.style.display === "none" ? "block" : "none";
     }
+
+    @if (isset($item) && isset($item->id))
+        document.addEventListener('DOMContentLoaded', () => {
+            const type = "{{ strtolower($type) }}";
+            const bookingId = "{{ $item->id }}";
+            const buttonId = `shareButton_${bookingId}_${type}`;
+            const shareButton = document.getElementById(buttonId);
+
+            if (shareButton) {
+                shareButton.addEventListener('click', async () => {
+                    const fileUrl = `/${type}/${bookingId}/view-pdf`;
+                    alert('Please wait while we prepare the file for sharing...');
+                    try {
+                        const fileResponse = await fetch(fileUrl);
+                        const fileBlob = await fileResponse.blob();
+                        const file = new File([fileBlob], `${type}.pdf`, {
+                            type: fileBlob.type
+                        });
+
+                        if (navigator.share) {
+                            try {
+                                await navigator.share({
+                                    title: `Share ${type}`,
+                                    text: `Here is the ${type} for your booking.`,
+                                    files: [file],
+                                });
+                                console.log('File shared successfully!');
+                                location.reload();
+                            } catch (error) {
+                                console.error('Error sharing file:', error);
+                            }
+                        } else {
+                            alert('Sharing is not supported on this browser.');
+                        }
+                    } catch (error) {
+                        console.error('Error fetching PDF file:', error);
+                    }
+                });
+            } else {
+                console.error(`Button with ID "${buttonId}" not found.`);
+            }
+        });
+    @else
+        console.log('Item or item.id is not set.');
+    @endif
 </script>
-{{-- <script>
-    function shareViaWhatsAppCustomer(receiptId) {
-        const domain = '{{ env('APP_URL') }}';
-        const receiptUrl = `${domain}/moneyreceipts/signature/${receiptId}`; // Dynamic receipt URL
-
-        // Custom message with the link clearly separated
-        const message =
-            `"Hello! We hope this message finds you well.
-This is a request from Company. Please review the details and add your signature at the following link: \n\n${receiptUrl}\n\nThank you for your time and cooperation!`;
-
-        // Encode the message to make it URL safe for WhatsApp
-        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
-
-        // Open WhatsApp with the formatted message
-        window.open(whatsappUrl, '_blank');
-    }
-</script> --}}
