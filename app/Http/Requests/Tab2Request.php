@@ -26,7 +26,7 @@ class Tab2Request extends FormRequest
     {
         return [
             'moving_date' => 'nullable|date|after_or_equal:today',
-            'visit_date' => 'nullable|date|after_or_equal:today',
+            'visit_date' => 'nullable|date|before_or_equal:moving_date',
             'time' => 'nullable',Rule::in(['Morning', 'Afternoon', 'Evening']),
             'flexible_date' => 'nullable',
             'one_day_advance' => 'nullable',
