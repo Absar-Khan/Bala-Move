@@ -35,7 +35,7 @@ class SharePdfController extends Controller
      *
      * @return $reauest, $modal
      */
-    public function __construct(BiltyRepository $repo, MoneyReceiptRepository $moneyreceiptrepo, BillRepository $billrepo, BiltyRepository $biltyrepo,CarConditionRepository $carconditionrepo)
+    public function __construct(BiltyRepository $repo, MoneyReceiptRepository $moneyreceiptrepo, BillRepository $billrepo, BiltyRepository $biltyrepo, CarConditionRepository $carconditionrepo)
     {
         $this->_repo = $repo;
         $this->_moneyreceiptrepo = $moneyreceiptrepo;
@@ -113,14 +113,14 @@ class SharePdfController extends Controller
             'Content-Disposition' => 'inline; filename="quotation.pdf"',
         ]);
     }
-    public function  share_data_on_whatsapp($type, $id)
+    public function  share_data_on_whatsapp($type, $id, $selectedValue = null)
     {
 
         // $data = Booking::findOrFail($id);
 
         if ($type == 'moneyreceipt') {
             $data = $this->_moneyreceiptrepo->show($id);
-            $pdf = PDF::loadView('share_pdf.money-receipt-pdf', compact('data','type'));
+            $pdf = PDF::loadView('share_pdf.money-receipt-pdf', compact('data', 'type'));
 
             $path = storage_path('app/public/money_receipt/' . $id . '-' . time() .  '-money_receipt.pdf');
             $pdf->save($path);
@@ -129,11 +129,10 @@ class SharePdfController extends Controller
                 'Content-Type' => 'application/pdf',
                 'Content-Disposition' => 'inline; filename="money_receipt.pdf"',
             ]);
-
         } elseif ($type == 'bill') {
             $data = $this->_billrepo->show($id);
 
-            $pdf = PDF::loadView('share_pdf.bill-pdf', compact('data','type'));
+            $pdf = PDF::loadView('share_pdf.bill-pdf', compact('data', 'type'));
 
             $path = storage_path('app/public/bills/' . $id . '-' . time() .  '-bill.pdf');
             $pdf->save($path);
@@ -142,10 +141,9 @@ class SharePdfController extends Controller
                 'Content-Type' => 'application/pdf',
                 'Content-Disposition' => 'inline; filename="bill.pdf"',
             ]);
-
         } elseif ($type == 'invoice') {
             $data = $this->_billrepo->show($id);
-            $pdf = PDF::loadView('share_pdf.bill-pdf', compact('data','type'));
+            $pdf = PDF::loadView('share_pdf.bill-pdf', compact('data', 'type'));
 
             $path = storage_path('app/public/invoices/' . $id . '-' . time() . '-invoice.pdf');
             $pdf->save($path);
@@ -154,9 +152,12 @@ class SharePdfController extends Controller
                 'Content-Type' => 'application/pdf',
                 'Content-Disposition' => 'inline; filename="invoice.pdf"',
             ]);
-        } elseif ($type == 'bilty') {
+        } elseif ($type == 'bilty' && $selectedValue) {
             $data = $this->_biltyrepo->show($id);
-            $pdf = PDF::loadView('share_pdf.bilty-pdf', compact('data','type'));
+            $pdf = PDF::loadView('share_pdf.bilty-pdf', [
+                'data' => $data,
+                'type' => $selectedValue
+            ]);
 
             $path = storage_path('app/public/bilty/' . $id . '-' . time() . '-bilty.pdf');
             $pdf->save($path);
@@ -165,7 +166,7 @@ class SharePdfController extends Controller
                 'Content-Type' => 'application/pdf',
                 'Content-Disposition' => 'inline; filename="bilty.pdf"',
             ]);
-        }elseif($type== 'carcondition'){
+        } elseif ($type == 'carcondition') {
             $data = $this->_carconditionrepo->show($id);
             $pdf = PDF::loadView('share_pdf.car-condition', compact('data'));
 
@@ -179,10 +180,6 @@ class SharePdfController extends Controller
                 'Content-Type' => 'application/pdf',
                 'Content-Disposition' => 'inline; filename="carcondition.pdf"',
             ]);
-
         }
-
-
-
     }
 }
