@@ -90,14 +90,11 @@ class ShareBillDetailEmail extends Mailable
             }
             $pdf->save($path);
             $attachments[] = Attachment::fromPath($path)->as('car_condition.pdf')->withMime('application/pdf');
-            dd($attachments);
 
         }
-        // Send the email with all attachments
         $email = $this->view('emails.share_email_message_detail', ['type' => $this->type])
             ->subject('Your ' . ucfirst($this->type) . ' Details');
 
-        // Attach all PDFs
         foreach ($attachments as $attachment) {
             $email->attach($attachment);
         }

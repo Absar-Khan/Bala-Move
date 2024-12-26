@@ -116,8 +116,6 @@ class SharePdfController extends Controller
     public function  share_data_on_whatsapp($type, $id, $selectedValue = null)
     {
 
-        // $data = Booking::findOrFail($id);
-
         if ($type == 'moneyreceipt') {
             $data = $this->_moneyreceiptrepo->show($id);
             $pdf = PDF::loadView('share_pdf.money-receipt-pdf', compact('data', 'type'));
@@ -179,6 +177,20 @@ class SharePdfController extends Controller
             return response()->file($path, [
                 'Content-Type' => 'application/pdf',
                 'Content-Disposition' => 'inline; filename="carcondition.pdf"',
+            ]);
+        } elseif ($type == 'sharewithcustomer') {
+            $data = $this->_carconditionrepo->show($id);
+            $pdf = PDF::loadView('share_pdf.share-with-customer', compact('data'));
+
+            $path = storage_path('app/public/sharewithcustomer/' . $id . '-' . time() . '-sharewithcustomer.pdf');
+            if (file_exists($path)) {
+                unlink($path);
+            }
+            $pdf->save($path);
+
+            return response()->file($path, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="sharewithcustomer.pdf"',
             ]);
         }
     }
