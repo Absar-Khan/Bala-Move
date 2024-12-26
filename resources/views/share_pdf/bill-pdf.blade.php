@@ -152,29 +152,29 @@
                     </tr>
                     <tr style="padding-top: 5px; padding-bottom: 6px;">
                         <td style="border-left: none; border-right: none; padding-top: 5px; padding-bottom: 6px;">
-                            <strong>Bill No:</strong>&nbsp;{{ $data?->bill?->number }}
+                            <strong>Bill No:</strong>&nbsp;{{ $data?->number }}
                         </td>
                         <td style="border-right: none; border-left: none; padding-top: 5px; padding-bottom: 6px;">
-                            <strong>Date:</strong>&nbsp;{{ $data?->bill?->date }}
+                            <strong>Date:</strong>&nbsp;{{ $data?->date }}
                         </td>
                     </tr>
                     <tr>
                         <td class="no-border11" style="padding-top: 7px; padding-bottom: 8px;">
                             <strong>Name:</strong>
-                            <span class="blank-line">{{ $data?->bill?->name }}</span>
+                            <span class="blank-line">{{ $data?->name }}</span>
                         </td>
                         <td style="padding-top: 7px; padding-bottom: 8px;">&nbsp;</td>
                     </tr>
                     <tr>
                         <td class="no-border11" style="padding-top: 7px; padding-bottom: 8px;">
                             <strong>Mobile No:</strong>
-                            <span class="blank-line">{{ $data?->bill?->mobile }}</span>
+                            <span class="blank-line">{{ $data?->mobile }}</span>
                         </td>
 
                         @if ($data?->gst_number)
                             <td class="no-border11" style="padding-top: 7px; padding-bottom: 8px;">
                                 <strong>GST:</strong>
-                                <span class="blank-line">{{ $data?->bill?->gst_number }}</span>
+                                <span class="blank-line">{{ $data?->gst_number }}</span>
                             </td>
                         @endif
                     </tr>
@@ -182,17 +182,17 @@
                     <tr>
                         <td class="no-border" style="padding-top: 5px; padding-bottom: 13px;">
                             <strong>Vehicle No:</strong>
-                            <span class="blank-line">{{ $data?->bill?->vehicle_number }}</span>
+                            <span class="blank-line">{{ $data?->vehicle_number }}</span>
                         </td>
 
                         <td class="no-border" style="padding-top: 5px; padding-bottom: 13px;">
                             <strong>Moving Date:</strong>
-                            <span class="blank-line">{{ $data?->bill?->moving_date }}</span>
+                            <span class="blank-line">{{ $data?->moving_date }}</span>
                         </td>
                     </tr>
                         @if($type=='invoice')
                                 <strong>C/O:</strong>
-                                <span class="blank-line">{{ $data?->bill?->co }}</span>
+                                <span class="blank-line">{{ $data?->co }}</span>
                         @endif
                 </table>
 
@@ -219,11 +219,11 @@
                                         style="border-left: none; border-right: none; border-top: none; border-bottom: none; padding-top: 10px; padding-bottom: 6px;">
                                         <div class="breakheight" style="padding-bottom: 6px;">
                                             <strong>Name:</strong>
-                                            <div>{{ $data?->bill?->from_name }}</div>
+                                            <div>{{ $data?->from_name }}</div>
                                         </div>
                                         <div class="breakheight" style="padding-top: 7px;">
                                             <strong>Address:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
-                                            <div>&nbsp;&nbsp;&nbsp;{{ $data?->bill?->from_details }}</div>
+                                            <div>&nbsp;&nbsp;&nbsp;{{ $data?->from_details }}</div>
                                         </div>
                                         <div class="breakheight">
                                             <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
@@ -254,11 +254,11 @@
                                         style="border-left: none; border-right: none; padding-top: 16px; border-top: none; border-bottom: none;">
                                         <div class="breakheight" style="padding-bottom: 6px; padding-top: 12px;">
                                             <strong>Name:</strong>
-                                            <div>{{ $data?->bill?->to_name }}</div>
+                                            <div>{{ $data?->to_name }}</div>
                                         </div>
                                         <div class="breakheight" style="padding-top: 7px;">
                                             <strong>Address:</strong>
-                                            <div>&nbsp;&nbsp;&nbsp;{{ $data?->bill?->to_details }}</div>
+                                            <div>&nbsp;&nbsp;&nbsp;{{ $data?->to_details }}</div>
                                         </div>
                                         <div class="breakheight">
                                             <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
@@ -294,14 +294,14 @@
                         border-right: none;
                         border-top: none;
                         border-bottom: none;  ">
-                                        FREIGHT: {{ $data?->bill?->freight_value }}
+                                        FREIGHT: {{ $data?->freight_value }}
                                     </td>
                                 </tr>
                                 <tr>
                                     <td
                                         style=" padding-top: 6px;
                                     padding-bottom: 6px;   border-left: none; border-right: none; ">
-                                        PACKING: {{ $data?->bill?->packing_value }} </td>
+                                        PACKING: {{ $data?->packing_value }} </td>
                                 </tr>
                                 <tr>
                                     <td
@@ -311,7 +311,7 @@
                  border-left: none;
                  border-right: none;
                    ">
-                                        LOADING: {{ $data?->bill?->loading_value }}</td>
+                                        LOADING: {{ $data?->loading_value }}</td>
                                 </tr>
                                 <tr>
                                     <td
@@ -321,7 +321,7 @@
                  border-left: none;
                  border-right: none;
                    ">
-                                        UNLOADING: {{ $data?->bill?->unloading_value }}</td>
+                                        UNLOADING: {{ $data?->unloading_value }}</td>
                                 </tr>
                                 <tr>
                                     <td
@@ -331,7 +331,7 @@
                  border-left: none;
                  border-right: none;
                    ">
-                                        STORAGE: {{ $data?->bill?->storage_value }}</td>
+                                        STORAGE: {{ $data?->storage_value }}</td>
                                 </tr>
                                 <tr>
                                     <td
@@ -340,7 +340,7 @@
                  border-left: none;
                  border-right: none;
                    ">
-                                        CAR: {{ $data?->bill?->car_value }}</td>
+                                        CAR: {{ $data?->car_value }}</td>
                                 </tr>
                                 @php
                                     $freight = $data?->freight_value ?? 0;
@@ -380,7 +380,7 @@
                  border-left: none;
                  border-right: none; border-bottom: none;
                    ">
-                                            GST Number: {{ $data?->bill?->gst_number }}</td>
+                                            GST Number: {{ $data?->gst_number }}</td>
                                     </tr>
                                 @endif
                                 <tr>
@@ -392,7 +392,7 @@
                  border-right: none;
                    ">
                                         @if ($data?->gst_percentage)
-                                            GST Percentage: <strong>{{ $data?->bill?->gst_percentage }} %</strong>
+                                            GST Percentage: <strong>{{ $data?->gst_percentage }} %</strong>
                                         @endif
                                     </td>
                                 </tr>
@@ -433,7 +433,7 @@
                                 <div style="vertical-align: middle; text-align: center;">
                                     <label for="cash" style="display: inline-block;">CASH</label>
                                     <input type="checkbox" id="cash" style="vertical-align: middle;"
-                                        {{ $data?->bill?->payment_type == 'cash' ? 'checked' : '' }} />
+                                        {{ $data?->payment_type == 'cash' ? 'checked' : '' }} />
                                 </div>
                             </td>
 
@@ -441,14 +441,14 @@
                                 <div style="vertical-align: middle; text-align: center;">
                                     <label for="cash" style="display: inline-block;">BANK TRANSFER</label>
                                     <input type="checkbox" id="cash" style="vertical-align: middle;"
-                                        {{ $data?->bill?->payment_type == 'bank' ? 'checked' : '' }} />
+                                        {{ $data?->payment_type == 'bank' ? 'checked' : '' }} />
                                 </div>
                             </td>
                             <td style="border: none; padding-top: 8px; padding-bottom: 4px;">
                                 <div style="vertical-align: middle; text-align: center;">
                                     <label for="cash" style="display: inline-block;">ONLINE UPI</label>
                                     <input type="checkbox" id="cash"
-                                        style="vertical-align: middle;"{{ $data?->bill?->payment_type == 'upi' ? 'checked' : '' }} />
+                                        style="vertical-align: middle;"{{ $data?->payment_type == 'upi' ? 'checked' : '' }} />
                                 </div>
                             </td>
                         </tr>
@@ -499,11 +499,11 @@
         </tr>
         <tr>
             <td class="footer">
-                <strong>Company Name:</strong>&nbsp;{{ $data?->bill?->booking?->company?->name }}<br />
-                <strong>Contact No:</strong>&nbsp;{{ $data?->bill?->booking?->company?->ph_no }}<br />
-                <strong>Address:</strong>&nbsp;{{ $data?->bill?->booking?->company?->address }}<br />
+                <strong>Company Name:</strong>&nbsp;{{ $data?->booking?->company?->name }}<br />
+                <strong>Contact No:</strong>&nbsp;{{ $data?->booking?->company?->ph_no }}<br />
+                <strong>Address:</strong>&nbsp;{{ $data?->booking?->company?->address }}<br />
                 @if ($data?->gst_number)
-                    <strong>GST No:</strong>&nbsp;{{ $data?->bill?->gst_number }}<br />
+                    <strong>GST No:</strong>&nbsp;{{ $data?->gst_number }}<br />
                 @endif
             </td>
         </tr>

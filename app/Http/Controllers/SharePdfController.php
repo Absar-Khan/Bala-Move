@@ -115,6 +115,7 @@ class SharePdfController extends Controller
     }
     public function  share_data_on_whatsapp($type, $id, $selectedValue = null)
     {
+        // dd($type, $id, $selectedValue);
 
         if ($type == 'moneyreceipt') {
             $data = $this->_moneyreceiptrepo->show($id);
@@ -129,7 +130,6 @@ class SharePdfController extends Controller
             ]);
         } elseif ($type == 'bill') {
             $data = $this->_billrepo->show($id);
-
             $pdf = PDF::loadView('share_pdf.bill-pdf', compact('data', 'type'));
 
             $path = storage_path('app/public/bills/' . $id . '-' . time() .  '-bill.pdf');

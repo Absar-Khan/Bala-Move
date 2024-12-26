@@ -35,7 +35,7 @@
                     </div>
                     <div class="d-flex justify-content-end">
                         <button id="shareButton_{{ $itemdatacustomer->id }}_{{ $type }}"
-                            class="fab fa-whatsapp">
+                          class="btn btn-success">
                                <i class="fab fa-whatsapp"></i> Share Document
                         </button>
                     </div>
@@ -144,7 +144,7 @@
 
                 if (shareButton) {
                     shareButton.addEventListener('click', async () => {
-                        const fileUrl = `/${type}/${bookingId}/view-pdf`;
+                        const fileUrl = `{{url('/')}}/${type}/${bookingId}/view-pdf`;
                         alert('Please wait while we prepare the file for sharing...');
                         try {
                             const fileResponse = await fetch(fileUrl);
