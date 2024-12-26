@@ -37,6 +37,7 @@ class ShareBillDetailEmail extends Mailable
     public function build()
     {
         $timestamp = now()->format('Y_m_d_H_i_s');
+        $attachments = [];
         if ($this->type == 'moneyreceipt') {
             $moneyReceipt = $this->booking->moneyreceipt()->where('id', $this->id)->first();
             $pdf = PDF::loadView('share_pdf.money-receipt-pdf', ['data' => $moneyReceipt]);
@@ -46,13 +47,7 @@ class ShareBillDetailEmail extends Mailable
                 unlink($path);
             }
             $pdf->save($path);
-            return $this->view('emails.share_email_message_detail', ['type' => $this->type])
-                ->subject('Your ' . ucfirst($this->type) . ' Details')
-                ->attach(
-                    Attachment::fromPath($path)
-                        ->as('money_receipt.pdf')
-                        ->withMime('application/pdf')
-                );
+            $attachments[] = Attachment::fromPath($path)->as('money_receipt.pdf')->withMime('application/pdf');
         } elseif ($this->type == 'bill') {
             $billinvoice = $this->booking->billinvoice()->where('id', $this->id)->first();
             $pdf = PDF::loadView('share_pdf.bill-pdf', ['data' => $billinvoice, 'type' => $this->type]);
@@ -62,13 +57,7 @@ class ShareBillDetailEmail extends Mailable
                 unlink($path);
             }
             $pdf->save($path);
-            return $this->view('emails.share_email_message_detail', ['type' => $this->type])
-                ->subject('Your ' . ucfirst($this->type) . ' Details')
-                ->attach(
-                    Attachment::fromPath($path)
-                        ->as('bill_detail.pdf')
-                        ->withMime('application/pdf')
-                );
+            $attachments[] = Attachment::fromPath($path)->as('bill_detail.pdf')->withMime('application/pdf');
         } elseif ($this->type == 'invoice') {
             $billinvoice = $this->booking->billinvoice()->where('id', $this->id)->first();
             $pdf = PDF::loadView('share_pdf.bill-pdf', ['data' => $billinvoice, 'type' => $this->type]);
@@ -78,13 +67,7 @@ class ShareBillDetailEmail extends Mailable
                 unlink($path);
             }
             $pdf->save($path);
-            return $this->view('emails.share_email_message_detail', ['type' => $this->type])
-                ->subject('Your ' . ucfirst($this->type) . ' Details')
-                ->attach(
-                    Attachment::fromPath($path)
-                        ->as('invoice_detail.pdf')
-                        ->withMime('application/pdf')
-                );
+            $attachments[] = Attachment::fromPath($path)->as('invoice_detail.pdf')->withMime('application/pdf');
         } elseif ($this->type == 'bilty') {
             $bilty = $this->booking->bilty()->where('id', $this->id)->first();
             $pdf = PDF::loadView('share_pdf.bilty-pdf', ['data' =>
@@ -95,13 +78,8 @@ class ShareBillDetailEmail extends Mailable
                 unlink($path);
             }
             $pdf->save($path);
-            return $this->view('emails.share_email_message_detail', ['type' => $this->type])
-                ->subject('Your ' . ucfirst($this->type) . ' Details')
-                ->attach(
-                    Attachment::fromPath($path)
-                        ->as('bilty_detail.pdf')
-                        ->withMime('application/pdf')
-                );
+            $attachments[] = Attachment::fromPath($path)->as('bilty_detail.pdf')->withMime('application/pdf');
+
         } elseif ($this->type == 'carcondition') {
             $carCondition = $this->booking->carcondition()->where('id', $this->id)->first();
             $pdf = PDF::loadView('share_pdf.car-condition', ['data' => $carCondition]);
@@ -111,13 +89,19 @@ class ShareBillDetailEmail extends Mailable
                 unlink($path);
             }
             $pdf->save($path);
-            return $this->view('emails.share_email_message_detail', ['type' => $this->type])
-                ->subject('Your ' . ucfirst($this->type) . ' Details')
-                ->attach(
-                    Attachment::fromPath($path)
-                        ->as('car_condition.pdf')
-                        ->withMime('application/pdf')
-                );
+            $attachments[] = Attachment::fromPath($path)->as('car_condition.pdf')->withMime('application/pdf');
+            dd($attachments);
+
         }
+        // Send the email with all attachments
+        $email = $this->view('emails.share_email_message_detail', ['type' => $this->type])
+            ->subject('Your ' . ucfirst($this->type) . ' Details');
+
+        // Attach all PDFs
+        foreach ($attachments as $attachment) {
+            $email->attach($attachment);
+        }
+
+        return $email;
     }
 }
