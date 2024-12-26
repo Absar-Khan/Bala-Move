@@ -195,19 +195,19 @@
         }
     }
 
-    // function ViewBillPDF(id) {
-    //     const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
-    //     const baseRoute = "{{ route('bilties.viewPdf', ['id' => ':id', 'type' => ':billty']) }}";
+    function ViewBillPDF(id) {
+        const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
+        const baseRoute = "{{ route('bilties.viewPdf', ['id' => ':id', 'type' => ':billty']) }}";
 
-    //     if (selectedOption) {
-    //         const selectedValue = selectedOption.value;;
-    //         const route = baseRoute.replace(':id', id).replace(':billty', selectedValue);
-    //         window.open(route, '_blank');
-    //     } else {
-    //         alert("Kindly select an option to proceed.");
+        if (selectedOption) {
+            const selectedValue = selectedOption.value;;
+            const route = baseRoute.replace(':id', id).replace(':billty', selectedValue);
+            window.open(route, '_blank');
+        } else {
+            alert("Kindly select an option to proceed.");
 
-    //     }
-    // }
+        }
+    }
     function handleBiltyShare(id, type) {
         if (type === 'bilty') {
             const modalId = `#pdfOptionsModal_${id}`;
