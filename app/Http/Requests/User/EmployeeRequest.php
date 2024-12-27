@@ -21,14 +21,15 @@ class EmployeeRequest extends FormRequest
      */
     public function rules(): array
     {
+        // request()->all();
         return [
             'username' => ['required', 'string', 'max:200', 'unique:users,username'],
             'owner_name' => ['required', 'string', 'max:200'],
-            'tag_line' => ['required', 'string', 'max:255'],
+            // 'tag_line' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'contact_number' => ['required', 'string', 'max:20'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'company_logo' => ['required', 'file', 'image'],
+            'file' => ['required', 'file', 'image'],
         ];
     }
 }

@@ -21,7 +21,7 @@ class EmployeeDto
     {
         $this->username = isset($request['username']) ? $request['username'] : null;
         $this->owner_name = isset($request['owner_name']) ? $request['owner_name'] : null;
-        $this->tag_line = isset($request['tag_line']) ? $request['tag_line'] : null;
+        // $this->tag_line = isset($request['tag_line']) ? $request['tag_line'] : null;
         $this->email = isset($request['email']) ? $request['email'] : null;
         $this->contact_number = isset($request['contact_number']) ? $request['contact_number'] : null;
     }
@@ -35,7 +35,7 @@ class EmployeeDto
     {
         $this->username == null ?: $data['username'] = $this->username;
         $this->owner_name == null ?: $data['name'] = $this->owner_name;
-        $this->tag_line == null ?: $data['about'] = $this->tag_line;
+        // $this->tag_line == null ?: $data['about'] = $this->tag_line;
         $this->email == null ?: $data['email'] = $this->email;
         $this->contact_number == null ?: $data['mobile_number'] = $this->contact_number;
 
