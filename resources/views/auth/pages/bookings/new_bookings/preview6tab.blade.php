@@ -1985,6 +1985,43 @@
 
 
 
+        {{-- ====================================== Onsite Full Address ================================= --}}
+
+        @if ($data?->address)
+
+            <div class="mt-3">
+                <x-auth.card card-header="Onsite Full Address">
+                    <x-slot:header-custom>
+                        <a href="{{ route('bookings.onsite_edit', [
+                            'id' => request()->booking_id,
+                        ]) }}"
+                            class="btn btn-danger m-2 text-white" rel="noopener noreferrer"
+                            style="text-decoration: none; color: white;"
+                            onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='white';"
+                            onmouseout="this.style.backgroundColor='#dc3545'; this.style.color='white';">
+                            <i class="align-middle me-1 fas fa-plus"></i> Edit
+                        </a>
+                    </x-slot>
+
+
+                    {{-- @dd($data->tab4->full_address_from) --}}
+                    <div id="stops-wrapper">
+
+                        @if ($data?->reminder)
+                            <div class="row custom-inline-form">
+
+                                <div class="col-md-4">
+                                    <h6 class="fw-bold">{{ __('Full Address') }}</h6>
+                                    <p>{{ $data?->address }}</p>
+                                </div>
+                            </div>
+                        @endif
+                    </div>
+
+
+                </x-auth.card>
+            </div>
+        @endif
         {{-- ====================================== Tab 4 ================================= --}}
         @if ($data?->tab4)
 

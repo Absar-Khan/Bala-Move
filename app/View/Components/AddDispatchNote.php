@@ -9,13 +9,17 @@ use Illuminate\View\Component;
 class AddDispatchNote extends Component
 {
     public $booking_id;
+    public $type;
+    public $bookingdata;
 
     /**
      * Create a new component instance.
      */
-    public function __construct($referid)
+    public function __construct($referid, $type = "Booking", $bookingdata)
     {
         $this->booking_id = $referid;
+        $this->type = $type;
+        $this->bookingdata = $bookingdata;
     }
 
     /**

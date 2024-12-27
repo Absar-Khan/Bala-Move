@@ -54,27 +54,97 @@
                                         </td>
                                     </tr>
 
-                                    <!-- Hidden Details Row -->
                                     <tr id="details-{{ $item->id }}" class="details-row" style="display: none;">
                                         <td colspan="6">
-                                            <div class="row">
-                                                <div class="col-md-12 d-flex flex-wrap gap-3">
-                                                    {{-- <a href="{{ route('carconditions.create', $item->id) }}" class="btn btn-outline-warning">
-                                                    <i class="align-middle me-1 fas fa-plus"></i> Add Vehicle
-                                                </a> --}}
-                                                    <x-add-vehicle referid="{{ $item->id }}" type="Booking"
-                                                        :bookingdata="$item" />
-                                                    <x-add-crew referid="{{ $item->id }}" type="Booking"
-                                                        :bookingdata="$item" />
+                                            <div class="p-3 border rounded bg-light">
+                                                <div class="row mb-3">
+                                                    <div class="col-md-12">
+                                                        <h5 class="fw-bold">Booking Details & Actions</h5>
+                                                    </div>
+                                                </div>
 
-                                                    <x-booking-status :itemdata="$item" changedate="true" />
-                                                     <label for="">Complete Booking</label>
-                                                    <x-complete-booking :booking="$item" />
-                                                    <x-cancel-booking bookingid="{{ $item->id }}" />
+                                                <div class="row g-3">
+                                                    <div class="col-md-4">
+                                                        <div class="card h-100">
+                                                            <div class="card-header text-center bg-warning text-white">
+                                                                <i class="fas fa-car"></i> Add Vehicle
+                                                            </div>
+                                                            <div class="card-body text-center">
+                                                                <x-add-vehicle referid="{{ $item->id }}"
+                                                                    type="Booking" :bookingdata="$item" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="card h-100">
+                                                            <div class="card-header text-center bg-success text-white">
+                                                                <i class="fas fa-users"></i> Add Crew
+                                                            </div>
+                                                            <div class="card-body text-center">
+                                                                <x-add-crew referid="{{ $item->id }}"
+                                                                    type="Booking" :bookingdata="$item" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="card h-100">
+                                                            <div class="card-header text-center bg-info text-white">
+                                                                <i class="fas fa-file-alt"></i> Dispatch Note
+                                                            </div>
+                                                            <div class="card-body text-center">
+                                                                <x-add-dispatch-note referid="{{ $item->id }}"
+                                                                    type="Booking" :bookingdata="$item" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="card h-100">
+                                                            <div class="card-header text-center bg-primary text-white">
+                                                                <i class="fas fa-calendar-check"></i> Booking Status
+                                                            </div>
+                                                            <div class="card-body text-center">
+                                                                <x-booking-status :itemdata="$item" changedate="true" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="card h-100">
+                                                            <div
+                                                                class="card-header text-center bg-secondary text-white">
+                                                                <i class="fas fa-check-circle"></i> Complete Booking
+                                                            </div>
+                                                            <div class="card-body text-center">
+                                                                <x-complete-booking :booking="$item" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="card h-100">
+                                                            <div class="card-header text-center bg-danger text-white">
+                                                                <i class="fas fa-times-circle"></i> Cancel Booking
+                                                            </div>
+                                                            <div class="card-body text-center">
+                                                                <x-cancel-booking bookingid="{{ $item->id }}" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
 
                                                     @if ($isTodayOrTomorrow)
-                                                        <x-add-dispatch-note referid="{{ $item->id }}" />
-                                                        <x-share-with-team-modal :itemdatateam="$item" />
+                                                        <div class="col-md-4">
+                                                            <div class="card h-100">
+                                                                <div class="card-header text-center bg-dark text-white">
+                                                                    <i class="fas fa-share-alt"></i> Share with Team
+                                                                </div>
+                                                                <div class="card-body text-center">
+                                                                    <x-share-with-team-modal :itemdatateam="$item" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
                                                     @endif
                                                 </div>
                                             </div>

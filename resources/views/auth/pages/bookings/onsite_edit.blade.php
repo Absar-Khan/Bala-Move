@@ -123,17 +123,20 @@
                         <div class="col-md-9">
                             {{-- @dd($data) --}}
                             @if ($data?->reminder && $data->reminder->isNotEmpty())
-                                @foreach ($data?->reminder as $reminder)
-                                    <label for="reminder_note_{{ $loop->index }}"
-                                        class="form-label">{{ __('Reminder Note') }}</label>
-                                    <textarea name="reminder_note" id="reminder_note_{{ $loop->index }}" class="form-control mb-3"
-                                        placeholder="{{ __('Reminder Note') }}" rows="3">{{ $reminder?->note }}</textarea>
-                                @endforeach
-                            @else
-                                <!-- If no reminder exists, show one textarea -->
-                                <label for="reminder_note" class="form-label">{{ __('Reminder Note') }}</label>
-                                <textarea name="reminder_note" id="reminder_note" class="form-control mb-3" placeholder="{{ __('Reminder Note') }}"
-                                    rows="3"></textarea>
+                                @php
+                                    $firstReminder =  $data->reminder->sortByDesc('created_at')->first();
+                                @endphp
+
+                                <label for="reminder_note_{{ $firstReminder->id }}"
+                                    class="form-label">{{ __('Reminder Note') }}</label>
+                                <textarea name="reminder_note" id="reminder_note_{{ $firstReminder->id }}"
+                                    class="form-control mb-3" placeholder="{{ __('Reminder Note') }}" rows="3">{{ $firstReminder->note }}</textarea>
+
+                        @else
+                            <!-- If no reminder exists, show one textarea -->
+                            <label for="reminder_note" class="form-label">{{ __('Reminder Note') }}</label>
+                            <textarea name="reminder_note" id="reminder_note" class="form-control mb-3" placeholder="{{ __('Reminder Note') }}"
+                                rows="3"></textarea>
                             @endif
 
 
