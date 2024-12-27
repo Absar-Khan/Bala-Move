@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->string('mobile_number')->nullable();
-            $table->string('about');
+            $table->string('about')->nullable();
 
             $table->uuid('company_id')->nullable();
 
