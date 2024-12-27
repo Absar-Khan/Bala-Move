@@ -105,7 +105,8 @@ class BookingRepository
             $formattedDate = $date->format('Y-m-d');
 
             $count = $this->_model
-                ->where('status', BookingStatus::CONFIRM->value)
+                ->orWhere('status', BookingStatus::CONFIRM->value)
+                ->orWhere('status', BookingStatus::COMPLETED->value)
                 ->whereHas('tab2', function ($query) use ($formattedDate) {
                     $query->where('moving_date', $formattedDate);
                 })
@@ -123,7 +124,8 @@ class BookingRepository
     public function getConfirmedBookingByDate($date)
     {
         return $this->_model
-            ->where('status', BookingStatus::CONFIRM->value)
+            ->orWhere('status', BookingStatus::CONFIRM->value )
+            ->orWhere('status', BookingStatus::COMPLETED->value )
             ->whereHas('tab2', function ($query) use ($date) {
                 $query->where('moving_date', $date);
             })

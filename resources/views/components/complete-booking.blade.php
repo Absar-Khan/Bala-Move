@@ -1,5 +1,10 @@
+@php
+    use App\Helper\BookingStatus;
+@endphp
+
 <div class="form-check form-switch ms-3">
-    <input class="form-check-input" type="checkbox" id="completeBooking-{{ $booking->id }}">
+    <input class="form-check-input" type="checkbox" id="completeBooking-{{ $booking->id }}"
+        {{ $booking->status == BookingStatus::COMPLETED->value ? 'checked' : '' }}>
     {{-- <label class="form-check-label" for="completeBooking-{{ $booking->id }}">Completed?</label> --}}
 </div>
 
@@ -55,11 +60,11 @@
     }
 </script>
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         const switchToggle = document.getElementById('completeBooking-{{ $booking->id }}');
         const modalId = 'completeBookingModal-{{ $booking->id }}';
 
-        switchToggle.addEventListener('change', function () {
+        switchToggle.addEventListener('change', function() {
             if (this.checked) {
                 const modal = new bootstrap.Modal(document.getElementById(modalId));
                 modal.show();

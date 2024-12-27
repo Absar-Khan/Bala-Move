@@ -54,20 +54,16 @@
                                         </td>
                                     </tr>
 
-                                    <!-- Hidden Details Row -->
                                     <tr id="details-{{ $item->id }}" class="details-row" style="display: none;">
                                         <td colspan="6">
                                             <div class="p-3 border rounded bg-light">
-                                                <!-- Section Header -->
                                                 <div class="row mb-3">
                                                     <div class="col-md-12">
                                                         <h5 class="fw-bold">Booking Details & Actions</h5>
                                                     </div>
                                                 </div>
 
-                                                <!-- Actions Section -->
                                                 <div class="row g-3">
-                                                    <!-- Add Vehicle -->
                                                     <div class="col-md-4">
                                                         <div class="card h-100">
                                                             <div class="card-header text-center bg-warning text-white">
@@ -80,7 +76,6 @@
                                                         </div>
                                                     </div>
 
-                                                    <!-- Add Crew -->
                                                     <div class="col-md-4">
                                                         <div class="card h-100">
                                                             <div class="card-header text-center bg-success text-white">
@@ -93,7 +88,6 @@
                                                         </div>
                                                     </div>
 
-                                                    <!-- Add Dispatch Note -->
                                                     <div class="col-md-4">
                                                         <div class="card h-100">
                                                             <div class="card-header text-center bg-info text-white">
@@ -106,7 +100,6 @@
                                                         </div>
                                                     </div>
 
-                                                    <!-- Booking Status -->
                                                     <div class="col-md-4">
                                                         <div class="card h-100">
                                                             <div class="card-header text-center bg-primary text-white">
@@ -118,7 +111,6 @@
                                                         </div>
                                                     </div>
 
-                                                    <!-- Complete Booking -->
                                                     <div class="col-md-4">
                                                         <div class="card h-100">
                                                             <div
@@ -131,7 +123,6 @@
                                                         </div>
                                                     </div>
 
-                                                    <!-- Cancel Booking -->
                                                     <div class="col-md-4">
                                                         <div class="card h-100">
                                                             <div class="card-header text-center bg-danger text-white">
@@ -143,7 +134,6 @@
                                                         </div>
                                                     </div>
 
-                                                    <!-- Share with Team (if condition is met) -->
                                                     @if ($isTodayOrTomorrow)
                                                         <div class="col-md-4">
                                                             <div class="card h-100">

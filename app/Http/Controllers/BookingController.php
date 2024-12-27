@@ -82,7 +82,6 @@ class BookingController extends Controller
         try {
             $data['all'] = $this->_repo->getBookingsCountByDate();
             $bookingsCount = $this->_repo->getBookingsCountByDate();
-            // dd($bookingsCount);
 
             return view($this->_directory . '.confirm_bookings', compact('data', 'bookingsCount'));
         } catch (\Throwable $th) {
@@ -146,8 +145,6 @@ class BookingController extends Controller
             $this->_repo->onsite_update(OnsiteDto::fromRequest($request->validated()), $id);
             return redirect()->route($this->_route . '.onsite')->with('success', 'Onsite form Updated');
         } catch (\Throwable $th) {
-            dd($th);
-
             return redirect()->route($this->_route . '.onsite')->with('error', 'Something went wrong..');
         }
     }
