@@ -14,6 +14,7 @@ class Tab2Dto
 
     public function __construct($request)
     {
+        // dd($request->all());
         $this->booking_id = isset($request['booking_id']) ? $request['booking_id'] : null;
         $this->moving_date = isset($request['moving_date']) ? $request['moving_date'] : null;
         $this->visit_date = isset($request['visit_date']) ? $request['visit_date'] : null;

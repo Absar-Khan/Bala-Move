@@ -30,7 +30,8 @@
                                 <td>{{ $item?->created_date }}</td>
                                 <td>{{ $item?->from }}</td>
                                 <td>{{ $item?->to }}</td>
-                                <td>{{ $item?->tab2?->moving_date }}</td>
+                                {{-- <td>{{ $item?->tab2?->moving_date }}</td> --}}
+                                <td> <strong class="text-black"><x-booking-status :itemdata="$item" changedate="true" /> </strong></td>
                                 <td>
                                     <x-change-visit-date :itemdata="$item" changevisitdate="true" />
                                 </td>

@@ -4,7 +4,11 @@
         /* Adjust this value as needed */
     }
 </style>
-
+@php
+$booking=App\Models\Booking::where('id',request()->booking_id)
+->where('status','onsite')->first() ;
+// dd($booking);
+@endphp
 <x-new-bookings page-title="Tab 4">
     <x-auth.form form-action="{{ route('tab4s.store') }}" enctype="" id="main-form">
 
@@ -111,7 +115,7 @@
                             <div class="mb-3">
                                 <label for="full_address_from_new">{{ __('Full Address') }}</label>
                                 <input type="text" name="full_address_from[]" id="full_address_from_new" class="form-control"
-                                    value="" placeholder="{{ __('Full Address') }}">
+                                    value="{{$booking->address}}" placeholder="{{ __('Full Address') }}">
                             </div>
                         </div>
                         <!-- Size Dropdown -->
