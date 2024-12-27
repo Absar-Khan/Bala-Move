@@ -224,12 +224,14 @@ class BookingRepository
         $dataArr['moving_date'] = $dataArr['shift_date'];
         $tab2Dto = Tab2Dto::fromRequest($dataArr);
         $updatedRecord = $this->tab2Repository->update($id, $tab2Dto);
-        if($updatedRecord== null){
+        if ($updatedRecord == null) {
             $booking->tab2()->create($tab2Dto->toArray());
         }
         $reminderDto = ReminderDto::fromRequest($dataArr);
-        if (isset($reminderDto) && !empty($reminderDto->booking_id) && !empty($reminderDto->reminder_date)) {
+        if (isset($reminderDto) && !empty($reminderDto->booking_id)) {
             $updatedRecord = $this->reminder->update($id, $reminderDto);
+        } elseif ($reminderDto->reminder_date != null && $reminderDto->reminder_note != null ) {
+            $booking->reminder()->create($reminderDto->toArray());
         }
 
         return true;

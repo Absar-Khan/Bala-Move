@@ -146,6 +146,8 @@ class BookingController extends Controller
             $this->_repo->onsite_update(OnsiteDto::fromRequest($request->validated()), $id);
             return redirect()->route($this->_route . '.onsite')->with('success', 'Onsite form Updated');
         } catch (\Throwable $th) {
+            dd($th);
+
             return redirect()->route($this->_route . '.onsite')->with('error', 'Something went wrong..');
         }
     }
