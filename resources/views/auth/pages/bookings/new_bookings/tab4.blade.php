@@ -115,7 +115,7 @@ $booking=App\Models\Booking::where('id',request()->booking_id)
                             <div class="mb-3">
                                 <label for="full_address_from_new">{{ __('Full Address') }}</label>
                                 <input type="text" name="full_address_from[]" id="full_address_from_new" class="form-control"
-                                    value="{{$booking->address}}" placeholder="{{ __('Full Address') }}">
+                                    value="{{$booking?->address}}" placeholder="{{ __('Full Address') }}">
                             </div>
                         </div>
                         <!-- Size Dropdown -->
