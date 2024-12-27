@@ -46,12 +46,7 @@
 
 
                     </div>
-                    {{-- @php
-                       $fulladress= is_array($data?->tab4?->full_address_from)
-                        ? implode(", ", $data?->tab4?->full_address_from)
-                        : null;
-                    @endphp --}}
-                    {{-- @dd($data->address) --}}
+
                     <div class="row">
                         <div class="col-md-12">
                             <x-auth.text-area name="address" id="address" required="true"
@@ -62,19 +57,29 @@
 
                     <div class="row">
                         <div class="col-md-6">
-                            <x-auth.input-field type="date" name="shift_date" id="shift_date" required="true"
-                                place="{{ __('Shifting Date') }}"
-                                val="{{ \Carbon\Carbon::parse($data?->tab2?->moving_date)->format('Y-m-d') }}"
-                                extraclasses="mb-3" label="{{ __('Shifting Date') }}"
-                                extra-attributes="min={{ \Carbon\Carbon::today()->toDateString() }}" />
+                            <label for="shift_date" class="form-label">{{ __('Shifting Date') }}</label>
+                            <div class="input-group mb-3">
+                                <input type="text" name="shift_date" id="shift_date" class="form-control"
+                                    placeholder="{{ __('Shifting Date') }}"
+                                    value="{{ \Carbon\Carbon::parse($data?->tab2?->moving_date)->format('d-m-Y') }}"
+                                    required>
+                                <span class="input-group-text">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </span>
+                            </div>
                         </div>
 
                         <div class="col-md-6">
-                            <x-auth.input-field type="date" name="visit_date" id="visit_date" required="true"
-                                place="{{ __('Visit Date') }}"
-                                val="{{ \Carbon\Carbon::parse($data?->tab2?->visit_date)->format('Y-m-d') }}"
-                                extraclasses="mb-3" label="{{ __('Visit Date') }}"
-                                extra-attributes="min={{ \Carbon\Carbon::today()->toDateString() }}" />
+                            <label for="visit_date" class="form-label">{{ __('Visit Date') }}</label>
+                            <div class="input-group mb-3">
+                                <input type="text" name="visit_date" id="visit_date" class="form-control"
+                                    placeholder="{{ __('Visit Date') }}"
+                                    value="{{ \Carbon\Carbon::parse($data?->tab2?->visit_date)->format('d-m-Y') }}"
+                                    required>
+                                <span class="input-group-text">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </span>
+                            </div>
                         </div>
 
                     </div>
@@ -82,7 +87,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <x-auth.text-area name="note" id="note" required="" place="{{ __('Note') }}"
-                                val="{{$data?->note}}" extraclasses="mb-3" label="{{ __('Note') }}" />
+                                val="{{ $data?->note }}" extraclasses="mb-3" label="{{ __('Note') }}" />
                         </div>
                     </div>
 
@@ -90,24 +95,44 @@
 
                     <div class="row">
                         <div class="col-md-3">
-                            {{-- @dd($data?->reminder) --}}
-                            @foreach ($data?->reminder as $reminder)
-                                <x-auth.input-field type="date" name="reminder_date" id="reminder_date"
-                                    required="" place="{{ __('Reminder Date') }}"
-                                    val="{{ \Carbon\Carbon::parse($reminder?->date)->format('Y-m-d') }}"
-                                    extraclasses="mb-3" label="{{ __('Reminder Date') }}"
-                                    extra-attributes="min={{ \Carbon\Carbon::today()->toDateString() }}" />
-                            @endforeach
-
+                            @if ($data?->reminder && $data->reminder->isNotEmpty())
+                                <label for="reminder_date" class="form-label">{{ __('Reminder Date') }}</label>
+                                <div class="input-group mb-3">
+                                    <input type="text" name="reminder_date" id="reminder_date"
+                                        class="form-control" placeholder="{{ __('Reminder Date') }}"
+                                        value="{{ \Carbon\Carbon::parse($data->reminder->first()->date)->format('d-m-Y') }}"
+                                        min="{{ \Carbon\Carbon::today()->toDateString() }}" required>
+                                    <span class="input-group-text">
+                                        <i class="fas fa-calendar-alt"></i>
+                                    </span>
+                                </div>
+                            @else
+                                <label for="reminder_date" class="form-label">{{ __('Reminder Date') }}</label>
+                                <div class="input-group mb-3">
+                                    <input type="text" name="reminder_date" id="reminder_date"
+                                        class="form-control" placeholder="{{ __('Reminder Date') }}" value=""
+                                        min="{{ \Carbon\Carbon::today()->toDateString() }}" required>
+                                    <span class="input-group-text">
+                                        <i class="fas fa-calendar-alt"></i>
+                                    </span>
+                                </div>
+                            @endif
                         </div>
 
-                        <div class="col-md-9">
-                            @foreach ($data?->reminder as $reminder)
-                                <x-auth.text-area name="reminder_note" id="reminder_note" required=""
-                                    place="{{ __('Reminder Note') }}" val="{{ $reminder?->note }}"
-                                    extraclasses="mb-3" label="{{ __('Reminder Note') }}" />
-                            @endforeach
 
+                        <div class="col-md-9">
+                            @if ($data?->reminder && $data->reminder->isNotEmpty())
+                                @foreach ($data?->reminder as $reminder)
+                                    <label for="reminder_note_{{ $loop->index }}"
+                                        class="form-label">{{ __('Reminder Note') }}</label>
+                                    <textarea name="reminder_note[]" id="reminder_note_{{ $loop->index }}" class="form-control mb-3"
+                                        placeholder="{{ __('Reminder Note') }}" rows="3">{{ $reminder?->note }}</textarea>
+                                @endforeach
+                            @else
+                                <label for="reminder_note" class="form-label">{{ __('Reminder Note') }}</label>
+                                <textarea name="reminder_note[]" id="reminder_note" class="form-control mb-3"
+                                    placeholder="{{ __('Reminder Note') }}" rows="3"></textarea>
+                            @endif
                         </div>
                     </div>
 
@@ -119,4 +144,23 @@
         </div>
     </div>
 </x-layouts.auth>
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        flatpickr("#shift_date", {
+            dateFormat: "d-m-Y",
+            minDate: new Date(),
+        });
 
+        flatpickr("#visit_date", {
+            dateFormat: "d-m-Y",
+            maxDate: new Date(),
+        });
+
+        flatpickr("#reminder_date", {
+            dateFormat: "d-m-Y",
+            maxDate: new Date(),
+        });
+    });
+</script>

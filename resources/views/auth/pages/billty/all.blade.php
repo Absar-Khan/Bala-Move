@@ -169,46 +169,50 @@
                         <div class="d-flex justify-content-end">
                             <button id="shareButton_{{ $item->id }}_{{ $type }}"
                                 class="btn btn-success">
-                                   <i class="fab fa-whatsapp"></i> Share Document
+                                <i class="fab fa-whatsapp"></i> Share Document
                             </button>
+                            <!-- Email Share Button -->
+                            {{-- <form id="emailShareForm_{{ $item->id }}"
+                                action="{{ route('bookings.share_pdf_detail_on_email', ['id' => $item->id]) }}"
+                                method="POST">
+                                @csrf
+                                <input type="hidden" name="booking_id" value="{{ $item->booking?->id }}">
+                                <input type="hidden" name="share_option_customer" id="emailOption_{{ $item->id }}">
+                                <button type="submit" class="btn btn-primary"
+                                    onclick="handleBiltyEmailShare('{{ $item->id }}', '{{ $type }}')">
+                                    <i class="bi bi-envelope"></i> Share via Email
+                                </button>
+                            </form> --}}
+
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    @endif
+ @endif
 
 
 </x-layouts.auth>
 <script>
-    function ViewBill(id) {
+    function handleBiltyEmailShare(id, type) {
+
+        const emailOptionInput = document.getElementById(`emailOption_${id}`);
         const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
-        const baseRoute = "{{ route('bilties.receipt', ['id' => ':id', 'billty' => ':billty']) }}";
-
+        alert(selectedOption);
         if (selectedOption) {
-            const selectedValue = selectedOption.value;
-            const route = baseRoute.replace(':id', id).replace(':billty', selectedValue);
-            window.open(route, '_blank');
+            emailOptionInput.value = selectedOption.value;
+            alert(emailOptionInput.value);
+            document.getElementById(`emailShareForm_${id}`).submit();
         } else {
-            alert("Kindly select an option to proceed.");
-
+            alert('Please select an option to proceed.');
+            return;
         }
     }
 
-    function ViewBillPDF(id) {
-        const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
-        const baseRoute = "{{ route('bilties.viewPdf', ['id' => ':id', 'type' => ':billty']) }}";
-
-        if (selectedOption) {
-            const selectedValue = selectedOption.value;;
-            const route = baseRoute.replace(':id', id).replace(':billty', selectedValue);
-            window.open(route, '_blank');
-        } else {
-            alert("Kindly select an option to proceed.");
-
-        }
-    }
     function handleBiltyShare(id, type) {
+
+
+
         if (type === 'bilty') {
             const modalId = `#pdfOptionsModal_${id}`;
             $(modalId).modal('show');
@@ -252,8 +256,55 @@
                     console.error('Error fetching PDF file:', error);
                 }
             });
+
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function ViewBill(id) {
+        const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
+        const baseRoute = "{{ route('bilties.receipt', ['id' => ':id', 'billty' => ':billty']) }}";
+
+        if (selectedOption) {
+            const selectedValue = selectedOption.value;
+            const route = baseRoute.replace(':id', id).replace(':billty', selectedValue);
+            window.open(route, '_blank');
+        } else {
+            alert("Kindly select an option to proceed.");
+
+        }
+    }
+
+    function ViewBillPDF(id) {
+        const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);
+        const baseRoute = "{{ route('bilties.viewPdf', ['id' => ':id', 'type' => ':billty']) }}";
+
+        if (selectedOption) {
+            const selectedValue = selectedOption.value;;
+            const route = baseRoute.replace(':id', id).replace(':billty', selectedValue);
+            window.open(route, '_blank');
+        } else {
+            alert("Kindly select an option to proceed.");
+
+        }
+    }
+
+
 
     function DownloadBillPDF(id) {
         const selectedOption = document.querySelector(`input[name="pdfOption_${id}"]:checked`);

@@ -122,6 +122,7 @@ class BookingController extends Controller
             $this->_repo->onsite_store(OnsiteDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.onsite')->with('success', 'Onsite form created');
         } catch (\Throwable $th) {
+            dd($th);
             return redirect()->route($this->_route . '.onsite')->with('error', 'Something went wrong..');
         }
     }
@@ -129,8 +130,10 @@ class BookingController extends Controller
     public function onsite_edit($id)
     {
         $data = $this->_repo->show($id);
-        // dd($data);
-        $selectedRepresentativeIds = $data->representatives->pluck('id')->toArray();
+
+        $selectedRepresentativeIds = $data?->representatives->pluck('id')->toArray();
+
+
         if ($data == null) {
             abort(404);
         }
@@ -421,6 +424,7 @@ class BookingController extends Controller
     }
     public function shareDetailOnEmail(ShareWithCustomerRequest $request,$id)
     {
+        // dd($request->all(),$id);
         try {
             $booking= $this->_repo->show($request->booking_id);
             $shareOption = $request->share_option_customer;
@@ -438,7 +442,6 @@ class BookingController extends Controller
                 return redirect()->back()->with('success', 'Booking shared successfully via WhatsApp');
             }
         } catch (\Throwable $th) {
-            dd($th);
             return redirect()->back()->with('error', 'Something went wrong');
         }
     }
