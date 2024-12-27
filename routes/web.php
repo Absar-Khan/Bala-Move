@@ -159,6 +159,5 @@ Route::prefix('billty')->as('bilties.')->controller(BiltyController::class)->gro
 
 
 Route::any('quotation/{id}/view-pdf', [SharePdfController::class, 'quotation'])->name('quotation');
-// Route::any('money_receipt/{id}/view-pdf', [SharePdfController::class, 'money_receipt'])->name('money.receipt');
-Route::any('{type}/{id}/view-pdf/{selectedValue?}', [SharePdfController::class, 'share_data_on_whatsapp'])->name('money.receipt');
+Route::any('{type}/{id}/view-pdf/{selectedValue?}', [SharePdfController::class, 'share_data_on_whatsapp'])->name('share.whatsapp');
 

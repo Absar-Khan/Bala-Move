@@ -37,7 +37,7 @@ class OnsiteCreateRequest extends FormRequest
                 'before_or_equal:shift_date',
             ],
             'note' => ['nullable', 'string', 'max:500'],
-            'reminder_date' => ['nullable', 'date', 'after_or_equal:today'],
+            'reminder_date' => ['nullable'],
             'reminder_note' => ['nullable', 'string', 'max:500'],
         ];
     }
