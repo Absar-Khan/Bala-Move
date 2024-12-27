@@ -129,6 +129,7 @@ class BookingController extends Controller
     public function onsite_edit($id)
     {
         $data = $this->_repo->show($id);
+        // dd($data);
         $selectedRepresentativeIds = $data->representatives->pluck('id')->toArray();
         if ($data == null) {
             abort(404);

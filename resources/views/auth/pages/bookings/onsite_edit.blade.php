@@ -46,15 +46,16 @@
 
 
                     </div>
-                    @php
+                    {{-- @php
                        $fulladress= is_array($data?->tab4?->full_address_from)
                         ? implode(", ", $data?->tab4?->full_address_from)
                         : null;
-                    @endphp
+                    @endphp --}}
+                    {{-- @dd($data->address) --}}
                     <div class="row">
                         <div class="col-md-12">
                             <x-auth.text-area name="address" id="address" required="true"
-                                place="{{ __('Full Address') }}" val="{{ $fulladress }}" extraclasses="mb-3"
+                                place="{{ __('Full Address') }}" val="{{$data?->address}}" extraclasses="mb-3"
                                 label="{{ __('Full Address') }}" />
                         </div>
                     </div>
