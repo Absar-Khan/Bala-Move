@@ -50,7 +50,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <x-auth.text-area name="address" id="address" required="true"
-                                place="{{ __('Full Address') }}" val="{{$data?->address}}" extraclasses="mb-3"
+                                place="{{ __('Full Address') }}" val="{{ $data?->address }}" extraclasses="mb-3"
                                 label="{{ __('Full Address') }}" />
                         </div>
                     </div>
@@ -121,18 +121,22 @@
 
 
                         <div class="col-md-9">
+                            {{-- @dd($data) --}}
                             @if ($data?->reminder && $data->reminder->isNotEmpty())
                                 @foreach ($data?->reminder as $reminder)
                                     <label for="reminder_note_{{ $loop->index }}"
                                         class="form-label">{{ __('Reminder Note') }}</label>
-                                    <textarea name="reminder_note[]" id="reminder_note_{{ $loop->index }}" class="form-control mb-3"
+                                    <textarea name="reminder_note" id="reminder_note_{{ $loop->index }}" class="form-control mb-3"
                                         placeholder="{{ __('Reminder Note') }}" rows="3">{{ $reminder?->note }}</textarea>
                                 @endforeach
                             @else
+                                <!-- If no reminder exists, show one textarea -->
                                 <label for="reminder_note" class="form-label">{{ __('Reminder Note') }}</label>
-                                <textarea name="reminder_note[]" id="reminder_note" class="form-control mb-3"
-                                    placeholder="{{ __('Reminder Note') }}" rows="3"></textarea>
+                                <textarea name="reminder_note" id="reminder_note" class="form-control mb-3" placeholder="{{ __('Reminder Note') }}"
+                                    rows="3"></textarea>
                             @endif
+
+
                         </div>
                     </div>
 
