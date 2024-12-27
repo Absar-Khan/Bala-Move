@@ -82,7 +82,6 @@ class BookingController extends Controller
         try {
             $data['all'] = $this->_repo->getBookingsCountByDate();
             $bookingsCount = $this->_repo->getBookingsCountByDate();
-
             return view($this->_directory . '.confirm_bookings', compact('data', 'bookingsCount'));
         } catch (\Throwable $th) {
             return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
