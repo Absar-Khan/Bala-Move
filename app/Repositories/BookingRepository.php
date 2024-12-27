@@ -106,7 +106,7 @@ class BookingRepository
 
             $count = $this->_model
                 ->orWhere('status', BookingStatus::CONFIRM->value)
-                ->orWhere('status', BookingStatus::COMPLETED->value)
+                // ->orWhere('status', BookingStatus::COMPLETED->value)
                 ->whereHas('tab2', function ($query) use ($formattedDate) {
                     $query->where('moving_date', $formattedDate);
                 })
