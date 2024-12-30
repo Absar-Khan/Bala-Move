@@ -97,7 +97,7 @@
                     <th>Name</th>
                     <th>From</th>
                     <th>To</th>
-                    <th>Total Amount</th>
+                    <th>Payment Amount</th>
                     <th>More Option</th>
                 </tr>
             </thead>
@@ -108,12 +108,14 @@
                                 href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a>
                         </td>
                         <td><span class="badge bg-primary">{{ $item?->receipt_number }}</span></td>
-                        <td><span class="badge bg-warning text-dark">{{ $item?->shifting_date }}</span></td>
+                        <td><span
+                                class="badge bg-warning text-dark">{{ \Carbon\Carbon::parse($item->shifting_date)->format('d-m-Y') }}</span>
+                        </td>
                         <td>{{ $item?->payment_type }}</td>
                         <td>{{ $item?->name }}</td>
                         <td>{{ $item?->move_from }}</td>
                         <td>{{ $item?->move_to }}</td>
-                        <td>{{ $item?->total }}</td>
+                        <td>{{ $item?->payment_amount }}</td>
                         <td>
                             <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
                                 data-bs-target="#moreOptionsModal__{{ $item->id }}">
@@ -168,35 +170,21 @@
                                             data-bs-target="#customerModal_{{ $item->id }}_{{ $type }}">
                                             <i class="bi bi-share"></i> Share
                                         </button>
-
+                                        <!-- New Buttons -->
+                                        <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                            data-bs-target="#reminderModal_{{ $item->id }}">
+                                            <i class="bi bi-bell"></i> Reminder
+                                        </button>
+                                        <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                            data-bs-target="#noteModal_{{ $item->id }}">
+                                            <i class="bi bi-journal-text"></i> Note
+                                        </button>
+                                        <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                            data-bs-target="#tagModal_{{ $item->id }}">
+                                            <i class="bi bi-tag"></i> Tag
+                                        </button>
 
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {{-- signature modal --}}
-
-                    <div class="modal fade" id="receiptModal__{{ $item->id }}" tabindex="-1"
-                        aria-labelledby="exampleModalLabel" aria-hidden="true">
-                        <div class="modal-dialog">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="exampleModalLabel">Share Money Receipt</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                        aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-
-                                    <a href="#" class="btn btn-success"
-                                        onclick="shareViaWhatsAppCustomer('{{ $item->id }}')">
-                                        <i class="fab fa-whatsapp"></i>
-                                        WhatsApp
-                                    </a>
-
-                                    {{-- <a href="#" class="btn btn-secondary">
-                                        <i class="fas fa-envelope"></i>
-                                        Email</a> --}}
                                 </div>
                             </div>
                         </div>
@@ -206,7 +194,7 @@
         </x-auth.datatable>
     </x-auth.card>
     @if (isset($item?->id))
-        <!-- Modal -->
+        <!-- Share Modal -->
         <div class="modal fade" id="customerModal_{{ $item->id }}_{{ $type }}" tabindex="-1"
             aria-labelledby="customerModalLabel_{{ $item->id }}_{{ $type }}" aria-hidden="true">
             <div class="modal-dialog modal-dialog-top">
@@ -237,6 +225,93 @@
 
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Reminder Modal -->
+        <div class="modal fade" id="reminderModal_{{ $item->id }}" tabindex="-1"
+            aria-labelledby="reminderModalLabel_{{ $item->id }}" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form action="{{ route('moneyreceipts.update', ['id' => $item->id]) }}" method="POST">
+                        @csrf
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="reminderModalLabel_{{ $item->id }}">Set Reminder</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <label for="reminderInput_{{ $item->id }}">Reminder:</label>
+                            <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
+                            <input type="text" class="form-control" id="reminderInput_{{ $item->id }}"
+                                name="reminder" placeholder="Enter your reminder">
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary">Save Reminder</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Note Modal -->
+        <div class="modal fade" id="noteModal_{{ $item->id }}" tabindex="-1"
+            aria-labelledby="noteModalLabel_{{ $item->id }}" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form action="{{ route('moneyreceipts.update', ['id' => $item->id]) }}" method="POST">
+                        @csrf
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="noteModalLabel_{{ $item->id }}">Add Note</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <label for="noteInput_{{ $item->id }}">Note:</label>
+                            <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
+                            <input type="text" class="form-control" id="noteInput_{{ $item->id }}"
+                                name="note" placeholder="Enter your note">
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <!-- Change this button to type="submit" to submit the form -->
+                            <button type="submit" class="btn btn-primary">Save Note</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tag Modal -->
+        <div class="modal fade" id="tagModal_{{ $item->id }}" tabindex="-1"
+            aria-labelledby="tagModalLabel_{{ $item->id }}" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form action="{{ route('moneyreceipts.update', ['id' => $item->id]) }}" method="POST">
+                        @csrf
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="tagModalLabel_{{ $item->id }}">Add Tag</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <label for="tagInput_{{ $item->id }}">Tag:</label>
+                            <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
+                            <input type="text" class="form-control" id="tagInput_{{ $item->id }}"
+                                name="tag" placeholder="Enter your tag">
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <!-- Change this button to type="submit" to submit the form -->
+                            <button type="submit" class="btn btn-primary">Save Tag</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -292,4 +367,17 @@
     @else
         console.log('Item or item.id is not set.');
     @endif
+</script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        @if (isset($item?->id))
+            flatpickr("#reminderInput_{{ $item->id }}", {
+                dateFormat: "d-m-Y",
+                minDate: "today",
+                defaultDate: "today"
+            });
+        @endif
+    });
 </script>

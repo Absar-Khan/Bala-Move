@@ -8,6 +8,7 @@ use App\Dto\SignatureDto;
 use App\Helper\BaseQuery;
 use App\Helper\FileUpload;
 use App\Models\MoneyReceipt;
+use Carbon\Carbon;
 
 class MoneyReceiptRepository
 {
@@ -63,11 +64,29 @@ class MoneyReceiptRepository
      */
     public function update($id, MoneyReceiptDto $data)
     {
+        // Retrieve the record to update
         $result = $this->checkRecord($id);
 
-        $dataArray = $data->toArray();
-        return $result->update($dataArray);
+        $updateData = [];
+
+        if ($data->reminder) {
+            $updateData['reminder'] = $data->reminder;
+        }
+        if ($data->note) {
+            $updateData['note'] = $data->note;
+        }
+        if ($data->tag) {
+            $updateData['tag'] = $data->tag;
+        }
+
+        if (!empty($updateData)) {
+            $result->update($updateData);
+        }
+
+        return $result;
     }
+
+
 
     /**
      * Remove the specified resource from storage.

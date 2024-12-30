@@ -67,6 +67,9 @@ class Bill extends Model
         'gst_percentage',
         'remarks',
         'payment_type',
+        'reminder',
+        'note',
+        'tag',
     ];
     public function getDateAttribute()
     {

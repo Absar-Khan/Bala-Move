@@ -4,7 +4,7 @@
         $requestedDate == today()->toDateString() || $requestedDate == today()->addDay()->toDateString();
 @endphp
 
-<x-layouts.auth page-title="Confirm Bookings for {{ request()->date }}"
+<x-layouts.auth page-title="Confirm & Completed Bookings for {{ request()->date }}"
     sub-title="Manage all confirmed bookings according to the selected date">
     <x-auth.card card-header="">
         <div class="container mt-5">
@@ -100,16 +100,18 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="col-md-4">
-                                                        <div class="card h-100">
-                                                            <div class="card-header text-center bg-primary text-white">
-                                                                <i class="fas fa-calendar-check"></i> Booking Status
-                                                            </div>
-                                                            <div class="card-body text-center">
-                                                                <x-booking-status :itemdata="$item" changedate="true" />
+                                                    @if ($isTodayOrTomorrow)
+                                                        <div class="col-md-4">
+                                                            <div class="card h-100">
+                                                                <div class="card-header text-center bg-dark text-white">
+                                                                    <i class="fas fa-share-alt"></i> Share with Team
+                                                                </div>
+                                                                <div class="card-body text-center">
+                                                                    <x-share-with-team-modal :itemdatateam="$item" />
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
+                                                    @endif
 
                                                     <div class="col-md-4">
                                                         <div class="card h-100">
@@ -134,18 +136,7 @@
                                                         </div>
                                                     </div>
 
-                                                    @if ($isTodayOrTomorrow)
-                                                        <div class="col-md-4">
-                                                            <div class="card h-100">
-                                                                <div class="card-header text-center bg-dark text-white">
-                                                                    <i class="fas fa-share-alt"></i> Share with Team
-                                                                </div>
-                                                                <div class="card-body text-center">
-                                                                    <x-share-with-team-modal :itemdatateam="$item" />
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    @endif
+
                                                 </div>
                                             </div>
                                         </td>

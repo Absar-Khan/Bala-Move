@@ -34,6 +34,9 @@ return new class extends Migration
             $table->string('shifting_date')->nullable();
             $table->string('payment_mode')->nullable();
             $table->string('mobile_no')->nullable();
+            $table->string('reminder')->nullable();
+            $table->string('note')->nullable();
+            $table->string('tag')->nullable();
             $table->string('status')->default(1);
             $table->softDeletes();
 

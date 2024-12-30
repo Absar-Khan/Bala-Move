@@ -24,7 +24,7 @@
                       <div class="row mt-3">
                         <div class="col-md-12">
                             <label for="date"><strong>{{ __('Reminder Date') }}</strong></label>
-                            <input type="date" class="form-control" id="date" name="reminder_date" required
+                            <input type="date" class="form-control" id="date" name="reminder_date"
                                 placeholder="{{ __('Reminder Date') }}" onclick="this.showPicker()" value="">
                         </div>
                     </div>
@@ -45,7 +45,7 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            <x-auth.text-area name="reminder_note" id="note" required="true"
+                            <x-auth.text-area name="reminder_note" id="note" required=""
                                 place="{{ __('Note') }}" val="" extraclasses=""
                                 label="{{ __('Note') }}" />
                         </div>

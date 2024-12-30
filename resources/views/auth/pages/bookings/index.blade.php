@@ -65,13 +65,22 @@
                                 </td>
                                 <td>
                                     <a href="{{ route('bookings.preview', ['company_id' => $item->company_id, 'booking_id' => $item->id]) }}"
-                                        class="btn btn-info" target="_blank" >Preview</a>
+                                        class="btn btn-info" target="_blank">Preview</a>
                                 </td>
 
                                 <td>
-                                    <a href="{{ route('bookings.destroy', $item->id) }}" class="btn btn-delete">
-                                        <i class="fas fa-trash-alt" style="color: red;"></i>
-                                    </a>
+
+
+                                    <form action="{{ route('bookings.destroy', $item->id) }}" method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this booking?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger m-2">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </form>
+
+
                                 </td>
 
                             </tr>

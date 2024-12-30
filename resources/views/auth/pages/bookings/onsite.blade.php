@@ -31,7 +31,8 @@
                                 <td>{{ $item?->from }}</td>
                                 <td>{{ $item?->to }}</td>
                                 {{-- <td>{{ $item?->tab2?->moving_date }}</td> --}}
-                                <td> <strong class="text-black"><x-booking-status :itemdata="$item" changedate="true" /> </strong></td>
+                                <td> <strong class="text-black"><x-booking-status :itemdata="$item" changedate="true" />
+                                    </strong></td>
                                 <td>
                                     <x-change-visit-date :itemdata="$item" changevisitdate="true" />
                                 </td>
@@ -39,15 +40,47 @@
                                     <x-booking-status :itemdata="$item" />
                                 </td>
                                 <td>
-                                    <a href="{{ route('bookings.onsite_edit', ['id' => $item->id]) }}"
-                                        class="btn btn-secondary">
-                                        Edit
-                                    </a>
-
-
+                                    <button type="button" class="btn btn-secondary" style="white-space:nowrap" data-bs-toggle="modal"
+                                        data-bs-target="#moreOptionsModal__{{ $item->id }}">
+                                        <i class="fa fa-plus"></i>
+                                        MORE OPTIONS
+                                    </button>
                                 </td>
 
                             </tr>
+                            <div class="modal fade" id="moreOptionsModal__{{ $item->id }}" tabindex="-1"
+                                aria-labelledby="moreOptionsLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="moreOptionsLabel">Options</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="d-flex flex-wrap justify-content-center"
+                                                style="background-color: #ffffff; padding: 20px;">
+
+                                                <a href="{{ route('bookings.onsite_edit', ['id' => $item->id]) }}"
+                                                    class="btn btn-light m-2">
+                                                    <i class="fa fa-edit"></i> Edit
+                                                </a>
+
+                                                <form action="{{ route('bookings.destroy', $item->id) }}" method="POST"
+                                                    onsubmit="return confirm('Are you sure you want to delete this onsite booking?')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-light m-2">
+                                                        <i class="fa fa-trash"></i> Delete
+                                                    </button>
+                                                </form>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
                             {{-- <div class="modal fade" id="moreOptionsModal__{{ $item->id }}" tabindex="-1"
                                 aria-labelledby="moreOptionsLabel" aria-hidden="true">
                                 <div class="modal-dialog">

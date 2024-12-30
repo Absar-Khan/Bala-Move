@@ -26,6 +26,12 @@
 
 
         <h3 style="color: red;" class="mb-4 text-center">{{ __('Kindly Review Your Booking Details') }}</h3>
+        <div class="text-center">
+            <a href="{{ route('bookings.show', $data->id) }}" class="btn btn-link text-primary mb-2"
+                style="text-decoration: underline;">
+                {{ __('Job Number: ') . $data->job_no }}
+            </a>
+        </div>
         {{-- ====================================== Tab 1 ================================= --}}
 
         <x-auth.card card-header="Basic Details" class="mt-2">

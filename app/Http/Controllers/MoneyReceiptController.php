@@ -60,11 +60,11 @@ class MoneyReceiptController extends Controller
      */
     public function store(MoneyReceiptRequest $request)
     {
+
         try {
             $this->_repo->store(MoneyReceiptDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
-            dd($th);
             return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
         }
     }
@@ -121,7 +121,7 @@ class MoneyReceiptController extends Controller
     public function update(MoneyReceiptRequest $request, $id)
     {
         try {
-            $this->_repo->update($id, MoneyReceiptDto::fromRequest($request->validated()));
+           $data= $this->_repo->update($id, MoneyReceiptDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {

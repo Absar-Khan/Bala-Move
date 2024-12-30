@@ -127,12 +127,12 @@
 
          flatpickr("#visit_date", {
              dateFormat: "d-m-Y",
-             maxDate: new Date(),
+             minDate: new Date(),
          });
 
          flatpickr("#reminder_date", {
              dateFormat: "d-m-Y",
-             maxDate: new Date(),
+             minDate: new Date(),
          });
      });
  </script>

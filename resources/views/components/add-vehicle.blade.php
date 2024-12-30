@@ -3,33 +3,23 @@
         Add vehicle number
     </button>
 @elseif(request()->route()->getName() != 'bookings.show')
-    <div class="d-inline-block">
-        <!-- Vehicle Number Badge -->
-        <span class="badge bg-warning text-dark" data-bs-toggle="tooltip" data-bs-placement="top"
-            title="Vehicle Number: {{ $bookingdata->vehicle_number }}" style="cursor: pointer;"
-            onclick="showVehicleDetails('{{ $bookingdata->vehicle_number }}')">
-            View Vehicle Number
-        </span>
-    </div>
-@endif
-<!-- Vehicle Number Modal -->
-<div class="modal fade" id="vehicleNumberModal" tabindex="-1" aria-labelledby="vehicleNumberModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="vehicleNumberModalLabel">Vehicle Number Details</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p id="vehicleNumberContent" class="fw-bold"></p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            </div>
+    @if ($bookingdata->vehicle_number)
+        <div class="mt-3">
+            <span class="badge bg-warning text-white" data-bs-toggle="tooltip" data-bs-placement="top"
+                title="Vehicle Number: {{ $bookingdata?->vehicle_number }}">
+                Vehicle Number: {{ $bookingdata?->vehicle_number }}
+            </span>
         </div>
-    </div>
-</div>
+    @else
+        <div class="mt-3">
+            <span class="badge bg-secondary text-white" data-bs-toggle="tooltip" data-bs-placement="top"
+                title="No Vehicle Number Assigned">
+                No Vehicle Number
+            </span>
+        </div>
+    @endif
+@endif
+
 <x-auth.form form-action="{{ route('bookings.add_vehicle_number') }}">
     <div class="modal fade" id="addNewVehicle" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
         aria-labelledby="addNewVehicleLabel" aria-hidden="true">
@@ -54,9 +44,4 @@
         </div>
     </div>
 </x-auth.form>
-<script>
-    function showVehicleDetails(vehicleNumber) {
-        document.getElementById('vehicleNumberContent').innerText = vehicleNumber || 'No vehicle number available.';
-        new bootstrap.Modal(document.getElementById('vehicleNumberModal')).show();
-    }
-</script>
+

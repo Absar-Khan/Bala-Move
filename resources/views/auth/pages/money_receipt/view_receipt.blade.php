@@ -92,13 +92,20 @@
                     <label class="form-label">Name:</label>
                     {{ $data?->name }}
                 </div>
+                @php
+                    $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
+                    $amountInWords = $formatter->format($data->payment_amount);
+                    $amountTotalInWords = $formatter->format($data->payment_amount);
+                @endphp
+
+
                 <div class="mb-3">
-                    <label class="form-label">Advance Amount (₹):</label>
-                    {{ $data?->payment_amount }}
+                    <label class="form-label">Payment Amount (₹):</label>
+                    {{ $data?->payment_amount . ' ' . '(' . $amountInWords . ')' }}
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Total Amount (₹):</label>
-                    {{ $data?->total }}
+                    {{ $data?->total . ' ' . '(' . $amountTotalInWords . ')' }}
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6">
@@ -140,8 +147,9 @@
                         <div class="signature-box mt-4">
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <p style="margin: 0;">Signature: </p>
-                                @if (!empty($data?->signature))
-                                    <img src="/{{ $data?->signature }}" alt="Signature" style="width: 100px;">
+                                @if (!empty($data?->booking?->company?->user->profile()))
+                                    <img src="{{ $data?->booking?->company?->user->profile() }}" alt="Signature"
+                                        style="width: 100px;">
                                 @else
                                     <span>No Signature</span>
                                 @endif
@@ -151,7 +159,8 @@
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <p>Stamp:</p>
                                 @if ($data)
-                                    <img src="{{$data?->booking?->company?->user->stamp()}}" alt="Stamp" style="max-width: 30%; max-height: 30%;">
+                                    <img src="{{ $data?->booking?->company?->user->stamp() }}" alt="Stamp"
+                                        style="max-width: 30%; max-height: 30%;">
                                 @else
                                     <span>No Stamp</span>
                                 @endif

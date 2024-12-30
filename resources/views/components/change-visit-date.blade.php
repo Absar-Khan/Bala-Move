@@ -1,6 +1,6 @@
 <div>
     @if (isset($changevisitdate))
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+    <button type="button" class="btn btn-primary" style="white-space:nowrap" data-bs-toggle="modal"
         data-bs-target="#changevisitDateModal-{{ $itemdata?->id }}">
         {{ $itemdata?->tab2?->visit_date }}
     </button>

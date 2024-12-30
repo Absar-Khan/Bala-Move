@@ -15,6 +15,9 @@ class MoneyReceiptDto
     public $shifting_date;
     public $payment_mode;
     public $mobile_no;
+    public $reminder;
+    public $note;
+    public $tag;
 
     /**
      * Create a new controller instance.
@@ -34,6 +37,9 @@ class MoneyReceiptDto
         $this->shifting_date = isset($request['shifting_date']) ? $request['shifting_date'] : null;
         $this->payment_mode = isset($request['payment_mode']) ? $request['payment_mode'] : null;
         $this->mobile_no = isset($request['mobile_no']) ? $request['mobile_no'] : null;
+        $this->reminder = isset($request['reminder']) ? $request['reminder'] : null;
+        $this->note = isset($request['note']) ? $request['note'] : null;
+        $this->tag = isset($request['tag']) ? $request['tag'] : null;
     }
 
     public static function fromRequest($request)
@@ -52,9 +58,12 @@ class MoneyReceiptDto
             'payment_amount' => $this->payment_amount,
             'blance' => $this->blance,
             'total' => $this->total,
-            'shifting_date' => $this->shifting_date,
+            'shifting_date' => $this->shifting_date ? \Carbon\Carbon::createFromFormat('d-m-Y', $this->shifting_date)->format('Y-m-d') : null,
             'payment_mode' => $this->payment_mode,
             'mobile_no' => $this->mobile_no,
+            'reminder' => $this->reminder ? \Carbon\Carbon::createFromFormat('d-m-Y', $this->reminder)->format('Y-m-d') : null,
+            'note' => $this->note,
+            'tag' => $this->tag,
         ];
     }
 }

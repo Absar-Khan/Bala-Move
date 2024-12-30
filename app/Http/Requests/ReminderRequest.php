@@ -23,11 +23,11 @@ class ReminderRequest extends FormRequest
     {
         return [
             'booking_id' => ['required', 'uuid', 'exists:bookings,id'],
-            'reminder_date' => ['required', 'date', 'max:200'],
-            'action' => ['required', 'string', 'max:200'],
-            'reminder_note' => ['required', 'string', 'max:255'],
+            'reminder_date' => ['nullable', 'date', 'max:200'],
+            'action' => ['nullable', 'string', 'max:200'],
+            'reminder_note' => ['nullable', 'string', 'max:255'],
             'time' => ['nullable', 'string', 'max:255'],
-            'represantative' => 'required|array|exists:users,id',
+            'represantative' => 'nullable|array|exists:users,id',
         ];
     }
 
