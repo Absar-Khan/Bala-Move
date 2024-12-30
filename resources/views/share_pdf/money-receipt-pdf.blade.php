@@ -182,9 +182,10 @@
             </div>
 
             <div class="company-info">
-                <p><strong>Company Name:</strong> {{ auth()->user()?->company?->name }}</p>
-                <p><strong>Mobile No:</strong> {{ auth()->user()?->company?->ph_no }}</p>
-                <p><strong>Address:</strong> {{ auth()->user()?->company?->address }}</p>
+                <p><strong>Company Name:</strong> {{ auth()->user()?->company?->name??'-' }}</p>
+                <p><strong>Mobile No:</strong> {{ json_decode(auth()->user()?->company?->ph_no)[0]??'-' }}</p>
+                <p><strong>Number:</strong> {{ json_decode(auth()->user()?->number)[0]??'-' }}</p>
+                <p><strong>Address:</strong> {{ json_decode(auth()->user()?->company?->address)[0]??'-' }}</p>
             </div>
 
             <div class="signature-section" style="margin:left 400px; width:400px;margin-top:-200">

@@ -1,5 +1,9 @@
 <x-layouts.login page-title="{{ __('register.register') }}">
-
+    <style>
+        .add-address-btn {
+    margin-bottom: 50px;
+    }
+    </style>
     <x-auth.form form-action="{{ route('register') }}" enctype="true">
 
         <div class="row">
@@ -47,28 +51,60 @@
         </div>
 
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-md-12">
                 <x-auth.input-field type="email" name="email" id="email" required="true"
-                    place="{{ __('e-Mail') }}" val="" extraclasses="mb-3" label="{{ __('Contact') }}" />
+                    place="{{ __('e-Mail') }}" val="" extraclasses="mb-3" label="{{ __('E Mail') }}" />
             </div>
-            <div class="col-md-6">
-                <x-auth.input-field type="text" name="contact_number" id="contact_number" required="true"
-                    place="{{ __('Contact Number') }}" val="" extraclasses="mb-3"
-                    label="{{ __('Contact Number') }}" />
+            <div class="col-md-12">
+                <x-auth.input-field type="number" name="gst_number" id="gst_number" required="true"
+                    place="{{ __('gst number') }}" val="" extraclasses="mb-3" label="{{ __('Gst Number') }}" />
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-12">
-                <x-auth.text-area name="address" id="address" required="true" place="{{ __('Address') }}"
-                    val="" extraclasses="mb-3" label="{{ __('Address') }}" />
+        <div class="row" id="input-number-field-container">
+            <label for=""><strong>Number</strong></label>
+            <div class="col-10">
+                <input type="number" class="form-control" min="0" name="number[]" id="number" placeholder="{{ __('number') }}" required>
+            </div>
+            <div class="col-2">
+                <button type="button" class="btn btn-success add-number-field-btn btn-sm">+</button>
+            </div>
+        </div>
+
+        <div class="row" id="input-number-container">
+            <label for=""><strong>Contact Number</strong></label>
+            <div class="col-10">
+                <input type="number" class="form-control" min="0" name="contact_number[]" id="contact_number" placeholder="{{ __('contact_number') }}" required>
+            </div>
+            <div class="col-2">
+                <button type="button" class="btn btn-success add-number-btn btn-sm">+</button>
+            </div>
+        </div>
+
+        <div class="row" id="input-container">
+            <label for=""><strong>City Name</strong></label>
+            <div class="col-10">
+                <input type="text" class="form-control" name="city[]" id="city" placeholder="{{ __('City') }}" required>
+            </div>
+            <div class="col-2">
+                <button type="button" class="btn btn-success add-city-btn btn-sm">+</button>
+            </div>
+        </div>
+
+        <div class="row align-items-end" id="input-address-container">
+            <label for=""><strong>Address</strong></label>
+            <div class="col-md-10">
+                    <textarea name="address[]" id="address" class="form-control" required></textarea>
+            </div>
+            <div class="col-2 text-end">
+                <button type="button" class="btn btn-success add-address-btn btn-sm">+</button>
             </div>
         </div>
 
         <div class="row">
             <div class="col-md-12">
                 <x-auth.input-field type="url" name="domain" id="domain" required="true"
-                    place="{{ __('Domain') }}" val="" extraclasses="mb-3" label="{{ __('Domain') }}" />
+                    place="{{ __('Domain') }}" val="" extraclasses="mb-3" label="{{ __('Website') }}" />
             </div>
         </div>
 
@@ -131,6 +167,130 @@
         </p>
     </div>
 </x-layouts.login>
+
+<div class="row" id="input-number-container">
+    <label for=""><strong>Contact Number</strong></label>
+    <div class="col-10">
+        <input type="number" class="form-control" min="0" name="contact_number[]" placeholder="{{ __('contact_number') }}" required>
+    </div>
+    <div class="col-2">
+        <button type="button" class="btn btn-success add-number-btn btn-sm">+</button>
+    </div>
+</div>
+
+<div class="row mt-3" id="input-container">
+    <label for=""><strong>City Name</strong></label>
+    <div class="col-10">
+        <input type="text" class="form-control" name="city[]" placeholder="{{ __('City') }}" required>
+    </div>
+    <div class="col-2">
+        <button type="button" class="btn btn-success add-city-btn btn-sm">+</button>
+    </div>
+</div>
+
+<div class="row align-items-end mt-3" id="input-address-container">
+    <label for=""><strong>Address</strong></label>
+    <div class="col-md-10">
+        <textarea name="address[]" class="form-control" required></textarea>
+    </div>
+    <div class="col-2 text-end">
+        <button type="button" class="btn btn-success add-address-btn btn-sm">+</button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // City Field
+        const cityContainer = document.getElementById('input-container');
+        const addCityButton = document.querySelector('.add-city-btn');
+
+        addCityButton.addEventListener('click', function() {
+            const newRow = document.createElement('div');
+            newRow.classList.add('row', 'g-3', 'mt-2');
+            newRow.innerHTML = `
+                <div class="col-10">
+                    <input type="text" class="form-control" name="city[]" placeholder="{{ __('City') }}" required>
+                </div>
+                <div class="col-2">
+                    <button type="button" class="btn btn-danger remove-city-btn">-</button>
+                </div>
+            `;
+            cityContainer.appendChild(newRow);
+
+            newRow.querySelector('.remove-city-btn').addEventListener('click', function() {
+                newRow.remove();
+            });
+        });
+
+        // Contact Number Field
+        const numberContainer = document.getElementById('input-number-container');
+        const addNumberButton = document.querySelector('.add-number-btn');
+
+        addNumberButton.addEventListener('click', function() {
+            const newRow = document.createElement('div');
+            newRow.classList.add('row', 'g-3', 'mt-2');
+            newRow.innerHTML = `
+                <div class="col-10">
+                    <input type="number" class="form-control" name="contact_number[]" placeholder="{{ __('contact_number') }}" required>
+                </div>
+                <div class="col-2">
+                    <button type="button" class="btn btn-danger remove-number-btn">-</button>
+                </div>
+            `;
+            numberContainer.appendChild(newRow);
+
+            newRow.querySelector('.remove-number-btn').addEventListener('click', function() {
+                newRow.remove();
+            });
+        });
+
+        // Address Field
+        const addressContainer = document.getElementById('input-address-container');
+        const addAddressButton = document.querySelector('.add-address-btn');
+
+        addAddressButton.addEventListener('click', function() {
+            const newRow = document.createElement('div');
+            newRow.classList.add('row', 'g-3', 'mt-2');
+            newRow.innerHTML = `
+                <div class="col-md-10">
+                    <textarea name="address[]" class="form-control" required></textarea>
+                </div>
+                <div class="col-2 text-end">
+                    <button type="button" class="btn btn-danger remove-address-btn">-</button>
+                </div>
+            `;
+            addressContainer.appendChild(newRow);
+
+            newRow.querySelector('.remove-address-btn').addEventListener('click', function() {
+                newRow.remove();
+            });
+        });
+
+          // Number Field
+          const numberfieldContainer = document.getElementById('input-number-field-container');
+         const addNumberfieldButton = document.querySelector('.add-number-field-btn');
+
+         addNumberfieldButton.addEventListener('click', function() {
+            const newRow = document.createElement('div');
+            newRow.classList.add('row', 'g-3', 'mt-2');
+            newRow.innerHTML = `
+                <div class="col-10">
+                    <input type="number" class="form-control" name="number[]" placeholder="{{ __('number') }}" required>
+                </div>
+                <div class="col-2">
+                    <button type="button" class="btn btn-danger remove-number-field-btn">-</button>
+                </div>
+            `;
+            numberfieldContainer.appendChild(newRow);
+
+            newRow.querySelector('.remove-number-field-btn').addEventListener('click', function() {
+                newRow.remove();
+            });
+        });
+    });
+</script>
+
+
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         const togglers = document.querySelectorAll(".passwordToggler");

@@ -270,15 +270,22 @@
                             <table style=" border: none; border-collapse: collapse; border-spacing: 0;">
                                 @if($data?->freight_visibility=='exclude')
                                 <tr>
-                                    <td
-                                        style="
-                        padding-top: 6px;
-                                    padding-bottom: 6px;
-                        border-left: none;
-                        border-right: none;
-                        border-top: none;
-                        border-bottom: none;  ">
-                                        FREIGHT: {{ $data?->freight_value }}
+                                    <td style="padding-top: 6px;padding-bottom: 6px;
+                                    border-left: none;
+                                    border-right: none;
+                                    border-top: none;
+                                    border-bottom: none;  ">
+                                        FREIGHT (exc) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: {{ $data?->freight_value }}
+                                    </td>
+                                </tr>
+                                @elseif($data?->freight_visibility=='include')
+                                <tr>
+                                    <td style="padding-top: 6px;padding-bottom: 6px;
+                                    border-left: none;
+                                    border-right: none;
+                                    border-top: none;
+                                    border-bottom: none;  ">
+                                        FREIGHT (inc): --
                                     </td>
                                 </tr>
                                 @endif
@@ -288,7 +295,14 @@
                                     <td
                                         style=" padding-top: 6px;
                                     padding-bottom: 6px;   border-left: none; border-right: none; ">
-                                        PACKING: {{ $data?->packing_value }} </td>
+                                        PACKING (exc): {{ $data?->packing_value }} </td>
+                                </tr>
+                                @elseif($data?->packing_visibility=='include')
+                                <tr>
+                                    <td
+                                        style=" padding-top: 6px;
+                                    padding-bottom: 6px;   border-left: none; border-right: none; ">
+                                        PACKING (inc): -- </td>
                                 </tr>
                                 @endif
 
@@ -296,38 +310,71 @@
                                 <tr>
                                     <td
                                         style="
-                  padding-top: 6px;
-                                    padding-bottom: 6px;
-                 border-left: none;
-                 border-right: none;
-                   ">
-                                        LOADING: {{ $data?->loading_value }}</td>
+                                        padding-top: 6px;
+                                                            padding-bottom: 6px;
+                                        border-left: none;
+                                        border-right: none;
+                                        ">
+                                        LOADING (exc): {{ $data?->loading_value }}</td>
                                 </tr>
-                                @endif
-
-                                @if($data?->unloading_visibilit=='exclude')
+                                @elseif($data?->loading_visibility=='include')
                                 <tr>
                                     <td
                                         style="
-                  padding-top: 6px;
-                                    padding-bottom: 6px;
-                 border-left: none;
-                 border-right: none;
-                   ">
-                                        UNLOADING: {{ $data?->unloading_value }}</td>
+                                        padding-top: 6px;
+                                                            padding-bottom: 6px;
+                                        border-left: none;
+                                        border-right: none;
+                                        ">
+                                        LOADING (inc): --</td>
                                 </tr>
                                 @endif
 
-                                @if($data?->storage_visibility=='exclude')
+                                @if($data?->unloading_visibility=='exclude')
                                 <tr>
                                     <td
                                         style="
-                  padding-top: 6px;
-                                    padding-bottom: 6px;
-                 border-left: none;
-                 border-right: none;
-                   ">
-                                        STORAGE: {{ $data?->storage_value }}</td>
+                                            padding-top: 6px;
+                                                                padding-bottom: 6px;
+                                            border-left: none;
+                                            border-right: none;
+                                            ">
+                                        UNLOADING (exc): {{ $data?->unloading_value }}</td>
+                                </tr>
+                                @elseif($data?->unloading_visibility=='include')
+                                <tr>
+                                    <td
+                                        style="
+                                            padding-top: 6px;
+                                                                padding-bottom: 6px;
+                                            border-left: none;
+                                            border-right: none;
+                                            ">
+                                        UNLOADING (inc): --</td>
+                                </tr>
+                                @endif
+
+                                @if($data?->storage_visibilit=='exclude')
+                                <tr>
+                                    <td
+                                        style="
+                                            padding-top: 6px;
+                                                                padding-bottom: 6px;
+                                            border-left: none;
+                                            border-right: none;
+                                            ">
+                                        STORAGE (exc): {{ $data?->storage_value }}</td>
+                                </tr>
+                                @elseif($data?->storage_visibilit=='include')
+                                <tr>
+                                    <td
+                                        style="
+                                            padding-top: 6px;
+                                                                padding-bottom: 6px;
+                                            border-left: none;
+                                            border-right: none;
+                                            ">
+                                        STORAGE (inc): --</td>
                                 </tr>
                                 @endif
 
@@ -335,13 +382,24 @@
                                 <tr>
                                     <td
                                         style="   padding-top: 6px;
-                                    padding-bottom: 6px;
-                 border-left: none;
-                 border-right: none;
-                   ">
-                                        CAR: {{ $data?->car_value }}</td>
+                                            padding-bottom: 6px;
+                                            border-left: none;
+                                            border-right: none;
+                                            ">
+                                        CAR (exc): {{ $data?->car_value }}</td>
+                                </tr>
+                                @elseif($data?->car_visibility=='include')
+                                <tr>
+                                    <td
+                                        style="   padding-top: 6px;
+                                            padding-bottom: 6px;
+                                            border-left: none;
+                                            border-right: none;
+                                            ">
+                                        CAR (inc): --</td>
                                 </tr>
                                 @endif
+
                                 @php
                                     $freight = $data?->freight_value ?? 0;
                                     $packing = $data?->packing_value ?? 0;
@@ -501,8 +559,9 @@
         <tr>
             <td class="footer">
                 <strong>Company Name:</strong>&nbsp;{{ $data?->booking?->company?->name }}<br />
-                <strong>Contact No:</strong>&nbsp;{{ $data?->booking?->company?->ph_no }}<br />
-                <strong>Address:</strong>&nbsp;{{ $data?->booking?->company?->address }}<br />
+                <strong>Contact No:</strong>&nbsp;{{ json_decode($data?->booking?->company?->ph_no)[0]??'-' }}<br />
+                <strong>Number:</strong>&nbsp;{{ json_decode(auth()->user()?->number)[0]??'-' }}<br />
+                <strong>Address:</strong>&nbsp;{{ json_decode($data?->booking?->company?->address)[0]??'-' }}<br />
                 @if ($data?->gst_number)
                     <strong>GST No:</strong>&nbsp;{{ $data?->gst_number }}<br />
                 @endif

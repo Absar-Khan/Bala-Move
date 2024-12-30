@@ -55,6 +55,7 @@ class RegisterController extends Controller
      */
     protected function validator(array $data)
     {
+        // dd($data);
         return Validator::make($data, [
             'username' => ['required', 'string', 'max:255', 'unique:users,username'],
             'owner_name' => ['required', 'string', 'max:255'],
@@ -63,8 +64,15 @@ class RegisterController extends Controller
             'stamp_sign' => ['required', 'file', 'image'],
             'tag_line' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'contact_number' => ['required', 'string', 'max:15'],
-            'address' => ['required', 'string'],
+           'contact_number' => ['required', 'array', 'min:1'],
+            'contact_number.*' => ['required', 'string', 'max:15'],
+            'city' => ['required', 'array', 'min:1'],
+            'city.*' => ['required', 'string', 'max:15'],
+            'gst_number' => ['required', 'string', 'max:15'],
+            'number' => ['required', 'array', 'min:1'],
+            'number.*' => ['required', 'string', 'max:15'],
+            'address' => ['required', 'array', 'min:1'],
+            'address.*' => ['required', 'string'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'domain' => ['required', 'url', 'max:255'],
             'agreement' => ['required', 'accepted'],
@@ -83,7 +91,10 @@ class RegisterController extends Controller
             'username' => $data['username'],
             'name' => $data['owner_name'],
             'email' => $data['email'],
-            'mobile_number' => $data['contact_number'],
+            'mobile_number' => json_encode($data['contact_number']),
+            'city' => json_encode($data['city']),
+            'gst_number' => $data['gst_number'],
+            'number' => json_encode($data['number']),
             'password' => Hash::make($data['password']),
             'about' => $data['tag_line'],
         ]);
@@ -106,9 +117,9 @@ class RegisterController extends Controller
             'user_id' => $user->id,
             'name' => $data['company_name'],
             'owner_name' => $data['owner_name'],
-            'ph_no' => $data['contact_number'],
+            'ph_no' => json_encode($data['contact_number']),
             'email' => $data['email'],
-            'address' => $data['address'],
+            'address' => json_encode($data['address']),
             'tag_line' => $data['tag_line'],
             'domain' => $data['domain'],
         ]);

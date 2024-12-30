@@ -130,15 +130,19 @@
                         <div class="company-info">
                             <div class="mb-3">
                                 <label class="form-label">Company Name:</label>
-                                {{ auth()->user()?->company?->name }}
+                                {{ auth()->user()?->company?->name ??'-' }}
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Mobile No:</label>
-                                {{ auth()->user()?->company?->ph_no }}
+                                {{ json_decode(auth()->user()?->company?->ph_no)[0]??'-' }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Number:</label>
+                                {{ json_decode(auth()->user()?->number)[0]??'-' }}
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Address:</label>
-                                {{ auth()->user()?->company?->address }}
+                                {{ json_decode(auth()->user()?->company?->address)[0]??'-' }}
                             </div>
                         </div>
                     </div>
