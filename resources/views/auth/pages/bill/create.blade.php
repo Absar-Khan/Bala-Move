@@ -36,7 +36,7 @@
                             <div class="mb-3">
                                 <label for="date" class="form-label">Date</label>
                                 <input type="date" class="form-control" id="date"
-                                    name="date"onclick="this.showPicker()">
+                                    name="date" value="{{ now()->toDateString() }}">
                             </div>
                             <input type="hidden" class="form-control" id="type" name="type"
                                 value="{{ $type }}">
@@ -68,7 +68,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="vehicleNumber" class="form-label">Vehicle number</label>
-                                <input type="text" class="form-control" id="vehicleNumber" name="vehicle_number">
+                                <input type="text" class="form-control" id="vehicle_number" name="vehicle_number">
                             </div>
                             @if ($type == 'invoice')
                                 <div class="mb-3">

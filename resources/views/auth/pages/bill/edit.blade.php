@@ -122,7 +122,7 @@
                                 <div class="d-flex align-items-center">
                                     <div class="col-md-6 me-3">
                                         <label class="form-label">Include/Exclude/Hide</label>
-                                        <select class="form-select freight-visibility" name="freight_visibility">
+                                        <select class="form-select freight-visibility" id="freight_visibility" name="freight_visibility">
                                             <option value="" disabled
                                                 {{ !$data?->freight_visibility ? 'selected' : '' }}>
                                                 {{ __('Select Option') }}</option>
@@ -140,7 +140,7 @@
 
                                     <div class="col-md-6">
                                         <label class="form-label">Value</label>
-                                        <input type="number" value="{{ $data?->freight_value }}"
+                                        <input type="number" id="freight_value" value="{{ $data?->freight_value }}"
                                             class="form-control freight-value" name="freight_value"
                                             placeholder="Enter Value">
                                     </div>
@@ -452,30 +452,53 @@
     </x-auth.card>
 </x-layouts.auth>
 <script>
-    function toggleInput(selectId, inputId) {
+        function toggleInput(selectId, inputId) {
         var selectElement = document.getElementById(selectId);
         var inputElement = document.getElementById(inputId);
-        if (selectElement.value === 'hide') {
-            inputElement.disabled = true;
-        } else {
+
+        if (!selectElement) {
+            console.warn(`Select element with id ${selectId} not found.`);
+            return;
+        }
+
+        if (!inputElement) {
+            console.warn(`Input element with id ${inputId} not found.`);
+            return;
+        }
+
+        if (selectElement.value === 'exclude') {
             inputElement.disabled = false;
+        } else {
+            inputElement.disabled = true;
+            inputElement.value = '';
         }
     }
-    const visibilityDropdowns = document.querySelectorAll('.freight-visibility');
 
-    visibilityDropdowns.forEach(dropdown => {
-        dropdown.addEventListener('change', function() {
-            const valueInput = this.closest('.d-flex').querySelector('input[type="text"]');
-            if (this.value === 'exclude') {
-                valueInput.disabled = false;
-            } else {
-                valueInput.disabled = true;
-                valueInput.value = '';
+    function initializeToggle() {
+        const fieldMappings = [
+            { select: 'freight_visibility', input: 'freight_value' },
+            { select: 'packing_visibility', input: 'packing_value' },
+            { select: 'loading_visibility', input: 'loading_value' },
+            { select: 'unloading_visibility', input: 'unloading_value' },
+            { select: 'unpacking_visibility', input: 'unpacking_value' },
+            { select: 'insurance_visibility', input: 'insurance_value' },
+            { select: 'car_visibility', input: 'car_value' },
+            { select: 'storage_visibility', input: 'storage_value' }
+
+        ];
+
+        fieldMappings.forEach(field => {
+            toggleInput(field.select, field.input);
+
+            var selectElement = document.getElementById(field.select);
+            if (selectElement) {
+                selectElement.addEventListener('change', function () {
+                    toggleInput(field.select, field.input);
+                });
             }
         });
-        const defaultInput = dropdown.closest('.d-flex').querySelector('input[type="text"]');
-        if (defaultInput) {
-            defaultInput.disabled = false;
-        }
-    });
+    }
+
+    window.addEventListener('DOMContentLoaded', initializeToggle);
+
 </script>

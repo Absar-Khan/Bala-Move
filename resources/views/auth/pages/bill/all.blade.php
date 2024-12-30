@@ -34,9 +34,14 @@
                                 href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a>
                         </td>
                         <td>
+                            {{-- @dd($item->type=='bill') --}}
+                            @if($item->type=='bill')
+                            <span class="badge bg-warning text-dark">{{ucfirst($type) . '-' . $item?->number}}</span>
+                            @else
                             <span class="badge bg-warning text-dark">
-                                {{ $type . '-' . $item?->number }}
+                                {{ ucfirst($type) . '-' . $item?->number }}
                             </span>
+                            @endif
                         </td>
                         <td>{{ $item?->created_at?->format('d-m-Y') }}</td>
                         <td>{{ $item?->mobile }}</td>

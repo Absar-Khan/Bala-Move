@@ -24,8 +24,13 @@ class Bill extends Model
         parent::boot();
 
         static::creating(function ($model) {
-            CreatedByScope::billnumberCreatedBy($model);
+            if (request()->type !== 'bill') {
+                CreatedByScope::billnumberCreatedBy($model);
+            } else {
+                $model->number = request()->number;
+            }
         });
+
     }
     /**
      * The attributes that are mass assignable.

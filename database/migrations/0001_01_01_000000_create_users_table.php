@@ -18,12 +18,12 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('mobile_number')->nullable();
             $table->string('about')->nullable();
-
+            $table->string('city')->nullable();
+            $table->string('gst_number')->nullable();
+            $table->string('number')->nullable();
             $table->uuid('company_id')->nullable();
-
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-
             $table->rememberToken();
             $table->timestamps();
         });
