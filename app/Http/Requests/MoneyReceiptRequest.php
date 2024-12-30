@@ -21,6 +21,7 @@ class MoneyReceiptRequest extends FormRequest
      */
     public function rules(): array
     {
+        // dd(request()->all());
         return [
             'booking_id' => 'required|string|max:255|exists:bookings,id',
             'name' => 'nullable|string|max:255',
@@ -33,6 +34,9 @@ class MoneyReceiptRequest extends FormRequest
             'shifting_date' => 'nullable|date',
             'payment_mode' => 'nullable|string|in:cash,card,banktransfer,upi',
             'mobile_no' => 'nullable|string|max:15',
+            'reminder' => 'nullable|date',
+            'note' => 'nullable|string|max:255',
+            'tag' => 'nullable|string|max:255',
 
         ];
     }

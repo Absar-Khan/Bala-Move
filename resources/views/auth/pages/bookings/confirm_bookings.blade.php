@@ -3,7 +3,7 @@
     use App\Helpers\DateFormatHelper;
 @endphp
 
-<x-layouts.auth page-title="Confirm bookings" sub-title="All confirm bookings according to date">
+<x-layouts.auth page-title="Confirm & Completed bookings" sub-title="All confirm bookings according to date">
     <div class="row">
         <div class="col-md-12 col-xl-12">
             <x-auth.card card-header="Confirm bookings" header-button="">

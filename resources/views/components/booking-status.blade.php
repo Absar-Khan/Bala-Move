@@ -3,12 +3,12 @@
 @endphp
 
 @if (isset($changedate))
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+    <button type="button" class="btn btn-primary" style="white-space:nowrap" data-bs-toggle="modal"
         data-bs-target="#changeMovingDateModal-{{ $itemdata->id }}">
         {{ $itemdata->tab2?->moving_date }}
     </button>
 @else
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#statusModal-{{ $itemdata->id }}">
+    <button type="button" class="btn btn-primary" style="white-space:nowrap"  data-bs-toggle="modal" data-bs-target="#statusModal-{{ $itemdata->id }}">
         {{ $itemdata->status }}
     </button>
 @endif

@@ -103,10 +103,22 @@
                                             <i class="fa fa-download"></i> Download {{ ucfirst($type) }} PDF
                                         </a>
                                         @if (isset($item?->id))
-
                                             <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
                                                 data-bs-target="#customerModal_{{ $item->id }}_{{ $type }}">
                                                 <i class="bi bi-share"></i> Share
+                                            </button>
+                                            <!-- New Buttons -->
+                                            <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                                data-bs-target="#reminderModal_{{ $item->id }}">
+                                                <i class="bi bi-bell"></i> Reminder
+                                            </button>
+                                            <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                                data-bs-target="#noteModal_{{ $item->id }}">
+                                                <i class="bi bi-journal-text"></i> Note
+                                            </button>
+                                            <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                                data-bs-target="#tagModal_{{ $item->id }}">
+                                                <i class="bi bi-tag"></i> Tag
                                             </button>
                                         @endif
 
@@ -156,8 +168,102 @@
                 </div>
             </div>
         </div>
+        @if (isset($item) && isset($item->id))
+            <!-- Reminder Modal -->
+            <div class="modal fade" id="reminderModal_{{ $item->id }}" tabindex="-1"
+                aria-labelledby="reminderModalLabel_{{ $item->id }}" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form action="{{ route('bills.update', ['id' => $item->id, 'type' => $type]) }}"
+                            method="POST">
+                            @csrf
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="reminderModalLabel_{{ $item->id }}">Set Reminder</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+
+                            <div class="modal-body">
+                                <label for="reminderInput_{{ $item->id }}">Reminder:</label>
+                                <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
+                                <input type="text" class="form-control" id="reminderInput_{{ $item->id }}"
+                                    name="reminder" placeholder="Enter your reminder">
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary"
+                                    data-bs-dismiss="modal">Close</button>
+                                <button type="submit" class="btn btn-primary">Save Reminder</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Note Modal -->
+            <div class="modal fade" id="noteModal_{{ $item->id }}" tabindex="-1"
+                aria-labelledby="noteModalLabel_{{ $item->id }}" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form action="{{ route('bills.update', ['id' => $item->id, 'type' => $type]) }}"
+                            method="POST">
+                            @csrf
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="noteModalLabel_{{ $item->id }}">Add Note</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <label for="noteInput_{{ $item->id }}">Note:</label>
+                                <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
+                                <input type="text" class="form-control" id="noteInput_{{ $item->id }}"
+                                    name="note" placeholder="Enter your note">
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary"
+                                    data-bs-dismiss="modal">Close</button>
+                                <!-- Change this button to type="submit" to submit the form -->
+                                <button type="submit" class="btn btn-primary">Save Note</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tag Modal -->
+            <div class="modal fade" id="tagModal_{{ $item->id }}" tabindex="-1"
+                aria-labelledby="tagModalLabel_{{ $item->id }}" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form action="{{ route('bills.update', ['id' => $item->id, 'type' => $type]) }}"
+                            method="POST">
+                            @csrf
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="tagModalLabel_{{ $item->id }}">Add Tag</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <label for="tagInput_{{ $item->id }}">Tag:</label>
+                                <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
+                                <input type="text" class="form-control" id="tagInput_{{ $item->id }}"
+                                    name="tag" placeholder="Enter your tag">
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary"
+                                    data-bs-dismiss="modal">Close</button>
+                                <!-- Change this button to type="submit" to submit the form -->
+                                <button type="submit" class="btn btn-primary">Save Tag</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        @endif
     @endif
 </x-layouts.auth>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
 <script>
     @if (isset($item) && isset($item->id))
         document.addEventListener('DOMContentLoaded', () => {
@@ -199,6 +305,13 @@
             } else {
                 console.error(`Button with ID "${buttonId}" not found.`);
             }
+            @if (isset($item?->id))
+                flatpickr("#reminderInput_{{ $item->id }}", {
+                    dateFormat: "d-m-Y",
+                    minDate: "today",
+                    defaultDate: "today"
+                });
+            @endif
         });
     @else
         console.log('Item or item.id is not set.');

@@ -81,7 +81,9 @@ class BookingController extends Controller
     {
         try {
             $data['all'] = $this->_repo->getBookingsCountByDate();
+            // dd($data['all']);
             $bookingsCount = $this->_repo->getBookingsCountByDate();
+            // dd($bookingsCount);
             return view($this->_directory . '.confirm_bookings', compact('data', 'bookingsCount'));
         } catch (\Throwable $th) {
             return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');
@@ -92,6 +94,7 @@ class BookingController extends Controller
     {
         try {
             $data['all'] = $this->_repo->getConfirmedBookingByDate($date);
+            // dd($data['all']);
             return view($this->_directory . '.confirm_bookings_date', compact('data'));
         } catch (\Throwable $th) {
             return redirect()->route($this->_route . '.index', BookingStatus::NEW)->with('error', 'Something went wrong..');

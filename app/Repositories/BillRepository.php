@@ -32,7 +32,6 @@ class BillRepository
         if ($type) {
             return $this->_model->where('type', $type)->get();
         }
-
     }
 
     /**
@@ -65,8 +64,23 @@ class BillRepository
     {
         $result = $this->checkRecord($id);
 
-        $dataArray = $data->toArray();
-        return $result->update($dataArray);
+        $updateData = [];
+
+        if ($data->reminder) {
+            $updateData['reminder'] = $data->reminder;
+        }
+        if ($data->note) {
+            $updateData['note'] = $data->note;
+        }
+        if ($data->tag) {
+            $updateData['tag'] = $data->tag;
+        }
+
+        if (!empty($updateData)) {
+            $result->update($updateData);
+        }
+
+        return $result;
     }
 
     /**

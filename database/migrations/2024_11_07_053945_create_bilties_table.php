@@ -77,6 +77,8 @@ return new class extends Migration
             $table->string('invoice_number')->nullable();
             $table->string('goods_value')->nullable();
             $table->string('date')->nullable();
+            $table->string('reminder')->nullable();
+            $table->string('tag')->nullable();
             $table->softDeletes();
 
             $table->timestamps();

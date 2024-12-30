@@ -19,7 +19,7 @@
                     {{-- @dd($data->date) --}}
                     <div class="row mt-3">
                         <div class="col-md-12">
-                            <x-auth.input-field type="date" name="reminder_date" id="date" required="true"
+                            <x-auth.input-field type="date" name="reminder_date" id="date" required=""
                                 place="{{ __('Reminder Date') }}" val="{{\Carbon\Carbon::parse($data->date)->format('Y-m-d')}}" extraclasses=""
                                 label="{{ __('Reminder Date') }}" />
                         </div>
@@ -45,7 +45,7 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            <x-auth.text-area name="reminder_note" id="note" required="true"
+                            <x-auth.text-area name="reminder_note" id="note" required=""
                                 place="{{ __('Note') }}" val="{{ $data?->note }}" extraclasses=""
                                 label="{{ __('Note') }}" />
                         </div>
@@ -53,7 +53,7 @@
 
                     <div class="row mt-3">
                         <div class="col-md-12">
-                            <x-auth.input-field type="time" name="time" id="time" required="true"
+                            <x-auth.input-field type="time" name="time" id="time" required=""
                                 place="{{ __('Reminder Time') }}" val="{{ $data?->time }}" extraclasses=""
                                 label="{{ __('Reminder Time') }}" />
                         </div>

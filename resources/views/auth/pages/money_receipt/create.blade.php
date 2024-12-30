@@ -60,9 +60,11 @@
                     </select>
                 </div>
                 <div class="col-md-6">
+
                     <label for="shifting_date" class="form-label">Shifting Date</label>
-                    <input type="date" class="form-control" name="shifting_date" id="shifting_date"
-                        onclick="this.showPicker()">
+                    <input type="text" name="shifting_date" id="shift_date" class="form-control"
+                        placeholder="{{ __('Shifting Date') }}"
+                        value="" required>
                 </div>
 
             </div>
@@ -70,7 +72,7 @@
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label for="mobile_no" class="form-label">Mobile number</label>
-                    <input type="text" class="form-control" name="mobile_no" id="mobile_no">
+                    <input type="text" class="form-control" name="mobile_no" id="mobile_number">
                 </div>
                 <div class="col-md-6">
 
@@ -84,3 +86,13 @@
         </x-auth.form>
     </x-auth.card>
 </x-layouts.auth>
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        flatpickr("#shift_date", {
+            dateFormat: "d-m-Y",
+            minDate: new Date(),
+        });
+    });
+</script>

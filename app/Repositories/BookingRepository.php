@@ -105,8 +105,10 @@ class BookingRepository
             $formattedDate = $date->format('Y-m-d');
 
             $count = $this->_model
-                ->orWhere('status', BookingStatus::CONFIRM->value)
-                // ->orWhere('status', BookingStatus::COMPLETED->value)
+                ->where(function ($query) {
+                    $query->where('status', BookingStatus::CONFIRM->value)
+                        ->orWhere('status', BookingStatus::COMPLETED->value);
+                })
                 ->whereHas('tab2', function ($query) use ($formattedDate) {
                     $query->where('moving_date', $formattedDate);
                 })
@@ -124,14 +126,17 @@ class BookingRepository
     public function getConfirmedBookingByDate($date)
     {
         return $this->_model
-            ->orWhere('status', BookingStatus::CONFIRM->value )
-            ->orWhere('status', BookingStatus::COMPLETED->value )
+            ->where(function ($query) {
+                $query->where('status', BookingStatus::CONFIRM->value)
+                    ->orWhere('status', BookingStatus::COMPLETED->value);
+            })
             ->whereHas('tab2', function ($query) use ($date) {
                 $query->where('moving_date', $date);
             })
             ->orderBy('created_at', 'asc')
             ->get();
     }
+
 
     /**
      * Store a newly created resource in storage.
@@ -232,7 +237,7 @@ class BookingRepository
         $reminderDto = ReminderDto::fromRequest($dataArr);
         if (isset($reminderDto) && !empty($reminderDto->booking_id)) {
             $updatedRecord = $this->reminder->update($id, $reminderDto);
-        } elseif ($reminderDto->reminder_date != null && $reminderDto->reminder_note != null ) {
+        } elseif ($reminderDto->reminder_date != null && $reminderDto->reminder_note != null) {
             $booking->reminder()->create($reminderDto->toArray());
         }
 

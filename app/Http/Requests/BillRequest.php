@@ -64,6 +64,9 @@ class BillRequest extends FormRequest
 
             'gst_visibility' => 'nullable|in:include,exclude',
             'gst_percentage' => 'nullable|in:0,5,12,18',
+            'reminder' => 'nullable|date',
+            'note' => 'nullable|string|max:255',
+            'tag' => 'nullable|string|max:255',
         ];
     }
 }

@@ -104,14 +104,22 @@
 </head>
 
 <body>
-        @php
+    @php
         $signatureBase64 = null;
         $stampBase64 = null;
-        if ($data && $data->signature) {
-            $path = public_path($data->signature);
-            if (file_exists($path)) {
-                $imageContents = file_get_contents($path);
-                $signatureBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
+
+        if ($data) {
+            $signaturePath = $data?->booking?->company?->user->profile();
+
+            if (filter_var($signaturePath, FILTER_VALIDATE_URL)) {
+                try {
+                    $signatureContent = file_get_contents($signaturePath); // Fetch the content from the URL
+                    $signatureBase64 = 'data:image/png;base64,' . base64_encode($signatureContent); // Encode it as Base64
+                } catch (\Exception $e) {
+                    $signatureBase64 = null; // Handle the case where the URL is not accessible
+                }
+            } else {
+                $signatureBase64 = null; // Handle invalid URL
             }
         }
         if ($data) {
@@ -148,9 +156,12 @@
             <div class="info">
                 <p><strong>Name:</strong> {{ $data?->name }}</p>
             </div>
-
+            @php
+                $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
+                $amountInWords = $formatter->format($data->payment_amount);
+            @endphp
             <div class="info">
-                <p><strong>Amount:</strong> {{ $data?->payment_amount }}</p>
+                <p><strong>Amount:</strong> {{$data?->payment_amount.' '. '('.$amountInWords.')' }}</p>
             </div>
 
             <div class="row info">
@@ -181,7 +192,8 @@
                     <div class="signature-box">
                         <p style="margin-left: -60px; "><strong>Signature:</strong></p>
                         @if ($signatureBase64)
-                            <img src="{{ $signatureBase64 }}" alt="Signature" style="margin-left: 130px; margin-top: -30">
+                            <img src="{{ $signatureBase64 }}" alt="Signature"
+                                style="margin-left: 130px; margin-top: -30">
                         @else
                             <p style="margin-left: 130px; margin-top: -30">No Signature</p>
                         @endif
@@ -192,7 +204,8 @@
                     <div class="signature-box">
                         <p style="margin-left: -60px; "><strong>Stamp:</strong></p>
                         @if ($stampBase64)
-                            <img src="{{ $stampBase64 }}" alt="Stamp" style="margin-left: 130px; margin-top: -30px;">
+                            <img src="{{ $stampBase64 }}" alt="Stamp"
+                                style="margin-left: 130px; margin-top: -30px;">
                         @else
                             <p style="margin-left: 130px; margin-top: -30px;">No Stamp</p>
                         @endif

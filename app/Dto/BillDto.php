@@ -39,6 +39,9 @@ class BillDto
     public ?string $remarks;
     public ?string $payment_type;
     public ?string $status;
+    public ?string $reminder;
+    public ?string $note;
+    public ?string $tag;
 
     /**
      * Create a new controller instance.
@@ -61,17 +64,17 @@ class BillDto
         $this->from_details = $request['from_details'] ?? null;
         $this->to_name = $request['to_name'] ?? null;
         $this->to_details = $request['to_details'] ?? null;
-        $this->freight_visibility = $request['freight_visibility'];
+        $this->freight_visibility = $request['freight_visibility'] ?? null;
         $this->freight_value = $request['freight_value'] ?? null;
-        $this->packing_visibility = $request['packing_visibility'];
+        $this->packing_visibility = $request['packing_visibility']?? null;
         $this->packing_value = $request['packing_value'] ?? null;
-        $this->loading_visibility = $request['loading_visibility'];
+        $this->loading_visibility = $request['loading_visibility'] ?? null;
         $this->loading_value = $request['loading_value'] ?? null;
-        $this->unloading_visibility = $request['unloading_visibility'];
+        $this->unloading_visibility = $request['unloading_visibility'] ?? null;
         $this->unloading_value = $request['unloading_value'] ?? null;
-        $this->unpacking_visibility = $request['unpacking_visibility'];
+        $this->unpacking_visibility = $request['unpacking_visibility'] ?? null;
         $this->unpacking_value = $request['unpacking_value'] ?? null;
-        $this->insurance_visibility = $request['insurance_visibility'];
+        $this->insurance_visibility = $request['insurance_visibility'] ?? null;
         $this->insurance_value = $request['insurance_value'] ?? null;
         $this->car_visibility = $request['car_visibility'] ?? null;
         $this->car_value = $request['car_value'] ?? null;
@@ -81,6 +84,9 @@ class BillDto
         $this->gst_percentage = $request['gst_percentage'] ?? null;
         $this->remarks = $request['remarks'] ?? null;
         $this->payment_type = $request['payment_type'] ?? null;
+        $this->reminder = isset($request['reminder']) ? $request['reminder'] : null;
+        $this->note = isset($request['note']) ? $request['note'] : null;
+        $this->tag = isset($request['tag']) ? $request['tag'] : null;
     }
 
     public static function fromRequest($request)
@@ -125,6 +131,9 @@ class BillDto
             'gst_percentage' => $this->gst_percentage,
             'remarks' => $this->remarks,
             'payment_type' => $this->payment_type,
+            'reminder' => $this->reminder ? \Carbon\Carbon::createFromFormat('d-m-Y', $this->reminder)->format('Y-m-d') : null,
+            'note' => $this->note,
+            'tag' => $this->tag,
         ];
     }
 }

@@ -1,16 +1,21 @@
 @php
     use App\Helper\BookingStatus;
 @endphp
-
-<div class="form-check form-switch ms-3">
+<div class="form-check form-switch ms-3 mt-3">
+    <label class="form-check-label" for="completeBooking-{{ $booking->id }}">
+        <span id="bookingStatusLabel-{{ $booking->id }}">
+            {{ $booking->status == BookingStatus::COMPLETED->value ? 'Booking Completed' : 'Mark as Completed' }}
+        </span>
+    </label>
     <input class="form-check-input" type="checkbox" id="completeBooking-{{ $booking->id }}"
-        {{ $booking->status == BookingStatus::COMPLETED->value ? 'checked' : '' }}>
-    {{-- <label class="form-check-label" for="completeBooking-{{ $booking->id }}">Completed?</label> --}}
+        {{ $booking->status == BookingStatus::COMPLETED->value ? 'checked' : '' }}
+        onchange="updateBookingStatusLabel({{ $booking->id }}, this.checked)">
 </div>
 
 <x-auth.form form-action="{{ route('bookings.complete') }}">
-    <div class="modal fade" id="completeBookingModal-{{ $booking->id }}" data-bs-backdrop="static" data-bs-keyboard="false"
-        tabindex="-1" aria-labelledby="completeBooking-{{ $booking->id }}Label" aria-hidden="true">
+    <div class="modal fade" id="completeBookingModal-{{ $booking->id }}" data-bs-backdrop="static"
+        data-bs-keyboard="false" tabindex="-1" aria-labelledby="completeBooking-{{ $booking->id }}Label"
+        aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -31,6 +36,11 @@
 </x-auth.form>
 
 <script>
+    function updateBookingStatusLabel(bookingId, isChecked) {
+        const label = document.getElementById(`bookingStatusLabel-${bookingId}`);
+        label.textContent = isChecked ? 'Booking Completed' : 'Mark as Completed';
+    }
+
     function changeConfirm(id) {
         let route = "{{ route('bookings.change_confirm') }}"
 

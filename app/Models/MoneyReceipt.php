@@ -14,7 +14,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class MoneyReceipt extends Model
 {
     use HasFactory, HasUuids, FileUpload, FileRelationship,SoftDeletes;
-
     /**
      * The attributes that are mass assignable.
      *
@@ -45,11 +44,16 @@ class MoneyReceipt extends Model
         'sig_contact',
         'sig_email',
         'signature',
+        'reminder',
+        'note',
+        'tag',
     ];
-    public function getShiftingDateAttribute()
-    {
-        return DateFormatHelper::format($this->created_at);
-    }
+
+
+    // public function getShiftingDateAttribute()
+    // {
+    //     return DateFormatHelper::format($this->created_at);
+    // }
     public function booking()
     {
         return $this->belongsTo(Booking::class, 'booking_id');
