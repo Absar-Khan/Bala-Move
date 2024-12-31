@@ -308,10 +308,11 @@
                                 @elseif($data?->freight_visibility == 'include')
                                     <tr>
                                         <td class="column">
-                                            FREIGHT (inc): --
+                                            FREIGHT (inc):
                                         </td>
                                         <td class="right-align">
                                             <!-- Empty cell for layout -->
+                                            --
                                         </td>
                                     </tr>
                                 @endif
@@ -335,11 +336,10 @@
                                         <td class="right-align"
                                             style="padding-top: 9px; padding-bottom: 9px; text-align:center;">
                                             <!-- Empty cell for layout -->
-                                            {{ $data?->loading_value }}
+                                            --
                                         </td>
                                     </tr>
                                 @endif
-
                                 <!-- Loading -->
                                 @if ($data?->loading_visibility == 'exclude')
                                     <tr>
@@ -359,12 +359,13 @@
                                         </td>
                                         <td class="right-align">
                                             <!-- Empty cell for layout -->
-                                            {{ $data?->loading_value }}
+                                            --
                                         </td>
                                     </tr>
                                 @endif
 
                                 <!-- Unloading -->
+                                {{-- @dd($data?->unloading_visibility == 'exclude') --}}
                                 @if ($data?->unloading_visibility == 'exclude')
                                     <tr>
                                         <td class="column">
@@ -383,70 +384,118 @@
                                         <td class="right-align"
                                             style="padding-top: 9px; padding-bottom: 9px; text-align:center; ">
                                             <!-- Empty cell for layout -->
-                                            {{ $data?->unloading_value }}
+                                            --
                                         </td>
                                     </tr>
                                 @endif
 
-                                <!-- Unloading -->
-                                @if ($data?->unloading_visibility == 'exclude')
+                                @if ($data?->unpacking_visibility == 'exclude')
                                     <tr>
                                         <td class="column">
-                                            SubTotal: {{ $data?->unloading_value }}
+                                            UNPACKING (exc):
                                         </td>
                                         <td class="right-align">
                                             <!-- Empty cell for layout -->
+                                            {{ $data?->unpacking_value }}
                                         </td>
                                     </tr>
-                                @elseif($data?->unloading_visibility == 'include')
-                                    {{-- <tr>
+                                    @elseif($data?->unpacking_visibility == 'include')
+                                    <tr>
                                         <td class="column">
-                                            SubTotal:
+                                            UNPACKING (inc):
                                         </td>
                                         <td class="right-align">
                                             <!-- Empty cell for layout -->
+                                            --
                                         </td>
-                                    </tr> --}}
+                                    </tr>
+                                @endif
+
+                                @if ($data?->insurance_visibility == 'exclude')
+                                    <tr>
+                                        <td class="column">
+                                            INSURANCE (exc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            {{ $data?->unpacking_value }}
+                                        </td>
+                                    </tr>
+                                    @elseif($data?->insurance_visibility == 'include')
+                                    <tr>
+                                        <td class="column">
+                                            INSURANCE (inc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            --
+                                        </td>
+                                    </tr>
+                                @endif
+                                <!-- Unloading -->
+                                @if ($data?->storage_visibility == 'exclude')
+                                    <tr>
+                                        <td class="column">
+                                            STORAGE (exc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            {{ $data?->storage_value }}
+                                        </td>
+                                    </tr>
+                                    @elseif($data?->storage_visibility == 'include')
+                                    <tr>
+                                        <td class="column">
+                                            STORAGE (inc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            --
+                                        </td>
+                                    </tr>
                                 @endif
 
                                 <!-- Storage -->
-                                @if ($data?->storage_visibilit == 'exclude')
+                                {{-- @if ($data?->storage_visibilit == 'exclude')
                                     <tr>
                                         <td class="column">
-                                            STORAGE (exc): {{ $data?->storage_value }}
+                                            STORAGE (exc):
                                         </td>
                                         <td class="right-align">
-                                            <!-- Empty cell for layout -->
+                                            @dd($data?->storage_value)
+                                            {{ $data?->storage_value }}
                                         </td>
                                     </tr>
                                 @elseif($data?->storage_visibilit == 'include')
                                     <tr>
                                         <td class="column">
-                                            STORAGE (inc): --
+                                            STORAGE (inc):
                                         </td>
                                         <td class="right-align">
-                                            <!-- Empty cell for layout -->
+                                            --
                                         </td>
                                     </tr>
-                                @endif
+                                @endif --}}
 
                                 <!-- Car -->
                                 @if ($data?->car_visibility == 'exclude')
                                     <tr>
                                         <td class="column">
-                                            CAR (exc): {{ $data?->car_value }}
+                                            CAR (exc):
                                         </td>
                                         <td class="right-align">
                                             <!-- Empty cell for layout -->
+                                            {{ $data?->car_value }}
                                         </td>
                                     </tr>
                                 @elseif($data?->car_visibility == 'include')
                                     <tr>
                                         <td class="column">
-                                            CAR (inc): --
+                                            CAR (inc):
                                         </td>
                                         <td class="right-align">
                                             <!-- Empty cell for layout -->
+                                            --
                                         </td>
                                     </tr>
                                 @endif
@@ -457,9 +506,12 @@
                                     $packing = $data?->packing_value ?? 0;
                                     $loading = $data?->loading_value ?? 0;
                                     $unloading = $data?->unloading_value ?? 0;
+                                    $unpacking = $data?->unpacking_value ?? 0;
+                                    $insurance = $data?->insurance_value ?? 0;
                                     $storage = $data?->storage_value ?? 0;
                                     $car = $data?->car_value ?? 0;
-                                    $subtotal = $freight + $packing + $loading + $unloading + $storage + $car;
+                                    $subtotal = $freight + $packing + $loading + $unloading + $unpacking+$insurance+$storage + $car;
+                                    // dd($subtotal);
                                     $percentage = ($data?->gst_percentage ?? 0) / 100;
                                     $gstPercentage = $data?->gst_percentage ?? 0;
                                     $gstAmount = ($subtotal * $gstPercentage) / 100;
@@ -484,10 +536,11 @@
                                 @if ($data?->gst_number)
                                     <tr>
                                         <td class="column">
-                                            GST Number: {{ $data?->gst_number }}
+                                            GST Number:
                                         </td>
                                         <td class="right-align">
                                             <!-- Empty cell for layout -->
+                                            {{ $data?->gst_number }}
                                         </td>
                                     </tr>
                                 @endif
