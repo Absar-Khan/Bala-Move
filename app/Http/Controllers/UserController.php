@@ -54,7 +54,7 @@ class UserController extends Controller
      */
     public function updatemyprofile(UpdateProfileRequest $request)
     {
-        dd($request->validated());
+        // dd($request->validated());
         try {
             $this->_repo->update(Auth::id(), UserDto::fromRequest($request->validated()));
             return redirect()->route('myprofile')->with('success', 'Profile Updated succesfully');
