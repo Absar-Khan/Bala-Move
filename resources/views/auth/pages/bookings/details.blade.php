@@ -1748,37 +1748,43 @@
                         <?php endforeach; ?>
                     </div>
 
-                    <div id="quote_form" style="display: {{ $data?->tab10?->save_or_quote === BookingStatus::QUOTED->value ? 'block' : 'none' }};">
+                    <div id="quote_form"   style="display: {{ $data?->tab10?->save_or_quote === BookingStatus::QUOTED->value ? 'block' : 'none' }};">
                         <div class="table-responsive">
                             <div class="row mb-3">
-                                <div class="col text-center">
-                                    <label><strong>{{ __('SR#') }}</strong></label>
+                                <div class="d-flex">
+                                    <div class="col text-center px-5">
+                                        <label><strong>{{ __('SR#') }}</strong></label>
+                                    </div>
+                                    <div class="col text-center px-5">
+                                        <label><strong>{{ __('Particular') }}</strong></label>
+                                    </div>
+                                    <div class="col text-center px-5">
+                                        <label><strong>{{ __('Unit') }}</strong></label>
+                                    </div>
+                                    <div class="col text-center px-5">
+                                        <label><strong>{{ __('Amount') }}</strong></label>
+                                    </div>
                                 </div>
-                                <div class="col text-center">
-                                    <label><strong>{{ __('Particular') }}</strong></label>
-                                </div>
-                                <div class="col text-center">
-                                    <label><strong>{{ __('Unit') }}</strong></label>
-                                </div>
-                                <div class="col text-center">
-                                    <label><strong>{{ __('Amount') }}</strong></label>
-                                </div>
+
                             </div>
 
                             @foreach ($data?->tab10?->particulars as $index => $particular)
                                 <div class="row mb-3">
-                                    <div class="col text-center">
-                                        <p>{{ $index + 1 }}</p>
+                                    <div class="d-flex">
+                                        <div class="col text-center px-5">
+                                            <p>{{ $index + 1 }}</p>
+                                        </div>
+                                        <div class="col text-center px-5">
+                                            <p>{{ $particular }}</p>
+                                        </div>
+                                        <div class="col text-center px-5">
+                                            <p>{{ $data?->tab10?->amounts[$index] ?? '-' }}</p>
+                                        </div>
+                                        <div class="col text-center px-5">
+                                            <p>{{ $data?->tab10?->units[$index] ?? '-' }}</p>
+                                        </div>
                                     </div>
-                                    <div class="col text-center">
-                                        <p>{{ $particular }}</p>
-                                    </div>
-                                    <div class="col text-center">
-                                        <p>{{ $data?->tab10?->amounts[$index] ?? '-' }}</p>
-                                    </div>
-                                    <div class="col text-center">
-                                        <p>{{ $data?->tab10?->units[$index] ?? '-' }}</p>
-                                    </div>
+
                                 </div>
                             @endforeach
                         </div>
