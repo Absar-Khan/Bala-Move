@@ -68,6 +68,8 @@ class Bilty extends Model
         'invoice_number',
         'goods_value',
         'date',
+        'reminder',
+        'tag'
     ];
     public function getLrDateAttribute()
     {

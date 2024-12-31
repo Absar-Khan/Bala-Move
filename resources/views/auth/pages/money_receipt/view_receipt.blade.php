@@ -127,24 +127,38 @@
                 </div>
                 <div class="row">
                     <div class="col-md-8">
-                        <div class="company-info">
-                            <div class="mb-3">
-                                <label class="form-label">Company Name:</label>
-                                {{ auth()->user()?->company?->name ??'-' }}
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Mobile No:</label>
-                                {{ json_decode(auth()->user()?->company?->ph_no)[0]??'-' }}
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Number:</label>
-                                {{ json_decode(auth()->user()?->number)[0]??'-' }}
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Address:</label>
-                                {{ json_decode(auth()->user()?->company?->address)[0]??'-' }}
-                            </div>
-                        </div>
+                       <div class="company-info">
+    <h4 class="text-center mb-4" style="color: #1a73e8; font-weight: bold;">Company Information</h4>
+    <div class="mb-4" style="background-color: #f9fbfc; border-radius: 8px; padding: 20px; border: 1px solid #d1e3ef;">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight: bold; color: #4a4a4a;">Company Name:</label>
+                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{ auth()->user()?->company?->name ?? '-' }}</p>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight: bold; color: #4a4a4a;">Mobile No:</label>
+                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{ json_decode(auth()->user()?->company?->ph_no)[0] ?? '-' }}</p>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight: bold; color: #4a4a4a;">Number:</label>
+                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{ json_decode(auth()->user()?->number)[0] ?? '-' }}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight: bold; color: #4a4a4a;">Address:</label>
+                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{ json_decode(auth()->user()?->company?->address)[0] ?? '-' }}</p>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight: bold; color: #4a4a4a;">Email:</label>
+                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{ auth()->user()?->company?->email ?? '-' }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
                     </div>
 
                     <div class="col-md-4">
@@ -178,6 +192,7 @@
                         This receipt is computer-generated and does not require a physical signature.
                     </p>
                 </div>
+                <x-footer />
             </div>
 
         </div>

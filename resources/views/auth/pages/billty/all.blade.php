@@ -74,6 +74,15 @@
                                                 onclick="handleBiltyShare('{{ $item->id }}', '{{ $type }}')">
                                                 <i class="bi bi-share"></i> Share
                                             </button>
+                                            <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                                data-bs-target="#reminderModal_{{ $item->id }}">
+                                                <i class="bi bi-bell"></i> Reminder
+                                            </button>
+
+                                            <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
+                                                data-bs-target="#tagModal_{{ $item->id }}">
+                                                <i class="bi bi-tag"></i> Tag
+                                            </button>
                                         @endif
                                     </div>
                                 </div>
@@ -122,7 +131,8 @@
                                     <button onclick="ViewBillPDF('{{ $item->id }}')" class="btn btn-light m-2">
                                         <i class="fa fa-eye"></i> View Pdf
                                     </button>
-                                    <button onclick="DownloadBillPDF('{{ $item->id }}')" class="btn btn-light m-2">
+                                    <button onclick="DownloadBillPDF('{{ $item->id }}')"
+                                        class="btn btn-light m-2">
                                         <i class="fa fa-download"></i> Download Pdf
                                     </button>
                                 </div>
@@ -189,11 +199,81 @@
                 </div>
             </div>
         </div>
- @endif
+        <!-- Reminder Modal -->
+        <div class="modal fade" id="reminderModal_{{ $item->id }}" tabindex="-1"
+            aria-labelledby="reminderModalLabel_{{ $item->id }}" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form action="{{ route('bilties.update', ['id' => $item->id]) }}"
+                        method="POST">
+                        @csrf
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="reminderModalLabel_{{ $item->id }}">Set Reminder</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <label for="reminderInput_{{ $item->id }}">Reminder:</label>
+                            <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
+                            <input type="text" class="form-control" id="reminderInput_{{ $item->id }}"
+                                name="reminder" placeholder="Enter your reminder">
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary">Save Reminder</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Tag Modal -->
+        <div class="modal fade" id="tagModal_{{ $item->id }}" tabindex="-1"
+            aria-labelledby="tagModalLabel_{{ $item->id }}" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form action="{{ route('bilties.update', ['id' => $item->id]) }}"
+                        method="POST">
+                        @csrf
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="tagModalLabel_{{ $item->id }}">Add Tag</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <label for="tagInput_{{ $item->id }}">Tag:</label>
+                            <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
+                            <input type="text" class="form-control" id="tagInput_{{ $item->id }}"
+                                name="tag" placeholder="Enter your tag">
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <!-- Change this button to type="submit" to submit the form -->
+                            <button type="submit" class="btn btn-primary">Save Tag</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    @endif
 
 
 </x-layouts.auth>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
 <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        @if (isset($item?->id))
+            flatpickr("#reminderInput_{{ $item->id }}", {
+                dateFormat: "d-m-Y",
+                minDate: "today",
+                defaultDate: "today"
+            });
+        @endif
+    });
+
     function handleBiltyEmailShare(id, type) {
 
         const emailOptionInput = document.getElementById(`emailOption_${id}`);
@@ -319,37 +399,4 @@
 
         }
     }
-
-    // function shareViaWhatsApp(bookingId) {
-    //     const domain = '{{ env('APP_URL') }}';
-
-    //     const selectedOption = document.querySelector(`#shareModal__${bookingId} input[name="options"]:checked`);
-
-    //     if (!selectedOption) {
-    //         alert('Please select an option before sharing.');
-    //         return;
-    //     }
-
-    //     const selectedValue = selectedOption.value;
-
-
-    //     fetch(`${domain}/billty/bilty/share/${bookingId}/${selectedValue}`)
-    //         .then(response => response.json())
-    //         .then(data => {
-    //             if (data.status === 'success') {
-    //                 const pdfUrl = data.url;
-
-    //                 const whatsappUrl =
-    //                     `https://wa.me/?text=Download%20the%20Bilty%20(${selectedValue})%20PDF%20at%20${encodeURIComponent(pdfUrl)}`;
-
-    //                 window.open(whatsappUrl, '_blank');
-    //             } else {
-    //                 alert('Failed to generate PDF');
-    //             }
-    //         })
-    //         .catch(error => {
-    //             console.error('Error:', error);
-    //             alert('An error occurred while sharing via WhatsApp');
-    //         });
-    // }
 </script>

@@ -1,6 +1,6 @@
 <x-layouts.auth page-title="Bilty" sub-title="Bilty">
     <x-auth.card>
-        <p class="text-center mt-4">Phone: {{ auth()->user()->company->ph_no }} | Email:
+        <p class="text-center mt-4">Phone: {{ json_decode(auth()->user()?->company?->ph_no)[0]??'-' }} | Email:
             {{ auth()->user()->company->email }}</p>
 
         <x-auth.datatable>

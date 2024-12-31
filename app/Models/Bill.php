@@ -66,6 +66,7 @@ class Bill extends Model
         'insurance_value',
         'car_visibility',
         'car_value',
+        'storage_gst_type',
         'storage_visibility',
         'storage_value',
         'gst_visibility',

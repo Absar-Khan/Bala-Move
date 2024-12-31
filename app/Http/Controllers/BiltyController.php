@@ -119,7 +119,6 @@ class BiltyController extends Controller
      */
     public function update(BiltyRequest $request, $id)
     {
-        // dd($request->all());
         try {
             $this->_repo->update($id, BiltyDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');

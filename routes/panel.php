@@ -189,6 +189,8 @@ Route::group(
             Route::post('update/{id}', 'update')->name('update');
             Route::get('destroy/{id}', 'destroy')->name('destroy');
             Route::get('show/{id}', 'show')->name('show');
+            Route::get('{id}/view-pdf', 'viewPdf')->name('viewPdf');
+            Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
         });
         Route::prefix('quotation')->as('quotations.')->controller(QuotationController::class)->group(function () {
             Route::middleware(['booking_status'])->group(function () {

@@ -1608,7 +1608,7 @@
         <x-auth.card card-header="Booking Reminder" card-title-class="text-danger">
             <x-slot:header-custom>
                 <a href="{{ route('reminder.create', $data->id) }}" class="btn btn-primary text-white"
-                    rel="noopener noreferrer">
+                   target="_blank" rel="noopener noreferrer">
                     <i class="bi bi-alarm"></i> New Reminder</a>
             </x-slot>
 
@@ -1683,6 +1683,12 @@
             $data->status === BookingStatus::QUOTED->value ||
             $data->status === BookingStatus::CONFIRM->value)
         <x-auth.card card-header="Money Receipt Details" card-title-class="text-danger">
+            <x-slot:header-custom>
+                <a href="{{ route('moneyreceipts.index') }}" class="btn btn-primary text-white"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-currency-dollar"></i> Generate Money Receipt
+                </a>
+            </x-slot:header-custom>
             <x-auth.datatable>
                 <thead>
                     <tr>
@@ -1691,6 +1697,7 @@
                         <th>Bill Type</th>
                         <th>Amount</th>
                         <th>Representative</th>
+                        <th>Shifting Date</th>
                         <th>More Option</th>
                     </tr>
                 </thead>
@@ -1701,15 +1708,20 @@
                             <td>{{ $item?->receipt_number ? $item?->receipt_number : '--' }}</td>
                             <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
                             </td>
+
                             <td>{{ $item?->payment_type ? $item?->payment_type : '--' }}</td>
                             <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
                             </td>
                             @if ($item?->booking?->user && $item?->booking?->user?->username)
                                 <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
+                            @else
+                                <td>{{ '--' }}</td>
                             @endif
 
 
-
+                            <td> <strong class="text-black"><x-booking-status :itemdata="$data" changedate="true" />
+                                </strong>
+                            </td>
 
                             <td>
                                 <x-share-job-number-detail :itemdatacustomer="$item" type="moneyreceipt" />
@@ -1721,6 +1733,12 @@
         </x-auth.card>
 
         <x-auth.card card-header="Bill Details" card-title-class="text-danger">
+             <x-slot:header-custom>
+                <a href="{{ route('bills.index', ['type' => 'bill']) }}" class="btn btn-primary text-white"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-file-earmark-text"></i> Generate Bill
+                </a>
+            </x-slot:header-custom>
             <x-auth.datatable>
                 <thead>
                     <tr>
@@ -1728,6 +1746,7 @@
                         <th>Date</th>
                         <th>Amount</th>
                         <th>Representative</th>
+                        <th>Shifting Date</th>
                         <th>More Option</th>
                     </tr>
                 </thead>
@@ -1736,19 +1755,24 @@
                     @foreach ($data->billinvoice as $item)
                         @if ($item?->type == 'bill')
                             <tr>
-                                <td>{{ $item?->number ? $item?->number : '--' }}</td>
+                                <td>{{ $item?->number ? 'Bill-' . $item->number : '--' }}</td>
                                 <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
                                 </td>
                                 <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
                                 </td>
                                 @if ($item?->booking?->user && $item?->booking?->user?->username)
                                     <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
+                                @else
+                                    <td>{{ '--' }}</td>
                                 @endif
 
 
 
 
-
+                                <td> <strong class="text-black"><x-booking-status :itemdata="$data"
+                                            changedate="true" />
+                                    </strong>
+                                </td>
 
                                 <td>
                                     <x-share-job-number-detail :itemdatacustomer="$item" type="bill" />
@@ -1761,6 +1785,12 @@
         </x-auth.card>
 
         <x-auth.card card-header="Invoice Details" card-title-class="text-danger">
+             <x-slot:header-custom>
+                <a href="{{ route('bills.index', ['type' => 'invoice']) }}" class="btn btn-primary text-white"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-file-earmark-lock"></i> Generate Invoice
+                </a>
+            </x-slot:header-custom>
             <x-auth.datatable>
                 <thead>
                     <tr>
@@ -1768,6 +1798,7 @@
                         <th>Date</th>
                         <th>Amount</th>
                         <th>Representative</th>
+                        <th>Shifting Date</th>
                         <th>More Option</th>
                     </tr>
                 </thead>
@@ -1776,17 +1807,22 @@
                     @foreach ($data->billinvoice as $item)
                         @if ($item?->type == 'invoice')
                             <tr>
-                                <td>{{ $item?->number ? $item?->number : '--' }}</td>
+                                <td>{{ 'Invoice' . '-' . $item?->number }}</td>
                                 <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
                                 </td>
                                 <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
                                 </td>
                                 @if ($item?->booking?->user && $item?->booking?->user?->username)
                                     <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
+                                @else
+                                    <td>{{ '--' }}</td>
                                 @endif
 
 
-
+                                <td> <strong class="text-black"><x-booking-status :itemdata="$data"
+                                            changedate="true" />
+                                    </strong>
+                                </td>
 
 
                                 <td>
@@ -1800,6 +1836,12 @@
         </x-auth.card>
 
         <x-auth.card card-header="Bilty Details" card-title-class="text-danger">
+             <x-slot:header-custom>
+                <a href="{{ route('bilties.index') }}" class="btn btn-primary text-white"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-box"></i> Generate Bilty
+                </a>
+            </x-slot:header-custom>
             <x-auth.datatable>
                 <thead>
                     <tr>
@@ -1807,6 +1849,7 @@
                         <th>Date</th>
                         <th>Amount</th>
                         <th>Representative</th>
+                        <th>Shifting Date</th>
                         <th>More Option</th>
                     </tr>
                 </thead>
@@ -1821,10 +1864,13 @@
                             </td>
                             @if ($item?->booking?->user && $item?->booking?->user?->username)
                                 <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
+                            @else
+                                <td>{{ '--' }}</td>
                             @endif
 
-
-
+                            <td> <strong class="text-black"><x-booking-status :itemdata="$data" changedate="true" />
+                                </strong>
+                            </td>
 
 
                             <td>
@@ -1837,6 +1883,12 @@
         </x-auth.card>
 
         <x-auth.card card-header="Car Conditation Details" card-title-class="text-danger">
+             <x-slot:header-custom>
+                <a href="{{ route('carconditions.index') }}" class="btn btn-primary text-white"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-car"></i> Generate Car Condition
+                </a>
+            </x-slot:header-custom>
             <x-auth.datatable>
                 <thead>
                     <tr>
@@ -1845,6 +1897,7 @@
                         <th>Car</th>
                         <th>Amount</th>
                         <th>Representative</th>
+                        <th>Shifting Date</th>
                         <th>More Option</th>
                     </tr>
                 </thead>
@@ -1860,11 +1913,15 @@
                             </td>
                             @if ($item?->booking?->user && $item?->booking?->user?->username)
                                 <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
+                            @else
+                                <td>{{ '--' }}</td>
                             @endif
 
 
 
-
+                            <td> <strong class="text-black"><x-booking-status :itemdata="$data" changedate="true" />
+                                </strong>
+                            </td>
 
                             <td>
                                 <x-share-job-number-detail :itemdatacustomer="$item" type="carcondition" />

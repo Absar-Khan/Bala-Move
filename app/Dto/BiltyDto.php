@@ -50,6 +50,8 @@ class BiltyDto
     public ?string $invoice_number;
     public ?string $goods_value;
     public ?string $date;
+    public ?string $reminder;
+    public ?string $tag;
 
     /**
      * Create a new DTO instance.
@@ -104,6 +106,8 @@ class BiltyDto
         $this->invoice_number = $request['invoice_number'] ?? null;
         $this->goods_value = $request['goods_value'] ?? null;
         $this->date = $request['date'] ?? null;
+        $this->reminder = isset($request['reminder']) ? $request['reminder'] : null;
+        $this->tag = isset($request['tag']) ? $request['tag'] : null;
     }
 
     /**
@@ -170,6 +174,8 @@ class BiltyDto
             'invoice_number' => $this->invoice_number,
             'goods_value' => $this->goods_value,
             'date' => $this->date,
+            'reminder' => $this->reminder ? \Carbon\Carbon::createFromFormat('d-m-Y', $this->reminder)->format('Y-m-d') : null,
+            'tag' => $this->tag,
         ];
     }
 }

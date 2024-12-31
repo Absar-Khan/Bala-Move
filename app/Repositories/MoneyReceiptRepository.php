@@ -64,8 +64,9 @@ class MoneyReceiptRepository
      */
     public function update($id, MoneyReceiptDto $data)
     {
-        // Retrieve the record to update
         $result = $this->checkRecord($id);
+
+        $dataArray = $data->toArray();
 
         $updateData = [];
 
@@ -79,10 +80,12 @@ class MoneyReceiptRepository
             $updateData['tag'] = $data->tag;
         }
 
-        if (!empty($updateData)) {
+        if (!empty($updateData) && count($updateData) < count($dataArray)) {
             $result->update($updateData);
+            return $result;
         }
 
+        $result->update($dataArray);
         return $result;
     }
 

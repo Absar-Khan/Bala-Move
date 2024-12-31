@@ -64,8 +64,26 @@ class BiltyRepository
         $result = $this->checkRecord($id);
 
         $dataArray = $data->toArray();
-        return $result->update($dataArray);
+
+        $updateData = [];
+
+        if ($data->reminder) {
+            $updateData['reminder'] = $data->reminder;
+        }
+
+        if ($data->tag) {
+            $updateData['tag'] = $data->tag;
+        }
+
+        if (!empty($updateData) && count($updateData) < count($dataArray)) {
+            $result->update($updateData);
+            return $result;
+        }
+
+        $result->update($dataArray);
+        return $result;
     }
+
 
 
 

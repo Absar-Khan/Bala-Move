@@ -6,6 +6,7 @@ use App\Dto\CarConditionDto;
 use App\Repositories\CarConditionRepository;
 use App\Http\Requests\CarConditionRequest;
 use App\Http\Controllers\Controller;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -105,6 +106,7 @@ class CarConditionController extends Controller
      */
     public function update(CarConditionRequest $request, $id)
     {
+        // dd($request->all());
         try {
             $this->_repo->update($id, CarConditionDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
@@ -137,5 +139,27 @@ class CarConditionController extends Controller
                 return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
             }
         }
+    }
+    public function downloadPdf($id)
+    {
+        $data = $this->_repo->show($id);
+
+        if (!$data) {
+            abort(404, 'Car Condition not found');
+        }
+
+        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
+        return $pdf->download('bill_' . $id . '.pdf');
+    }
+    public function viewPdf($id)
+    {
+        $data = $this->_repo->show($id);
+
+        if (!$data) {
+            abort(404, 'Car Condition not found');
+        }
+
+        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
+        return $pdf->stream('bill_' . $id . '.pdf');
     }
 }

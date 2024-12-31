@@ -1,7 +1,7 @@
 @if ($type == 'bilty')
-    <button type="button" class="btn btn-primary"
+    <button type="button" class="btn btn-success"
         onclick="handleBiltyShare('{{ $itemdatacustomer->id }}', '{{ $type }}')">
-        <i class="bi bi-share"></i> Share
+        <i class="bi bi-share"></i> Shared
     </button>
 
     <div class="modal fade" id="pdfOptionsModal_{{ $itemdatacustomer->id }}" tabindex="-1"
@@ -44,7 +44,7 @@
         </div>
     </div>
 @else
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+    <button type="button" class="btn btn-success" data-bs-toggle="modal"
         data-bs-target="#customerModal_{{ $itemdatacustomer->id }}_{{ $type }}">
         <i class="bi bi-share"></i> Share
     </button>

@@ -161,7 +161,7 @@
                 $amountInWords = $formatter->format($data->payment_amount);
             @endphp
             <div class="info">
-                <p><strong>Amount:</strong> {{$data?->payment_amount.' '. '('.$amountInWords.')' }}</p>
+                <p><strong>Amount:</strong> {{ $data?->payment_amount . ' ' . '(' . $amountInWords . ')' }}</p>
             </div>
 
             <div class="row info">
@@ -182,10 +182,11 @@
             </div>
 
             <div class="company-info">
-                <p><strong>Company Name:</strong> {{ auth()->user()?->company?->name??'-' }}</p>
-                <p><strong>Mobile No:</strong> {{ json_decode(auth()->user()?->company?->ph_no)[0]??'-' }}</p>
-                <p><strong>Number:</strong> {{ json_decode(auth()->user()?->number)[0]??'-' }}</p>
-                <p><strong>Address:</strong> {{ json_decode(auth()->user()?->company?->address)[0]??'-' }}</p>
+                <p><strong>Company Name:</strong> {{ auth()->user()?->company?->name ?? '-' }}</p>
+                <p><strong>Mobile No:</strong> {{ json_decode(auth()->user()?->company?->ph_no)[0] ?? '-' }}</p>
+                <p><strong>Number:</strong> {{ json_decode(auth()->user()?->number)[0] ?? '-' }}</p>
+                <p><strong>Address:</strong> {{ json_decode(auth()->user()?->company?->address)[0] ?? '-' }}</p>
+                <p><strong>Email:</strong> {{ auth()->user()?->company?->email }}</p>
             </div>
 
             <div class="signature-section" style="margin:left 400px; width:400px;margin-top:-200">
@@ -217,6 +218,7 @@
             <div class="footer">
                 <p>This receipt is computer-generated and does not require a physical signature.</p>
             </div>
+            <x-footer />
         </div>
     </div>
 </body>

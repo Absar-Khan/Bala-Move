@@ -20,6 +20,10 @@ class CarConditionDto
     public ?string $dent_or_other_details;
     public ?string $owner_note;
     public  $accessories;
+    public ?string $reminder;
+    public ?string $note;
+    public ?string $tag;
+
 
     /**
      * Create a new instance from the request.
@@ -30,21 +34,24 @@ class CarConditionDto
     public function __construct($request)
     {
         $this->booking_id = $request['booking_id'];
-        $this->name = $request['name'];
-        $this->from = $request['from'];
-        $this->to = $request['to'];
-        $this->mobile_number = $request['mobile_number'];
-        $this->email_id = $request['email_id'];
-        $this->date = $request['date'];
-        $this->number = $request['number'];
-        $this->vehicle_type = $request['vehicle_type'];
-        $this->brand_name = $request['brand_name'];
-        $this->vehicle_number = $request['vehicle_number'];
-        $this->color = $request['color'];
-        $this->kilometres = $request['kilometres'];
-        $this->dent_or_other_details = $request['dent_details'];
-        $this->owner_note = $request['owner_notes'];
-        $this->accessories = $request['accessories'];
+        $this->name = $request['name'] ?? null;
+        $this->from = $request['from'] ?? null;
+        $this->to = $request['to'] ?? null;
+        $this->mobile_number = $request['mobile_number'] ?? null;
+        $this->email_id = $request['email_id'] ?? null;
+        $this->date = $request['date'] ?? null;
+        $this->number = $request['number'] ?? null;
+        $this->vehicle_type = $request['vehicle_type'] ?? null;
+        $this->brand_name = $request['brand_name'] ?? null;
+        $this->vehicle_number = $request['vehicle_number'] ?? null;
+        $this->color = $request['color'] ?? null;
+        $this->kilometres = $request['kilometres'] ?? null;
+        $this->dent_or_other_details = $request['dent_details'] ?? null;
+        $this->owner_note = $request['owner_notes'] ?? null;
+        $this->accessories = $request['accessories'] ?? null;
+        $this->reminder = $request['reminder'] ?? null;
+        $this->note = $request['note'] ?? null;
+        $this->tag = $request['tag'] ?? null;
     }
 
     /**
@@ -82,6 +89,9 @@ class CarConditionDto
             'dent_or_other_details' => $this->dent_or_other_details,
             'owner_note' => $this->owner_note,
             'accessories' => json_encode($this->accessories),
+            'reminder' => $this->reminder ? \Carbon\Carbon::createFromFormat('d-m-Y', $this->reminder)->format('Y-m-d') : null,
+            'note' => $this->note,
+            'tag' => $this->tag,
         ];
     }
 }

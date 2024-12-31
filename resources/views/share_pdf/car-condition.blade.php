@@ -102,7 +102,7 @@
                     <div>{{ $data?->date }}</div>
                 </div>
             </div>
-
+            <br>
             <div class="section">
                 <h2>Vehicle Information</h2>
                 <div class="field"><span>Vehicle Type:</span>
@@ -134,7 +134,8 @@
                     <div>{{ $data?->insurance ? 'Yes' : 'No' }}</div>
                 </div>
             </div>
-
+            <br>
+            <br>
             <div class="section">
                 <h2>Accessories</h2>
                 <div class="accessories">
@@ -156,7 +157,8 @@
                     @endif
                 </div>
             </div>
-
+            <br>
+            <br>
             <div class="section">
                 <h2>Additional Information</h2>
                 <div class="field"><span>Dent or Other Details:</span>
@@ -166,6 +168,24 @@
                     <div>{{ $data?->owner_note ?? 'N/A' }}</div>
                 </div>
             </div>
+            <br>
+            <br>
+            <br>
+            <br>
+            <div class="section">
+                <h2>Company Information</h2>
+                <strong>Company Name:</strong>&nbsp;{{ $data?->booking?->company?->name }}<br />
+                <strong>Contact
+                    No:</strong>&nbsp;{{ json_decode($data?->booking?->company?->ph_no)[0] ?? '-' }}<br />
+                <strong>Number:</strong>&nbsp;{{ json_decode(auth()->user()?->number)[0] ?? '-' }}<br />
+                <strong>Address:</strong>&nbsp;{{ json_decode($data?->booking?->company?->address)[0] ?? '-' }}<br />
+                <strong>Email:</strong>&nbsp;{{ auth()->user()?->company?->email }}<br />
+                @if ($data?->gst_number)
+                    <strong>GST No:</strong>&nbsp;{{ $data?->gst_number }}<br />
+                @endif
+                <x-footer />
+            </div>
+
         </div>
 
     </div>
