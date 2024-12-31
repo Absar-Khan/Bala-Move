@@ -152,10 +152,10 @@
                             <strong>Mobile No:</strong>
                             <span class="blank-line">{{ $data?->mobile }}</span>
                         </td>
-                        @if ($data?->gst_number)
+                        @if ($data?->storage_gst_type)
                             <td class="no-border11" style="padding-top: 7px; padding-bottom: 8px;">
                                 <strong>GST:</strong>
-                                <span class="blank-line">{{ $data?->gst_number }}</span>
+                                <span class="blank-line">{{ $data?->storage_gst_type }}</span>
                             </td>
                         @endif
                     </tr>
@@ -525,10 +525,10 @@
                                     border-left: none; margin-top: 15px;
                                     border-right: none;">
                             &nbsp;
-                            @if($type=='invoice')
+                            {{-- @if($type=='invoice') --}}
                             <strong>Remark:</strong>
                             {{$data?->remarks}}
-                            @endif
+                            {{-- @endif --}}
                         </td>
                         <td
                             style="width: 30%; text-align: center; border-top: none; border-bottom: none; border-right: none; margin-top: 15px;">
@@ -562,6 +562,7 @@
                 <strong>Contact No:</strong>&nbsp;{{ json_decode($data?->booking?->company?->ph_no)[0]??'-' }}<br />
                 <strong>Number:</strong>&nbsp;{{ json_decode(auth()->user()?->number)[0]??'-' }}<br />
                 <strong>Address:</strong>&nbsp;{{ json_decode($data?->booking?->company?->address)[0]??'-' }}<br />
+                <strong>Email:</strong>&nbsp;{{auth()->user()?->company?->email}}<br />
                 @if ($data?->gst_number)
                     <strong>GST No:</strong>&nbsp;{{ $data?->gst_number }}<br />
                 @endif
@@ -570,7 +571,9 @@
         <tr>
             <td class="footer">
                 <p>This receipt is computer-generated and does not require a physical signature.!</p>
+                  <x-footer />
             </td>
+
         </tr>
     </table>
 </body>

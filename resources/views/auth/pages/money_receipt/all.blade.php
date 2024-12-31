@@ -170,7 +170,6 @@
                                             data-bs-target="#customerModal_{{ $item->id }}_{{ $type }}">
                                             <i class="bi bi-share"></i> Share
                                         </button>
-                                        <!-- New Buttons -->
                                         <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
                                             data-bs-target="#reminderModal_{{ $item->id }}">
                                             <i class="bi bi-bell"></i> Reminder

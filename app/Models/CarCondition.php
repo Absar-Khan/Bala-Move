@@ -34,6 +34,9 @@ class CarCondition extends Model
         'dent_or_other_details',
         'owner_note',
         'accessories',
+        'reminder',
+        'note',
+        'tag',
     ];
     public function getDateAttribute($value)
     {

@@ -30,6 +30,7 @@ return new class extends Migration
             $table->text('to_details')->nullable();
             $table->text('remarks')->nullable();
             $table->string('payment_type')->nullable();
+            $table->string('storage_gst_type')->nullable();
             $table->string('type')->nullable();
             $table->enum('freight_visibility', ['include', 'exclude', 'hide'])->nullable();
             $table->decimal('freight_value', 10, 2)->nullable();

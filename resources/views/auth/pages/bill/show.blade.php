@@ -1,26 +1,25 @@
 <x-layouts.auth page-title="{{ ucfirst($data->type) }}" sub-title="{{ ucfirst($data->type) }}">
     <x-auth.card>
-        <p class="text-center mt-4">Phone: {{ auth()->user()->company->ph_no ?? 'N/A' }} | Email:
+        <p class="text-center mt-4">Phone: {{ json_decode(auth()->user()?->company?->ph_no)[0] ?? '-' }} | Email:
             {{ auth()->user()->company->email ?? 'N/A' }}</p>
 
         <x-auth.datatable>
             <thead>
                 <tr>
-                    <th>Bill Number</th>
+                    <th>{{ ucfirst($type) }} Number</th>
                     <th>Date</th>
                     <th>Name</th>
                     <th>C/O</th>
                     <th>Mobile Number</th>
                     <th>Vehicle Number</th>
-                    @if ($type == 'invoice')
+                    {{-- @if ($type == 'invoice')
                         <th>GST Number</th>
-                    @endif
+                    @endif --}}
                     <th>Moving Date</th>
 
                     <th>From Name</th>
 
                     <th>From Details</th>
-                      <th>More Option</th>
                     <th>To Name</th>
                     <th>To Details</th>
                     <th>Freight Visibility</th>
@@ -49,27 +48,30 @@
             </thead>
             <tbody>
                 <tr>
-                    <td><span class="badge bg-warning text-dark">{{ $data?->number ?? 'N/A' }}</span></td>
+                    <td>
+                        {{-- @dd($data->type=='bill') --}}
+                        @if ($data->type == 'bill')
+                            <span class="badge bg-warning text-dark">{{ ucfirst($type) . '-' . $data?->number }}</span>
+                        @else
+                            <span class="badge bg-warning text-dark">
+                                {{ ucfirst($type) . '-' . $data?->number }}
+                            </span>
+                        @endif
+                    </td>
                     <td><span class="badge bg-primary">{{ $data?->date ?? 'N/A' }}</span></td>
                     <td>{{ $data?->name ?? 'N/A' }}</td>
                     <td>{{ $data?->co ?? 'N/A' }}</td>
                     <td>{{ $data?->mobile ?? 'N/A' }}</td>
                     <td>{{ $data?->vehicle_number ?? 'N/A' }}</td>
                     @if ($type == 'invoice')
-                        <td>{{ $data?->gst_number ?? 'N/A' }}</td>
+                        {{-- <td>{{ $data?->gst_number ?? 'N/A' }}</td> --}}
                     @endif
                     <td>{{ $data?->moving_date ?? 'N/A' }}</td>
 
                     <td>{{ $data?->from_name ?? 'N/A' }}</td>
 
                     <td>{{ $data?->from_details ?? 'N/A' }}</td>
-                      <td>
-                        <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
-                            data-bs-target="#moreOptionsModal__{{ $data->id }}">
-                            <i class="fa fa-plus"></i>
-                            MORE OPTIONS
-                        </button>
-                    </td>
+
                     <td>{{ $data?->to_name ?? 'N/A' }}</td>
                     <td>{{ $data?->to_details ?? 'N/A' }}</td>
                     <td>{{ $data?->freight_visibility ?? 'N/A' }}</td>

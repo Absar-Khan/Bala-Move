@@ -152,7 +152,9 @@
 
                 <strong> Name : </strong> {{ $data?->booking?->name }} <br> <br>
                 <strong>Address : </strong>{{ $data?->booking?->company?->address }}<br> <br>
-                <strong>Contact No : </strong>{{ $data?->booking?->mobile_number }} <br>
+                <strong>Contact No : </strong>{{ $data?->booking?->mobile_number }}<br>
+                <br>
+                <b>Email:</b>&nbsp;<span>{{auth()->user()?->company?->email}}</span>
                 <br>
 
 
@@ -729,6 +731,7 @@
     <h4>
         Note :</h4>
     <p>{{ $data?->note }}</p>
+        <x-footer />
 </body>
 
 </html>

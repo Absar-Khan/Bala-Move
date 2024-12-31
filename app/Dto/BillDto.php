@@ -18,6 +18,7 @@ class BillDto
     public ?string $from_details;
     public ?string $to_name;
     public ?string $to_details;
+    public ?string $storage_gst_type;
     public ?string $freight_visibility;
     public ?float $freight_value;
     public ?string $packing_visibility;
@@ -64,6 +65,7 @@ class BillDto
         $this->from_details = $request['from_details'] ?? null;
         $this->to_name = $request['to_name'] ?? null;
         $this->to_details = $request['to_details'] ?? null;
+        $this->storage_gst_type = $request['storage_gst_type'] ?? null;
         $this->freight_visibility = $request['freight_visibility'] ?? null;
         $this->freight_value = $request['freight_value'] ?? null;
         $this->packing_visibility = $request['packing_visibility']?? null;
@@ -111,6 +113,7 @@ class BillDto
             'from_details' => $this->from_details,
             'to_name' => $this->to_name,
             'to_details' => $this->to_details,
+            'storage_gst_type' => $this->storage_gst_type,
             'freight_visibility' => $this->freight_visibility,
             'freight_value' => $this->freight_value,
             'packing_visibility' => $this->packing_visibility,

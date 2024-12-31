@@ -68,6 +68,8 @@ class BiltyRequest extends FormRequest
             'invoice_number' => 'nullable|string',
             'goods_value' => 'nullable|string',
             'date' => 'nullable|string',
+            'reminder' => 'nullable|date',
+            'tag' => 'nullable|string|max:255',
         ];
     }
 }

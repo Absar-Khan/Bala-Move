@@ -40,6 +40,9 @@ class CarConditionRequest extends FormRequest
             'accessories.*' => 'string',
             'dent_details' => 'nullable|string',
             'owner_notes' => 'nullable|string',
+            'reminder' => 'nullable|date',
+            'note' => 'nullable|string|max:255',
+            'tag' => 'nullable|string|max:255',
         ];
     }
 

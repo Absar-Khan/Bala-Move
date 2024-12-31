@@ -118,7 +118,6 @@ class BillController extends Controller
             $this->_repo->update($id, BillDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index', ['type' => $request->type])->with('success', 'Updated succesfully');
         } catch (\Throwable $th) {
-dd($th);
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage(); // Get the exception message
                 return redirect()->route($this->_route . '.index', ['type' => $request->type])->with('error', $message);

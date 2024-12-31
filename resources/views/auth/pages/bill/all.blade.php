@@ -21,9 +21,9 @@
                     <th>Amount</th>
                     <th>From</th>
                     <th>To</th>
-                    @if ($type == 'invoice')
+                    {{-- @if ($type == 'invoice')
                         <th>GST Number</th>
-                    @endif
+                    @endif --}}
                     <th>More Option</th>
                 </tr>
             </thead>
@@ -49,9 +49,9 @@
                         <td>N/A</td>
                         <td>{{ $item?->from_name }}</td>
                         <td>{{ $item?->to_name }}</td>
-                        @if ($type == 'invoice')
+                        {{-- @if ($type == 'invoice')
                             <td>{{ $item?->gst_number }}</td>
-                        @endif
+                        @endif --}}
 
                         <td>
                             <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
@@ -112,7 +112,6 @@
                                                 data-bs-target="#customerModal_{{ $item->id }}_{{ $type }}">
                                                 <i class="bi bi-share"></i> Share
                                             </button>
-                                            <!-- New Buttons -->
                                             <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
                                                 data-bs-target="#reminderModal_{{ $item->id }}">
                                                 <i class="bi bi-bell"></i> Reminder

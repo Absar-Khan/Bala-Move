@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Old Layout</title>
+    <title>Bilty PDF</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -520,7 +520,8 @@
             <div class="details-center">
                 <b>Name:</b>&nbsp;<span>{{ $data?->booking?->name }}</span><br>
                 <b>Address:</b>&nbsp;<span>{{ $data?->booking?->company?->address }}</span><br>
-                <b>Contact No:</b>&nbsp;<span>{{ $data?->booking?->mobile_number }}</span>
+                <b>Contact No:</b>&nbsp;<span>{{ $data?->booking?->mobile_number }}</span><br>
+                <b>Email:</b>&nbsp;<span>{{auth()->user()?->company?->email}}</span>
             </div>
 
             <!-- Right Details -->
@@ -987,7 +988,9 @@
     <div class="table-end-content" style="margin-top:12px;">
         <h5 style="margin:0; padding:0; ">Note :</h5>
         <p style="font-size: 12px; padding:0; margin:0; margin-top:8px;">{{ $data?->note }}</p>
+          <x-footer />
     </div>
+
 </body>
 
 </html>

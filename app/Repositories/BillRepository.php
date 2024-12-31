@@ -64,6 +64,8 @@ class BillRepository
     {
         $result = $this->checkRecord($id);
 
+        $dataArray = $data->toArray();
+
         $updateData = [];
 
         if ($data->reminder) {
@@ -76,10 +78,12 @@ class BillRepository
             $updateData['tag'] = $data->tag;
         }
 
-        if (!empty($updateData)) {
+        if (!empty($updateData) && count($updateData) < count($dataArray)) {
             $result->update($updateData);
+            return $result;
         }
 
+        $result->update($dataArray);
         return $result;
     }
 

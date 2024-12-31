@@ -36,6 +36,7 @@ class BillRequest extends FormRequest
             'from_details' => 'nullable|string',
             'to_name' => 'nullable|string|max:255',
             'to_details' => 'nullable|string',
+            'storage_gst_type' => 'nullable|string',
             'remarks' => 'nullable|string',
             'payment_type' => 'nullable|string|in:cash,bank,upi',
             'freight_visibility' => 'nullable|in:include,exclude,hide',
