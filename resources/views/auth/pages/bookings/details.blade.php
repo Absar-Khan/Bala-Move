@@ -1748,39 +1748,40 @@
                         <?php endforeach; ?>
                     </div>
 
-                    <div id="quote_form"
-                       style="display: {{ $data?->tab10?->save_or_quote === BookingStatus::QUOTED->value ? 'block' : 'none' }};">
-                        <div class="row mb-3">
-                            <div class="col text-center">
-                                <label><strong>{{ __('SR#') }}</strong></label>
-                            </div>
-                            <div class="col text-center">
-                                <label><strong>{{ __('Particular') }}</strong></label>
-                            </div>
-                            <div class="col text-center">
-                                <label><strong>{{ __('Unit') }}</strong></label>
-                            </div>
-                            <div class="col text-center">
-                                <label><strong>{{ __('Amount') }}</strong></label>
-                            </div>
-                        </div>
-
-                        @foreach ($data?->tab10?->particulars as $index => $particular)
+                    <div id="quote_form" style="display: {{ $data?->tab10?->save_or_quote === BookingStatus::QUOTED->value ? 'block' : 'none' }};">
+                        <div class="table-responsive">
                             <div class="row mb-3">
                                 <div class="col text-center">
-                                    <p>{{ $index + 1 }}</p>
+                                    <label><strong>{{ __('SR#') }}</strong></label>
                                 </div>
                                 <div class="col text-center">
-                                    <p>{{ $particular }}</p>
+                                    <label><strong>{{ __('Particular') }}</strong></label>
                                 </div>
                                 <div class="col text-center">
-                                    <p>{{ $data?->tab10?->amounts[$index] ?? '-' }}</p>
+                                    <label><strong>{{ __('Unit') }}</strong></label>
                                 </div>
                                 <div class="col text-center">
-                                    <p>{{ $data?->tab10?->units[$index] ?? '-' }}</p>
+                                    <label><strong>{{ __('Amount') }}</strong></label>
                                 </div>
                             </div>
-                        @endforeach
+
+                            @foreach ($data?->tab10?->particulars as $index => $particular)
+                                <div class="row mb-3">
+                                    <div class="col text-center">
+                                        <p>{{ $index + 1 }}</p>
+                                    </div>
+                                    <div class="col text-center">
+                                        <p>{{ $particular }}</p>
+                                    </div>
+                                    <div class="col text-center">
+                                        <p>{{ $data?->tab10?->amounts[$index] ?? '-' }}</p>
+                                    </div>
+                                    <div class="col text-center">
+                                        <p>{{ $data?->tab10?->units[$index] ?? '-' }}</p>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
             </div>
