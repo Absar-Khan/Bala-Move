@@ -190,10 +190,17 @@
                             <span class="blank-line">{{ $data?->moving_date }}</span>
                         </td>
                     </tr>
-                    @if ($type == 'invoice')
-                        <strong>C/O:</strong>
-                        <span class="blank-line">{{ $data?->co }}</span>
-                    @endif
+
+                    <tr>
+                        <td class="no-border11" style="padding-top: 3px; padding-bottom: 8px; border: none;">
+                            <strong>C/O:</strong>
+                            <span class="blank-line">{{ $data?->co }}</span>
+                        </td>
+                        <td style="padding-top: 7px; padding-bottom: 8px; border: none; ">&nbsp;</td>
+                    </tr>
+
+
+                
                 </table>
 
             </td>
@@ -284,6 +291,7 @@
                         <td
                             style=" width: 50%; vertical-align: top;  border-right: none;  border-top: none; border-bottom: none;">
                             <!-- Right child table -->
+
                             <table style=" border: none; border-collapse: collapse; border-spacing: 0;">
                                 @if ($data?->freight_visibility == 'exclude')
                                     <tr>
@@ -294,10 +302,12 @@
                                     border-top: none;
                                     border-bottom: none;  ">
                                             FREIGHT (exc): {{ $data?->freight_value }}
+
                                         </td>
                                     </tr>
                                 @elseif($data?->freight_visibility == 'include')
                                     <tr>
+
                                         <td
                                             style="padding-top: 6px;padding-bottom: 6px;
                                     border-left: none;
@@ -415,9 +425,11 @@
                                             border-right: none;
                                             ">
                                             CAR (inc): --</td>
+
                                     </tr>
                                 @endif
 
+                                <!-- Sub Total -->
                                 @php
                                     $freight = $data?->freight_value ?? 0;
                                     $packing = $data?->packing_value ?? 0;
@@ -431,13 +443,16 @@
                                     $gstPercentage = $data?->gst_percentage ?? 0;
                                     $gstAmount = ($subtotal * $gstPercentage) / 100;
                                     $total = $subtotal + $gstAmount;
-
                                     $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
                                     $subtotalInWords = $formatter->format($subtotal);
+
                                     $totalInwords = $formatter->format($total);
+
                                 @endphp
 
+                                <!-- Sub Total -->
                                 <tr>
+
                                     <td
                                         style="
                                         padding-top: 6px;
@@ -460,24 +475,27 @@
                                     ">
 
                                             GST Type: {{ $data?->storage_gst_type }}</td>
+
                                     </tr>
                                 @endif
+
+                                <!-- GST Percentage -->
                                 <tr>
-                                    <td
-                                        style=" padding-top: 6px;
-                                    padding-bottom: 6px;
-                                        border-top: none;
-                                        border-left: none;
-                                        border-right: none;
-                                        ">
+                                    <td class="column">
                                         @if ($data?->gst_percentage)
                                             GST Percentage: <strong>{{ $data?->gst_percentage }} %</strong>
-                                            <span style="float:right;">{{ $percentage }}</span>
+                                        @endif
+                                    </td>
+                                    <td class="right-align">
+                                        @if ($data?->gst_percentage)
+                                            <span>{{ $percentage }}</span>
                                         @endif
                                     </td>
                                 </tr>
 
+                                <!-- Total -->
                                 <tr>
+
                                     <td
                                         style="
                                     padding-top: 10px;
@@ -488,9 +506,14 @@
                                     border-bottom: none;
                                     ">
                                         <strong>Total:{{ $total }} {{ $totalInwords }} only</strong>
+
                                     </td>
                                 </tr>
+
                             </table>
+
+
+
                         </td>
                     </tr>
                 </table>
@@ -582,7 +605,9 @@
                 <strong>Contact No:</strong>&nbsp;{{ json_decode($data?->booking?->company?->ph_no)[0] ?? '-' }}<br />
                 <strong>Number:</strong>&nbsp;{{ json_decode(auth()->user()?->number)[0] ?? '-' }}<br />
                 <strong>Address:</strong>&nbsp;{{ json_decode($data?->booking?->company?->address)[0] ?? '-' }}<br />
+
                 <strong>Email:</strong>&nbsp;{{ auth()->user()?->company?->email }}<br />
+
 
                 @if ($data?->gst_number)
                     <strong>GST No:</strong>&nbsp;{{ $data?->gst_number }}<br />
