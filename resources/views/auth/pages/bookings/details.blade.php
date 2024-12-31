@@ -1752,17 +1752,17 @@
                         <div class="table-responsive">
                             <div class="row mb-3">
                                 <div class="d-flex">
-                                    <div class="col text-center px-5">
-                                        <label><strong>{{ __('SR#') }}</strong></label>
+                                    <div class="col text-center w-100  ">
+                                        <label style="width: 200px"><strong>{{ __('SR#') }}</strong></label>
                                     </div>
-                                    <div class="col text-center px-5">
-                                        <label><strong>{{ __('Particular') }}</strong></label>
+                                    <div class="col text-center  w-100  ">
+                                        <label style="width: 200px"><strong>{{ __('Particular') }}</strong></label>
                                     </div>
-                                    <div class="col text-center px-5">
-                                        <label><strong>{{ __('Unit') }}</strong></label>
+                                    <div class="col text-center  w-100  ">
+                                        <label style="width: 200px"><strong>{{ __('Unit') }}</strong></label>
                                     </div>
-                                    <div class="col text-center px-5">
-                                        <label><strong>{{ __('Amount') }}</strong></label>
+                                    <div class="col text-center w-100  ">
+                                        <label style="width: 200px"><strong>{{ __('Amount') }}</strong></label>
                                     </div>
                                 </div>
 
@@ -1771,17 +1771,17 @@
                             @foreach ($data?->tab10?->particulars as $index => $particular)
                                 <div class="row mb-3">
                                     <div class="d-flex">
-                                        <div class="col text-center px-5">
-                                            <p>{{ $index + 1 }}</p>
+                                        <div class="col text-center  w-100  ">
+                                            <p style="width: 200px">{{ $index + 1 }}</p>
                                         </div>
-                                        <div class="col text-center px-5">
-                                            <p>{{ $particular }}</p>
+                                        <div class="col text-center  w-100  ">
+                                            <p style="width: 200px">{{ $particular }}</p>
                                         </div>
-                                        <div class="col text-center px-5">
-                                            <p>{{ $data?->tab10?->amounts[$index] ?? '-' }}</p>
+                                        <div class="col text-center  w-100  ">
+                                            <p style="width: 200px">{{ $data?->tab10?->amounts[$index] ?? '-' }}</p>
                                         </div>
-                                        <div class="col text-center px-5">
-                                            <p>{{ $data?->tab10?->units[$index] ?? '-' }}</p>
+                                        <div class="col text-center  w-100  ">
+                                            <p style="width: 200px">{{ $data?->tab10?->units[$index] ?? '-' }}</p>
                                         </div>
                                     </div>
 
