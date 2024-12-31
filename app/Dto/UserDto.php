@@ -9,11 +9,24 @@ class UserDto
     public ?string $username;
     public ?string $name;
     public ?string $email;
-    public ?string $mobile_number;
+    public ?array $mobile_number;
     public ?string $about;
     public ?string $password;
     public ?string $type;
     public ?string $company_id;
+    public ?array $address;
+    public ?array $city;
+    public ?array $number;
+    public ?array $upinumber;
+    public ?string $gst_number;
+    public ?string $phone_pay_number;
+    public ?string $gpay_number;
+    public ?string $paytm_number;
+    public ?string $bank_user_name;
+    public ?string $bank_name;
+    public ?string $branch;
+    public ?string $ac_number;
+    public ?string $ifsc_code;
     public $file;
 
     /**
@@ -32,6 +45,21 @@ class UserDto
         $this->type = isset($request['type']) ? $request['type'] : null;
         $this->company_id = isset($request['company_id']) ? $request['company_id'] : null;
         $this->file = isset(request()->file) ? request()->file : null;
+        $this->address = isset($request['address']) ? $request['address'] : null;
+        $this->gst_number = isset($request['gst_number']) ? $request['gst_number'] : null;
+        $this->number = isset($request['number']) ? $request['number'] : null;
+        $this->city = isset($request['city']) ? $request['city'] : null;
+        $this->upinumber = isset($request['upinumber']) ? $request['upinumber'] : null;
+        $this->phone_pay_number = isset($request['phone_pay_number']) ? $request['phone_pay_number'] : null;
+        $this->gpay_number = isset($request['gpay_number']) ? $request['gpay_number'] : null;
+        $this->paytm_number = isset($request['paytm_number']) ? $request['paytm_number'] : null;
+        $this->bank_user_name = isset($request['bank_user_name']) ? $request['bank_user_name'] : null;
+        $this->bank_name = isset($request['bank_name']) ? $request['bank_name'] : null;
+        $this->branch = isset($request['branch']) ? $request['branch'] : null;
+        $this->ac_number = isset($request['ac_number']) ? $request['ac_number'] : null;
+        $this->ifsc_code = isset($request['ifsc_code']) ? $request['ifsc_code'] : null;
+
+
     }
 
     public static function fromRequest($request)
@@ -50,7 +78,19 @@ class UserDto
         $this->type == null ?: $data['type'] = $this->type;
         $this->company_id == null ?: $data['company_id'] = $this->company_id;
         $this->file == null ?: $data['image'] = $this->file;
-
+        $this->address == null ?: $data['address'] = $this->address;
+        $this->gst_number == null ?: $data['gst_number'] = $this->gst_number;
+        $this->number == null ?: $data['number'] = $this->number;
+        $this->city == null ?: $data['city'] = $this->city;
+        $this->upinumber == null ?: $data['upinumber'] = $this->upinumber;
+        $this->phone_pay_number == null ?: $data['phone_pay_number'] = $this->phone_pay_number;
+        $this->gpay_number == null ?: $data['gpay_number'] = $this->gpay_number;
+        $this->paytm_number == null ?: $data['paytm_number'] = $this->paytm_number;
+        $this->bank_user_name == null ?: $data['bank_user_name'] = $this->bank_user_name;
+        $this->bank_name == null ?: $data['bank_name'] = $this->bank_name;
+        $this->branch == null ?: $data['branch'] = $this->branch;
+        $this->ac_number == null ?: $data['ac_number'] = $this->ac_number;
+        $this->ifsc_code == null ?: $data['ifsc_code'] = $this->ifsc_code;
         return $data;
     }
 }

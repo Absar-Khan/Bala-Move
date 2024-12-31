@@ -73,6 +73,18 @@ class RegisterController extends Controller
             'number.*' => ['required', 'string', 'max:15'],
             'address' => ['required', 'array', 'min:1'],
             'address.*' => ['required', 'string'],
+            'upinumber' => ['nullable', 'array', 'min:1'],
+            'upinumber.*' => ['nullable', 'string', 'max:15'],
+            'phone_pay_number' => ['nullable', 'string', 'max:15'],
+            'gpay_number' => ['nullable', 'string', 'max:15'],
+            'paytm_number' => ['nullable', 'string', 'max:15'],
+
+            'bank_user_name' => ['nullable', 'string'],
+            'bank_name' => ['nullable', 'string'],
+            'branch' => ['nullable', 'string'],
+            'ac_number' => ['nullable', 'string'],
+            'ifsc_code' => ['nullable', 'string'],
+
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'domain' => ['required', 'url', 'max:255'],
             'agreement' => ['required', 'accepted'],

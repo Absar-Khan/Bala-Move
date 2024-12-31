@@ -42,7 +42,8 @@ class UserController extends Controller
     public function editprofile()
     {
         $data = Auth::user();
-        return view($this->_directory . '.my_profile', compact('data'));
+        $numbers=json_decode($data->number,true);
+        return view($this->_directory . '.my_profile', compact('data','numbers'));
     }
 
     /**
@@ -53,12 +54,13 @@ class UserController extends Controller
      */
     public function updatemyprofile(UpdateProfileRequest $request)
     {
+        dd($request->validated());
         try {
             $this->_repo->update(Auth::id(), UserDto::fromRequest($request->validated()));
             return redirect()->route('myprofile')->with('success', 'Profile Updated succesfully');
         } catch (\Throwable $th) {
             $message = $th->getMessage();
-            dd($message);
+            // dd($message);
             if ($th instanceof NotFoundHttpException) {
                 return redirect()->route('myprofile')->with('error', $message);
             } else {
