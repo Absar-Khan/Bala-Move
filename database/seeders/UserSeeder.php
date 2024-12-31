@@ -25,7 +25,10 @@ class UserSeeder extends Seeder
         $user1->password = Hash::make('admin123');
         $user1->email_verified_at = now();
         $user1->created_at = now();
-        $user1->mobile_number = "8978678678";
+        $user1->mobile_number = json_encode(["8978678678"]);
+        $user1->gst_number = "897";
+        $user1->city = json_encode(["city name"]);
+        $user1->number = json_encode(["89"]);
         $user1->save();
         $user1->assignRole(Constants::SUPERADMIN);
         $user1->file()->create(['name' => 'profile.jpg', 'path' => 'users/profile.png', 'type' => Constants::PROFILETYPE]);
@@ -38,7 +41,10 @@ class UserSeeder extends Seeder
         $user2->password = Hash::make('company123');
         $user2->email_verified_at = now();
         $user2->created_at = now();
-        $user2->mobile_number = "8978678678";
+        $user2->mobile_number = json_encode(["8978678678"]);
+        $user2->gst_number = "678";
+        $user2->city = json_encode(["company city name"]);
+        $user2->number = json_encode(["867"]);
         $user2->save();
         $user2->assignRole(Constants::COMPANY);
         $user2->file()->create(['name' => 'logo.png', 'path' => 'settings/logo.png', 'type' => Constants::PROFILETYPE]);
@@ -47,9 +53,9 @@ class UserSeeder extends Seeder
         $company = $user2->company()->create([
             'name' => 'companyname',
             'owner_name' => 'ownername',
-            'ph_no' => '23432',
+            'ph_no' => json_encode(["23432"]),
             'email' => 'company@gmail.com',
-            'address' => 'This is my company address',
+            'address' => json_encode(["This is my company address"]),
             'tag_line' => 'transport company',
             'domain' => 'https://companyname.com',
         ]);
@@ -60,7 +66,10 @@ class UserSeeder extends Seeder
             'about' => 'This is about section testing for employee',
             'email' => 'employee@gmail.com',
             'password' => Hash::make('employee123'),
-            'mobile_number' => '23873824'
+            'mobile_number' => json_encode(["23873824"]),
+            'gst_number'=>'609',
+            'city'=>json_encode(["employe city name"]),
+            'number'=>json_encode(["564"]),
         ]);
         $employee->file()->create(['name' => 'profile.jpg', 'path' => 'users/profile.png', 'type' => Constants::PROFILETYPE]);
     }

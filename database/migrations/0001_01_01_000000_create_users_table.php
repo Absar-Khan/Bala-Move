@@ -21,6 +21,17 @@ return new class extends Migration
             $table->string('city')->nullable();
             $table->string('gst_number')->nullable();
             $table->string('number')->nullable();
+            $table->string('upinumber')->nullable();
+            $table->string('phone_pay_number')->nullable();
+            $table->string('gpay_number')->nullable();
+            $table->string('paytm_number')->nullable();
+
+            $table->string('bank_user_name')->nullable();
+            $table->string('bank_name')->nullable();
+            $table->string('branch')->nullable();
+            $table->string('ac_number')->nullable();
+            $table->string('ifsc_code')->nullable();
+
             $table->uuid('company_id')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
