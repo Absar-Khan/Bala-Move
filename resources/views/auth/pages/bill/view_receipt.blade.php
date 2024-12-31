@@ -122,6 +122,24 @@
 </head>
 
 <body>
+    @php
+        $stampBase64 = null;
+
+        if ($data) {
+            $stampPath = $data?->booking?->company?->user->stamp();
+
+            if (filter_var($stampPath, FILTER_VALIDATE_URL)) {
+                try {
+                    $stampContent = file_get_contents($stampPath); // Fetch the content from the URL
+                    $stampBase64 = 'data:image/png;base64,' . base64_encode($stampContent); // Encode it as Base64
+                } catch (\Exception $e) {
+                    $stampBase64 = null; // Handle the case where the URL is not accessible
+                }
+            } else {
+                $stampBase64 = null; // Handle invalid URL
+            }
+        }
+    @endphp
     <table style="border: none; margin-top: 60px;">
         <tr>
             <td>
@@ -152,31 +170,37 @@
                             <strong>Mobile No:</strong>
                             <span class="blank-line">{{ $data?->mobile }}</span>
                         </td>
-                        @if ($data?->storage_gst_type)
+
+                        @if ($data?->gst_number)
                             <td class="no-border11" style="padding-top: 7px; padding-bottom: 8px;">
                                 <strong>GST:</strong>
-                                <span class="blank-line">{{ $data?->storage_gst_type }}</span>
+                                <span class="blank-line">{{ $data?->gst_number }}</span>
                             </td>
                         @endif
                     </tr>
+
                     <tr>
                         <td class="no-border" style="padding-top: 5px; padding-bottom: 13px;">
                             <strong>Vehicle No:</strong>
                             <span class="blank-line">{{ $data?->vehicle_number }}</span>
                         </td>
+
                         <td class="no-border" style="padding-top: 5px; padding-bottom: 13px;">
                             <strong>Moving Date:</strong>
                             <span class="blank-line">{{ $data?->moving_date }}</span>
                         </td>
                     </tr>
-                    @if($type == 'invoice')
-                    <tr style="margin: 0; padding: 0;">
-                        <td class="no-border" colspan="2" style="padding: 0; border: none;">
+
+                    <tr>
+                        <td class="no-border11" style="padding-top: 3px; padding-bottom: 8px; border: none;">
                             <strong>C/O:</strong>
                             <span class="blank-line">{{ $data?->co }}</span>
                         </td>
+                        <td style="padding-top: 7px; padding-bottom: 8px; border: none; ">&nbsp;</td>
                     </tr>
-                    @endif
+
+
+
                 </table>
 
             </td>
@@ -267,210 +291,290 @@
                         <td
                             style=" width: 50%; vertical-align: top;  border-right: none;  border-top: none; border-bottom: none;">
                             <!-- Right child table -->
-                            <table style=" border: none; border-collapse: collapse; border-spacing: 0;">
-                                @if($data?->freight_visibility=='exclude')
-                                <tr>
-                                    <td style="padding-top: 6px;padding-bottom: 6px;
-                                    border-left: none;
-                                    border-right: none;
-                                    border-top: none;
-                                    border-bottom: none;  ">
-                                        FREIGHT (exc) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: {{ $data?->freight_value }}
-                                    </td>
-                                </tr>
-                                @elseif($data?->freight_visibility=='include')
-                                <tr>
-                                    <td style="padding-top: 6px;padding-bottom: 6px;
-                                    border-left: none;
-                                    border-right: none;
-                                    border-top: none;
-                                    border-bottom: none;  ">
-                                        FREIGHT (inc): --
-                                    </td>
-                                </tr>
+
+                            <table>
+                                <!-- Freight -->
+                                @if ($data?->freight_visibility == 'exclude')
+                                    <tr>
+                                        <td class="column" style="padding-top: 9px; padding-bottom: 9px;">
+                                            FREIGHT (exc):
+                                        </td>
+                                        <td class="right-align33"
+                                            style="width: 50%; padding-top: 9px; padding-bottom: 9px; text-align: center; ">
+                                            <!-- Empty cell for layout -->
+                                            {{ $data?->freight_value }}
+                                        </td>
+                                    </tr>
+                                @elseif($data?->freight_visibility == 'include')
+                                    <tr>
+                                        <td class="column">
+                                            FREIGHT (inc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            --
+                                        </td>
+                                    </tr>
                                 @endif
 
-                                @if($data?->packing_visibility=='exclude')
-                                <tr>
-                                    <td
-                                        style=" padding-top: 6px;
-                                    padding-bottom: 6px;   border-left: none; border-right: none; ">
-                                        PACKING (exc): {{ $data?->packing_value }} </td>
-                                </tr>
-                                @elseif($data?->packing_visibility=='include')
-                                <tr>
-                                    <td
-                                        style=" padding-top: 6px;
-                                    padding-bottom: 6px;   border-left: none; border-right: none; ">
-                                        PACKING (inc): -- </td>
-                                </tr>
+                                <!-- Packing -->
+                                @if ($data?->packing_visibility == 'exclude')
+                                    <tr>
+                                        <td class="column">
+                                            PACKING (exc):
+                                        </td>
+                                        <td class="right-align" style="text-align: center">
+                                            <!-- Empty cell for layout -->
+                                            {{ $data?->packing_value }}
+                                        </td>
+                                    </tr>
+                                @elseif($data?->packing_visibility == 'include')
+                                    <tr>
+                                        <td class="column" style="padding-top: 9px; padding-bottom: 9px;">
+                                            PACKING (inc):
+                                        </td>
+                                        <td class="right-align"
+                                            style="padding-top: 9px; padding-bottom: 9px; text-align:center;">
+                                            <!-- Empty cell for layout -->
+                                            --
+                                        </td>
+                                    </tr>
+                                @endif
+                                <!-- Loading -->
+                                @if ($data?->loading_visibility == 'exclude')
+                                    <tr>
+                                        <td class="column" style="padding-top: 9px; padding-bottom: 9px;">
+                                            LOADING (exc):
+                                        </td>
+                                        <td class="right-align"
+                                            style="padding-top: 9px; padding-bottom: 9px; text-align:center; ">
+                                            <!-- Empty cell for layout -->
+                                            {{ $data?->loading_value }}
+                                        </td>
+                                    </tr>
+                                @elseif($data?->loading_visibility == 'include')
+                                    <tr>
+                                        <td class="column">
+                                            LOADING (inc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            --
+                                        </td>
+                                    </tr>
                                 @endif
 
-                                @if($data?->loading_visibility=='exclude')
-                                <tr>
-                                    <td
-                                        style="
-                                        padding-top: 6px;
-                                                            padding-bottom: 6px;
-                                        border-left: none;
-                                        border-right: none;
-                                        ">
-                                        LOADING (exc): {{ $data?->loading_value }}</td>
-                                </tr>
-                                @elseif($data?->loading_visibility=='include')
-                                <tr>
-                                    <td
-                                        style="
-                                        padding-top: 6px;
-                                                            padding-bottom: 6px;
-                                        border-left: none;
-                                        border-right: none;
-                                        ">
-                                        LOADING (inc): --</td>
-                                </tr>
+                                <!-- Unloading -->
+                                {{-- @dd($data?->unloading_visibility == 'exclude') --}}
+                                @if ($data?->unloading_visibility == 'exclude')
+                                    <tr>
+                                        <td class="column">
+                                            UNLOADING (exc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            {{ $data?->unloading_value }}
+                                        </td>
+                                    </tr>
+                                @elseif($data?->unloading_visibility == 'include')
+                                    <tr>
+                                        <td class="column" style="padding-top: 9px; padding-bottom: 9px; ">
+                                            UNLOADING (inc):
+                                        </td>
+                                        <td class="right-align"
+                                            style="padding-top: 9px; padding-bottom: 9px; text-align:center; ">
+                                            <!-- Empty cell for layout -->
+                                            --
+                                        </td>
+                                    </tr>
                                 @endif
 
-                                @if($data?->unloading_visibility=='exclude')
-                                <tr>
-                                    <td
-                                        style="
-                                            padding-top: 6px;
-                                                                padding-bottom: 6px;
-                                            border-left: none;
-                                            border-right: none;
-                                            ">
-                                        UNLOADING (exc): {{ $data?->unloading_value }}</td>
-                                </tr>
-                                @elseif($data?->unloading_visibility=='include')
-                                <tr>
-                                    <td
-                                        style="
-                                            padding-top: 6px;
-                                                                padding-bottom: 6px;
-                                            border-left: none;
-                                            border-right: none;
-                                            ">
-                                        UNLOADING (inc): --</td>
-                                </tr>
+                                @if ($data?->unpacking_visibility == 'exclude')
+                                    <tr>
+                                        <td class="column">
+                                            UNPACKING (exc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            {{ $data?->unpacking_value }}
+                                        </td>
+                                    </tr>
+                                    @elseif($data?->unpacking_visibility == 'include')
+                                    <tr>
+                                        <td class="column">
+                                            UNPACKING (inc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            --
+                                        </td>
+                                    </tr>
                                 @endif
 
-                                @if($data?->storage_visibilit=='exclude')
-                                <tr>
-                                    <td
-                                        style="
-                                            padding-top: 6px;
-                                                                padding-bottom: 6px;
-                                            border-left: none;
-                                            border-right: none;
-                                            ">
-                                        STORAGE (exc): {{ $data?->storage_value }}</td>
-                                </tr>
-                                @elseif($data?->storage_visibilit=='include')
-                                <tr>
-                                    <td
-                                        style="
-                                            padding-top: 6px;
-                                                                padding-bottom: 6px;
-                                            border-left: none;
-                                            border-right: none;
-                                            ">
-                                        STORAGE (inc): --</td>
-                                </tr>
+                                @if ($data?->insurance_visibility == 'exclude')
+                                    <tr>
+                                        <td class="column">
+                                            INSURANCE (exc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            {{ $data?->unpacking_value }}
+                                        </td>
+                                    </tr>
+                                    @elseif($data?->insurance_visibility == 'include')
+                                    <tr>
+                                        <td class="column">
+                                            INSURANCE (inc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            --
+                                        </td>
+                                    </tr>
+                                @endif
+                                <!-- Unloading -->
+                                @if ($data?->storage_visibility == 'exclude')
+                                    <tr>
+                                        <td class="column">
+                                            STORAGE (exc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            {{ $data?->storage_value }}
+                                        </td>
+                                    </tr>
+                                    @elseif($data?->storage_visibility == 'include')
+                                    <tr>
+                                        <td class="column">
+                                            STORAGE (inc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            --
+                                        </td>
+                                    </tr>
                                 @endif
 
-                                @if($data?->car_visibility=='exclude')
-                                <tr>
-                                    <td
-                                        style="   padding-top: 6px;
-                                            padding-bottom: 6px;
-                                            border-left: none;
-                                            border-right: none;
-                                            ">
-                                        CAR (exc): {{ $data?->car_value }}</td>
-                                </tr>
-                                @elseif($data?->car_visibility=='include')
-                                <tr>
-                                    <td
-                                        style="   padding-top: 6px;
-                                            padding-bottom: 6px;
-                                            border-left: none;
-                                            border-right: none;
-                                            ">
-                                        CAR (inc): --</td>
-                                </tr>
+                                <!-- Storage -->
+                                {{-- @if ($data?->storage_visibilit == 'exclude')
+                                    <tr>
+                                        <td class="column">
+                                            STORAGE (exc):
+                                        </td>
+                                        <td class="right-align">
+                                            @dd($data?->storage_value)
+                                            {{ $data?->storage_value }}
+                                        </td>
+                                    </tr>
+                                @elseif($data?->storage_visibilit == 'include')
+                                    <tr>
+                                        <td class="column">
+                                            STORAGE (inc):
+                                        </td>
+                                        <td class="right-align">
+                                            --
+                                        </td>
+                                    </tr>
+                                @endif --}}
+
+                                <!-- Car -->
+                                @if ($data?->car_visibility == 'exclude')
+                                    <tr>
+                                        <td class="column">
+                                            CAR (exc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            {{ $data?->car_value }}
+                                        </td>
+                                    </tr>
+                                @elseif($data?->car_visibility == 'include')
+                                    <tr>
+                                        <td class="column">
+                                            CAR (inc):
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            --
+                                        </td>
+                                    </tr>
                                 @endif
 
+                                <!-- Sub Total -->
                                 @php
                                     $freight = $data?->freight_value ?? 0;
                                     $packing = $data?->packing_value ?? 0;
                                     $loading = $data?->loading_value ?? 0;
                                     $unloading = $data?->unloading_value ?? 0;
+                                    $unpacking = $data?->unpacking_value ?? 0;
+                                    $insurance = $data?->insurance_value ?? 0;
                                     $storage = $data?->storage_value ?? 0;
                                     $car = $data?->car_value ?? 0;
-                                    $subtotal = $freight + $packing + $loading + $unloading + $storage + $car;
-
-                                    $percentage=($data?->gst_percentage ?? 0)/100;
+                                    $subtotal = $freight + $packing + $loading + $unloading + $unpacking+$insurance+$storage + $car;
+                                    // dd($subtotal);
+                                    $percentage = ($data?->gst_percentage ?? 0) / 100;
                                     $gstPercentage = $data?->gst_percentage ?? 0;
                                     $gstAmount = ($subtotal * $gstPercentage) / 100;
                                     $total = $subtotal + $gstAmount;
-
                                     $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
                                     $subtotalInWords = $formatter->format($subtotal);
-                                    $totalInwords=$formatter->format($total)
+                                    $totalInWords = $formatter->format($total);
                                 @endphp
 
+                                <!-- Sub Total -->
                                 <tr>
-                                    <td
-                                        style="
-                  padding-top: 6px;
-                                    padding-bottom: 6px;
-                 border-left: none;
-                 border-right: none; border-bottom: none;
-                   ">
-                                        <strong>Sub Total:{{$subtotal}} {{ $subtotalInWords }} only</strong>
+                                    <td class="column" style="padding-top: 9px; padding-bottom: 9px; text-align: left;">
+                                        <strong>Sub Total:</strong>
+                                    </td>
+                                    <td class="column"
+                                        style="text-align: center; padding-top: 9px; padding-bottom: 9px;">
+                                        <strong>{{ $subtotal }} {{ '('.$subtotalInWords .'only)' }}</strong>
                                     </td>
                                 </tr>
+
+                                <!-- GST Number -->
                                 @if ($data?->gst_number)
                                     <tr>
-                                        <td
-                                            style=" text-align: center;
-                  padding-top: 6px;
-                                    padding-bottom: 6px;
-                 border-left: none;
-                 border-right: none; border-bottom: none;
-                   ">
-                                            GST Number: {{ $data?->gst_number }}</td>
+                                        <td class="column">
+                                            GST Number:
+                                        </td>
+                                        <td class="right-align">
+                                            <!-- Empty cell for layout -->
+                                            {{ $data?->gst_number }}
+                                        </td>
                                     </tr>
                                 @endif
+
+                                <!-- GST Percentage -->
                                 <tr>
-                                    <td
-                                        style=" padding-top: 6px;
-                                    padding-bottom: 6px;
-                 border-top: none;
-                 border-left: none;
-                 border-right: none;
-                   ">
+                                    <td class="column">
                                         @if ($data?->gst_percentage)
-                                           GST Percentage: <strong>{{ $data?->gst_percentage }} %</strong>
-                                           <span style="float: right">{{$percentage}}</span>
+                                            GST Percentage: <strong>{{ $data?->gst_percentage }} %</strong>
+                                        @endif
+                                    </td>
+                                    <td class="right-align">
+                                        @if ($data?->gst_percentage)
+                                            <span>{{ $percentage }}</span>
                                         @endif
                                     </td>
                                 </tr>
 
+                                <!-- Total -->
                                 <tr>
-                                    <td
-                                        style="
-                 padding-top: 10px;
-                                  padding-bottom: 10px;
-
-                 border-left: none;
-                 border-right: none;
-                 border-bottom: none;
-                   ">
-                                        <strong>Total:{{$total}} {{ $totalInwords }} only</strong>
+                                    <td class="column"
+                                        style="text-align: left; padding-top: 9px; padding-bottom: 9px;">
+                                        <strong>Total:</strong>
+                                    </td>
+                                    <td class="column"
+                                        style="text-align: center; padding-top: 9px; padding-bottom: 9px;">
+                                        <strong>{{ $total }} {{ '('.$totalInWords.' only)' }}</strong>
                                     </td>
                                 </tr>
+
                             </table>
+
+
+
                         </td>
                     </tr>
                 </table>
@@ -492,23 +596,23 @@
                             <td style="border: none; padding-top: 8px; padding-bottom: 4px; ">
                                 <div style="vertical-align: middle; text-align: center;">
                                     <label for="cash" style="display: inline-block;">CASH</label>
-                                    <input type="checkbox" id="cash"
-                                        style="vertical-align: middle;"{{ $data?->payment_type == 'cash' ? 'checked' : '' }} />
+                                    <input type="checkbox" id="cash" style="vertical-align: middle;"
+                                        {{ $data?->payment_type == 'cash' ? 'checked' : '' }} />
                                 </div>
                             </td>
 
                             <td style="border: none; padding-top: 8px; padding-bottom: 4px;">
                                 <div style="vertical-align: middle; text-align: center;">
                                     <label for="cash" style="display: inline-block;">BANK TRANSFER</label>
-                                    <input type="checkbox" id="cash"
-                                        style="vertical-align: middle;"{{ $data?->payment_type == 'bank' ? 'checked' : '' }} />
+                                    <input type="checkbox" id="cash" style="vertical-align: middle;"
+                                        {{ $data?->payment_type == 'bank' ? 'checked' : '' }} />
                                 </div>
                             </td>
                             <td style="border: none; padding-top: 8px; padding-bottom: 4px;">
                                 <div style="vertical-align: middle; text-align: center;">
                                     <label for="cash" style="display: inline-block;">ONLINE UPI</label>
-                                    <input type="checkbox" id="cash" style="vertical-align: middle;"
-                                        {{ $data?->payment_type == 'upi' ? 'checked' : '' }} />
+                                    <input type="checkbox" id="cash"
+                                        style="vertical-align: middle;"{{ $data?->payment_type == 'upi' ? 'checked' : '' }} />
                                 </div>
                             </td>
                         </tr>
@@ -522,36 +626,36 @@
                     <tr>
                         <td
                             style="width: 70% ; height: 100px; border-top: none; border-bottom: none;
-                                    border-left: none; margin-top: 15px;
-                                    border-right: none;">
+                    border-left: none; margin-top: 15px;
+                    border-right: none;">
                             &nbsp;
-                            {{-- @if($type=='invoice') --}}
-                            <strong>Remark:</strong>
-                            {{$data?->remarks}}
-                            {{-- @endif --}}
+                            @if ($type == 'invoice')
+                                <strong>Remark:</strong>
+                                {{ $data?->remarks }}
+                            @endif
                         </td>
                         <td
                             style="width: 30%; text-align: center; border-top: none; border-bottom: none; border-right: none; margin-top: 15px;">
                             <br>
                             <strong>Signature:</strong>&nbsp;
                             @if (isset($data->file))
-                                <img src="#" alt="Signature"
-                                    style="max-width: 100px; max-height: 50px;">
+                                <img src="#" alt="Signature" style="max-width: 100px; max-height: 50px;">
                             @else
                                 No Signature
                             @endif
-                            <br />
-                            <span style="display:inline ">
+                            <br /><br><br>
+
+                            @if ($type == 'invoice')
                                 <strong>Stamp:</strong>&nbsp;
                                 @if ($data)
-                                    <img src="{{ $data?->booking?->company?->user->stamp() }}" alt="Stamp"
-                                        style="max-width: 50px; max-height: 50px;">
+                                    <img src="{{ $stampBase64 }}" alt="Stamp"
+                                        style="max-width: 100px; max-height: 50px;">
                                 @else
                                     No Stamp
                                 @endif
-                            </span>
-                        </td>
+                            @endif
 
+                        </td>
                     </tr>
                 </table>
             </td>
@@ -559,10 +663,13 @@
         <tr>
             <td class="footer">
                 <strong>Company Name:</strong>&nbsp;{{ $data?->booking?->company?->name }}<br />
-                <strong>Contact No:</strong>&nbsp;{{ json_decode($data?->booking?->company?->ph_no)[0]??'-' }}<br />
-                <strong>Number:</strong>&nbsp;{{ json_decode(auth()->user()?->number)[0]??'-' }}<br />
-                <strong>Address:</strong>&nbsp;{{ json_decode($data?->booking?->company?->address)[0]??'-' }}<br />
-                <strong>Email:</strong>&nbsp;{{auth()->user()?->company?->email}}<br />
+                <strong>Contact No:</strong>&nbsp;{{ json_decode($data?->booking?->company?->ph_no)[0] ?? '-' }}<br />
+                <strong>Number:</strong>&nbsp;{{ json_decode(auth()->user()?->number)[0] ?? '-' }}<br />
+                <strong>Address:</strong>&nbsp;{{ json_decode($data?->booking?->company?->address)[0] ?? '-' }}<br />
+
+                <strong>Email:</strong>&nbsp;{{ auth()->user()?->company?->email }}<br />
+
+
                 @if ($data?->gst_number)
                     <strong>GST No:</strong>&nbsp;{{ $data?->gst_number }}<br />
                 @endif
@@ -571,11 +678,11 @@
         <tr>
             <td class="footer">
                 <p>This receipt is computer-generated and does not require a physical signature.!</p>
-                  <x-footer />
+                <x-footer />
             </td>
-
         </tr>
     </table>
+
 </body>
 
 </html>
