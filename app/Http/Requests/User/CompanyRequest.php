@@ -22,6 +22,7 @@ class CompanyRequest extends FormRequest
      */
     public function rules(): array
     {
+        // dd(request()->all());
         return [
             'username' => ['required', 'string', 'max:200', 'unique:users,username'],
             'owner_name' => ['required', 'string', 'max:255'],

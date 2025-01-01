@@ -21,6 +21,20 @@
                                 label="{{ __('Full name') }}" />
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <x-auth.input-field type="file" name="file" id="file" required=""
+                                place="{{ __('Profile') }}" val="" extraclasses="mb-3"
+                                label="{{ __('Upload Signature') }}" onchange="previewFile(event, 'logo-preview')" />
+
+                            @if ($data?->profile())
+                                <img id="logo-preview" src="{{ $data?->profile() }}" alt="Logo Preview"
+                                    style="display:block; width: 100px; height: auto; margin-top: 10px;" />
+                            @else
+                                <p>No profile image available.</p>
+                            @endif
+                        </div>
+                    </div>
 
                     <div class="row">
                         <div class="col-md-6">
@@ -29,10 +43,12 @@
                                 label="{{ __('e-Mail') }}" />
                         </div>
                         <div class="col-md-6">
-                            <x-auth.input-field type="text" name="contact_number" id="contact_number" required="true"
-                                place="{{ __('Contact Number') }}" val="{{ $data?->mobile_number }}"
-                                extraclasses="mb-3" label="{{ __('Contact Number') }}" />
+                            <x-auth.input-field type="text" name="contact_number[]" id="contact_number" required="true"
+                                place="{{ __('Contact Number') }}"
+                                val="{{ json_decode($data?->mobile_number)[0] ?? '' }}" extraclasses="mb-3"
+                                label="{{ __('Contact Number') }}" />
                         </div>
+
                     </div>
 
                     <div class="row">
@@ -46,7 +62,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <x-auth.input-button btn-class="" btn-type="submit"
-                                btn-value="{{ __('Create Company') }}" />
+                                btn-value="{{ __('Update') }}" />
                         </div>
                     </div>
                 </x-auth.form>

@@ -20,7 +20,7 @@
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $item?->name }}</td>
                                 <td>{{ $item?->username }}</td>
-                                <td>{{ $item?->mobile_number }}</td>
+                                <td>{{ json_decode($item?->mobile_number)[0] ?? '' }}</td>
                                 <td>{{ $item?->email }}</td>
                                 <td style="display: flex; justify-content: space-between; align-items: center;">
                                     <!-- View Icon -->

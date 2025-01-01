@@ -108,6 +108,7 @@ class EmployeeController extends Controller
             $this->_repo->employee_update($id, EmployeeDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'User updated succesfully');
         } catch (\Throwable $th) {
+            dd($th);
             $message = $th->getMessage();
             if ($th instanceof NotFoundHttpException) {
                 return redirect()->route($this->_route . '.index')->with('error', $message);

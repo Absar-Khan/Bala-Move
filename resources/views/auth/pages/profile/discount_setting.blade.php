@@ -26,7 +26,7 @@
 
     </x-auth.card>
     {{-- set bill value --}}
-    <x-auth.card card-header="Set Bill Default Value" header-button="true">
+    <x-auth.card card-header="Set Invoice Default Value" header-button="true">
         <x-auth.form form-action="{{route('start_value')}}" enctype="true">
             <div class="mb-3">
                 <label for="startValue" class="form-label">Set Start Value</label>

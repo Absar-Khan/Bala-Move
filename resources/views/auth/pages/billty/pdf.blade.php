@@ -519,8 +519,8 @@
             <!-- Center Details -->
             <div class="details-center">
                 <b>Name:</b>&nbsp;<span>{{ $data?->booking?->name }}</span><br>
-                <b>Address:</b>&nbsp;<span>{{ $data?->booking?->company?->address }}</span><br>
-                <b>Contact No:</b>&nbsp;<span>{{ $data?->booking?->mobile_number }}</span><br>
+                <b>Address:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->address)[0] ?? '-' }}</span><br>
+                <b>Contact No:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->ph_no)[0] ?? '-' }}</span><br>
                 <b>Email:</b>&nbsp;<span>{{auth()->user()?->company?->email}}</span>
             </div>
 
