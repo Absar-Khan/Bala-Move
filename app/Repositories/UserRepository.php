@@ -80,7 +80,6 @@ class UserRepository
         $role = $dataArray['type'];
 
         $roleName = Role::where('name', $role)->pluck('name')->first();
-
         if (is_null($roleName)) {
             throw new NotFoundHttpException('The specified role does not exist.');
         }
@@ -103,7 +102,6 @@ class UserRepository
     {
         $data['type'] = Constants::EMPLOYEE;
         $data['company_id'] = auth()->user()->company->id;
-
         return $this->store(UserDto::fromRequest($data));
     }
 
