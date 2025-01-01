@@ -36,7 +36,7 @@
                                 label="{{ __('E-Mail') }}" />
                         </div>
                         <div class="col-md-6">
-                            <x-auth.input-field type="text" name="contact_number" id="contact_number" required="true"
+                            <x-auth.input-field type="text" name="contact_number[]" id="contact_number" required="true"
                                 place="{{ __('Contact Number') }}" val="" extraclasses="mb-3"
                                 label="{{ __('Contact Number') }}" />
                         </div>
