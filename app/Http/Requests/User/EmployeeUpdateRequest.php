@@ -29,7 +29,10 @@ class EmployeeUpdateRequest extends FormRequest
             'owner_name' => ['required', 'string', 'max:200'],
             'tag_line' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($id)],
-            'contact_number' => ['required', 'string', 'max:20'],
+            'contact_number' => ['required', 'array', 'min:1'],
+            'contact_number.*' => ['required', 'string', 'max:15'],
+            'file' => ['nullable', 'file', 'image'],
+
         ];
     }
 }

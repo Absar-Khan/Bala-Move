@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Old Layout</title>
+    <title>Bilty PDF</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -519,9 +519,8 @@
             <!-- Center Details -->
             <div class="details-center">
                 <b>Name:</b>&nbsp;<span>{{ $data?->booking?->name }}</span><br>
-                <b>Address:</b>&nbsp;<span>{{ $data?->booking?->company?->address }}</span><br>
-                <b>Contact No:</b>&nbsp;<span>{{ $data?->booking?->mobile_number }}</span>
-                <br>
+                <b>Address:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->address)[0] ?? '-' }}</span><br>
+                <b>Contact No:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->ph_no)[0] ?? '-' }}</span><br>
                 <b>Email:</b>&nbsp;<span>{{auth()->user()?->company?->email}}</span>
             </div>
 
@@ -968,7 +967,7 @@
         $total = $Freight + $loading + $unloading + $packing + $gst + $others;
 
         $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
-        $totalInWords = $formatter->format($total);
+         $totalInWords = $formatter->format($total);
     @endphp
 
     <table class="custom-table-invoices">
@@ -982,16 +981,16 @@
             <td class="col-goods-values">{{ $data?->goods_value }}</td>
             <td class="col-invoice-number">{{ $data?->invoice_number }}</td>
             <td class="col-datee"> {{ $data?->date }}</td>
-            <td> <span style="float:right;margin-top:-20px;margin-right:0px;">{{ $total }} {{ $totalInWords }}
-                    only</span></td>
+            <td> <span style="float:right;margin-top:-20px;margin-right:0px;">{{$total}} {{ $totalInWords }} only</span></td>
         </tr>
 
     </table>
     <div class="table-end-content" style="margin-top:12px;">
         <h5 style="margin:0; padding:0; ">Note :</h5>
         <p style="font-size: 12px; padding:0; margin:0; margin-top:8px;">{{ $data?->note }}</p>
-        <x-footer />
+          <x-footer />
     </div>
+
 </body>
 
 </html>

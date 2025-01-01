@@ -165,8 +165,9 @@
                         <div class="signature-box mt-4">
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <p style="margin: 0;">Signature: </p>
-                                @if (!empty($data?->booking?->company?->user->profile()))
-                                    <img src="{{ $data?->booking?->company?->user->profile() }}" alt="Signature"
+                                {{-- @dd($data) --}}
+                                @if (!empty($data?->booking?->user->profile()))
+                                    <img src="{{ $data?->booking?->user->profile() }}" alt="Signature"
                                         style="width: 100px;">
                                 @else
                                     <span>No Signature</span>

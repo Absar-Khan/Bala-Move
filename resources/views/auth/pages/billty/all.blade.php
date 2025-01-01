@@ -70,6 +70,7 @@
 
                                         <!-- Share Button Triggering Modal -->
                                         @if (isset($item?->id))
+
                                             <button type="button" class="btn btn-light m-2"
                                                 onclick="handleBiltyShare('{{ $item->id }}', '{{ $type }}')">
                                                 <i class="bi bi-share"></i> Share
@@ -139,14 +140,7 @@
                             </div>
                         </div>
                     </div>
-                @endforeach
-            </tbody>
-        </x-auth.datatable>
-    </x-auth.card>
-
-    {{-- Share Modal --}}
-    @if (isset($item?->id))
-        <div class="modal fade" id="pdfOptionsModal_{{ $item->id }}" tabindex="-1"
+                    <div class="modal fade" id="pdfOptionsModal_{{ $item->id }}" tabindex="-1"
             aria-labelledby="pdfOptionsLabel" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
@@ -181,24 +175,21 @@
                                 class="btn btn-success">
                                 <i class="fab fa-whatsapp"></i> Share Document
                             </button>
-                            <!-- Email Share Button -->
-                            {{-- <form id="emailShareForm_{{ $item->id }}"
-                                action="{{ route('bookings.share_pdf_detail_on_email', ['id' => $item->id]) }}"
-                                method="POST">
-                                @csrf
-                                <input type="hidden" name="booking_id" value="{{ $item->booking?->id }}">
-                                <input type="hidden" name="share_option_customer" id="emailOption_{{ $item->id }}">
-                                <button type="submit" class="btn btn-primary"
-                                    onclick="handleBiltyEmailShare('{{ $item->id }}', '{{ $type }}')">
-                                    <i class="bi bi-envelope"></i> Share via Email
-                                </button>
-                            </form> --}}
+
 
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+                @endforeach
+            </tbody>
+        </x-auth.datatable>
+    </x-auth.card>
+
+    {{-- Share Modal --}}
+    @if (isset($item?->id))
+
         <!-- Reminder Modal -->
         <div class="modal fade" id="reminderModal_{{ $item->id }}" tabindex="-1"
             aria-labelledby="reminderModalLabel_{{ $item->id }}" aria-hidden="true">

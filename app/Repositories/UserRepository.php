@@ -107,18 +107,44 @@ class UserRepository
         return $this->store(UserDto::fromRequest($data));
     }
 
+    // public function employee_update($id, EmployeeDto $data)
+    // {
+    //     $dataArray = $data->toArray();
+
+    //     $dataResult = $this->get_by_id($this->_model, $id);
+
+    //     if (is_null($dataResult)) {
+    //         throw new NotFoundHttpException('Company record not found');
+    //     }
+
+    //     return $dataResult->update($dataArray);
+    // }
     public function employee_update($id, EmployeeDto $data)
     {
         $dataArray = $data->toArray();
-
         $dataResult = $this->get_by_id($this->_model, $id);
 
         if (is_null($dataResult)) {
-            throw new NotFoundHttpException('Company record not found');
+            throw new NotFoundHttpException('Employee record not found');
+        }
+        if (isset($dataArray['image'])) {
+            $profileUpload = $this->uploadFile($dataArray['image'], $this->_imgPath);
+            $profileUpload['type'] = Constants::PROFILETYPE;
+
+            $existingFile = $dataResult->file()->where('type', Constants::PROFILETYPE)->first();
+
+            if ($existingFile) {
+                $existingFile->delete();
+            }
+
+            $dataResult->file()->create($profileUpload);
         }
 
-        return $dataResult->update($dataArray);
+        $dataResult->update($dataArray);
+
+        return $dataResult;
     }
+
 
     public function company_store($data)
     {

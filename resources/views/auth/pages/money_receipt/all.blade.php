@@ -163,11 +163,8 @@
                                             class="btn btn-light m-2">
                                             <i class="fa fa-download"></i> Download PDF
                                         </a>
-
-
-
                                         <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
-                                            data-bs-target="#customerModal_{{ $item->id }}_{{ $type }}">
+                                            data-bs-target="#customerModal_{{ $item->id }}_{{ $type }}_{{ $loop->index }}">
                                             <i class="bi bi-share"></i> Share
                                         </button>
                                         <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
@@ -188,184 +185,90 @@
                             </div>
                         </div>
                     </div>
+                    <div class="modal fade"
+                        id="customerModal_{{ $item->id }}_{{ $type }}_{{ $loop->index }}" tabindex="-1"
+                        aria-labelledby="customerModalLabel_{{ $item->id }}_{{ $type }}_{{ $loop->index }}"
+                        aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-top">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title"
+                                        id="customerModalLabel_{{ $item->id }}_{{ $type }}_{{ $loop->index }}">
+                                        Share {{ ucfirst($type) }}
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <form
+                                            action="{{ route('bookings.share_pdf_detail_on_email', ['id' => $item->id]) }}"
+                                            method="POST">
+                                            @csrf
+                                            <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
+                                            <input type="hidden" name="share_option_customer" value="email">
+                                            <input type="hidden" name="type" value="{{ $type }}">
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-envelope"></i> Share via Email
+                                            </button>
+                                        </form>
+                                        <button
+                                            id="shareButton_{{ $item->id }}_{{ strtolower($type) }}_{{ $loop->index }}"
+                                            class="btn btn-success" onclick="shareButtonWhatsapp(this)"
+                                            data-type="{{ strtolower($type) }}"
+                                            data-booking-id="{{ $item->id }}">
+
+
+                                            <i class="fab fa-whatsapp"></i> Share on WhatsApp
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 @endforeach
             </tbody>
         </x-auth.datatable>
     </x-auth.card>
-    @if (isset($item?->id))
-        <!-- Share Modal -->
-        <div class="modal fade" id="customerModal_{{ $item->id }}_{{ $type }}" tabindex="-1"
-            aria-labelledby="customerModalLabel_{{ $item->id }}_{{ $type }}" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-top">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="customerModalLabel_{{ $item->id }}_{{ $type }}">
-                            Share {{ ucfirst($type) }}
-                        </h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="d-flex flex-wrap gap-2">
-                            <form action="{{ route('bookings.share_pdf_detail_on_email', ['id' => $item->id]) }}"
-                                method="POST">
-                                @csrf
-                                <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
-                                <input type="hidden" name="share_option_customer" value="email">
-                                <input type="hidden" name="type" value="{{ $type }}">
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fas fa-envelope"></i> Share via Email
-                                </button>
-                            </form>
-
-                            <button id="shareButton_{{ $item->id }}_{{ strtolower($type) }}"
-                                class="btn btn-success">
-                                <i class="fab fa-whatsapp"></i> Share on WhatsApp
-                            </button>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-
-        <!-- Reminder Modal -->
-        <div class="modal fade" id="reminderModal_{{ $item->id }}" tabindex="-1"
-            aria-labelledby="reminderModalLabel_{{ $item->id }}" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <form action="{{ route('moneyreceipts.update', ['id' => $item->id]) }}" method="POST">
-                        @csrf
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="reminderModalLabel_{{ $item->id }}">Set Reminder</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                aria-label="Close"></button>
-                        </div>
-
-                        <div class="modal-body">
-                            <label for="reminderInput_{{ $item->id }}">Reminder:</label>
-                            <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
-                            <input type="text" class="form-control" id="reminderInput_{{ $item->id }}"
-                                name="reminder" placeholder="Enter your reminder">
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="submit" class="btn btn-primary">Save Reminder</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-
-        <!-- Note Modal -->
-        <div class="modal fade" id="noteModal_{{ $item->id }}" tabindex="-1"
-            aria-labelledby="noteModalLabel_{{ $item->id }}" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <form action="{{ route('moneyreceipts.update', ['id' => $item->id]) }}" method="POST">
-                        @csrf
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="noteModalLabel_{{ $item->id }}">Add Note</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <label for="noteInput_{{ $item->id }}">Note:</label>
-                            <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
-                            <input type="text" class="form-control" id="noteInput_{{ $item->id }}"
-                                name="note" placeholder="Enter your note">
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <!-- Change this button to type="submit" to submit the form -->
-                            <button type="submit" class="btn btn-primary">Save Note</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <!-- Tag Modal -->
-        <div class="modal fade" id="tagModal_{{ $item->id }}" tabindex="-1"
-            aria-labelledby="tagModalLabel_{{ $item->id }}" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <form action="{{ route('moneyreceipts.update', ['id' => $item->id]) }}" method="POST">
-                        @csrf
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="tagModalLabel_{{ $item->id }}">Add Tag</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <label for="tagInput_{{ $item->id }}">Tag:</label>
-                            <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
-                            <input type="text" class="form-control" id="tagInput_{{ $item->id }}"
-                                name="tag" placeholder="Enter your tag">
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <!-- Change this button to type="submit" to submit the form -->
-                            <button type="submit" class="btn btn-primary">Save Tag</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    @endif
 </x-layouts.auth>
 <script>
     function toggleOptions() {
         const optionsPanel = document.getElementById("optionsPanel");
         optionsPanel.style.display = optionsPanel.style.display === "none" ? "block" : "none";
     }
+    async function shareButtonWhatsapp(me) {
 
-    @if (isset($item) && isset($item->id))
-        document.addEventListener('DOMContentLoaded', () => {
-            const type = "{{ strtolower($type) }}";
-            const bookingId = "{{ $item->id }}";
-            const buttonId = `shareButton_${bookingId}_${type}`;
-            const shareButton = document.getElementById(buttonId);
+        let type = $(me).data('type');
+        let bookingId = $(me).data('bookingId');
+        const fileUrl = `/${type}/${bookingId}/view-pdf`;
+        alert('Please wait while we prepare the file for sharing...');
+        try {
+            const fileResponse = await fetch(fileUrl);
+            const fileBlob = await fileResponse.blob();
+            const file = new File([fileBlob], `${type}.pdf`, {
+                type: fileBlob.type
+            });
 
-            if (shareButton) {
-                shareButton.addEventListener('click', async () => {
-                    const fileUrl = `/${type}/${bookingId}/view-pdf`;
-                    alert('Please wait while we prepare the file for sharing...');
-                    try {
-                        const fileResponse = await fetch(fileUrl);
-                        const fileBlob = await fileResponse.blob();
-                        const file = new File([fileBlob], `${type}.pdf`, {
-                            type: fileBlob.type
-                        });
-
-                        if (navigator.share) {
-                            try {
-                                await navigator.share({
-                                    title: `Share ${type}`,
-                                    text: `Here is the ${type} for your booking.`,
-                                    files: [file],
-                                });
-                                console.log('File shared successfully!');
-                                location.reload();
-                            } catch (error) {
-                                console.error('Error sharing file:', error);
-                            }
-                        } else {
-                            alert('Sharing is not supported on this browser.');
-                        }
-                    } catch (error) {
-                        console.error('Error fetching PDF file:', error);
-                    }
-                });
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: `Share ${type}`,
+                        text: `Here is the ${type} for your booking.`,
+                        files: [file],
+                    });
+                    console.log('File shared successfully!');
+                    location.reload();
+                } catch (error) {
+                    console.error('Error sharing file:', error);
+                }
             } else {
-                console.error(`Button with ID "${buttonId}" not found.`);
+                alert('Sharing is not supported on this browser.');
             }
-        });
-    @else
-        console.log('Item or item.id is not set.');
-    @endif
+        } catch (error) {
+            console.error('Error fetching PDF file:', error);
+        }
+
+    }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 

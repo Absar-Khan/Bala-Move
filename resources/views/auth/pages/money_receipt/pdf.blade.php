@@ -109,8 +109,7 @@
         $stampBase64 = null;
 
         if ($data) {
-            $signaturePath = $data?->booking?->company?->user->profile();
-
+            $signaturePath = $data?->booking?->user->profile();
             if (filter_var($signaturePath, FILTER_VALIDATE_URL)) {
                 try {
                     $signatureContent = file_get_contents($signaturePath); // Fetch the content from the URL

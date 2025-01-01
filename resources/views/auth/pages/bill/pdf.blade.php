@@ -139,6 +139,19 @@
                 $stampBase64 = null; // Handle invalid URL
             }
         }
+        if ($data) {
+            $signaturePath = $data?->booking?->user->profile();
+            if (filter_var($signaturePath, FILTER_VALIDATE_URL)) {
+                try {
+                    $signatureContent = file_get_contents($signaturePath); // Fetch the content from the URL
+                    $signatureBase64 = 'data:image/png;base64,' . base64_encode($signatureContent); // Encode it as Base64
+                } catch (\Exception $e) {
+                    $signatureBase64 = null; // Handle the case where the URL is not accessible
+                }
+            } else {
+                $signatureBase64 = null; // Handle invalid URL
+            }
+        }
     @endphp
     <table style="border: none; margin-top: 60px;">
         <tr>
@@ -310,7 +323,7 @@
                                         <td class="column">
                                             FREIGHT (inc):
                                         </td>
-                                        <td class="right-align">
+                                        <td class="right-align" style="text-align: center">
                                             <!-- Empty cell for layout -->
                                             --
                                         </td>
@@ -357,7 +370,7 @@
                                         <td class="column">
                                             LOADING (inc):
                                         </td>
-                                        <td class="right-align">
+                                        <td class="right-align" style="text-align: center">
                                             <!-- Empty cell for layout -->
                                             --
                                         </td>
@@ -371,7 +384,7 @@
                                         <td class="column">
                                             UNLOADING (exc):
                                         </td>
-                                        <td class="right-align">
+                                        <td class="right-align" style="text-align: center">
                                             <!-- Empty cell for layout -->
                                             {{ $data?->unloading_value }}
                                         </td>
@@ -394,17 +407,17 @@
                                         <td class="column">
                                             UNPACKING (exc):
                                         </td>
-                                        <td class="right-align">
+                                        <td class="right-align" style="text-align: center">
                                             <!-- Empty cell for layout -->
                                             {{ $data?->unpacking_value }}
                                         </td>
                                     </tr>
-                                    @elseif($data?->unpacking_visibility == 'include')
+                                @elseif($data?->unpacking_visibility == 'include')
                                     <tr>
                                         <td class="column">
                                             UNPACKING (inc):
                                         </td>
-                                        <td class="right-align">
+                                        <td class="right-align" style="text-align: center">
                                             <!-- Empty cell for layout -->
                                             --
                                         </td>
@@ -421,12 +434,12 @@
                                             {{ $data?->unpacking_value }}
                                         </td>
                                     </tr>
-                                    @elseif($data?->insurance_visibility == 'include')
+                                @elseif($data?->insurance_visibility == 'include')
                                     <tr>
                                         <td class="column">
                                             INSURANCE (inc):
                                         </td>
-                                        <td class="right-align">
+                                        <td class="right-align" style="text-align: center">
                                             <!-- Empty cell for layout -->
                                             --
                                         </td>
@@ -438,17 +451,17 @@
                                         <td class="column">
                                             STORAGE (exc):
                                         </td>
-                                        <td class="right-align">
+                                        <td class="right-align" style="text-align: center">
                                             <!-- Empty cell for layout -->
                                             {{ $data?->storage_value }}
                                         </td>
                                     </tr>
-                                    @elseif($data?->storage_visibility == 'include')
+                                @elseif($data?->storage_visibility == 'include')
                                     <tr>
                                         <td class="column">
                                             STORAGE (inc):
                                         </td>
-                                        <td class="right-align">
+                                        <td class="right-align" style="text-align: center">
                                             <!-- Empty cell for layout -->
                                             --
                                         </td>
@@ -483,7 +496,7 @@
                                         <td class="column">
                                             CAR (exc):
                                         </td>
-                                        <td class="right-align">
+                                        <td class="right-align" style="text-align: center">
                                             <!-- Empty cell for layout -->
                                             {{ $data?->car_value }}
                                         </td>
@@ -493,7 +506,7 @@
                                         <td class="column">
                                             CAR (inc):
                                         </td>
-                                        <td class="right-align">
+                                        <td class="right-align" style="text-align: center">
                                             <!-- Empty cell for layout -->
                                             --
                                         </td>
@@ -510,7 +523,15 @@
                                     $insurance = $data?->insurance_value ?? 0;
                                     $storage = $data?->storage_value ?? 0;
                                     $car = $data?->car_value ?? 0;
-                                    $subtotal = $freight + $packing + $loading + $unloading + $unpacking+$insurance+$storage + $car;
+                                    $subtotal =
+                                        $freight +
+                                        $packing +
+                                        $loading +
+                                        $unloading +
+                                        $unpacking +
+                                        $insurance +
+                                        $storage +
+                                        $car;
                                     // dd($subtotal);
                                     $percentage = ($data?->gst_percentage ?? 0) / 100;
                                     $gstPercentage = $data?->gst_percentage ?? 0;
@@ -523,12 +544,13 @@
 
                                 <!-- Sub Total -->
                                 <tr>
-                                    <td class="column" style="padding-top: 9px; padding-bottom: 9px; text-align: left;">
+                                    <td class="column"
+                                        style="padding-top: 9px; padding-bottom: 9px; text-align: left;">
                                         <strong>Sub Total:</strong>
                                     </td>
                                     <td class="column"
                                         style="text-align: center; padding-top: 9px; padding-bottom: 9px;">
-                                        <strong>{{ $subtotal }} {{ '('.$subtotalInWords .'only)' }}</strong>
+                                        <strong>{{ $subtotal }} {{ '(' . $subtotalInWords . ' only)' }}</strong>
                                     </td>
                                 </tr>
 
@@ -544,20 +566,33 @@
                                         </td>
                                     </tr>
                                 @endif
+                                @if ($data?->storage_gst_type)
+                                    <tr>
+                                        <td class="column">
+                                            GST Type:
+                                        </td>
+                                        <td class="right-align">
+                                            @if ($data?->storage_gst_type)
+                                                <strong>{{ ' ' . Str::ucfirst($data?->storage_gst_type) }}</strong>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @endif
+                                @if ($data?->gst_percentage)
+                                    <tr>
+                                        <td class="column">
 
-                                <!-- GST Percentage -->
-                                <tr>
-                                    <td class="column">
-                                        @if ($data?->gst_percentage)
                                             GST Percentage: <strong>{{ $data?->gst_percentage }} %</strong>
-                                        @endif
-                                    </td>
-                                    <td class="right-align">
-                                        @if ($data?->gst_percentage)
-                                            <span>{{ $percentage }}</span>
-                                        @endif
-                                    </td>
-                                </tr>
+
+                                        </td>
+                                        <td class="right-align">
+                                            @if ($data?->gst_percentage)
+                                                <span>{{ $percentage }}</span>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @endif
+
 
                                 <!-- Total -->
                                 <tr>
@@ -567,7 +602,7 @@
                                     </td>
                                     <td class="column"
                                         style="text-align: center; padding-top: 9px; padding-bottom: 9px;">
-                                        <strong>{{ $total }} {{ '('.$totalInWords.' only)' }}</strong>
+                                        <strong>{{ $total }} {{ '(' . $totalInWords . ' only)' }}</strong>
                                     </td>
                                 </tr>
 
@@ -638,8 +673,9 @@
                             style="width: 30%; text-align: center; border-top: none; border-bottom: none; border-right: none; margin-top: 15px;">
                             <br>
                             <strong>Signature:</strong>&nbsp;
-                            @if (isset($data->file))
-                                <img src="#" alt="Signature" style="max-width: 100px; max-height: 50px;">
+                            @if ($signatureBase64)
+                                <img src="{{ $signatureBase64 }}" alt="Signature"
+                                    style="max-width: 100px; max-height: 50px;">
                             @else
                                 No Signature
                             @endif

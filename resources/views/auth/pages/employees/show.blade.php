@@ -21,7 +21,7 @@
                     <td>{{ $data?->email }}</td>
 
                     <th>Contact</th>
-                    <td>{{ $data?->mobile_number }}</td>
+                    <td>{{ json_decode($data?->mobile_number)[0] ?? '' }}</td>
                 </tr>
             </tbody>
         </table>

@@ -35,12 +35,13 @@
                         </td>
                         <td>
                             {{-- @dd($item->type=='bill') --}}
-                            @if($item->type=='bill')
-                            <span class="badge bg-warning text-dark">{{ucfirst($type) . '-' . $item?->number}}</span>
+                            @if ($item->type == 'bill')
+                                <span
+                                    class="badge bg-warning text-dark">{{ ucfirst($type) . '-' . $item?->number }}</span>
                             @else
-                            <span class="badge bg-warning text-dark">
-                                {{ ucfirst($type) . '-' . $item?->number }}
-                            </span>
+                                <span class="badge bg-warning text-dark">
+                                    {{ ucfirst($type) . '-' . $item?->number }}
+                                </span>
                             @endif
                         </td>
                         <td>{{ $item?->created_at?->format('d-m-Y') }}</td>
@@ -109,7 +110,7 @@
                                         </a>
                                         @if (isset($item?->id))
                                             <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
-                                                data-bs-target="#customerModal_{{ $item->id }}_{{ $type }}">
+                                                data-bs-target="#customerModal_{{ $item->id }}_{{ $type }}_{{ $loop->index }}">
                                                 <i class="bi bi-share"></i> Share
                                             </button>
                                             <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
@@ -131,6 +132,48 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Modal -->
+                    <div class="modal fade"
+                        id="customerModal_{{ $item->id }}_{{ $type }}_{{ $loop->index }}" tabindex="-1"
+                        aria-labelledby="customerModalLabel_{{ $item->id }}_{{ $type }}_{{ $loop->index }}"
+                        aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-top">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title"
+                                        id="customerModalLabel_{{ $item->id }}_{{ $type }}_{{ $loop->index }}">
+                                        Share {{ ucfirst($type) }}
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <form
+                                            action="{{ route('bookings.share_pdf_detail_on_email', ['id' => $item->id]) }}"
+                                            method="POST">
+                                            @csrf
+                                            <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
+                                            <input type="hidden" name="share_option_customer" value="email">
+                                            <input type="hidden" name="type" value="{{ $type }}">
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-envelope"></i> Share via Email
+                                            </button>
+                                        </form>
+                                        <button
+                                            id="shareButton_{{ $item->id }}_{{ strtolower($type) }}_{{ $loop->index }}"
+                                            class="btn btn-success" onclick="shareButtonWhatsapp(this)"
+                                            data-type="{{ strtolower($type) }}"
+                                            data-booking-id="{{ $item->id }}">
+
+
+                                            <i class="fab fa-whatsapp"></i> Share on WhatsApp
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 @endforeach
             </tbody>
 
@@ -138,40 +181,7 @@
         </x-auth.datatable>
     </x-auth.card>
     @if (isset($item?->id))
-        <!-- Modal -->
-        <div class="modal fade" id="customerModal_{{ $item->id }}_{{ $type }}" tabindex="-1"
-            aria-labelledby="customerModalLabel_{{ $item->id }}_{{ $type }}" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-top">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="customerModalLabel_{{ $item->id }}_{{ $type }}">
-                            Share {{ ucfirst($type) }}
-                        </h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="d-flex flex-wrap gap-2">
-                            <form action="{{ route('bookings.share_pdf_detail_on_email', ['id' => $item->id]) }}"
-                                method="POST">
-                                @csrf
-                                <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
-                                <input type="hidden" name="share_option_customer" value="email">
-                                <input type="hidden" name="type" value="{{ $type }}">
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fas fa-envelope"></i> Share via Email
-                                </button>
-                            </form>
 
-                            <button id="shareButton_{{ $item->id }}_{{ strtolower($type) }}"
-                                class="btn btn-success">
-                                <i class="fab fa-whatsapp"></i> Share on WhatsApp
-                            </button>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
         @if (isset($item) && isset($item->id))
             <!-- Reminder Modal -->
             <div class="modal fade" id="reminderModal_{{ $item->id }}" tabindex="-1"
@@ -269,55 +279,48 @@
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
 <script>
-    @if (isset($item) && isset($item->id))
-        document.addEventListener('DOMContentLoaded', () => {
-            const type = "{{ strtolower($type) }}";
-            const bookingId = "{{ $item->id }}";
-            const buttonId = `shareButton_${bookingId}_${type}`;
-            const shareButton = document.getElementById(buttonId);
-
-            if (shareButton) {
-                shareButton.addEventListener('click', async () => {
-                    const fileUrl = `/${type}/${bookingId}/view-pdf`;
-                    alert('Please wait while we prepare the file for sharing...');
-                    try {
-                        const fileResponse = await fetch(fileUrl);
-                        const fileBlob = await fileResponse.blob();
-                        const file = new File([fileBlob], `${type}.pdf`, {
-                            type: fileBlob.type
-                        });
-
-                        if (navigator.share) {
-                            try {
-                                await navigator.share({
-                                    title: `Share ${type}`,
-                                    text: `Here is the ${type} for your booking.`,
-                                    files: [file],
-                                });
-                                console.log('File shared successfully!');
-                                location.reload();
-                            } catch (error) {
-                                console.error('Error sharing file:', error);
-                            }
-                        } else {
-                            alert('Sharing is not supported on this browser.');
-                        }
-                    } catch (error) {
-                        console.error('Error fetching PDF file:', error);
-                    }
-                });
-            } else {
-                console.error(`Button with ID "${buttonId}" not found.`);
-            }
-            @if (isset($item?->id))
-                flatpickr("#reminderInput_{{ $item->id }}", {
-                    dateFormat: "d-m-Y",
-                    minDate: "today",
-                    defaultDate: "today"
-                });
-            @endif
+    @if (isset($item?->id))
+        flatpickr("#reminderInput_{{ $item->id }}", {
+            dateFormat: "d-m-Y",
+            minDate: "today",
+            defaultDate: "today"
         });
-    @else
-        console.log('Item or item.id is not set.');
+    @endif
+
+    @if (isset($item) && isset($item->id))
+        async function shareButtonWhatsapp(me) {
+
+            let type = $(me).data('type');
+            let bookingId = $(me).data('bookingId');
+            const fileUrl = `/${type}/${bookingId}/view-pdf`;
+            alert('Please wait while we prepare the file for sharing...');
+            try {
+                const fileResponse = await fetch(fileUrl);
+                const fileBlob = await fileResponse.blob();
+                const file = new File([fileBlob], `${type}.pdf`, {
+                    type: fileBlob.type
+                });
+
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: `Share ${type}`,
+                            text: `Here is the ${type} for your booking.`,
+                            files: [file],
+                        });
+                        console.log('File shared successfully!');
+                        location.reload();
+                    } catch (error) {
+                        console.error('Error sharing file:', error);
+                    }
+                } else {
+                    alert('Sharing is not supported on this browser.');
+                }
+            } catch (error) {
+                console.error('Error fetching PDF file:', error);
+            }
+
+
+        }
     @endif
 </script>

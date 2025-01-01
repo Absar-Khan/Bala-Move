@@ -10,7 +10,8 @@ class EmployeeDto
     public ?string $owner_name;
     public ?string $tag_line;
     public ?string $email;
-    public ?string $contact_number;
+    public  $contact_number;
+    public $file;
 
     /**
      * Create a new controller instance.
@@ -24,6 +25,8 @@ class EmployeeDto
         // $this->tag_line = isset($request['tag_line']) ? $request['tag_line'] : null;
         $this->email = isset($request['email']) ? $request['email'] : null;
         $this->contact_number = isset($request['contact_number']) ? $request['contact_number'] : null;
+        $this->file = isset(request()->file) ? request()->file : null;
+
     }
 
     public static function fromRequest($request)
@@ -38,6 +41,8 @@ class EmployeeDto
         // $this->tag_line == null ?: $data['about'] = $this->tag_line;
         $this->email == null ?: $data['email'] = $this->email;
         $this->contact_number == null ?: $data['mobile_number'] = $this->contact_number;
+        $this->file == null ?: $data['image'] = $this->file;
+
 
         return $data;
     }
