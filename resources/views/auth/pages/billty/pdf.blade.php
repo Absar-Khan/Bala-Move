@@ -870,7 +870,7 @@
         </tr>
         <tr>
             <td class="dobl_table_cell" rowspan="5">{{ $data?->goods_value }}</td>
-            <td class="dobl_table_cell" rowspan="4"> {{ $data?->goods_description }}</td>
+            <td class="dobl_table_cell" style="border-bottom:1px solid white !important;" rowspan="4"> {{ $data?->goods_description }}</td>
             <td class="dobl_weight_subcell" style="width:3rem;">Actual</td>
             <td class="dobl_weight_subcell">Charged</td>
             <td class="dobl_details_row">Freight:</td>
@@ -883,22 +883,24 @@
             <td class="dobl_table_cell"> {{ $data?->loading }}</td>
         </tr>
         <tr>
-            <td class="dobl_table_cell" colspan="2"></td>
+            <td class="dobl_table_cell" style="text-align:center;" colspan="2">Priave Mark</td>
             <td class="dobl_details_row">Unloading:</td>
             <td class="dobl_table_cell">{{ $data?->unloading }}</td>
         </tr>
         <tr>
-            <td class="dobl_table_cell" colspan="2"></td>
+            <td class="dobl_table_cell text-center" colspan="2" style="border-bottom: 1px solid white !important;">Private Mark backed</td>
             <td class="dobl_details_row">Packing:</td>
             <td class="dobl_table_cell">{{ $data?->packing }}</td>
         </tr>
         <tr>
-            <td class="dobl_table_cell" colspan="3"></td>
+            <td class="dobl_table_cell" style="border-top:1px solid white !important;"></td>
+            <td class="dobl_table_cell" style=" border-top:1px solid white !important; border-right:1px solid white; "></td>
+            <td class="dobl_table_cell" style="border-left:1px solid white !important"></td>
             <td class="dobl_details_row">Others:</td>
             <td class="dobl_table_cell">{{ $data?->other_charges }}</td>
         </tr>
         <tr>
-            <td class="dobl_table_cell" colspan="4"></td>
+            <td class="dobl_table_cell" colspan="4"><b>Notes:</b></td>
             <td class="dobl_details_row">GST:</td>
             <td class="dobl_table_cell">{{ $data?->gst_charge }}</td>
 
