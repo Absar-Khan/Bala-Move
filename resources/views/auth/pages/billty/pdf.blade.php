@@ -877,8 +877,8 @@
             <td class="dobl_table_cell"> {{ $data?->freight }}</td>
         </tr>
         <tr>
-            <td class="dobl_weight_subcell">{{ $data?->actual_weight }}</td>
-            <td class="dobl_weight_subcell">{{ $data?->charged_weight }}</td>
+            <td class="dobl_weight_subcell">{{ $data?->actual_weight . ' ' . $data?->weight_unit }} </td>
+            <td class="dobl_weight_subcell">{{ $data?->charged_weight . ' ' . $data?->weight_unit }}</td>
             <td class="dobl_details_row">Loading:</td>
             <td class="dobl_table_cell"> {{ $data?->loading }}</td>
         </tr>
@@ -894,13 +894,14 @@
         </tr>
         <tr>
             <td class="dobl_table_cell" colspan="3"></td>
-            <td class="dobl_details_row">GST:</td>
-            <td class="dobl_table_cell">{{ $data?->gst_charge }}</td>
+            <td class="dobl_details_row">Others:</td>
+            <td class="dobl_table_cell">{{ $data?->other_charges }}</td>
         </tr>
         <tr>
             <td class="dobl_table_cell" colspan="4"></td>
-            <td class="dobl_details_row">Others:</td>
-            <td class="dobl_table_cell">{{ $data?->other_charges }}</td>
+            <td class="dobl_details_row">GST:</td>
+            <td class="dobl_table_cell">{{ $data?->gst_charge }}</td>
+
         </tr>
     </table>
 
