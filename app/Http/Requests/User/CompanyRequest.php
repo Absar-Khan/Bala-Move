@@ -31,7 +31,7 @@ class CompanyRequest extends FormRequest
             'stamp_sign' => ['required', 'file', 'image'],
             'tag_line' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'contact_number' => ['required', 'string', 'max:20'],
+            'contact_number' => ['nullable', 'string', 'max:20'],
             'address' => ['required', 'string'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'domain' => ['required', 'url', 'max:255'],

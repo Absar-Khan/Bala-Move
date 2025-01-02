@@ -18,9 +18,10 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->string('name');
             $table->string('owner_name');
-            $table->string('ph_no');
+            $table->string('ph_no')->nullable();
             $table->string('email');
             $table->string('address');
+            $table->string('address_number');
             $table->string('tag_line');
             $table->string('domain')->nullable();
             $table->integer('status')->default(1);

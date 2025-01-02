@@ -13,98 +13,52 @@
                     <div class="row">
                         <div class="col-md-12">
                             <x-auth.input-field type="text" name="username" id="username" required="true"
-                                place="{{ __('login.username_placeholder') }}" val="{{ auth()->user()->username }}"
+                                place="{{ __('login username') }}" val="{{ auth()->user()?->username }}"
                                 extraclasses="mb-3" label="{{ __('User Name') }}" />
                         </div>
 
                         <div class="col-md-12">
                             <x-auth.input-field type="text" name="owner_name" id="owner_name" required="true"
-                                place="{{ __('login.first_name_placeholder') }}" val="{{ auth()->user()->name }}"
+                                place="{{ __('first name') }}" val="{{ auth()->user()?->name }}"
                                 extraclasses="mb-3" label="{{ __('First Name') }}" />
                         </div>
-
                         <div class="col-md-12">
-                            <x-auth.input-field type="email" name="email" id="email" required="true"
-                                place="{{ __('login.email_placeholder') }}" val="{{ auth()->user()->email }}"
-                                extraclasses="mb-3 disabled" label="{{ __('Email') }}" />
-                        </div>
-                        <div class="col-md-12">
-                            <x-auth.input-field type="number" name="gst_number" id="gst_number" required="true"
-                                place="{{ __('gst_number') }}" val="{{ auth()->user()->gst_number }}"
-                                extraclasses="mb-3 disabled" label="{{ __('Gst Number') }}" />
-                        </div>
-                        <div class="row" id="input-number-field-container">
-                            <label for=""class="form-label fs  fw-semibold mb-3 disabled">Number</label>
-
-                            <div class="col-11">
-                                <input type="number" class="form-control" min="0" name="number[]" id="number" placeholder="{{ __('number') }}" required>
-                            </div>
-                            <div class="col-1">
-                                <button type="button" class="btn btn-success add-number-field-btn btn-sm">+</button>
-                            </div>
-
-                            @if(!empty($numbers))
-                                @foreach($numbers as $number)
-                                    <div class="row g-3 mt-2">
-                                        <div class="col-11">
-                                            <input type="number" class="form-control" name="number[]" value="{{ $number }}" required>
-                                        </div>
-                                        <div class="col-1">
-                                            <button type="button" class="btn btn-danger remove-number-field-btn">-</button>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            @endif
-
+                            <x-auth.text-area type="text" name="tag_line" id="about" required="true"
+                                place="{{ __('login.username_placeholder') }}" val="{{ auth()->user()?->company?->tag_line }}"
+                                extraclasses="mb-3" label="{{ __('Tag Line') }}" />
                         </div>
 
-                        <div class="row" id="input-number-container">
-                            <label for="" class="form-label fs  fw-semibold mb-3 disabled">Contact Number</label>
-                            @php
-                                $contactnumbers=json_decode($data?->mobile_number,true);
-                            @endphp
-                            <div class="col-11">
-                                <input type="number" class="form-control" min="0" name="contact_number[]" id="contact_number" placeholder="{{ __('contact_number') }}" required>
-                            </div>
-                            <div class="col-1">
-                                <button type="button" class="btn btn-success add-number-btn btn-sm">+</button>
-                            </div>
-
-                            @if(!empty($contactnumbers))
-                                @foreach($contactnumbers as $number)
-                                    <div class="row g-3 mt-2">
-                                        <div class="col-11">
-                                            <input type="number" class="form-control" name="contact_number[]" value="{{ $number }}" required>
-                                        </div>
-                                        <div class="col-1">
-                                            <button type="button" class="btn btn-danger remove-number-btn">-</button>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            @endif
-                        </div>
                         <div class="row" id="input-container">
                             <label for="" class="form-label fs  fw-semibold mb-3 disabled">City Name</label>
                             @php
                             $cities=json_decode($data?->city,true);
+                            $city_number=json_decode($data?->city_number,true);
                             @endphp
                             <div class="col-11">
-                                <input type="text" class="form-control" name="city[]" id="city" placeholder="{{ __('City') }}" required>
+                                <input type="text" class="form-control" name="city[]" id="city" value="{{$cities[0]??''}}" placeholder="{{ __('City') }}" required>
+                            </div>
+                            <div class="col-11 mt-2">
+                                <input type="number" class="form-control" min="0" name="city_number[]" value="{{$city_number[0]??''}}" id="number" placeholder="{{ __('number') }}" required>
                             </div>
                             <div class="col-1">
                                 <button type="button" class="btn btn-success add-city-btn btn-sm">+</button>
                             </div>
 
                             @if(!empty($cities))
-                            @foreach($cities as $city)
+                            @foreach($cities as $key => $city)
+                            @if($key > 0)
                                 <div class="row g-3 mt-2">
                                     <div class="col-11">
-                                        <input type="text" class="form-control" name="city[]" value="{{ $city }}" required>
+                                            <input type="text" class="form-control" name="city[]" id="city" value="{{$city??''}}" placeholder="{{ __('City') }}" required>
+                                        </div>
+                                        <div class="col-11 mt-2">
+                                            <input type="number" class="form-control" min="0" name="city_number[]" value="{{$city_number[$key]??''}}" id="number" placeholder="{{ __('number') }}" required>
+                                        </div>
+                                        <div class="col-1">
+                                            <button type="button" class="btn btn-danger remove-city-btn">-</button>
+                                        </div>
                                     </div>
-                                    <div class="col-1">
-                                        <button type="button" class="btn btn-danger remove-city-btn">-</button>
-                                    </div>
-                                </div>
+                                    @endif
                             @endforeach
                         @endif
                         </div>
@@ -112,34 +66,52 @@
                             <label for="" class="form-label fs  fw-semibold mb-3 disabled">Address</label>
                             @php
                             $address=json_decode($data?->company?->address,true);
+                            $address_number=json_decode($data?->company?->address_number,true);
+                            // dd($address_number);
                             @endphp
                             <div class="col-md-11">
-                                    <textarea name="address[]" id="address" class="form-control" required></textarea>
+                              <textarea name="address[]" rows="1" id="address" class="form-control"  placeholder="{{ __('address')}}" required>{{$address[0]??''}}</textarea>
+                            </div>
+                            <div class="col-11">
+                                <input type="number" class="form-control" min="0" name="address_number[]" id="number" value="{{$address_number[0]??''}}" placeholder="{{ __('number') }}" required>
                             </div>
                             <div class="col-1 text-end">
                                 <button type="button" class="btn btn-success add-address-btn btn-sm">+</button>
                             </div>
 
                             @if(!empty($address))
-                            @foreach($address as $adress)
+                            @foreach($address as $ad_key => $adress)
+                            @if($ad_key > 0)
                                 <div class="row g-3 mt-2">
-                                    <div class="col-11">
-                                        <textarea name="address[]" id="address" class="form-control" required>{{$adress}}</textarea>
-                                    </div>
+                                    <div class="col-md-11">
+                                        <textarea name="address[]" rows="1" id="address" class="form-control"  placeholder="{{ __('address')}}" required>{{$adress??''}}</textarea>
+                                      </div>
+                                      <div class="col-11">
+                                          <input type="number" class="form-control" min="0" name="address_number[]" id="number" value="{{$address_number[$ad_key]??''}}" placeholder="{{ __('number') }}" required>
+                                      </div>
                                     <div class="col-1">
                                         <button type="button" class="btn btn-danger remove-address-btn">-</button>
                                     </div>
                                 </div>
+                            @endif
                             @endforeach
                         @endif
                         </div>
                         <div class="col-md-12">
-
-                            <x-auth.text-area type="text" name="about" id="about" required="true"
-                                place="{{ __('login.username_placeholder') }}" val="{{ auth()->user()->about }}"
-                                extraclasses="mb-3" label="{{ __('Biography') }}" />
-
-
+                            <x-auth.input-field type="email" name="email" id="email" required="true"
+                                place="{{ __('email') }}" val="{{ auth()->user()?->email }}"
+                                extraclasses="mb-3 disabled" label="{{ __('Email') }}" />
+                        </div>
+                        <div class="col-md-12">
+                            <x-auth.input-field type="number" name="gst_number" id="gst_number" required="true"
+                                place="{{ __('gst_number') }}" val="{{ auth()->user()?->gst_number }}"
+                                extraclasses="mb-3 disabled" label="{{ __('Gst Number') }}" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <x-auth.input-field type="url" name="domain"  id="domain" required="true"
+                                place="{{ __('Domain') }}" val="{{auth()->user()?->company?->domain}}" extraclasses="mb-3" label="{{ __('Website') }}" />
                         </div>
                     </div>
                 </div>
@@ -155,7 +127,7 @@
                     $upinumbers = json_decode($data?->upinumber, true);
                     @endphp
                     <div class="col-10">
-                        <input type="number" class="form-control" min="0" name="upinumber[]" id="upinumber" placeholder="{{ __('upi number') }}">
+                        <input type="number" class="form-control" min="0" name="upinumber[]" value="{{$upinumbers[0]??''}}" id="upinumber" placeholder="{{ __('upi number') }}">
                     </div>
                     <div class="col-1">
                         <a href="javascript:void(0)"
@@ -168,10 +140,11 @@
                     </div>
 
                     @if(!empty($upinumbers))
-                        @foreach($upinumbers as $number)
+                        @foreach($upinumbers as $upi_key=> $number)
+                        @if($upi_key > 0)
                             <div class="row g-3 mt-2">
                                 <div class="col-10">
-                                    <input type="number" class="form-control" min="0" name="upinumber[]" id="upinumber" placeholder="{{ __('upi number') }}">
+                                    <input type="number" class="form-control" value="{{$number??''}}" min="0" name="upinumber[]" id="upinumber" placeholder="{{ __('upi number') }}">
                                 </div>
                                 <div class="col-1">
                                     <a href="javascript:void(0)"
@@ -180,9 +153,10 @@
                                     </a>
                                 </div>
                                 <div class="col-1">
-                                    <button type="button" class="btn btn-danger remove-upi-number-btn mx-4">-</button>
+                                    <button type="button" class="btn btn-danger remove-upi-number-btn btn-sm mx-4">-</button>
                                 </div>
                             </div>
+                         @endif
                         @endforeach
                     @endif
                 </div>
@@ -329,60 +303,6 @@
 </script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const numberfieldContainer = document.getElementById('input-number-field-container');
-        const addNumberfieldButton = document.querySelector('.add-number-field-btn');
-
-        addNumberfieldButton.addEventListener('click', function() {
-            const newRow = document.createElement('div');
-            newRow.classList.add('row', 'g-3', 'mt-2');
-            newRow.innerHTML = `
-                <div class="col-11">
-                    <input type="number" class="form-control" name="number[]" placeholder="{{ __('number') }}" required>
-                </div>
-                <div class="col-1">
-                    <button type="button" class="btn btn-danger remove-number-field-btn">-</button>
-                </div>
-            `;
-            numberfieldContainer.appendChild(newRow);
-
-            newRow.querySelector('.remove-number-field-btn').addEventListener('click', function() {
-                newRow.remove();
-            });
-        });
-
-        document.querySelectorAll('.remove-number-field-btn').forEach(button => {
-            button.addEventListener('click', function() {
-                button.closest('.row').remove();
-            });
-        });
-
-        // Contact Number Field
-        const numberContainer = document.getElementById('input-number-container');
-        const addNumberButton = document.querySelector('.add-number-btn');
-
-        addNumberButton.addEventListener('click', function() {
-            const newRow = document.createElement('div');
-            newRow.classList.add('row', 'g-3', 'mt-2');
-            newRow.innerHTML = `
-                <div class="col-11">
-                    <input type="number" class="form-control" name="contact_number[]" placeholder="{{ __('contact_number') }}" required>
-                </div>
-                <div class="col-1">
-                    <button type="button" class="btn btn-danger remove-number-btn">-</button>
-                </div>
-            `;
-            numberContainer.appendChild(newRow);
-
-            newRow.querySelector('.remove-number-btn').addEventListener('click', function() {
-                newRow.remove();
-            });
-        });
-        document.querySelectorAll('.remove-number-btn').forEach(button => {
-            button.addEventListener('click', function() {
-                button.closest('.row').remove();
-            });
-        });
-
         // City Field
         const cityContainer = document.getElementById('input-container');
         const addCityButton = document.querySelector('.add-city-btn');
@@ -391,10 +311,13 @@
             const newRow = document.createElement('div');
             newRow.classList.add('row', 'g-3', 'mt-2');
             newRow.innerHTML = `
-                <div class="col-10">
+                <div class="col-11">
                     <input type="text" class="form-control" name="city[]" placeholder="{{ __('City') }}" required>
                 </div>
-                <div class="col-2">
+                <div class="col-11">
+                 <input type="number" class="form-control" min="0" name="city_number[]" id="city_number" placeholder="{{ __('number') }}" required>
+                </div>
+                <div class="col-1">
                     <button type="button" class="btn btn-danger remove-city-btn">-</button>
                 </div>
             `;
@@ -418,10 +341,13 @@
             const newRow = document.createElement('div');
             newRow.classList.add('row', 'g-3', 'mt-2');
             newRow.innerHTML = `
-                <div class="col-md-10">
-                    <textarea name="address[]" class="form-control" required></textarea>
+                <div class="col-md-11">
+                    <textarea name="address[]" rows="1" class="form-control" placeholder="{{ __('address')}}" required></textarea>
                 </div>
-                <div class="col-2 text-end">
+                 <div class="col-11">
+                        <input type="number" class="form-control" min="0" name="address_number[]" id="address_number" placeholder="{{ __('number') }}" required>
+                </div>
+                <div class="col-1 text-end">
                     <button type="button" class="btn btn-danger remove-address-btn">-</button>
                 </div>
             `;
@@ -455,7 +381,7 @@
                         </a>
                     </div>
                     <div class="col-1">
-                        <button type="button" class="btn btn-danger remove-upi-number-btn mx-4">-</button>
+                        <button type="button" class="btn btn-danger remove-upi-number-btn btn-sm mx-4">-</button>
                     </div>
                 `;
                 upinumberContainer.appendChild(newRow);

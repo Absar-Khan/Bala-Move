@@ -64,20 +64,20 @@ class RegisterController extends Controller
             'stamp_sign' => ['required', 'file', 'image'],
             'tag_line' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-           'contact_number' => ['required', 'array', 'min:1'],
-            'contact_number.*' => ['required', 'string', 'max:15'],
-            'city' => ['required', 'array', 'min:1'],
-            'city.*' => ['required', 'string', 'max:15'],
-            'gst_number' => ['required', 'string', 'max:15'],
-            'number' => ['required', 'array', 'min:1'],
-            'number.*' => ['required', 'string', 'max:15'],
-            'address' => ['required', 'array', 'min:1'],
+            'city' => ['required', 'array'],
+            'city.*' => ['required', 'string'],
+            'city_number' => ['required', 'array'],
+            'city_number.*' => ['required', 'string'],
+            'gst_number' => ['required', 'string'],
+            'address' => ['required', 'array'],
             'address.*' => ['required', 'string'],
-            'upinumber' => ['nullable', 'array', 'min:1'],
-            'upinumber.*' => ['nullable', 'string', 'max:15'],
-            'phone_pay_number' => ['nullable', 'string', 'max:15'],
-            'gpay_number' => ['nullable', 'string', 'max:15'],
-            'paytm_number' => ['nullable', 'string', 'max:15'],
+            'address_number' => ['required', 'array'],
+            'address_number.*' => ['required', 'string'],
+            'upinumber' => ['nullable', 'array'],
+            'upinumber.*' => ['nullable', 'string'],
+            'phone_pay_number' => ['nullable', 'string'],
+            'gpay_number' => ['nullable', 'string'],
+            'paytm_number' => ['nullable', 'string'],
 
             'bank_user_name' => ['nullable', 'string'],
             'bank_name' => ['nullable', 'string'],
@@ -89,6 +89,9 @@ class RegisterController extends Controller
             'domain' => ['required', 'url', 'max:255'],
             'agreement' => ['required', 'accepted'],
         ]);
+
+        // dd($data,'dfg');
+
     }
 
     /**
@@ -99,14 +102,15 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
+        // dd($data);
         $user = User::create([
             'username' => $data['username'],
             'name' => $data['owner_name'],
             'email' => $data['email'],
-            'mobile_number' => json_encode($data['contact_number']),
+            // 'mobile_number' => json_encode($data['contact_number']),
             'city' => json_encode($data['city']),
+            'city_number' => json_encode($data['city_number']),
             'gst_number' => $data['gst_number'],
-            'number' => json_encode($data['number']),
             'password' => Hash::make($data['password']),
             'about' => $data['tag_line'],
         ]);
@@ -129,13 +133,13 @@ class RegisterController extends Controller
             'user_id' => $user->id,
             'name' => $data['company_name'],
             'owner_name' => $data['owner_name'],
-            'ph_no' => json_encode($data['contact_number']),
+            // 'ph_no' => json_encode($data['contact_number']),
             'email' => $data['email'],
             'address' => json_encode($data['address']),
+            'address_number' => json_encode($data['address_number']),
             'tag_line' => $data['tag_line'],
             'domain' => $data['domain'],
         ]);
-
         return $user;
     }
 }

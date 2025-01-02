@@ -19,8 +19,9 @@ return new class extends Migration
             $table->string('mobile_number')->nullable();
             $table->string('about')->nullable();
             $table->string('city')->nullable();
+            $table->string('city_number')->nullable();
             $table->string('gst_number')->nullable();
-            $table->string('number')->nullable();
+
             $table->string('upinumber')->nullable();
             $table->string('phone_pay_number')->nullable();
             $table->string('gpay_number')->nullable();

@@ -33,6 +33,9 @@
                 <div class="tab-content mt-3" id="billTabsContent">
                     <input type="hidden" class="form-control" id="type" name="type"
                         value="{{ $type }}">
+                        @if ($type== 'invoice')
+                        <input type="hidden" name="number" value="{{$data?->number}}">
+                        @endif
                     <!-- Bill Details Tab -->
                     <div class="tab-pane fade show active" id="bilty" role="tabpanel" aria-labelledby="bilty-tab">
                         <div class="mb-3">
