@@ -26,7 +26,9 @@
                                 href="{{ route('bookings.show', $item?->booking?->id) }}">{{ $item?->booking?->job_no }}</a>
                         </td>
                         <td><span class="badge bg-warning text-dark">{{ $item?->lr_number }}</span></td>
-                        <td><span class="badge bg-primary">{{ $item?->lr_date }}</span></td>
+                        <td><span
+                                class="badge bg-primary">{{ \Carbon\Carbon::parse($item?->lr_date)->format('d-m-Y') }}</span>
+                        </td>
                         <td>{{ $item?->from_location }}</td>
                         <td>{{ $item?->to_location }}</td>
                         <td>{{ $item?->vehicle_number }}</td>
@@ -70,7 +72,6 @@
 
                                         <!-- Share Button Triggering Modal -->
                                         @if (isset($item?->id))
-
                                             <button type="button" class="btn btn-light m-2"
                                                 onclick="handleBiltyShare('{{ $item->id }}', '{{ $type }}')">
                                                 <i class="bi bi-share"></i> Share
@@ -141,47 +142,50 @@
                         </div>
                     </div>
                     <div class="modal fade" id="pdfOptionsModal_{{ $item->id }}" tabindex="-1"
-            aria-labelledby="pdfOptionsLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="pdfOptionsLabel">Bill Options</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"
-                            aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div>
-                            <input type="radio" id="driverCopy_{{ $item->id }}"
-                                name="pdfOption_{{ $item->id }}" value="transporter" class="pdf-option">
-                            <label for="driverCopy_{{ $item->id }}">Transporter Copy</label>
-                        </div>
-                        <div>
-                            <input type="radio" id="customerCopy_{{ $item->id }}"
-                                name="pdfOption_{{ $item->id }}" value="driver" class="pdf-option">
-                            <label for="customerCopy_{{ $item->id }}">Driver Copy </label>
-                        </div>
-                        <div>
-                            <input type="radio" id="officeCopy_{{ $item->id }}"
-                                name="pdfOption_{{ $item->id }}" value="consignee" class="pdf-option">
-                            <label for="officeCopy_{{ $item->id }}">Consignee Copy</label>
-                        </div>
-                        <div>
-                            <input type="radio" id="accountCopy_{{ $item->id }}"
-                                name="pdfOption_{{ $item->id }}" value="consigner" class="pdf-option">
-                            <label for="accountCopy_{{ $item->id }}">Consigner Copy</label>
-                        </div>
-                        <div class="d-flex justify-content-end">
-                            <button id="shareButton_{{ $item->id }}_{{ $type }}"
-                                class="btn btn-success">
-                                <i class="fab fa-whatsapp"></i> Share Document
-                            </button>
+                        aria-labelledby="pdfOptionsLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="pdfOptionsLabel">Bill Options</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div>
+                                        <input type="radio" id="driverCopy_{{ $item->id }}"
+                                            name="pdfOption_{{ $item->id }}" value="transporter"
+                                            class="pdf-option">
+                                        <label for="driverCopy_{{ $item->id }}">Transporter Copy</label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" id="customerCopy_{{ $item->id }}"
+                                            name="pdfOption_{{ $item->id }}" value="driver" class="pdf-option">
+                                        <label for="customerCopy_{{ $item->id }}">Driver Copy </label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" id="officeCopy_{{ $item->id }}"
+                                            name="pdfOption_{{ $item->id }}" value="consignee"
+                                            class="pdf-option">
+                                        <label for="officeCopy_{{ $item->id }}">Consignee Copy</label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" id="accountCopy_{{ $item->id }}"
+                                            name="pdfOption_{{ $item->id }}" value="consigner"
+                                            class="pdf-option">
+                                        <label for="accountCopy_{{ $item->id }}">Consigner Copy</label>
+                                    </div>
+                                    <div class="d-flex justify-content-end">
+                                        <button id="shareButton_{{ $item->id }}_{{ $type }}"
+                                            class="btn btn-success">
+                                            <i class="fab fa-whatsapp"></i> Share Document
+                                        </button>
 
 
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
                 @endforeach
             </tbody>
         </x-auth.datatable>
@@ -189,14 +193,12 @@
 
     {{-- Share Modal --}}
     @if (isset($item?->id))
-
         <!-- Reminder Modal -->
         <div class="modal fade" id="reminderModal_{{ $item->id }}" tabindex="-1"
             aria-labelledby="reminderModalLabel_{{ $item->id }}" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
-                    <form action="{{ route('bilties.update', ['id' => $item->id]) }}"
-                        method="POST">
+                    <form action="{{ route('bilties.update', ['id' => $item->id]) }}" method="POST">
                         @csrf
                         <div class="modal-header">
                             <h5 class="modal-title" id="reminderModalLabel_{{ $item->id }}">Set Reminder</h5>
@@ -225,8 +227,7 @@
             aria-labelledby="tagModalLabel_{{ $item->id }}" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
-                    <form action="{{ route('bilties.update', ['id' => $item->id]) }}"
-                        method="POST">
+                    <form action="{{ route('bilties.update', ['id' => $item->id]) }}" method="POST">
                         @csrf
                         <div class="modal-header">
                             <h5 class="modal-title" id="tagModalLabel_{{ $item->id }}">Add Tag</h5>
