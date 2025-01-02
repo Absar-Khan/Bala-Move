@@ -6,6 +6,7 @@
                 <div class="col-md-6">
                     <x-auth.booking-list label="Job Number" existing="{{ $data?->booking_id }}" />
                 </div>
+                <input type="hidden" name="receipt_number" id="{{$data?->receipt_number}}">
                 <div class="col-md-6 mt-3">
                     <label for="name" class="form-label">Name</label>
                     <input type="text" class="form-control" id="name" name="name"

@@ -25,8 +25,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'email',
         'mobile_number',
         'city',
+        'city_number',
         'gst_number',
-        'number',
         'upinumber',
         'phone_pay_number',
         'gpay_number',
@@ -39,6 +39,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'about',
         'company_id',
         'password',
+
     ];
 
     /**

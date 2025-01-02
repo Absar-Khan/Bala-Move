@@ -9,14 +9,16 @@ class UserDto
     public ?string $username;
     public ?string $name;
     public ?string $email;
+    public ?string $domain;
     public ?array $mobile_number;
     public ?string $about;
     public ?string $password;
     public ?string $type;
     public ?string $company_id;
     public ?array $address;
+    public ?array $address_number;
     public ?array $city;
-    public ?array $number;
+    public ?array $city_number;
     public ?array $upinumber;
     public ?string $gst_number;
     public ?string $phone_pay_number;
@@ -39,6 +41,7 @@ class UserDto
         $this->username = isset($request['username']) ? $request['username'] : null;
         $this->name = isset($request['owner_name']) ? $request['owner_name'] : null;
         $this->email = isset($request['email']) ? $request['email'] : null;
+        $this->domain = isset($request['domain']) ? $request['domain'] : null;
         $this->mobile_number = isset($request['contact_number']) ? $request['contact_number'] : null;
         $this->about = isset($request['tag_line']) ? $request['tag_line'] : null;
         $this->password = isset($request['password']) ? $request['password'] : null;
@@ -46,9 +49,10 @@ class UserDto
         $this->company_id = isset($request['company_id']) ? $request['company_id'] : null;
         $this->file = isset(request()->file) ? request()->file : null;
         $this->address = isset($request['address']) ? $request['address'] : null;
+        $this->address_number = isset($request['address_number']) ? $request['address_number'] : null;
         $this->gst_number = isset($request['gst_number']) ? $request['gst_number'] : null;
-        $this->number = isset($request['number']) ? $request['number'] : null;
         $this->city = isset($request['city']) ? $request['city'] : null;
+        $this->city_number = isset($request['city_number']) ? $request['city_number'] : null;
         $this->upinumber = isset($request['upinumber']) ? $request['upinumber'] : null;
         $this->phone_pay_number = isset($request['phone_pay_number']) ? $request['phone_pay_number'] : null;
         $this->gpay_number = isset($request['gpay_number']) ? $request['gpay_number'] : null;
@@ -72,6 +76,7 @@ class UserDto
         $this->username == null ?: $data['username'] = $this->username;
         $this->name == null ?: $data['name'] = $this->name;
         $this->email == null ?: $data['email'] = $this->email;
+        $this->domain == null ?: $data['domain'] = $this->domain;
         $this->mobile_number == null ?: $data['mobile_number'] = $this->mobile_number;
         $this->about == null ?: $data['about'] = $this->about;
         $this->password == null ?: $data['password'] = Hash::make($this->password);
@@ -79,9 +84,10 @@ class UserDto
         $this->company_id == null ?: $data['company_id'] = $this->company_id;
         $this->file == null ?: $data['image'] = $this->file;
         $this->address == null ?: $data['address'] = $this->address;
+        $this->address_number == null ?: $data['address_number'] = $this->address_number;
         $this->gst_number == null ?: $data['gst_number'] = $this->gst_number;
-        $this->number == null ?: $data['number'] = $this->number;
         $this->city == null ?: $data['city'] = $this->city;
+        $this->city_number == null ?: $data['city_number'] = $this->city_number;
         $this->upinumber == null ?: $data['upinumber'] = $this->upinumber;
         $this->phone_pay_number == null ?: $data['phone_pay_number'] = $this->phone_pay_number;
         $this->gpay_number == null ?: $data['gpay_number'] = $this->gpay_number;

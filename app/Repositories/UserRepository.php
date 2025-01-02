@@ -196,7 +196,7 @@ class UserRepository
     public function update($id, UserDto $data)
     {
         $dataArray = $data->toArray();
-
+        // dd($dataArray);
         if (isset($dataArray['password'])) {
             $dataArray['password'] = Hash::make($dataArray['password']);
         }
@@ -217,7 +217,7 @@ class UserRepository
         }
 
         $dataResult->update($dataArray);
-        $dataResult->company()->update(['name' => $dataArray['name'],'address'=>$dataArray['address']]);
+        $dataResult->company()->update(['name' => $dataArray['name'],'address'=>$dataArray['address'],'domain'=>$dataArray['domain'],'address_number'=>$dataArray['address_number'],'tag_line'=>$dataArray['about']]);
         return $dataResult;
     }
 

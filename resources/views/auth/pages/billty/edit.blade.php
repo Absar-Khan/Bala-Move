@@ -60,7 +60,7 @@
                                     class="badge bg-warning text-dark">{{ $data?->lr_number }}</span>
                             </label>
                         </div>
-
+                        <input type="hidden" name="lr_number" value="{{$data?->lr_number}}">
                         <!-- LR Date -->
                         <div class="mb-3">
                             <label for="lrDate" class="form-label">LR Date</label>
