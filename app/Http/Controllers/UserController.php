@@ -59,8 +59,9 @@ class UserController extends Controller
             $this->_repo->update(Auth::id(), UserDto::fromRequest($request->validated()));
             return redirect()->route('myprofile')->with('success', 'Profile Updated succesfully');
         } catch (\Throwable $th) {
+            // dd($th);
             $message = $th->getMessage();
-            // dd($message);
+            // dd($th);
             if ($th instanceof NotFoundHttpException) {
                 return redirect()->route('myprofile')->with('error', $message);
             } else {

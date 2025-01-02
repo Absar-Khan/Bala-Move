@@ -19,6 +19,7 @@ class Company extends Model
         'ph_no',
         'email',
         'address',
+        'address_number',
         'tag_line',
         'domain',
         'status',
