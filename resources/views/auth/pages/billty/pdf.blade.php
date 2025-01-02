@@ -508,7 +508,7 @@
             }
         }
     @endphp
-    <div class="container" style="margin-bottom:15px;">
+    <div class="container" style="margin-bottom:10px;">
         <div class="row">
             <!-- Logo -->
             <div class="logo">
@@ -779,20 +779,24 @@
                 </div>
                 <!-- schedule -->
                 <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: px;">
-                    &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Freight&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;Freight&nbsp;&nbsp;&nbsp;
                 </div>
                 <div class="insurance-details">
-                    <!-- <div class="header" style="font-size: 11px; font-weight: normal;">Insurance</div> -->
-
                     <div class="checkbox-group">
-                        <input type="checkbox" id="consignor" name="gst_payable" checked>
-                        <label class="checkbox-label" for="consignor">To Pay</label>
-                        <input type="checkbox" id="consignee" name="gst_payable">
-                        <label class="checkbox-label" for="consignee">To be Paid</label>
-                        <input type="checkbox" id="consignee" name="gst_payable">
-                        <label class="checkbox-label" for="consignee">Paid</label>
+                        <input type="checkbox" id="consignor" name="gst_payable[]" value="{{ $data?->to_pay }}"
+                            @if ($data?->to_pay) checked @endif>
+                        <label class="checkbox-label" for="consignor">To Pay ({{ $data?->payable_at }})</label>
+
+                        <input type="checkbox" id="consignee" name="gst_payable[]" value="{{ $data?->payable_at }}"
+                            @if ($data?->payable_at) checked @endif>
+                        <label class="checkbox-label" for="consignee">To be Paid ({{ $data?->paid }})</label>
+{{--
+                        <input type="checkbox" id="paid" name="gst_payable[]" value="{{ $data?->paid }}"
+                            @if ($data?->paid) checked @endif>
+                        <label class="checkbox-label" for="paid">Paid ({{ $data?->to_pay }})</label> --}}
                     </div>
                 </div>
+
             </td>
 
         </tr>
@@ -870,7 +874,8 @@
         </tr>
         <tr>
             <td class="dobl_table_cell" rowspan="5">{{ $data?->goods_value }}</td>
-            <td class="dobl_table_cell" style="border-bottom:1px solid white !important;" rowspan="4"> {{ $data?->goods_description }}</td>
+            <td class="dobl_table_cell" style="border-bottom:1px solid white !important;" rowspan="4">
+                {{ $data?->goods_description }}</td>
             <td class="dobl_weight_subcell" style="width:3rem;">Actual</td>
             <td class="dobl_weight_subcell">Charged</td>
             <td class="dobl_details_row">Freight:</td>
@@ -883,24 +888,26 @@
             <td class="dobl_table_cell"> {{ $data?->loading }}</td>
         </tr>
         <tr>
-            <td class="dobl_table_cell" style="text-align:center;" colspan="2">Priave Mark</td>
+            <td class="dobl_table_cell" style="text-align:center;" colspan="2"><b>Priave Mark</b></td>
             <td class="dobl_details_row">Unloading:</td>
             <td class="dobl_table_cell">{{ $data?->unloading }}</td>
         </tr>
         <tr>
-            <td class="dobl_table_cell text-center" colspan="2" style="border-bottom: 1px solid white !important;">Private Mark backed</td>
+            <td class="dobl_table_cell text-center" colspan="2"
+                style="border-bottom: 1px solid white !important;">{{ $data?->private_marks }}</td>
             <td class="dobl_details_row">Packing:</td>
             <td class="dobl_table_cell">{{ $data?->packing }}</td>
         </tr>
         <tr>
             <td class="dobl_table_cell" style="border-top:1px solid white !important;"></td>
-            <td class="dobl_table_cell" style=" border-top:1px solid white !important; border-right:1px solid white; "></td>
+            <td class="dobl_table_cell"
+                style=" border-top:1px solid white !important; border-right:1px solid white; "></td>
             <td class="dobl_table_cell" style="border-left:1px solid white !important"></td>
             <td class="dobl_details_row">Others:</td>
             <td class="dobl_table_cell">{{ $data?->other_charges }}</td>
         </tr>
         <tr>
-            <td class="dobl_table_cell" colspan="4"><b>Notes:</b></td>
+            <td class="dobl_table_cell" colspan="4"><b>NOTE:</b>{{ ' ' . $data?->note }}</td>
             <td class="dobl_details_row">GST:</td>
             <td class="dobl_table_cell">{{ $data?->gst_charge }}</td>
 
@@ -930,17 +937,69 @@
             <th class="col-totall" style="text-align:left;">Total</th>
         </tr>
         <tr>
-            <td class="col-goods-values">{{ $data?->goods_value }}</td>
+            <td class="col-goods-values">{{ $data?->goods_value }} </td>
             <td class="col-invoice-number">{{ $data?->invoice_number }}</td>
             <td class="col-datee"> {{ $data?->date }}</td>
-            <td> <span style="float:right;margin-top:-20px;margin-right:0px;">{{ $total }} {{ $totalInWords }}
-                    rupees</span></td>
+            <td>
+                <span style="float:right; margin-top:-20px; margin-right:0px;">
+                    {{ $total }}
+                    <small style="color: #666;">({{ $totalInWords }} rupees)</small>
+                </span>
+            </td>
         </tr>
 
+
+
     </table>
-    <div class="table-end-content" style="margin-top:12px;">
+
+    <div class="table-end-content" style="margin-top:0px;">
+        <table style="width: 100%; border-collapse: collapse; text-align: center;">
+            <tr>
+                <td
+                    style="width: 200px; height: 10px !important; border: 2px dashed #000000; border-radius: 8px; background-color: #ffffff; ">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <!-- Left Content -->
+                        <div style="text-align: left;">
+                            <div class="custom-stamp-title"
+                                style="font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #333;">
+                                Stamp
+                            </div>
+
+                        </div>
+                        <!-- Right Content -->
+                        <div>
+                            <img src="path-to-your-image.png" alt="Image"
+                                style="width: 30px; height: 30px; margin-left: 10px;">
+                        </div>
+                    </div>
+                </td>
+                <td
+                    style="width: 200px; height: 10px !important; border: 2px dashed #000000; border-radius: 8px; background-color: #ffffff; padding: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <!-- Left Content -->
+                        <div style="text-align: left;">
+                            <div class="custom-stamp-title"
+                                style="font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #333;">
+                                Sign
+                            </div>
+
+                        </div>
+                        <div>
+                            <img src="path-to-your-image.png" alt="Image"
+                                style="width: 30px; height: 30px; margin-left: 10px;">
+                        </div>
+                    </div>
+                </td>
+            </tr>
+
+
+
+        </table>
         <x-footer />
     </div>
+
+
+
 
 </body>
 
