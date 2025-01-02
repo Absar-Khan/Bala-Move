@@ -47,7 +47,7 @@
                         <td>{{ $item?->created_at?->format('d-m-Y') }}</td>
                         <td>{{ $item?->mobile }}</td>
                         <td>{{ $item?->moving_date }}</td>
-                        <td>N/A</td>
+                        <td>{{$item?->total}}</td>
                         <td>{{ $item?->from_name }}</td>
                         <td>{{ $item?->to_name }}</td>
                         {{-- @if ($type == 'invoice')

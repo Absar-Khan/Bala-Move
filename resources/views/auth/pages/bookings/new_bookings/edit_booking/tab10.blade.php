@@ -46,8 +46,8 @@
                     </div>
                     <div class="col">
                         @if ($particular == 'Insurance')
-                            <input type="number" class="form-control" name="amounts[]"
-                                value="{{ $data->amounts[$key] }}" readonly>
+                            <input type="text" class="form-control" name="amounts[]"
+                                value="{{ $data->amounts[$key] }}" >
                         @elseif ($particular == 'Total')
 
 
@@ -58,7 +58,7 @@
                     <div class="col">
                         @if ($particular == 'Insurance')
                             <input type="number" class="form-control" name="units[]"
-                                value="{{ $data->units[$key] ?? '' }}" readonly>
+                                value="{{ $data->units[$key] ?? '' }}" >
                         @elseif ($particular == 'Total')
 
                             <input type="number" class="form-control" id="total_units" name="units[]"

@@ -45,8 +45,7 @@
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="invoice-tab" data-bs-toggle="tab" data-bs-target="#invoice"
-                            type="button" role="tab" aria-controls="invoice"
-                            aria-selected="false">Invoice</button>
+                            type="button" role="tab" aria-controls="invoice" aria-selected="false">Invoice</button>
                     </li>
                 </ul>
 
@@ -60,13 +59,17 @@
                                     class="badge bg-warning text-dark">{{ $data?->lr_number }}</span>
                             </label>
                         </div>
+
                         <input type="hidden" name="lr_number" value="{{$data?->lr_number}}">
                         <!-- LR Date -->
+
                         <div class="mb-3">
                             <label for="lrDate" class="form-label">LR Date</label>
                             <input type="date" class="form-control" id="lrDate" name="lr_date"
-                                value="{{ $data?->lr_date }}"  onclick="this.showPicker()">
+                                value="{{ $data->lr_date ? \Carbon\Carbon::parse($data->lr_date)->format('Y-m-d') : '' }}"
+                                onclick="this.showPicker()">
                         </div>
+
 
                         <!-- From Location -->
                         <div class="mb-3">
@@ -85,7 +88,7 @@
                         <!-- Vehicle Number -->
                         <div class="mb-3">
                             <label for="vehicleNumber" class="form-label">Vehicle Number</label>
-                            <input type="text" class="form-control" id="vehicleNumber" name="vehicle_number"
+                            <input type="text" class="form-control" id="vehicle_number" name="vehicle_number"
                                 value="{{ $data?->vehicle_number }}">
                         </div>
 
@@ -304,26 +307,28 @@
                         </div>
                         <div class="mb-3">
                             <label for="packing" class="form-label">Packing</label>
-                            <input type="text" class="form-control" id="packing" name="packing"
+                            <input type="number" class="form-control" id="packing" name="packing"
                                 value="{{ $data?->packing }}">
                         </div>
                         <div class="mb-3">
                             <label for="loading" class="form-label">Loading</label>
-                            <input type="text" class="form-control" id="loading" name="loading"
+                            <input type="number" class="form-control" id="loading" name="loading"
                                 value="{{ $data?->loading }}">
                         </div>
                         <div class="mb-3">
                             <label for="unloading" class="form-label">Unloading</label>
-                            <input type="text" class="form-control" id="unloading" name="unloading"
+                            <input type="number" class="form-control" id="unloading" name="unloading"
                                 value="{{ $data?->unloading }}">
                         </div>
                         <div class="mb-3">
                             <label for="otherCharges" class="form-label"> ST Charge</label>
-                            <input type="number" class="form-control" value="{{ $data?->st_charge }}" id="STCharge" name="st_charge">
+                            <input type="number" class="form-control" value="{{ $data?->st_charge }}"
+                                id="STCharge" name="st_charge">
                         </div>
                         <div class="mb-3">
                             <label for="otherCharges" class="form-label">GST Charge</label>
-                            <input type="number" class="form-control" value="{{ $data?->gst_charge }}" id="GSTCharge" name="gst_charge">
+                            <input type="number" class="form-control" value="{{ $data?->gst_charge }}"
+                                id="GSTCharge" name="gst_charge">
                         </div>
                         <div class="mb-3">
                             <label for="otherCharges" class="form-label">Other Charges</label>
@@ -353,15 +358,18 @@
                     <div class="tab-pane fade" id="invoice" role="tabpanel" aria-labelledby="payments-tab">
                         <div class="mb-3">
                             <label for="freight" class="form-label">Invoice Number</label>
-                            <input type="number" min="0" class="form-control" id="freight" value="{{$data?->invoice_number}}" name="invoice_number">
+                            <input type="number" min="0" class="form-control" id="freight"
+                                value="{{ $data?->invoice_number }}" name="invoice_number">
                         </div>
                         <div class="mb-3">
                             <label for="freight" class="form-label">Goods Value</label>
-                            <input type="number" min="0" class="form-control" id="freight" value="{{$data?->goods_value}}" name="goods_value">
+                            <input type="number" min="0" class="form-control" id="freight"
+                                value="{{ $data?->goods_value }}" name="goods_value">
                         </div>
                         <div class="mb-3">
                             <label for="freight" class="form-label">Date</label>
-                            <input type="date"  class="form-control" id="freight" value="{{$data?->date}}" name="date">
+                            <input type="date" class="form-control" id="freight" value="{{ $data?->date }}"
+                                name="date">
                         </div>
                     </div>
 

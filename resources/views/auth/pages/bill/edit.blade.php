@@ -40,9 +40,11 @@
                     <div class="tab-pane fade show active" id="bilty" role="tabpanel" aria-labelledby="bilty-tab">
                         <div class="mb-3">
                             <label for="date" class="form-label">Date</label>
-                            <input type="date" value="{{ $data?->date }}" class="form-control" id="date"
-                                name="date" onclick="this.showPicker()">
+                            <input type="date"
+                                value="{{ old('date', \Carbon\Carbon::parse($data?->date)->format('Y-m-d')) }}"
+                                class="form-control" id="date" name="date" onclick="this.showPicker()">
                         </div>
+
                         <div class="mb-3">
                             <label for="billNumber" class="form-label">Bill Number</label>
                             @if ($type == 'bill')
@@ -84,9 +86,11 @@
 
                         <div class="mb-3">
                             <label for="movingDate" class="form-label">Moving date</label>
-                            <input type="date" value="{{ $data?->moving_date }}" class="form-control"
-                                id="movingDate" name="moving_date" onclick="this.showPicker()">
+                            <input type="date"
+                                value="{{ old('moving_date', \Carbon\Carbon::parse($data?->moving_date)->format('Y-m-d')) }}"
+                                class="form-control" id="movingDate" name="moving_date" onclick="this.showPicker()">
                         </div>
+
                     </div>
 
                     <!-- From Details Tab -->
@@ -125,7 +129,8 @@
                                 <div class="d-flex align-items-center">
                                     <div class="col-md-6 me-3">
                                         <label class="form-label">Include/Exclude/Hide</label>
-                                        <select class="form-select freight-visibility" id="freight_visibility" name="freight_visibility">
+                                        <select class="form-select freight-visibility" id="freight_visibility"
+                                            name="freight_visibility">
                                             <option value="" disabled
                                                 {{ !$data?->freight_visibility ? 'selected' : '' }}>
                                                 {{ __('Select Option') }}</option>
@@ -404,9 +409,11 @@
                                                         {{ !$data?->freight_visibility ? 'selected' : '' }}>
                                                         {{ __('Select Option') }}</option>
                                                     <option value="0"
-                                                        {{ $data?->gst_percentage == '0' ? 'selected' : '' }}>0%</option>
+                                                        {{ $data?->gst_percentage == '0' ? 'selected' : '' }}>0%
+                                                    </option>
                                                     <option value="5"
-                                                        {{ $data?->gst_percentage == '5' ? 'selected' : '' }}>5%</option>
+                                                        {{ $data?->gst_percentage == '5' ? 'selected' : '' }}>5%
+                                                    </option>
                                                     <option value="12"
                                                         {{ $data?->gst_percentage == '12' ? 'selected' : '' }}>12%
                                                     </option>
@@ -455,7 +462,7 @@
     </x-auth.card>
 </x-layouts.auth>
 <script>
-        function toggleInput(selectId, inputId) {
+    function toggleInput(selectId, inputId) {
         var selectElement = document.getElementById(selectId);
         var inputElement = document.getElementById(inputId);
 
@@ -478,15 +485,38 @@
     }
 
     function initializeToggle() {
-        const fieldMappings = [
-            { select: 'freight_visibility', input: 'freight_value' },
-            { select: 'packing_visibility', input: 'packing_value' },
-            { select: 'loading_visibility', input: 'loading_value' },
-            { select: 'unloading_visibility', input: 'unloading_value' },
-            { select: 'unpacking_visibility', input: 'unpacking_value' },
-            { select: 'insurance_visibility', input: 'insurance_value' },
-            { select: 'car_visibility', input: 'car_value' },
-            { select: 'storage_visibility', input: 'storage_value' }
+        const fieldMappings = [{
+                select: 'freight_visibility',
+                input: 'freight_value'
+            },
+            {
+                select: 'packing_visibility',
+                input: 'packing_value'
+            },
+            {
+                select: 'loading_visibility',
+                input: 'loading_value'
+            },
+            {
+                select: 'unloading_visibility',
+                input: 'unloading_value'
+            },
+            {
+                select: 'unpacking_visibility',
+                input: 'unpacking_value'
+            },
+            {
+                select: 'insurance_visibility',
+                input: 'insurance_value'
+            },
+            {
+                select: 'car_visibility',
+                input: 'car_value'
+            },
+            {
+                select: 'storage_visibility',
+                input: 'storage_value'
+            }
 
         ];
 
@@ -495,7 +525,7 @@
 
             var selectElement = document.getElementById(field.select);
             if (selectElement) {
-                selectElement.addEventListener('change', function () {
+                selectElement.addEventListener('change', function() {
                     toggleInput(field.select, field.input);
                 });
             }
@@ -503,5 +533,4 @@
     }
 
     window.addEventListener('DOMContentLoaded', initializeToggle);
-
 </script>

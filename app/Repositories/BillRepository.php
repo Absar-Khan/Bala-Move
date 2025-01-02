@@ -39,15 +39,40 @@ class BillRepository
      */
     public function store(BillDto $data)
     {
-        $dataArray = $data->toArray();
+        $freight = $data->freight_value ?? 0;
+        $packing = $data->packing_value ?? 0;
+        $loading = $data->loading_value ?? 0;
+        $unloading = $data->unloading_value ?? 0;
+        $unpacking = $data->unpacking_value ?? 0;
+        $insurance = $data->insurance_value ?? 0;
+        $storage = $data->storage_value ?? 0;
+        $car = $data->car_value ?? 0;
 
+        $subtotal = $freight + $packing + $loading + $unloading + $unpacking + $insurance + $storage + $car;
+
+        $gstPercentage = $data->gst_percentage ?? 0;
+        $gstAmount = ($subtotal * $gstPercentage) / 100;
+
+        $total = $subtotal;
+
+        if ($data->gst_visibility === 'exclude') {
+            $total = $subtotal + $gstAmount;
+        } elseif ($data->gst_visibility === 'include') {
+            $subtotal = $subtotal;
+        } else {
+            $total = $subtotal;
+        }
+
+        $dataArray = $data->toArray();
+        $dataArray['subtotal'] = $subtotal;
+        $dataArray['total'] = $total;
 
         $dataResult = $this->add($this->_model, $dataArray);
 
-
-
         return $dataResult;
     }
+
+
 
     /**
      * Display the specified resource.
@@ -60,11 +85,40 @@ class BillRepository
     /**
      * Update the specified resource in storage.
      */
+    /**
+     * Update the specified resource in storage.
+     */
     public function update($id, BillDto $data)
     {
         $result = $this->checkRecord($id);
 
+        $freight = $data->freight_value ?? 0;
+        $packing = $data->packing_value ?? 0;
+        $loading = $data->loading_value ?? 0;
+        $unloading = $data->unloading_value ?? 0;
+        $unpacking = $data->unpacking_value ?? 0;
+        $insurance = $data->insurance_value ?? 0;
+        $storage = $data->storage_value ?? 0;
+        $car = $data->car_value ?? 0;
+
+        $subtotal = $freight + $packing + $loading + $unloading + $unpacking + $insurance + $storage + $car;
+
+        $gstPercentage = $data->gst_percentage ?? 0;
+        $gstAmount = ($subtotal * $gstPercentage) / 100;
+
+        $total = $subtotal;
+
+        if ($data->gst_visibility === 'exclude') {
+            $total = $subtotal + $gstAmount;
+        } elseif ($data->gst_visibility === 'include') {
+            $subtotal = $subtotal;
+        } else {
+            $total = $subtotal;
+        }
+
         $dataArray = $data->toArray();
+        $dataArray['subtotal'] = $subtotal;
+        $dataArray['total'] = $total;
 
         $updateData = [];
 
@@ -78,14 +132,15 @@ class BillRepository
             $updateData['tag'] = $data->tag;
         }
 
-        if (!empty($updateData) && count($updateData) < count($dataArray)) {
-            $result->update($updateData);
-            return $result;
-        }
+        $updateData = array_merge($dataArray, $updateData);
 
-        $result->update($dataArray);
+        $result->update($updateData);
+
         return $result;
     }
+
+
+
 
     /**
      * Remove the specified resource from storage.

@@ -62,7 +62,6 @@ class BiltyRepository
     public function update($id, BiltyDto $data)
     {
         $result = $this->checkRecord($id);
-
         $dataArray = $data->toArray();
 
         $updateData = [];

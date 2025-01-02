@@ -71,10 +71,10 @@ class Bilty extends Model
         'reminder',
         'tag'
     ];
-    public function getLrDateAttribute()
-    {
-        return DateFormatHelper::format($this->created_at);
-    }
+    // public function getLrDateAttribute()
+    // {
+    //     return DateFormatHelper::format($this->lr_date);
+    // }
     public function booking()
     {
         return $this->belongsTo(Booking::class, 'booking_id');
