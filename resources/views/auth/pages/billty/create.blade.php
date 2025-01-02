@@ -55,12 +55,14 @@
                             aria-labelledby="bilty-tab">
                             <div class="mb-3">
                                 <label for="lrNumber" class="form-label fs  fw-semibold">
-                                    LR/Consignment No: <span class="badge bg-warning text-dark">{{ $lr_number }}</span>
+                                    LR/Consignment No: <span
+                                        class="badge bg-warning text-dark">{{ $lr_number }}</span>
                                 </label>
                             </div>
                             <div class="mb-3">
                                 <label for="lrDate" class="form-label">LR Date</label>
-                                <input type="date" class="form-control" id="lrDate" name="lr_date"  onclick="this.showPicker()">
+                                <input type="date" class="form-control" id="lrDate" name="lr_date"
+                                    value="{{ now()->toDateString() }}" onclick="this.showPicker()">
                             </div>
                             <div class="mb-3">
                                 <label for="fromLocation" class="form-label">From</label>
@@ -72,7 +74,8 @@
                             </div>
                             <div class="mb-3">
                                 <label for="vehicleNumber" class="form-label">Vehicle Number</label>
-                                <input type="text" class="form-control" id="vehicleNumber" name="vehicle_number">
+                                <input type="text" class="form-control" id="vehicle_number"
+                                    name="vehicle_number">
                             </div>
                             <div class="mb-3">
                                 <label for="mobileNumber" class="form-label">Mobile Number</label>
@@ -91,12 +94,14 @@
                         <div class="tab-pane fade" id="consignor" role="tabpanel" aria-labelledby="consignor-tab">
                             <div class="mb-3">
                                 <label for="consignorName" class="form-label">Consignor Name</label>
-                                <select class="form-select" id="consignorName" name="consignor_name">
+                                <input type="text" class="form-control" id="consignor_name"
+                                    name="consignor_name">
+                                {{-- <select class="form-select" id="consignorName" name="consignor_name">
 
                                     @foreach (auth()->user()?->company?->employee as $employee)
                                             <option value="{{ $employee->id }}">{{ $employee->name }}</option>
                                         @endforeach
-                                </select>
+                                </select> --}}
                             </div>
                             <div class="mb-3">
                                 <label for="consignorPincode" class="form-label">Consignor Pincode</label>
@@ -104,14 +109,14 @@
                                     name="consignor_pincode">
                             </div>
                             <div class="mb-3">
-                                    <label for="consignorAddress" class="form-label">Consignor Address</label>
-                                    <textarea class="form-control" id="consignorAddress" name="consignor_address" ></textarea>
-                                </div>
+                                <label for="consignorAddress" class="form-label">Consignor Address</label>
+                                <textarea class="form-control" id="from_address" name="consignor_address"></textarea>
+                            </div>
                             <div class="mb-3">
-                                    <label for="consignorMobile" class="form-label">Mobile Number</label>
-                                    <input type="text" class="form-control" id="consignorMobile"
-                                        name="consignor_mobile" >
-                                </div>
+                                <label for="consignorMobile" class="form-label">Mobile Number</label>
+                                <input type="text" class="form-control" id="consignor_mobile_number"
+                                    name="consignor_mobile">
+                            </div>
                             <div class="mb-3">
                                 <label for="consignorGst" class="form-label">Consignor GST Number</label>
                                 <input type="text" class="form-control" id="consignorGst" name="consignor_gst">
@@ -122,7 +127,8 @@
                         <div class="tab-pane fade" id="consignee" role="tabpanel" aria-labelledby="consignee-tab">
                             <div class="mb-3">
                                 <label for="consigneeName" class="form-label">Consignee Name</label>
-                                <input type="text" class="form-control" id="consigneeName" name="consignee_name">
+                                <input type="text" class="form-control" id="consignee_name"
+                                    name="consignee_name">
                             </div>
                             <div class="mb-3">
                                 <label for="consigneePincode" class="form-label">Consignee Pincode</label>
@@ -131,7 +137,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="consigneeAddress" class="form-label">Consignee Address</label>
-                                <textarea class="form-control" id="consigneeAddress" name="consignee_address"></textarea>
+                                <textarea class="form-control" id="consignee_to_address" name="consignee_address"></textarea>
                             </div>
                             {{-- <div class="mb-3">
                                 <label for="consigneeCity" class="form-label">City</label>
@@ -139,7 +145,7 @@
                             </div> --}}
                             <div class="mb-3">
                                 <label for="consigneeMobile" class="form-label">Mobile Number</label>
-                                <input type="text" class="form-control" id="consigneeMobile"
+                                <input type="text" class="form-control" id="consignee_mobile_number"
                                     name="consignee_mobile">
                             </div>
                             <div class="mb-3">
@@ -153,12 +159,13 @@
                             aria-labelledby="goods-details-tab">
                             <div class="mb-3">
                                 <label for="goodsDescription" class="form-label">Description</label>
-                                <textarea class="form-control" id="goodsDescription" name="goods_description"></textarea>
+                                <textarea class="form-control" id="goodsDescription" name="goods_description">{{ old('goods_description', $data->goods_description ?? 'Old and used household goods. Not for sale. For personal use only') }}</textarea>
                             </div>
+
                             <div class="mb-3">
 
                                 <label for="actualWeight" class="form-label">Number</label>
-                                <input type="number" class="form-control" id="actualWeight" name="number">
+                                <input type="text" class="form-control" id="actualWeight" name="number">
                             </div>
                             <div class="mb-3">
                                 <label for="actualWeight" class="form-label">Actual Weight</label>
@@ -203,7 +210,8 @@
                             </div>
                             <div class="mb-3">
                                 <label for="policyDate" class="form-label">Policy Date</label>
-                                <input type="date" class="form-control" id="policyDate" name="policy_date" onclick="this.showPicker()">
+                                <input type="date" class="form-control" id="policyDate" name="policy_date"
+                                    onclick="this.showPicker()">
                             </div>
                             <div class="mb-3">
                                 <label for="insuranceAmount" class="form-label">Insurance Amount</label>
@@ -295,11 +303,13 @@
                         <div class="tab-pane fade" id="invoice" role="tabpanel" aria-labelledby="payments-tab">
                             <div class="mb-3">
                                 <label for="freight" class="form-label">Invoice Number</label>
-                                <input type="number" min="0" class="form-control" id="freight" name="invoice_number">
+                                <input type="number" min="0" class="form-control" id="freight"
+                                    name="invoice_number">
                             </div>
                             <div class="mb-3">
                                 <label for="freight" class="form-label">Goods Value</label>
-                                <input type="number" min="0" class="form-control" id="freight" name="goods_value">
+                                <input type="number" min="0" class="form-control" id="freight"
+                                    name="goods_value">
                             </div>
                             <div class="mb-3">
                                 <label for="freight" class="form-label">Date</label>
@@ -316,7 +326,7 @@
             {{-- <x-auth.input-button btn-class="mb-3 btn-primary" btn-type="submit" btn-value="{{ __('Save') }}" /> --}}
             <div class="d-flex justify-content-end mb-3">
                 <button type="button" class="btn btn-primary me-2" id="previousBtn">Previous</button>
-                <button type="button" class="btn btn-primary me-2"  id="nextBtn" >Next</button>
+                <button type="button" class="btn btn-primary me-2" id="nextBtn">Next</button>
                 <button type="submit" class="btn btn-success d-none" id="saveBtn">Save</button>
             </div>
         </x-auth.form>

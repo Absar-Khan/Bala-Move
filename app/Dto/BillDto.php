@@ -39,6 +39,8 @@ class BillDto
     public ?string $gst_percentage;
     public ?string $remarks;
     public ?string $payment_type;
+    public ?string $subtotal;
+    public ?string $total;
     public ?string $status;
     public ?string $reminder;
     public ?string $note;
@@ -86,6 +88,8 @@ class BillDto
         $this->gst_percentage = $request['gst_percentage'] ?? null;
         $this->remarks = $request['remarks'] ?? null;
         $this->payment_type = $request['payment_type'] ?? null;
+        $this->total = $request['total'] ?? null;
+        $this->subtotal = $request['subtotal'] ?? null;
         $this->reminder = isset($request['reminder']) ? $request['reminder'] : null;
         $this->note = isset($request['note']) ? $request['note'] : null;
         $this->tag = isset($request['tag']) ? $request['tag'] : null;
@@ -134,6 +138,8 @@ class BillDto
             'gst_percentage' => $this->gst_percentage,
             'remarks' => $this->remarks,
             'payment_type' => $this->payment_type,
+            'subtotal' => $this->subtotal,
+            'total' => $this->total,
             'reminder' => $this->reminder ? \Carbon\Carbon::createFromFormat('d-m-Y', $this->reminder)->format('Y-m-d') : null,
             'note' => $this->note,
             'tag' => $this->tag,

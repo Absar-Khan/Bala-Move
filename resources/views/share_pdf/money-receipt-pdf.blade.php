@@ -160,7 +160,7 @@
                 $amountInWords = $formatter->format($data->payment_amount);
             @endphp
             <div class="info">
-                <p><strong>Amount:</strong> {{ $data?->payment_amount . ' ' . '(' . $amountInWords . ')' }}</p>
+                <p><strong>Amount:</strong> {{ $data?->payment_amount . ' ' . '(' . $amountInWords . ' rupees)' }}</p>
             </div>
 
             <div class="row info">

@@ -140,7 +140,7 @@
             }
         }
         if ($data) {
-$signaturePath = $data?->booking?->user->profile();
+            $signaturePath = $data?->booking?->user->profile();
             if (filter_var($signaturePath, FILTER_VALIDATE_URL)) {
                 try {
                     $signatureContent = file_get_contents($signaturePath); // Fetch the content from the URL
@@ -177,6 +177,14 @@ $signaturePath = $data?->booking?->user->profile();
                             <span class="blank-line">{{ $data?->name }}</span>
                         </td>
                         <td style="padding-top: 7px; padding-bottom: 8px;">&nbsp;</td>
+
+                    </tr>
+                    <tr>
+                        <td class="no-border11" style="padding-top: 3px; padding-bottom: 8px; border: none;">
+                            <strong>C/O:</strong>
+                            <span class="blank-line">{{ $data?->co }}</span>
+                        </td>
+                        <td style="padding-top: 7px; padding-bottom: 8px; border: none; ">&nbsp;</td>
                     </tr>
                     <tr>
                         <td class="no-border11" style="padding-top: 7px; padding-bottom: 8px;">
@@ -192,25 +200,27 @@ $signaturePath = $data?->booking?->user->profile();
                         @endif
                     </tr>
 
-                    <tr>
-                        <td class="no-border" style="padding-top: 5px; padding-bottom: 13px;">
+                    <tr style="border:4px solid white !important;">
+                        <td class="no-border"
+                            style="padding-top: 5px; padding-bottom: 13px; border-right: 4px solid white;">
                             <strong>Vehicle No:</strong>
                             <span class="blank-line">{{ $data?->vehicle_number }}</span>
                         </td>
 
-                        <td class="no-border" style="padding-top: 5px; padding-bottom: 13px;">
+                        <td class="no-border"
+                            style="padding-top: 5px; padding-bottom: 13px; border-left:4px solid white !important;">
                             <strong>Moving Date:</strong>
                             <span class="blank-line">{{ $data?->moving_date }}</span>
                         </td>
                     </tr>
 
-                    <tr>
+                    {{-- <tr>
                         <td class="no-border11" style="padding-top: 3px; padding-bottom: 8px; border: none;">
                             <strong>C/O:</strong>
                             <span class="blank-line">{{ $data?->co }}</span>
                         </td>
                         <td style="padding-top: 7px; padding-bottom: 8px; border: none; ">&nbsp;</td>
-                    </tr>
+                    </tr> --}}
 
 
 
@@ -513,57 +523,41 @@ $signaturePath = $data?->booking?->user->profile();
                                     </tr>
                                 @endif
 
-                                <!-- Sub Total -->
                                 @php
-                                    $freight = $data?->freight_value ?? 0;
-                                    $packing = $data?->packing_value ?? 0;
-                                    $loading = $data?->loading_value ?? 0;
-                                    $unloading = $data?->unloading_value ?? 0;
-                                    $unpacking = $data?->unpacking_value ?? 0;
-                                    $insurance = $data?->insurance_value ?? 0;
-                                    $storage = $data?->storage_value ?? 0;
-                                    $car = $data?->car_value ?? 0;
-                                    $subtotal =
-                                        $freight +
-                                        $packing +
-                                        $loading +
-                                        $unloading +
-                                        $unpacking +
-                                        $insurance +
-                                        $storage +
-                                        $car;
-                                    // dd($subtotal);
-                                    $percentage = ($data?->gst_percentage ?? 0) / 100;
-                                    $gstPercentage = $data?->gst_percentage ?? 0;
-                                    $gstAmount = ($subtotal * $gstPercentage) / 100;
-                                    $total = $subtotal + $gstAmount;
-                                    $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
-                                    $subtotalInWords = $formatter->format($subtotal);
-                                    $totalInWords = $formatter->format($total);
-                                @endphp
 
-                                <!-- Sub Total -->
+                                    $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
+                                    $subtotalInWords = $formatter->format($data?->subtotal);
+                                    $totalInWords = $formatter->format($data?->total);
+                                @endphp
                                 <tr>
                                     <td class="column"
-                                        style="padding-top: 9px; padding-bottom: 9px; text-align: left;">
+                                        style="padding: 10px; border: 1px solid #000000; text-align: left; font-family: Arial, sans-serif;">
                                         <strong>Sub Total:</strong>
                                     </td>
                                     <td class="column"
-                                        style="text-align: center; padding-top: 9px; padding-bottom: 9px;">
-                                        <strong>{{ $subtotal }} {{ '(' . $subtotalInWords . ' only)' }}</strong>
+                                        style="padding: 10px; border: 1px solid #000000; text-align: center; font-family: DejaVu Sans, sans-serif;">
+                                        <strong>
+                                            <span style="font-size: 1.2em; color: #555;">₹</span>
+                                            {{ number_format($data?->subtotal, 2) }}
+                                            <br>
+                                            <span style="font-size: 0.9em; color: #888;">({{ $subtotalInWords }}
+                                                rupees)</span>
+                                        </strong>
                                     </td>
                                 </tr>
-
-                                <!-- GST Number -->
-                                @if ($data?->gst_number)
+                                @if ($data?->gst_visibility)
                                     <tr>
                                         <td class="column">
-                                            GST Number:
+                                            GST :
                                         </td>
                                         <td class="right-align">
-                                            <!-- Empty cell for layout -->
-                                            {{ $data?->gst_number }}
+                                            @if ($data?->gst_visibility === 'include')
+                                                <span style="color: green; font-weight: bold;">Include</span>
+                                            @else
+                                                <span style="color: red; font-weight: bold;">Extra</span>
+                                            @endif
                                         </td>
+
                                     </tr>
                                 @endif
                                 @if ($data?->storage_gst_type)
@@ -587,7 +581,7 @@ $signaturePath = $data?->booking?->user->profile();
                                         </td>
                                         <td class="right-align">
                                             @if ($data?->gst_percentage)
-                                                <span>{{ $percentage }}</span>
+                                                <span>{{ $data?->gst_percentage / 100 }}</span>
                                             @endif
                                         </td>
                                     </tr>
@@ -597,15 +591,20 @@ $signaturePath = $data?->booking?->user->profile();
                                 <!-- Total -->
                                 <tr>
                                     <td class="column"
-                                        style="text-align: left; padding-top: 9px; padding-bottom: 9px;">
+                                        style="padding: 10px; border: 1px solid #000000; text-align: left; font-family: Arial, sans-serif;">
                                         <strong>Total:</strong>
                                     </td>
                                     <td class="column"
-                                        style="text-align: center; padding-top: 9px; padding-bottom: 9px;">
-                                        <strong>{{ $total }} {{ '(' . $totalInWords . ' only)' }}</strong>
+                                        style="padding: 10px; border: 1px solid #000000; text-align: center; font-family: DejaVu Sans, sans-serif;">
+                                        <strong>
+                                            <span style="font-size: 1.2em; color: #000000;">₹</span>
+                                            {{ number_format($data->total, 2) }}
+                                            <br>
+                                            <span style="font-size: 0.9em; color: #888;">({{ $totalInWords }}
+                                                rupees)</span>
+                                        </strong>
                                     </td>
                                 </tr>
-
                             </table>
 
 
@@ -664,10 +663,10 @@ $signaturePath = $data?->booking?->user->profile();
                     border-left: none; margin-top: 15px;
                     border-right: none;">
                             &nbsp;
-                            @if ($type == 'invoice')
-                                <strong>Remark:</strong>
-                                {{ $data?->remarks }}
-                            @endif
+
+                            <strong>Remark:</strong>
+                            {{ $data->remarks ?? '-' }}
+
                         </td>
                         <td
                             style="width: 30%; text-align: center; border-top: none; border-bottom: none; border-right: none; margin-top: 15px;">

@@ -73,6 +73,8 @@ class Bill extends Model
         'gst_percentage',
         'remarks',
         'payment_type',
+        'total',
+        'subtotal',
         'reminder',
         'note',
         'tag',

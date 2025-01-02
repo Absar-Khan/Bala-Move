@@ -12,17 +12,24 @@
                 url: url,
                 method: 'GET',
                 success: function(data) {
+                    console.log(data);
                     $('#name').val(data.name);
+                    $('#consignor_name').val(data.name);
+                    $('#consignee_name').val(data.name);
                     $('#move_from').val(data.move_from);
                     $('#move_to').val(data.move_to);
                     $('#shifting_date').val(data.shifting_date);
-                      $('#fromname').val(data.name);
-                      $('#toname').val(data.name);
-                      $('#mobile_number').val(data.mobile_number);
-                      $('#from_address').val(data.from_address);
-                      $('#to_address').val(data.to_address);
-                      $('#email').val(data.email);
-                      $('#vehicle_number').val(data.vehicle_number);
+                    $('#fromname').val(data.name);
+                    $('#toname').val(data.name);
+
+                    $('#mobile_number').val(data.mobile_number);
+                    $('#consignor_mobile_number').val(data.mobile_number);
+                    $('#consignee_mobile_number').val(data.mobile_number);
+                    $('#from_address').val(data.from_address);
+                    $('#to_address').val(data.to_address);
+                    $('#consignee_to_address').val(data.to_address);
+                    $('#email').val(data.email);
+                    $('#vehicle_number').val(data.vehicle_number);
                 },
                 error: function(xhr, status, error) {
                     let errorMessage =

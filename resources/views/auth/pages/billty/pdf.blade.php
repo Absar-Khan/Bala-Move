@@ -518,10 +518,10 @@
 
             <!-- Center Details -->
             <div class="details-center">
-                <b>Name:</b>&nbsp;<span>{{ $data?->booking?->name }}</span><br>
+                <strong>&nbsp;<span>{{ $data?->booking?->company->name }}</span></strong><br>
                 <b>Address:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->address)[0] ?? '-' }}</span><br>
                 <b>Contact No:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->ph_no)[0] ?? '-' }}</span><br>
-                <b>Email:</b>&nbsp;<span>{{auth()->user()?->company?->email}}</span>
+                <b>Email:</b>&nbsp;<span>{{ auth()->user()?->company?->email }}</span>
             </div>
 
             <!-- Right Details -->
@@ -554,7 +554,7 @@
                 <div class="notice">
                     <div class="header caution-header">Notice</div>
                     <p class="caution-text">The consignment under this lorry receipt shall be stored at the destination
-                        under the transport operator's control and delivered only to the consignee or their order as
+                        under the transport operator's control and delivered rupees to the consignee or their order as
                         named. Delivery to others requires written authorization from the consignee.</p>
                 </div>
             </td>
@@ -753,29 +753,27 @@
             </td>
 
             <td class="right-side-col">
-                <!-- schedule -->
-                <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: 9px;">
-                    &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Schedule of Demurrage
-                    Charges: &nbsp;&nbsp;&nbsp;</div>
-                <div class="insurance-details">
-                    <!-- <div class="header" style="font-size: 11px; font-weight: normal;">Insurance</div> -->
+
+                <div class="insurance-detailsf">
 
                     <div class="form-row">
-                        <span class="" style="font-size: 10px; font-weight: normal;">Demurrage chargeable after
-                            ss
+                        <span class="" style="font-size: 10px; font-weight: normal;">Schedule of demurrage
+                            charges:- Demurrage chargeable after
                         </span>
                         <span class="form-label3 underline"
-                            style="font-size: 10px; font-weight: bold;">{{ $data?->halting_amount }}</span>
-                    </div>
-                    <div class="form-row">
-                        <span class="" style="font-size: 10px; font-weight: normal;">days from L.R. Date Rs
-                        </span>
+                            style="font-size: 10px; font-weight: bold;">{{ $data?->halting_per_day }}</span>
+                        {{-- <div class="form-row"> --}}
+                        <span>days from L.R. Date Rs</span>
+
                         <span class="form-label3 underline"
-                            style="font-size: 10px; font-weight: bold;">{{ $data?->halting_per_day }}</span> <br>
-                        <span class="" style="font-size: 10px; font-weight: normal;">/day. Local transportation
+                            style="font-size: 10px; font-weight: bold;">{{ $data?->halting_amount }}</span> <br>
+                        <span class="" style="font-size: 10px; font-weight: normal;">per day. Local
+                            transportation
                             & handling charges extra.
                         </span>
+                        {{-- </div> --}}
                     </div>
+
 
 
                 </div>
@@ -801,58 +799,8 @@
     </table>
 
 
-    <!-- <table class="custom-table-pockets">
-        <tr>
-            <th class="col-no-of-pockets">No of Pockets</th>
-            <th class="col-goods-description">Goods Description (Said to Contain)</th>
-            <th class="col-weight">Weight</th>
-            <th class="col-details">Details</th>
-            <th class="col-amount">Amount</th>
-        </tr>
-
-        <tr>
-            <td style="font-size: 10.5px;">5</td>
-            <td style="font-size: 10.5px;">This consignment will not be detained, diverted, re-routed, or re-booked without consignee
-                bank's written permission. Will be delivered at the destination.
-            </td>
-            <td>
-        <table class="nested-table-pockets" style="border-collapse: collapse; width: 100%;">
-            <tr style="border-bottom: 1px solid lightgray;">
-                <th style="border-right: 1px solid lightgray; padding: 5px;">Actual</th>
-                <th style="padding: 5px;">Charged</th>
-            </tr>
-            <tr>
-                <td style="border-right: 1px solid lightgray; padding: 5px; font-size: 10.5px;">20</td>
-                <td style="padding: 5px; font-size: 10.5px;">20</td>
-            </tr>
-        </table>
-    </td>
-
-            <td>
-                <table class="details-table-pockets">
-                    <tr><td style="font-size: 10.5px;">Freight:</td></tr>
-                    <tr><td style="font-size: 10.5px;">Loading:</td></tr>
-                    <tr><td style="font-size: 10.5px;">Unloading:</td></tr>
-                    <tr><td style="font-size: 10.5px;">Packing:</td></tr>
-                    <tr><td style="font-size: 10.5px;">GST:</td></tr>
-                    <tr><td style="font-size: 10.5px;">Others:</td></tr>
-                </table>
-            </td>
-            <td>
-                <table class="details-table-pockets">
-                    <tr><td></td></tr>
-                    <tr><td></td></tr>
-                    <tr><td></td></tr>
-                    <tr><td></td></tr>
-                    <tr><td></td></tr>
-                    <tr><td></td></tr>
-                </table>
-            </td>
-        </tr>
-    </table> -->
 
 
-    <!-- newww -->
     <style>
         .dobl_table {
             border-collapse: collapse;
@@ -913,7 +861,7 @@
 
     <table class="dobl_table">
         <tr>
-            <td class="dobl_header_cell dobl_pockets_cell" style="width: 5rem;">No of Pockets</td>
+            <td class="dobl_header_cell dobl_pockets_cell" style="width: 5rem;">No of Packages</td>
             <td class="dobl_header_cell dobl_description_cell" style="width:15rem;">Goods Description (Said to
                 Contain)</td>
             <td class="dobl_header_cell" colspan="2">Weight</td>
@@ -922,7 +870,7 @@
         </tr>
         <tr>
             <td class="dobl_table_cell" rowspan="5">{{ $data?->goods_value }}</td>
-            <td class="dobl_table_cell" rowspan="4"> {{ $data?->note }}</td>
+            <td class="dobl_table_cell" rowspan="4"> {{ $data?->goods_description }}</td>
             <td class="dobl_weight_subcell" style="width:3rem;">Actual</td>
             <td class="dobl_weight_subcell">Charged</td>
             <td class="dobl_details_row">Freight:</td>
@@ -958,16 +906,17 @@
 
     <!-- newww -->
     @php
-        $Freight = $data?->freight;
-        $loading = $data?->loadind;
-        $unloading = $data?->unloading;
-        $packing = $data?->packing;
-        $gst = $data?->gst_charge;
-        $others = $data?->other_charges;
+
+        $Freight = $data?->freight ?? 0;
+        $loading = $data?->loading ?? 0;
+        $unloading = $data?->unloading ?? 0;
+        $packing = $data?->packing ?? 0;
+        $gst = $data?->gst_charge ?? 0;
+        $others = $data?->other_charges ?? 0;
         $total = $Freight + $loading + $unloading + $packing + $gst + $others;
 
         $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
-         $totalInWords = $formatter->format($total);
+        $totalInWords = $formatter->format($total);
     @endphp
 
     <table class="custom-table-invoices">
@@ -981,14 +930,13 @@
             <td class="col-goods-values">{{ $data?->goods_value }}</td>
             <td class="col-invoice-number">{{ $data?->invoice_number }}</td>
             <td class="col-datee"> {{ $data?->date }}</td>
-            <td> <span style="float:right;margin-top:-20px;margin-right:0px;">{{$total}} {{ $totalInWords }} only</span></td>
+            <td> <span style="float:right;margin-top:-20px;margin-right:0px;">{{ $total }} {{ $totalInWords }}
+                    rupees</span></td>
         </tr>
 
     </table>
     <div class="table-end-content" style="margin-top:12px;">
-        <h5 style="margin:0; padding:0; ">Note :</h5>
-        <p style="font-size: 12px; padding:0; margin:0; margin-top:8px;">{{ $data?->note }}</p>
-          <x-footer />
+        <x-footer />
     </div>
 
 </body>

@@ -50,7 +50,8 @@ class BiltyController extends Controller
     public function create()
     {
         $lr_number = 'LR-' . time();
-        return view($this->_directory . '.create', compact('lr_number'));
+        $data['all'] = $this->_repo->index();
+        return view($this->_directory . '.create', compact('lr_number', 'data'));
     }
 
     /**

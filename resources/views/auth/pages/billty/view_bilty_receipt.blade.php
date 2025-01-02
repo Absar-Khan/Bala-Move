@@ -554,7 +554,7 @@
                 <div class="notice">
                     <div class="header caution-header">Notice</div>
                     <p class="caution-text">The consignment under this lorry receipt shall be stored at the destination
-                        under the transport operator's control and delivered only to the consignee or their order as
+                        under the transport operator's control and delivered rupees to the consignee or their order as
                         named. Delivery to others requires written authorization from the consignee.</p>
                 </div>
             </td>
@@ -981,7 +981,7 @@
             <td class="col-goods-values">{{ $data?->goods_value }}</td>
             <td class="col-invoice-number">{{ $data?->invoice_number }}</td>
             <td class="col-datee"> {{ $data?->date }}</td>
-            <td> <span style="float:right;margin-top:-20px;margin-right:0px;">{{$total}} {{ $totalInWords }} only</span></td>
+            <td> <span style="float:right;margin-top:-20px;margin-right:0px;">{{$total}} {{ $totalInWords }} rupees</span></td>
         </tr>
 
     </table>

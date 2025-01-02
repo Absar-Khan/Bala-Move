@@ -101,11 +101,11 @@
 
                 <div class="mb-3">
                     <label class="form-label">Payment Amount (₹):</label>
-                    {{ $data?->payment_amount . ' ' . '(' . $amountInWords . ')' }}
+                    {{ $data?->payment_amount . ' ' . '(' . $amountInWords . ' rupees)' }}
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Total Amount (₹):</label>
-                    {{ $data?->total . ' ' . '(' . $amountTotalInWords . ')' }}
+                    {{ $data?->total . ' ' . '(' . $amountTotalInWords . ' rupees)' }}
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6">
