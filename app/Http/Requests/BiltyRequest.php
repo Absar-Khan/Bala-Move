@@ -70,6 +70,7 @@ class BiltyRequest extends FormRequest
             'date' => 'nullable|string',
             'reminder' => 'nullable|date',
             'tag' => 'nullable|string|max:255',
+            'car_condition_number' => 'nullable|string|max:255',
         ];
     }
 }

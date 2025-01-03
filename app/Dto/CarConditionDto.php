@@ -23,6 +23,7 @@ class CarConditionDto
     public ?string $reminder;
     public ?string $note;
     public ?string $tag;
+    public ?string $lr_number;
 
 
     /**
@@ -52,6 +53,7 @@ class CarConditionDto
         $this->reminder = $request['reminder'] ?? null;
         $this->note = $request['note'] ?? null;
         $this->tag = $request['tag'] ?? null;
+        $this->lr_number = $request['lr_number'] ?? null;
     }
 
     /**
@@ -92,6 +94,7 @@ class CarConditionDto
             'reminder' => $this->reminder ? \Carbon\Carbon::createFromFormat('d-m-Y', $this->reminder)->format('Y-m-d') : null,
             'note' => $this->note,
             'tag' => $this->tag,
+            'lr_number' => $this->lr_number,
         ];
     }
 }

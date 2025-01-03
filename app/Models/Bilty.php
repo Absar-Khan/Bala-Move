@@ -69,7 +69,8 @@ class Bilty extends Model
         'goods_value',
         'date',
         'reminder',
-        'tag'
+        'tag',
+        'car_condition_number'
     ];
     // public function getLrDateAttribute()
     // {

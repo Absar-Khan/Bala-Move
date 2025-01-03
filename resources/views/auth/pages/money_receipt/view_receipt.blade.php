@@ -137,22 +137,22 @@
                     <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{ auth()->user()?->company?->name ?? '-' }}</p>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label" style="font-weight: bold; color: #4a4a4a;">Mobile No:</label>
-                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{ json_decode(auth()->user()?->company?->ph_no)[0] ?? '-' }}</p>
+                    <label class="form-label" style="font-weight: bold; color: #4a4a4a;">Company Address:</label>
+                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{ json_decode(auth()->user()?->company?->address)[0]??'-' }}</p>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" style="font-weight: bold; color: #4a4a4a;">Number:</label>
-                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{ json_decode(auth()->user()?->number)[0] ?? '-' }}</p>
+                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{ json_decode(auth()->user()?->company?->address_number)[0]??'-' }}</p>
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="mb-3">
-                    <label class="form-label" style="font-weight: bold; color: #4a4a4a;">Address:</label>
-                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{ json_decode(auth()->user()?->company?->address)[0] ?? '-' }}</p>
+                    <label class="form-label" style="font-weight: bold; color: #4a4a4a;">Email:</label>
+                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{auth()->user()?->company?->email}}</p>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label" style="font-weight: bold; color: #4a4a4a;">Email:</label>
-                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{ auth()->user()?->company?->email ?? '-' }}</p>
+                    <label class="form-label" style="font-weight: bold; color: #4a4a4a;">Website:</label>
+                    <p class="form-text" style="color: #4a4a4a; font-size: 1rem;">{{auth()->user()?->company?->domain}}</p>
                 </div>
             </div>
         </div>

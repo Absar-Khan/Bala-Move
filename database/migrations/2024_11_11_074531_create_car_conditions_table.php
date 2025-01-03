@@ -17,6 +17,7 @@ return new class extends Migration
             $table->UUID('id')->primary();
             $table->foreignUuid('booking_id')->references('id')->on( 'bookings')->onDelete('cascade')->onUpdate('cascade');
             // Owner Information
+            $table->string('lr_number')->nullable();
             $table->string('name')->nullable();
             $table->string('from')->nullable();
             $table->string('to')->nullable();

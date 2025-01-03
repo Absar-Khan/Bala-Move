@@ -182,10 +182,10 @@
             {{-- @dd(json_decode(auth()->user()?->company?->ph_no)) --}}
             <div class="company-info">
                 <p><strong>Company Name:</strong> {{ auth()->user()?->company?->name??'-' }}</p>
-                <p><strong>Mobile No:</strong> {{ json_decode(auth()->user()?->company?->ph_no)[0]??'-' }}</p>
-                <p><strong>Number:</strong> {{ json_decode(auth()->user()?->number)[0]??'-' }}</p>
-                <p><strong>Address:</strong> {{ json_decode(auth()->user()?->company?->address)[0]??'-' }}</p>
+                <p><strong>Company Address:</strong> {{ json_decode(auth()->user()?->company?->address)[0]??'-' }}</p>
+                <p><strong>Number:</strong> {{ json_decode(auth()->user()?->company?->address_number)[0]??'-' }}</p>
                 <p><strong>Email:</strong> {{auth()->user()?->company?->email}}</p>
+                <p><strong>Website:</strong> {{auth()->user()?->company?->domain}}</p>
             </div>
 
             <div class="signature-section" style="margin:left 400px; width:400px;margin-top:-200">
