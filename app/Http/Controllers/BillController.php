@@ -2,18 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use Maatwebsite\Excel\Facades\Excel;
 use App\Dto\BillDto;
+use App\Exports\BillExport;
 use App\Repositories\BillRepository;
 use App\Http\Requests\BillRequest;
 use App\Http\Controllers\Controller;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use App\Exports\CADataExport;
+use App\Models\Bill;
+use Carbon\Carbon;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class BillController extends Controller
 {
     private $_repo = null;
-        private $_directory = 'auth/pages/bill';
+    private $_directory = 'auth/pages/bill';
     private $_route = 'bills';
 
     /**
@@ -34,7 +39,7 @@ class BillController extends Controller
     public function index($type = null)
     {
         $data['all'] = $this->_repo->index($type);
-        return view($this->_directory . '.all', compact('data','type'));
+        return view($this->_directory . '.all', compact('data', 'type'));
     }
 
     /**
@@ -44,7 +49,7 @@ class BillController extends Controller
      */
     public function create($type)
     {
-        return view($this->_directory . '.create',compact('type'));
+        return view($this->_directory . '.create', compact('type'));
     }
 
     /**
@@ -56,8 +61,8 @@ class BillController extends Controller
     public function store(BillRequest $request)
     {
         try {
-            $dataResult=$this->_repo->store(BillDto::fromRequest($request->validated()));
-            return redirect()->route($this->_route . '.index',['type'=> $request->type])->with('success', 'Successfully created.');
+            $dataResult = $this->_repo->store(BillDto::fromRequest($request->validated()));
+            return redirect()->route($this->_route . '.index', ['type' => $request->type])->with('success', 'Successfully created.');
         } catch (\Throwable $th) {
             return redirect()->route($this->_route . '.index', ['type' => $request->type])->with('error', 'Something went wrong..');
         }
@@ -68,7 +73,7 @@ class BillController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function show($id,$type= null)
+    public function show($id, $type = null)
     {
         $data = $this->_repo->show($id);
 
@@ -76,16 +81,16 @@ class BillController extends Controller
             abort(404);
         }
 
-        return view($this->_directory . '.show', compact('data','type'));
+        return view($this->_directory . '.show', compact('data', 'type'));
     }
-    public function receipt($id,$type=null)
+    public function receipt($id, $type = null)
     {
         $data = $this->_repo->show($id);
 
         if ($data == null) {
             abort(404);
         }
-        return view($this->_directory . '.view_receipt', compact('data','type'));
+        return view($this->_directory . '.view_receipt', compact('data', 'type'));
     }
 
     /**
@@ -94,7 +99,7 @@ class BillController extends Controller
      * @param $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id,$type = null)
+    public function edit($id, $type = null)
     {
         $data = $this->_repo->show($id);
 
@@ -102,7 +107,7 @@ class BillController extends Controller
             abort(404);
         }
 
-        return view($this->_directory . '.edit', compact('data','type'));
+        return view($this->_directory . '.edit', compact('data', 'type'));
     }
 
     /**
@@ -133,7 +138,7 @@ class BillController extends Controller
      * @param  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id,$type=null)
+    public function destroy($id, $type = null)
     {
         try {
             $this->_repo->destroy($id);
@@ -155,7 +160,7 @@ class BillController extends Controller
             abort(404, 'Bill not found');
         }
 
-        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data','type'));
+        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data', 'type'));
         return $pdf->download('bill_' . $id . '.pdf');
     }
     public function viewPdf($id, $type = null)
@@ -165,7 +170,27 @@ class BillController extends Controller
         if (!$data) {
             abort(404, 'Bill not found');
         }
-        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data','type'));
+        $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data', 'type'));
         return $pdf->stream('bill_' . $id . '.pdf');
+    }
+    public function exportToCA(Request $request, $type)
+    {
+        $request->validate([
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after_or_equal:start_date',
+        ]);
+
+        $startDate = Carbon::parse($request->start_date)->startOfDay()->format('Y-m-d H:i:s');
+        $endDate = Carbon::parse($request->end_date)->endOfDay()->format('Y-m-d H:i:s');
+
+        $records = $this->_repo->getRecordsByDateRangeAndType($type, $startDate, $endDate);
+
+        if ($records->isEmpty()) {
+            return back()->with('error', 'No records found for the selected type and date range.');
+        }
+
+        $fileName = $type . '_records_' . Carbon::parse($request->start_date)->format('m_d_y') . '_to_' . Carbon::parse($request->end_date)->format('m_d_y') . '.xlsx';
+
+        return Excel::download(new BillExport($records), $fileName);
     }
 }

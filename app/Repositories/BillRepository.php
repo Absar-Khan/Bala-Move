@@ -6,6 +6,7 @@ use App\Dto\BillDto;
 use App\Helper\BaseQuery;
 use App\Helper\FileUpload;
 use App\Models\Bill;
+use Illuminate\Support\Collection;
 
 class BillRepository
 {
@@ -160,5 +161,11 @@ class BillRepository
         }
 
         return $result;
+    }
+    public function getRecordsByDateRangeAndType($type, $startDate, $endDate): Collection
+    {
+        return Bill::where('type', $type)
+            ->whereBetween('created_at', [$startDate, $endDate])
+            ->get();
     }
 }

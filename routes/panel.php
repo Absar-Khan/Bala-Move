@@ -149,6 +149,7 @@ Route::group(
             Route::get('{id}/download-pdf', 'downloadPdf')->name('downloadPdf');
         });
         Route::prefix('bills')->as('bills.')->controller(BillController::class)->group(function () {
+            Route::get('/export-to-ca/{type}',  'exportToCA')->name('shareToCA');
             Route::get('{type}', 'index')->name('index');
             Route::post('store', 'store')->name('store');
             Route::get('create/{type}', 'create')->name('create');
@@ -160,6 +161,8 @@ Route::group(
             Route::post('{bilty}/upload-signature', 'uploadSignature')->name('uploadSignature');
             Route::get('{id}/view-pdf/{type}', 'viewPdf')->name('viewPdf');
             Route::get('{id}/download-pdf/{type}', 'downloadPdf')->name('downloadPdf');
+
+
         });
 
 

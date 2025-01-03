@@ -3,11 +3,16 @@
         <div class="d-flex justify-content-between align-items-center">
 
             <h5>{{ ucfirst($type) }} Details</h5>
-            <a href="{{ route('bills.create', ['type' => $type]) }}" class="btn btn-primary">
-                <i class="fa fa-plus"></i>
-                Create {{ ucfirst($type) }}
-            </a>
-
+            <div class="d-flex justify-content-end">
+                <a href="#" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#shareToCAModal">
+                    <i class="fa fa-share"></i>
+                    Share to CA
+                </a>
+                <a href="{{ route('bills.create', ['type' => $type]) }}" class="btn btn-primary mx-2">
+                    <i class="fa fa-plus"></i>
+                    Create {{ ucfirst($type) }}
+                </a>
+            </div>
         </div>
 
         <x-auth.datatable>
@@ -47,7 +52,7 @@
                         <td>{{ $item?->created_at?->format('d-m-Y') }}</td>
                         <td>{{ $item?->mobile }}</td>
                         <td>{{ $item?->moving_date }}</td>
-                        <td>{{$item?->total}}</td>
+                        <td>{{ $item?->total }}</td>
                         <td>{{ $item?->from_name }}</td>
                         <td>{{ $item?->to_name }}</td>
                         {{-- @if ($type == 'invoice')
@@ -180,6 +185,35 @@
 
         </x-auth.datatable>
     </x-auth.card>
+
+    <!-- Share to CA Modal -->
+    <div class="modal fade" id="shareToCAModal" tabindex="-1" aria-labelledby="shareToCAModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="shareToCAModalLabel">Share to CA</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form method="GET" action="{{ route('bills.shareToCA', ['type' => $type]) }}">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="start_date" class="form-label">Start Date</label>
+                            <input type="date" name="start_date" id="start_date" class="form-control"  required  onclick="this.showPicker()">
+                        </div>
+                        <div class="mb-3">
+                            <label for="end_date" class="form-label">End Date</label>
+                            <input type="date" name="end_date" id="end_date" class="form-control" required  onclick="this.showPicker()">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success">Generate Excel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     @if (isset($item?->id))
 
         @if (isset($item) && isset($item->id))
