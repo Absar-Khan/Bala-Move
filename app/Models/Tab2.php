@@ -21,6 +21,7 @@ class Tab2 extends TabBaseModel
         'booking_id',
         'company_id',
         'moving_date',
+        'multiple_moving_dates',
         'visit_date',
         'time',
         'flexible_date',

@@ -148,7 +148,77 @@
                                     changevisitdate="true" /></strong>
                         </div>
                     @endif
-                </div>
+                    <!-- Add New Moving Date Button -->
+                    {{-- <div class="text-end mb-3">
+                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addDateModal">
+                            + Add New Moving Date
+                        </button>
+                    </div> --}}
+
+                    {{-- <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Moving Dates</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>{{ $data->id }}</td>
+                                <td>
+                                    @if ($data->tab2->multiple_moving_dates )
+                                        <ul class="list-unstyled">
+                                            @foreach ($data->tab2->multiple_moving_dates as $date)
+                                                <li class="text-black">{{ $date }}</li>
+                                            @endforeach
+                                        </ul>
+                                    @else
+                                        <p class="text-black">No dates available</p>
+                                    @endif
+                                </td>
+                                <td>
+                                    <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                        data-bs-target="#addDateModal">
+                                        <i class="bi bi-pencil-square"></i> Update
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="modal fade" id="addDateModal" tabindex="-1" aria-labelledby="addDateModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <form
+                                    action="{{ route('tab2s.update', ['id' => $data->id, 'company_id' => $data->company_id]) }}"
+                                    method="POST">
+                                    @csrf
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="addDateModalLabel">Update or Add Moving Date</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="mb-3">
+                                            <label for="multiple_moving_dates" class="form-label">Moving Date</label>
+                                            <input type="hidden" name="booking_id" value="{{ $data->id }}">
+                                            <input type="date" class="form-control" id="multiple_moving_dates"
+                                                name="multiple_moving_dates" required>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary"
+                                            data-bs-dismiss="modal">Close</button>
+                                        <button type="submit" class="btn btn-primary">Submit</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div> --}}
+
+
 
             </x-auth.card>
         </div>
@@ -1608,7 +1678,7 @@
         <x-auth.card card-header="Booking Reminder" card-title-class="text-danger">
             <x-slot:header-custom>
                 <a href="{{ route('reminder.create', $data->id) }}" class="btn btn-primary text-white"
-                   target="_blank" rel="noopener noreferrer">
+                    target="_blank" rel="noopener noreferrer">
                     <i class="bi bi-alarm"></i> New Reminder</a>
             </x-slot>
 
@@ -1684,8 +1754,8 @@
             $data->status === BookingStatus::CONFIRM->value)
         <x-auth.card card-header="Money Receipt Details" card-title-class="text-danger">
             <x-slot:header-custom>
-                <a href="{{ route('moneyreceipts.index') }}" class="btn btn-primary text-white"
-                   target="_blank" rel="noopener noreferrer">
+                <a href="{{ route('moneyreceipts.index') }}" class="btn btn-primary text-white" target="_blank"
+                    rel="noopener noreferrer">
                     <i class="bi bi-currency-dollar"></i> Generate Money Receipt
                 </a>
             </x-slot:header-custom>
@@ -1733,9 +1803,9 @@
         </x-auth.card>
 
         <x-auth.card card-header="Bill Details" card-title-class="text-danger">
-             <x-slot:header-custom>
+            <x-slot:header-custom>
                 <a href="{{ route('bills.index', ['type' => 'bill']) }}" class="btn btn-primary text-white"
-                   target="_blank" rel="noopener noreferrer">
+                    target="_blank" rel="noopener noreferrer">
                     <i class="bi bi-file-earmark-text"></i> Generate Bill
                 </a>
             </x-slot:header-custom>
@@ -1785,9 +1855,9 @@
         </x-auth.card>
 
         <x-auth.card card-header="Invoice Details" card-title-class="text-danger">
-             <x-slot:header-custom>
+            <x-slot:header-custom>
                 <a href="{{ route('bills.index', ['type' => 'invoice']) }}" class="btn btn-primary text-white"
-                   target="_blank" rel="noopener noreferrer">
+                    target="_blank" rel="noopener noreferrer">
                     <i class="bi bi-file-earmark-lock"></i> Generate Invoice
                 </a>
             </x-slot:header-custom>
@@ -1836,9 +1906,9 @@
         </x-auth.card>
 
         <x-auth.card card-header="Bilty Details" card-title-class="text-danger">
-             <x-slot:header-custom>
-                <a href="{{ route('bilties.index') }}" class="btn btn-primary text-white"
-                   target="_blank" rel="noopener noreferrer">
+            <x-slot:header-custom>
+                <a href="{{ route('bilties.index') }}" class="btn btn-primary text-white" target="_blank"
+                    rel="noopener noreferrer">
                     <i class="bi bi-box"></i> Generate Bilty
                 </a>
             </x-slot:header-custom>
@@ -1883,9 +1953,9 @@
         </x-auth.card>
 
         <x-auth.card card-header="Car Conditation Details" card-title-class="text-danger">
-             <x-slot:header-custom>
-                <a href="{{ route('carconditions.index') }}" class="btn btn-primary text-white"
-                   target="_blank" rel="noopener noreferrer">
+            <x-slot:header-custom>
+                <a href="{{ route('carconditions.index') }}" class="btn btn-primary text-white" target="_blank"
+                    rel="noopener noreferrer">
                     <i class="bi bi-car"></i> Generate Car Condition
                 </a>
             </x-slot:header-custom>
