@@ -43,6 +43,7 @@ class CarConditionRequest extends FormRequest
             'reminder' => 'nullable|date',
             'note' => 'nullable|string|max:255',
             'tag' => 'nullable|string|max:255',
+            'lr_number' => 'nullable|string|max:255',
         ];
     }
 

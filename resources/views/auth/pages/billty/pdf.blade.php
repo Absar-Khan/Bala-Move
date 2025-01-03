@@ -470,15 +470,14 @@
                     style="width: auto; height: auto; max-width: 100%; max-height: 100%;">
             </div>
             <div class="details-center">
-                <strong>&nbsp;<span>{{ $data?->booking?->company->name }}</span></strong><br>
-                <b>Address:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->address)[0] ?? '-' }}</span><br>
-                <b>Contact No:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->ph_no)[0] ?? '-' }}</span><br>
-                <b>Email:</b>&nbsp;<span>{{ auth()->user()?->company?->email }}</span>
+                <strong>&nbsp;<span>{{ $data?->booking?->company?->name }}</span></strong><br>
+                <b>Company Address:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->address)[0]??'-' }}</span><br>
+                <b>Number:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->address_number)[0]??'-' }}</span><br>
             </div>
             <div class="details-right">
+                <b>GST No:</b>&nbsp;<span>{{ $data?->consignor_gst }}</span>
                 <b>Email:</b>&nbsp;<span>{{ $data?->booking?->company?->email }}</span><br>
                 <b>Website:</b>&nbsp;<span>{{ $data?->booking?->company?->domain }}</span><br>
-                <b>GST No:</b>&nbsp;<span>{{ $data?->consignor_gst }}</span>
             </div>
         </div>
     </div>

@@ -79,6 +79,7 @@ return new class extends Migration
             $table->string('date')->nullable();
             $table->string('reminder')->nullable();
             $table->string('tag')->nullable();
+            $table->string('car_condition_number')->nullable();
             $table->softDeletes();
 
             $table->timestamps();

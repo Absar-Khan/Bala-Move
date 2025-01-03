@@ -52,6 +52,7 @@ class BiltyDto
     public ?string $date;
     public ?string $reminder;
     public ?string $tag;
+    public ?string $car_condition_number;
 
     /**
      * Create a new DTO instance.
@@ -108,6 +109,7 @@ class BiltyDto
         $this->date = $request['date'] ?? null;
         $this->reminder = isset($request['reminder']) ? $request['reminder'] : null;
         $this->tag = isset($request['tag']) ? $request['tag'] : null;
+        $this->car_condition_number = isset($request['car_condition_number']) ? $request['car_condition_number'] : null;
     }
 
     /**
@@ -176,6 +178,7 @@ class BiltyDto
             'date' => $this->date,
             'reminder' => $this->reminder ? \Carbon\Carbon::createFromFormat('d-m-Y', $this->reminder)->format('Y-m-d') : null,
             'tag' => $this->tag,
+            'car_condition_number' => $this->car_condition_number,
         ];
     }
 }

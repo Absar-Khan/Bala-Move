@@ -73,6 +73,9 @@ class BiltyRepository
         if ($data->tag) {
             $updateData['tag'] = $data->tag;
         }
+        if ($data->car_condition_number) {
+            $updateData['car_condition_number'] = $data->car_condition_number;
+        }
 
         if (!empty($updateData) && count($updateData) < count($dataArray)) {
             $result->update($updateData);

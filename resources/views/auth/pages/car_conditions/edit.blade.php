@@ -9,6 +9,11 @@
             </div>
             <!-- Owner Details -->
             <div class="mb-3">
+                <label for="name" class="form-label">Lr Number</label>
+                <input type="text" class="form-control" id="lr_number" name="lr_number"
+                    value="{{ old('lr_number', $data->lr_number) }}">
+            </div>
+            <div class="mb-3">
                 <label for="name" class="form-label">Name</label>
                 <input type="text" class="form-control" id="name" name="name"
                     value="{{ old('name', $data->name) }}">

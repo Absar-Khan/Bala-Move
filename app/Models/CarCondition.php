@@ -37,6 +37,7 @@ class CarCondition extends Model
         'reminder',
         'note',
         'tag',
+        'lr_number',
     ];
     public function getDateAttribute($value)
     {

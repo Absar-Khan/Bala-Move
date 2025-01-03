@@ -30,6 +30,7 @@
                     $('#consignee_to_address').val(data.to_address);
                     $('#email').val(data.email);
                     $('#vehicle_number').val(data.vehicle_number);
+                    $('#lr_number').val(data.lr_number);
                 },
                 error: function(xhr, status, error) {
                     let errorMessage =

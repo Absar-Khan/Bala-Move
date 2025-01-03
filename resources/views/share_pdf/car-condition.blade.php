@@ -175,14 +175,13 @@
             <div class="section">
                 <h2>Company Information</h2>
                 <strong>Company Name:</strong>&nbsp;{{ $data?->booking?->company?->name }}<br />
-                <strong>Contact
-                    No:</strong>&nbsp;{{ json_decode($data?->booking?->company?->ph_no)[0] ?? '-' }}<br />
-                <strong>Number:</strong>&nbsp;{{ json_decode(auth()->user()?->number)[0] ?? '-' }}<br />
-                <strong>Address:</strong>&nbsp;{{ json_decode($data?->booking?->company?->address)[0] ?? '-' }}<br />
-                <strong>Email:</strong>&nbsp;{{ auth()->user()?->company?->email }}<br />
+                <strong>Company Address:</strong> {{ json_decode(auth()->user()?->company?->address)[0]??'-' }}<br />
+                <strong>Number:</strong> {{ json_decode(auth()->user()?->company?->address_number)[0]??'-' }}<br />
                 @if ($data?->gst_number)
-                    <strong>GST No:</strong>&nbsp;{{ $data?->gst_number }}<br />
+                <strong>GST No:</strong>&nbsp;{{ $data?->gst_number }}<br />
                 @endif
+                <strong>Email:</strong> {{auth()->user()?->company?->email}}<br />
+                <strong>Website:</strong> {{auth()->user()?->company?->domain}}
                 <x-footer />
             </div>
 
