@@ -10,7 +10,7 @@ class UserDto
     public ?string $name;
     public ?string $email;
     public ?string $domain;
-    public ?array $mobile_number;
+    public ?string $mobile_number;
     public ?string $about;
     public ?string $password;
     public ?string $type;

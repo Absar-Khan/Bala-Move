@@ -43,9 +43,9 @@
                                 label="{{ __('e-Mail') }}" />
                         </div>
                         <div class="col-md-6">
-                            <x-auth.input-field type="text" name="contact_number[]" id="contact_number" required="true"
+                            <x-auth.input-field type="text" name="contact_number" id="contact_number" required="true"
                                 place="{{ __('Contact Number') }}"
-                                val="{{ json_decode($data?->mobile_number)[0] ?? '' }}" extraclasses="mb-3"
+                                val="{{ $data?->mobile_number }}" extraclasses="mb-3"
                                 label="{{ __('Contact Number') }}" />
                         </div>
 
@@ -53,7 +53,7 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            <x-auth.text-area name="tag_line" id="tag_line" required="true"
+                            <x-auth.text-area name="tag_line" id="tag_line" required=""
                                 place="{{ __('About Me') }}" val="{{ $data?->about }}" extraclasses="mb-3"
                                 label="{{ __('About Me') }}" />
                         </div>

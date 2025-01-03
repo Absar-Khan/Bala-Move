@@ -27,8 +27,8 @@ class EmployeeRequest extends FormRequest
             'owner_name' => ['required', 'string', 'max:200'],
             // 'tag_line' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'contact_number' => ['required', 'array', 'min:1'],
-            'contact_number.*' => ['required', 'string', 'max:15'],
+            'contact_number' => ['required', 'string'],
+
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'file' => ['required', 'file', 'image'],
         ];

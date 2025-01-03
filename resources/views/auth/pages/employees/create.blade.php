@@ -36,7 +36,7 @@
                                 label="{{ __('E-Mail') }}" />
                         </div>
                         <div class="col-md-6">
-                            <x-auth.input-field type="text" name="contact_number[]" id="contact_number" required="true"
+                            <x-auth.input-field type="text" name="contact_number" id="contact_number" required="true"
                                 place="{{ __('Contact Number') }}" val="" extraclasses="mb-3"
                                 label="{{ __('Contact Number') }}" />
                         </div>
@@ -86,7 +86,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <x-auth.input-button btn-class="" btn-type="submit"
-                                btn-value="{{ __('Create Company') }}" />
+                                btn-value="{{ __('Create Employee') }}" />
                         </div>
                     </div>
                 </x-auth.form>

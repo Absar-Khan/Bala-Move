@@ -55,10 +55,12 @@ class EmployeeController extends Controller
      */
     public function store(EmployeeRequest $request)
     {
+        // dd($request->all());
         try {
             $this->_repo->employee_store($request->validated());
             return redirect()->route($this->_route . '.index')->with('success', 'User successfully created.');
         } catch (\Throwable $th) {
+
             return redirect()->route($this->_route . '.index')->with('error', 'Something went wrong..');
         }
     }
