@@ -4,34 +4,38 @@
         <x-auth.form form-action="{{ route('carconditions.store') }}" enctype="true">
             <div class="row mb-3">
                 <div class="col-md-6">
-                    <x-auth.booking-list label="Job Number" existing="{{ $bookingid }}" />
+                    <x-auth.booking-list label="Job Number" existing="{{ request()->booking_id }}" />
                 </div>
             </div>
+            @php
+                $data=App\Models\CarCondition::where('booking_id',request()->booking_id)->first();
+                // dd($data);
+            @endphp
             <!-- Owner Details -->
             <div class="mb-3">
                 <label for="name" class="form-label">Lr Number</label>
-                <input type="text" class="form-control" id="lr_number" name="lr_number" value="{{ old('lr number') }}">
+                <input type="text" class="form-control" id="lr_number" name="lr_number" value="{{ request()->lr_number }}">
             </div>
             <div class="mb-3">
                 <label for="name" class="form-label">Name</label>
-                <input type="text" class="form-control" id="name" name="name" value="{{ old('name') }}">
+                <input type="text" class="form-control" id="name" name="name" value="{{$data?->name}}">
             </div>
             <div class="mb-3">
                 <label for="from" class="form-label">From</label>
-                <input type="text" class="form-control" id="move_from" name="from" value="{{ old('from') }}">
+                <input type="text" class="form-control" id="move_from" name="from" value="{{ $data?->from }}">
             </div>
             <div class="mb-3">
                 <label for="to" class="form-label">To</label>
-                <input type="text" class="form-control" id="move_to" name="to" value="{{ old('to') }}">
+                <input type="text" class="form-control" id="move_to" name="to" value="{{ $data?->to }}">
             </div>
             <div class="mb-3">
                 <label for="mobile" class="form-label">Mobile Number</label>
                 <input type="text" class="form-control" id="mobile_number" name="mobile_number"
-                    value="{{ old('mobile_number') }}" >
+                    value="{{ $data?->mobile_number}}" >
             </div>
             <div class="mb-3">
                 <label for="email" class="form-label">Email ID</label>
-                <input type="email" class="form-control" id="email" name="email_id" value="{{ old('email_id') }}">
+                <input type="email" class="form-control" id="email" name="email_id" value="{{ $data?->email_id }}">
             </div>
             <div class="mb-3">
                 <label for="date" class="form-label">Date</label>

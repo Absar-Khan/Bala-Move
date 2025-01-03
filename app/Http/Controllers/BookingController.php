@@ -341,7 +341,7 @@ class BookingController extends Controller
             : null,
             'email' => $data?->email,
             'vehicle_number' => $data?->vehicle_number,
-            'lr_number'=>$data?->lr_number?->car_condition_number
+            'lr_number'=>$data?->lr_number?->lr_number
 
         ]);
     }
