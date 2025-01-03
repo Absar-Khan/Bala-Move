@@ -77,6 +77,7 @@ class UserRepository
     public function store(UserDto $data)
     {
         $dataArray = $data->toArray();
+        // dd($data,$dataArray);
         $role = $dataArray['type'];
 
         $roleName = Role::where('name', $role)->pluck('name')->first();

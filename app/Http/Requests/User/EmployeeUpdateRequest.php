@@ -23,14 +23,13 @@ class EmployeeUpdateRequest extends FormRequest
     public function rules(): array
     {
         $id = $this->route('employee');
-
         return [
             'username' => ['required', 'string', 'max:200', Rule::unique('users', 'username')->ignore($id)],
             'owner_name' => ['required', 'string', 'max:200'],
-            'tag_line' => ['required', 'string', 'max:255'],
+            'tag_line' => ['nullable', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($id)],
-            'contact_number' => ['required', 'array', 'min:1'],
-            'contact_number.*' => ['required', 'string', 'max:15'],
+            'contact_number' => ['nullable', 'string'],
+
             'file' => ['nullable', 'file', 'image'],
 
         ];

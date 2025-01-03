@@ -112,13 +112,13 @@
             $signaturePath = $data?->booking?->user->profile();
             if (filter_var($signaturePath, FILTER_VALIDATE_URL)) {
                 try {
-                    $signatureContent = file_get_contents($signaturePath); // Fetch the content from the URL
-                    $signatureBase64 = 'data:image/png;base64,' . base64_encode($signatureContent); // Encode it as Base64
+                    $signatureContent = file_get_contents($signaturePath);
+                    $signatureBase64 = 'data:image/png;base64,' . base64_encode($signatureContent);
                 } catch (\Exception $e) {
-                    $signatureBase64 = null; // Handle the case where the URL is not accessible
+                    $signatureBase64 = null;
                 }
             } else {
-                $signatureBase64 = null; // Handle invalid URL
+                $signatureBase64 = null;
             }
         }
         if ($data) {
@@ -126,13 +126,13 @@
 
             if (filter_var($stampPath, FILTER_VALIDATE_URL)) {
                 try {
-                    $stampContent = file_get_contents($stampPath); // Fetch the content from the URL
-                    $stampBase64 = 'data:image/png;base64,' . base64_encode($stampContent); // Encode it as Base64
+                    $stampContent = file_get_contents($stampPath);
+                    $stampBase64 = 'data:image/png;base64,' . base64_encode($stampContent);
                 } catch (\Exception $e) {
-                    $stampBase64 = null; // Handle the case where the URL is not accessible
+                    $stampBase64 = null;
                 }
             } else {
-                $stampBase64 = null; // Handle invalid URL
+                $stampBase64 = null;
             }
         }
 
