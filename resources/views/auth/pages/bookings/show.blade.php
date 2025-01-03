@@ -149,11 +149,11 @@
                         </div>
                     @endif
                     <!-- Add New Moving Date Button -->
-                    <div class="text-end mb-3">
+                    {{-- <div class="text-end mb-3">
                         <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addDateModal">
                             + Add New Moving Date
                         </button>
-                    </div>
+                    </div> --}}
 
                     {{-- <table class="table table-striped">
                         <thead>
