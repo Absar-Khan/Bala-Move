@@ -12,7 +12,9 @@ trait FileUpload
 
     public function uploadFile($file, $filePath)
     {
-        $name = Str::random(4) . '_' . $file->getClientOriginalName();
+        // $name = Str::random(4) . '_' . $file->getClientOriginalName();
+        $originalName = $file->getClientOriginalName();
+        $name = Str::random(4) . '_' . str_replace(' ', '_', $originalName);
         $path = $filePath . '' . $name;
         Storage::disk($this->_disk)->put($path, File::get($file));
 

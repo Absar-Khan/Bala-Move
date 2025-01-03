@@ -197,8 +197,8 @@ class MoneyReceiptController extends Controller
     }
     public function viewPdf($id)
     {
-        $data = $this->_repo->show($id);
 
+        $data = $this->_repo->show($id);
         if (!$data) {
             abort(404, 'Bill not found');
         }
