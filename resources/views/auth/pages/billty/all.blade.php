@@ -85,10 +85,10 @@
                                                 data-bs-target="#tagModal_{{ $item->id }}">
                                                 <i class="bi bi-tag"></i> Tag
                                             </button>
-                                            <button type="button" class="btn btn-light m-2" data-bs-toggle="modal"
-                                                data-bs-target="#carconditonModal_{{ $item->id }}">
-                                                <i class="bi bi-plus"></i> Car Condition Number
-                                            </button>
+                                            <a href="{{ route('carconditions.create',['lr_number'=>$item->lr_number,'booking_id'=>$item?->booking?->id]) }}" class="btn btn-light m-2">
+                                                <i class="fa fa-car"></i>
+                                                Car Condition
+                                            </a>
                                         @endif
                                     </div>
                                 </div>
@@ -248,34 +248,6 @@
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                             <!-- Change this button to type="submit" to submit the form -->
                             <button type="submit" class="btn btn-primary">Save Tag</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        {{-- Car Condition number modal --}}
-        <div class="modal fade" id="carconditonModal_{{ $item->id }}" tabindex="-1"
-            aria-labelledby="tagModalLabel_{{ $item->id }}" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <form action="{{ route('bilties.update', ['id' => $item->id]) }}" method="POST">
-                        @csrf
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="carconditonModalLabel_{{ $item->id }}">Add Car Condition Number</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <label for="tagInput_{{ $item->id }}">Number:</label>
-                            <input type="hidden" name="booking_id" value="{{ $item->booking->id }}">
-                            <input type="number" min="0" class="form-control" id="carconditionInput_{{ $item->id }}"
-                                name="car_condition_number" value="{{$item?->car_condition_number}}" placeholder="Enter your number">
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <!-- Change this button to type="submit" to submit the form -->
-                            <button type="submit" class="btn btn-primary">Save Number</button>
                         </div>
                     </form>
                 </div>
