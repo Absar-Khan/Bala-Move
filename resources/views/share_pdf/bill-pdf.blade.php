@@ -168,7 +168,7 @@
                             <strong>Bill No:</strong>&nbsp;{{ $data?->number }}
                         </td>
                         <td style="border-right: none; border-left: none; padding-top: 5px; padding-bottom: 6px;">
-                            <strong>Date:</strong>&nbsp;{{ $data?->date }}
+                            <strong>Date:</strong>&nbsp;{{ \Carbon\Carbon::parse($data?->date)->format('d-m-Y') }}
                         </td>
                     </tr>
                     <tr>
@@ -210,7 +210,7 @@
                         <td class="no-border"
                             style="padding-top: 5px; padding-bottom: 13px; border-left:4px solid white !important;">
                             <strong>Moving Date:</strong>
-                            <span class="blank-line">{{ $data?->moving_date }}</span>
+                            <span class="blank-line">{{ \Carbon\Carbon::parse($data?->moving_date)->format('d-m-Y') }}</span>
                         </td>
                     </tr>
 

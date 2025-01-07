@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Dto\BillDto;
 use App\Exports\BillExport;
+use App\Exports\BiltyExport;
 use App\Repositories\BillRepository;
 use App\Http\Requests\BillRequest;
 use App\Http\Controllers\Controller;
@@ -175,6 +176,7 @@ class BillController extends Controller
     }
     public function exportToCA(Request $request, $type)
     {
+        // dd($type);
         $request->validate([
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
@@ -191,6 +193,15 @@ class BillController extends Controller
 
         $fileName = $type . '_records_' . Carbon::parse($request->start_date)->format('m_d_y') . '_to_' . Carbon::parse($request->end_date)->format('m_d_y') . '.xlsx';
 
-        return Excel::download(new BillExport($records), $fileName);
+        if($type=='bilty')
+        {
+          return Excel::download(new BiltyExport($records), $fileName);
+
+        }
+        else
+        {
+            return Excel::download(new BillExport($records), $fileName);
+        }
+
     }
 }

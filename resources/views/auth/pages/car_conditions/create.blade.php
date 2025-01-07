@@ -39,8 +39,7 @@
             </div>
             <div class="mb-3">
                 <label for="date" class="form-label">Date</label>
-                <input type="date" class="form-control" id="date" name="date" value="{{ old('date') }}"
-                 onclick="this.showPicker()" >
+                <input type="text" class="form-control" id="cardate" placeholder="select date" name="date" value="{{ old('date') }}">
             </div>
             <div class="mb-3">
                 <label for="number" class="form-label">Number</label>
@@ -146,3 +145,12 @@
         </x-auth.form>
     </x-auth.card>
 </x-layouts.auth>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        flatpickr("#cardate", {
+            dateFormat: "d-m-Y",
+            minDate: new Date(),
+        });
+    });
+</script>

@@ -61,8 +61,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="lrDate" class="form-label">LR Date</label>
-                                <input type="date" class="form-control" id="lrDate" name="lr_date"
-                                    value="{{ now()->toDateString() }}" onclick="this.showPicker()">
+                                <input type="text" class="form-control" id="lrDate" name="lr_date">
                             </div>
                             <div class="mb-3">
                                 <label for="fromLocation" class="form-label">From</label>
@@ -210,8 +209,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="policyDate" class="form-label">Policy Date</label>
-                                <input type="date" class="form-control" id="policyDate" name="policy_date"
-                                    onclick="this.showPicker()">
+                                <input type="text" class="form-control" id="policyDate" name="policy_date">
                             </div>
                             <div class="mb-3">
                                 <label for="insuranceAmount" class="form-label">Insurance Amount</label>
@@ -313,7 +311,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="freight" class="form-label">Date</label>
-                                <input type="date" class="form-control" id="freight" name="date">
+                                <input type="text" class="form-control" id="invoice_date" name="date">
                             </div>
                         </div>
 
@@ -334,6 +332,24 @@
     </x-auth.card>
 
 </x-layouts.auth>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        flatpickr("#lrDate", {
+            dateFormat: "d-m-Y",
+            minDate: new Date(),
+            defaultDate: new Date()
+        });
+        flatpickr("#policyDate", {
+            dateFormat: "d-m-Y",
+            minDate: new Date(),
+        });
+        flatpickr("#invoice_date", {
+            dateFormat: "d-m-Y",
+            minDate: new Date(),
+        });
+    });
+</script>
 <script>
     const haltingAmountInput = document.getElementById('haltingAmount');
     const haltingPerDayInput = document.getElementById('haltingPerDay');
