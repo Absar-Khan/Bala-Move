@@ -449,7 +449,6 @@ class BookingController extends Controller
     {
         try {
             $booking = $this->_repo->show($request->booking_id);
-            dd($booking->moneyreceipt);
             $shareOption = $request->share_option_customer;
             if ($shareOption == 'email') {
                 if ($request->type === 'team') {
@@ -466,7 +465,6 @@ class BookingController extends Controller
                 return redirect()->back()->with('success', 'Booking shared successfully via WhatsApp');
             }
         } catch (\Throwable $th) {
-            dd($th);
             return redirect()->back()->with('error', 'Something went wrong');
         }
     }
