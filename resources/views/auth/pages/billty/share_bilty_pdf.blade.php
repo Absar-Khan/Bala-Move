@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Old Layout</title>
+    <title>Bilty PDF</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -25,15 +25,13 @@
             padding: 0;
         }
 
-
-
         .underline {
             font-weight: normal;
         }
 
         .container {
             width: 100%;
-            margin: 0px auto;
+            margin: 0 auto;
             text-align: center;
         }
 
@@ -41,7 +39,6 @@
             display: table;
             width: 100%;
             table-layout: fixed;
-            /* Ensures equal spacing */
         }
 
         .logo,
@@ -54,13 +51,11 @@
         .logo {
             text-align: left;
             width: 20%;
-            /* Adjust width for logo */
         }
 
         .details-center {
             text-align: center;
             width: 60%;
-            /* Center content with more width */
         }
 
         .details-right {
@@ -70,21 +65,15 @@
 
         b {
             font-size: 12px;
-            /* Labels (e.g., Name, Address, etc.) */
             font-weight: bold;
         }
 
         .details-center span,
         .details-right span {
             font-size: 10px;
-            /* Details (e.g., XYZ, Location A, etc.) */
         }
 
-        .first-row {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
+        .first-row,
         .second-row {
             width: 100%;
             border-collapse: collapse;
@@ -116,20 +105,14 @@
             width: 30%;
         }
 
-        .caution {
-            border-bottom: 1px solid black;
-            padding: 5px;
-        }
-
+        .caution,
         .notice {
             padding: 5px;
         }
 
         .header {
             font-weight: bold;
-            margin-bottom: 10px;
             font-size: 12px;
-            /* Set font size for headings */
         }
 
         .headertitle {
@@ -137,91 +120,56 @@
             font-size: 14px;
             background-color: #ED1C24;
             color: #fff;
-
-        }
-
-        .form-row {
-            margin: 10px 0;
         }
 
         .form-label {
             float: left;
             width: 100px;
             font-size: 10px;
-            /* Labels 14px */
             font-weight: bold;
-            /* Make the label bold */
             margin-right: 10px;
             margin-top: 5px;
         }
 
-
         .lr-line {
             font-size: 14px;
-            /* For the L.R.No label */
             font-weight: bold;
-            /* Bold for L.R.No */
             overflow: hidden;
-            /* Clears any floats within the container */
             width: 100%;
-            /* Ensure the container takes the full width */
         }
 
         .lr-left {
             float: left;
-            /* Floats L.R.No to the left */
         }
 
         .lr-right {
             float: right;
-            /* Floats L.R.Date to the right */
         }
 
-        .lr-number {
-            font-size: 10px;
-            /* For the number 3462 */
-        }
-
+        .lr-number,
         .lr-date {
             font-size: 10px;
-            /* For the L.R.Date */
         }
 
         .lr-bottom-border {
             border-bottom: 1px solid black;
-            /* Adds bottom border */
             padding-bottom: 20px;
-            /* Adds spacing below */
         }
 
         .form-label1 {
-            /* float: left; */
             width: 60px;
             font-size: 10px;
             font-weight: bold;
-            /* margin-right: 5px; */
             margin-top: 5px;
-            /* margin:0;
-    padding:0; */
         }
 
         .form-label2 {
-            /* float: left; */
-            /* width: 50px; */
             font-size: 10px;
-            /* Labels 14px */
             font-weight: bold;
-            /* Make the label bold */
-            /* margin-right: 25px; */
         }
 
         .form-details {
             font-size: 10px;
-            /* Details 12px */
-        }
-
-        .underline {
-            border-bottom: 1px solid black;
         }
 
         .insurance-details {
@@ -231,66 +179,21 @@
 
         td span {
             font-size: 10px;
-            /* Set font size for the text in front of headings */
         }
 
         .caution div,
         .notice div {
             font-size: 10px;
-            /* Set font size for text content in caution and notice sections */
         }
 
-        /* New class for Caution and Notice */
         .caution-text {
             font-size: 10px;
-            /* Font size for paragraph text in Caution and Notice */
         }
 
-        /* New class for the header */
         .caution-header {
             font-size: 14px;
-            /* Font size for the header text */
         }
 
-        .lr-line {
-            font-size: 14px;
-            /* For the L.R.No label */
-            font-weight: bold;
-            /* Bold for L.R.No */
-            overflow: hidden;
-            /* Clears any floats within the container */
-            width: 100%;
-            /* Ensure the container takes the full width */
-        }
-
-        .lr-left {
-            float: left;
-            /* Floats L.R.No to the left */
-        }
-
-        .lr-right {
-            float: right;
-            /* Floats L.R.Date to the right */
-        }
-
-        .lr-number {
-            font-size: 10px;
-            /* For the number 3462 */
-        }
-
-        .lr-date {
-            font-size: 10px;
-            /* For the L.R.Date */
-        }
-
-        .lr-bottom-border {
-            border-bottom: 1px solid black;
-            /* Adds bottom border */
-            padding-bottom: 20px;
-            /* Adds spacing below */
-        }
-
-        /* Add these new styles for the consignor section */
         .consignor-section {
             width: 100%;
             border: 1px solid black;
@@ -331,7 +234,6 @@
         }
 
         .checkbox-group {
-            /* margin-top: 5px; */
             text-align: center;
             padding: 0;
             margin: 0;
@@ -341,74 +243,55 @@
         .checkbox-group label {
             display: inline-block;
             vertical-align: middle;
-            /* margin: 0 10px;  */
         }
 
         .checkbox-label {
-            /* margin-left: 5px; */
             font-size: 10px;
         }
 
-
-        /* General styling for the outer table */
         .custom-table-pockets {
             width: 100%;
             border-collapse: collapse;
             border: 1px solid black;
         }
 
-        /* Table header and cell styling */
         .custom-table-pockets th,
         .custom-table-pockets td {
             border: 1px solid black;
-            /* padding: 10px; */
             text-align: center;
             vertical-align: top;
         }
 
         .custom-table-pockets th {
             font-size: 12px;
-            /* Adjust the size as needed */
             font-weight: bold;
-            /* Optional for better emphasis */
         }
 
-        /* Set custom column widths */
         .col-no-of-pockets {
             width: 10%;
-            /* Adjust width as needed */
         }
 
         .col-goods-description {
             width: 35%;
-            /* Adjust width as needed */
         }
 
         .col-weight {
             width: 15%;
-            /* Adjust width as needed */
         }
 
         .col-details {
             width: 20%;
-            /* Adjust width as needed */
         }
 
         .col-amount {
             width: 20%;
-            /* Adjust width as needed */
         }
 
-
-
-        /* Styling for the nested table */
         .nested-table-pockets,
         .details-table-pockets {
             width: 100%;
             border-collapse: separate;
-            /* Ensures separate borders */
             border-spacing: 0;
-            /* No spacing between cells */
             border: none;
             outline: none;
         }
@@ -418,20 +301,15 @@
         .details-table-pockets th,
         .details-table-pockets td {
             border: 1px solid black;
-            /* Adds internal borders */
-            /* padding: 5px; */
             text-align: left;
-            /* Aligns text to the left for details */
         }
 
-        /* General styling for the table */
         .custom-table-invoices {
             width: 100%;
             border-collapse: collapse;
             border: 1px solid black;
         }
 
-        /* Styling for table headers */
         .custom-table-invoices th {
             font-size: 11px;
             font-weight: bold;
@@ -439,7 +317,6 @@
             border: 1px solid black;
         }
 
-        /* Styling for table cells */
         .custom-table-invoices td {
             font-size: 10px;
             text-align: center;
@@ -447,28 +324,23 @@
             padding: 5px;
         }
 
-        /* Custom widths for each column */
         .col-goods-values {
             width: 20%;
-            /* Adjust width as needed */
             border-right: none !important;
         }
 
         .col-invoice-number {
             width: 20%;
-            /* Adjust width as needed */
             border-right: none;
         }
 
         .col-datee {
             width: 20%;
-            /* Adjust width as needed */
             border-right: none;
         }
 
         .col-totall {
             width: 40%;
-            /* Adjust width as needed */
         }
 
         .custom-table-invoices td:nth-child(1),
@@ -478,42 +350,127 @@
         .custom-table-invoices td:nth-child(3),
         .custom-table-invoices th:nth-child(3) {
             border: none;
-            /* Completely remove the border */
         }
 
-        /* Keep the last column with a border */
         .custom-table-invoices td:nth-child(4),
         .custom-table-invoices th:nth-child(4) {
             border: 1px solid black;
             border-bottom: none;
+        }
+
+        .dobl_table {
+            border-collapse: collapse;
+            width: 100%;
+            font-family: Arial;
+            height: fit-content;
+        }
+
+        .dobl_header_cell {
+            border: 1px solid black;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 12px;
+            width: 10rem;
+        }
+
+        .dobl_pockets_cell,
+        .dobl_description_cell,
+        .dobl_weight_subcell,
+        .dobl_details_row,
+        .dobl_amount_cell {
+            font-size: 10px;
+        }
+
+        .dobl_table_cell {
+            border: 1px solid black;
+            padding: 5px;
+            font-size: 10px;
+        }
+
+        .dobl_weight_container {
+            border: 1px solid black;
+        }
+
+        .dobl_weight_subcell {
+            border: 1px solid black;
+            padding: 8px;
+            width: 50%;
+            text-align: center;
+        }
+
+        .dobl_details_cell {
+            width: 25%;
+        }
+
+        .dobl_amount_cell {
+            width: 15%;
+        }
+
+        .dobl_details_row {
+            border: 1px solid black;
+            padding: 4px 8px;
         }
     </style>
 </head>
 
 <body>
     @php
-        $logoBase64 = null;
+        $stampBase64 = null;
 
         if ($data) {
-            $logoPath = $data?->booking?->company?->user->profile();
-            if (Storage::disk('public')->exists($logoPath)) {
-                $imageContents = Storage::disk('public')->get($logoPath);
+            $stampPath = $data?->booking?->company?->user->stamp();
 
-                $logoBase64 = 'data:image/png;base64,' . base64_encode($imageContents);
+            if (filter_var($stampPath, FILTER_VALIDATE_URL)) {
+                try {
+                    $stampContent = file_get_contents($stampPath); // Fetch the content from the URL
+                    $stampBase64 = 'data:image/png;base64,' . base64_encode($stampContent); // Encode it as Base64
+                } catch (\Exception $e) {
+                    $stampBase64 = null; // Handle the case where the URL is not accessible
+                }
+            } else {
+                $stampBase64 = null; // Handle invalid URL
+            }
+        }
+        if ($data) {
+            $signaturePath = $data?->booking?->user->profile();
+            if (filter_var($signaturePath, FILTER_VALIDATE_URL)) {
+                try {
+                    $signatureContent = file_get_contents($signaturePath); // Fetch the content from the URL
+                    $signatureBase64 = 'data:image/png;base64,' . base64_encode($signatureContent); // Encode it as Base64
+                } catch (\Exception $e) {
+                    $signatureBase64 = null; // Handle the case where the URL is not accessible
+                }
+            } else {
+                $signatureBase64 = null; // Handle invalid URL
             }
         }
     @endphp
-    <div class="container" style="margin-bottom:15px;">
+
+    @php
+        if ($data) {
+            $logoBase64 = null;
+            $logoPath = $data?->booking?->company?->user->profile();
+
+            if (filter_var($logoPath, FILTER_VALIDATE_URL)) {
+                try {
+                    $logoContent = file_get_contents($logoPath);
+                    $logoBase64 = 'data:image/png;base64,' . base64_encode($logoContent);
+                } catch (\Exception $e) {
+                    $logoBase64 = null;
+                }
+            } else {
+                $logoBase64 = null;
+            }
+        }
+    @endphp
+    <div class="container" style="margin-bottom:10px;">
         <div class="row">
-            <!-- Logo -->
             <div class="logo">
                 <img src="{{ $logoBase64 }}" alt="Logo"
                     style="width: auto; height: auto; max-width: 100%; max-height: 100%;">
             </div>
-
-            <!-- Center Details -->
             <div class="details-center">
-                <strong>&nbsp;<span>{{ $data?->booking?->company?->name }}</span></strong><br>
+                <strong>&nbsp;<span style="color:red; width:50%">{{ $data?->booking?->company?->name }}</span></strong><br>
                 <b>Company Address:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->address)[0]??'-' }}</span><br>
                 <b>Number:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->address_number)[0]??'-' }}</span><br>
             </div>
@@ -527,12 +484,10 @@
 
     <table class="first-row">
         <thead>
-            <tr style="">
+            <tr>
                 <td colspan="3" class="headertitle"
-                    style=" border-top: none; padding-top: 5px; padding-bottom: 6px;
-                    border-left: none;
-                    border-right: none;">
-                    <strong> </strong>{{ Str::ucfirst($type) ?? '' }} Copy</strong>
+                    style="border-top: none; padding-top: 5px; padding-bottom: 6px; border-left: none; border-right: none;">
+                    <strong>{{ Str::ucfirst($type) ?? '' }} Copy</strong>
                 </td>
             </tr>
         </thead>
@@ -546,7 +501,7 @@
                 <div class="notice">
                     <div class="header caution-header">Notice</div>
                     <p class="caution-text">The consignment under this lorry receipt shall be stored at the destination
-                        under the transport operator's control and delivered only to the consignee or their order as
+                        under the transport operator's control and delivered rupees to the consignee or their order as
                         named. Delivery to others requires written authorization from the consignee.</p>
                 </div>
             </td>
@@ -555,7 +510,6 @@
                     <span class="lr-left">L.R.No : <span class="lr-number"><u>{{ $data?->lr_number }}</u></span></span>
                     <span class="lr-right">L.R.Date : <span class="lr-date"><u>{{ $data?->lr_date }}</u></span></span>
                 </div>
-
                 <div class="form-row">
                     <span class="form-label">From:</span>
                     <span class="form-details">{{ $data?->from_location }}</span>
@@ -576,20 +530,19 @@
             <td class="right-col">
                 <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: 9px;">
                     &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AT
-                    {{ $data?->risk_carrier }} RISK &nbsp;&nbsp;&nbsp;</div>
+                    {{ $data?->risk_carrier }} RISK &nbsp;&nbsp;&nbsp;
+                </div>
                 <div class="insurance-details">
-                    <!-- <div class="header" style="font-size: 11px; font-weight: normal;">Insurance</div> -->
-                    <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: 9px;">
+                    {{-- <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: 9px;">
                         &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Insurance &nbsp;&nbsp;</div>
-
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Insurance &nbsp;&nbsp;
+                    </div> --}}
                     <div class="form-row" style="overflow: hidden; width: 100%;">
                         <span class="form-label1"
                             style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
                             Company:
                         </span>
-                        <span class="underline"
-                            style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 60px);">
+                        <span class="underline" style="font-size: 10px; font-weight: normal; ">
                             {{ $data?->insurance_company }}
                         </span>
                     </div>
@@ -623,14 +576,11 @@
                             {{ $data?->insurance_amount }}
                         </span>
                     </div>
-
                 </div>
             </td>
-
         </tr>
     </table>
     <table class="second-row">
-
         <tr>
             <td class="left-side-col">
                 <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -651,7 +601,29 @@
                     </span>
                     <span class="underline"
                         style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 60px);">
-                        {{ $data?->consignor_address }}
+                        &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                        &nbsp;&nbsp; {{ $data?->consignor_address }}
+                    </span>
+                </div>
+                <div class="form-row" style="overflow: hidden; width: 100%;">
+                    <span class="form-label2"
+                        style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                        Consignor PinCode:
+                    </span>
+                    <span class="underline"
+                        style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 60px);">
+                        {{ $data?->consignor_pincode }}
+                    </span>
+                </div>
+                <div class="form-row" style="overflow: hidden; width: 100%;">
+                    <span class="form-label2"
+                        style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                        Address:
+                    </span>
+                    <span class="underline"
+                        style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 60px);">
+                        &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                        &nbsp;&nbsp; {{ $data?->consignor_address }}
                     </span>
                 </div>
                 <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -661,7 +633,8 @@
                     </span>
                     <span class="underline"
                         style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 40px);">
-                        {{ $data?->consignor_gst }}
+                        &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $data?->consignor_gst }}
                     </span>
                 </div>
                 <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -671,19 +644,17 @@
                     </span>
                     <span class="underline"
                         style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 50px);">
-                        {{ $data?->consignor_mobile }}
+                        &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $data?->consignor_mobile }}
                     </span>
                 </div>
-
             </td>
-
             <td class="right-side-col">
                 <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: 9px;">
                     &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GST Payable By
-                    &nbsp;&nbsp;&nbsp;</div>
+                    &nbsp;&nbsp;&nbsp;
+                </div>
                 <div class="insurance-details">
-                    <!-- <div class="header" style="font-size: 11px; font-weight: normal;">Insurance</div> -->
-
                     <div class="checkbox-group">
                         <input type="checkbox" id="consignor" name="gst_payable"
                             {{ $data?->gst_payable == 'consignor' ? 'checked' : '' }}>
@@ -694,10 +665,8 @@
                     </div>
                 </div>
             </td>
-
         </tr>
     </table>
-
     <table class="second-row">
         <tr>
             <td class="left-side-col">
@@ -711,7 +680,6 @@
                         {{ $data?->consignee_name }}
                     </span>
                 </div>
-
                 <div class="form-row" style="overflow: hidden; width: 100%;">
                     <span class="form-label2"
                         style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
@@ -719,7 +687,18 @@
                     </span>
                     <span class="underline"
                         style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 60px);">
-                        {{ $data?->consignee_address }}
+                        &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                        &nbsp;&nbsp; {{ $data?->consignee_address }}
+                    </span>
+                </div>
+                <div class="form-row" style="overflow: hidden; width: 100%;">
+                    <span class="form-label2"
+                        style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
+                        Consignee PinCode:
+                    </span>
+                    <span class="underline"
+                        style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 60px);">
+                        {{ $data?->consignee_pincode }}
                     </span>
                 </div>
                 <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -729,7 +708,8 @@
                     </span>
                     <span class="underline"
                         style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 40px);">
-                        {{ $data?->consignee_gst }}
+                        &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                        &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {{ $data?->consignee_gst }}
                     </span>
                 </div>
                 <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -739,173 +719,49 @@
                     </span>
                     <span class="underline"
                         style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 50px);">
-                        {{ $data?->consignee_mobile }}
+                        &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {{ $data?->consignee_mobile }}
                     </span>
                 </div>
             </td>
-
             <td class="right-side-col">
-                <!-- schedule -->
-                <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: 9px;">
-                    &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Schedule of Demurrage
-                    Charges: &nbsp;&nbsp;&nbsp;</div>
-                <div class="insurance-details">
-                    <!-- <div class="header" style="font-size: 11px; font-weight: normal;">Insurance</div> -->
-
+                <div class="insurance-detailsf">
                     <div class="form-row">
-                        <span class="" style="font-size: 10px; font-weight: normal;">Demurrage chargeable after
-                            ss
+                        <span class="" style="font-size: 10px; font-weight: normal;"><strong>Schedule of demurrage
+                            charges:- Demurrage chargeable after</strong>
                         </span>
                         <span class="form-label3 underline"
-                            style="font-size: 10px; font-weight: bold;">{{ $data?->halting_amount }}</span>
-                    </div>
-                    <div class="form-row">
-                        <span class="" style="font-size: 10px; font-weight: normal;">days from L.R. Date Rs
-                        </span>
+                            style="font-size: 10px; font-weight: bold; "><u>{{ $data?->halting_per_day }}</u></span>
+                        <span>days from L.R. Date Rs</span>
                         <span class="form-label3 underline"
-                            style="font-size: 10px; font-weight: bold;">{{ $data?->halting_per_day }}</span> <br>
-                        <span class="" style="font-size: 10px; font-weight: normal;">/day. Local transportation
-                            & handling charges extra.
+                            style="font-size: 10px; font-weight: bold;"><u>{{ $data?->halting_amount }}</u></span> <br>
+                        <span class="" style="font-size: 10px; font-weight: normal;">per day. Local
+                            transportation & handling charges extra.
                         </span>
                     </div>
-
-
                 </div>
-                <!-- schedule -->
                 <div class="caution-header" style="font-size: 10px; font-weight: bold; padding-bottom: px;">
-                    &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Freight&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;Freight&nbsp;&nbsp;&nbsp;
                 </div>
                 <div class="insurance-details">
-                    <!-- <div class="header" style="font-size: 11px; font-weight: normal;">Insurance</div> -->
-
                     <div class="checkbox-group">
-                        <input type="checkbox" id="consignor" name="gst_payable" checked>
-                        <label class="checkbox-label" for="consignor">To Pay</label>
-                        <input type="checkbox" id="consignee" name="gst_payable">
-                        <label class="checkbox-label" for="consignee">To be Paid</label>
-                        <input type="checkbox" id="consignee" name="gst_payable">
-                        <label class="checkbox-label" for="consignee">Paid</label>
+                        <input type="checkbox" id="consignor" name="gst_payable[]" value="{{ $data?->to_pay }}"
+                            @if ($data?->to_pay) checked @endif>
+                        <label class="checkbox-label" for="consignor">To Pay ({{ $data?->to_pay }})</label>
+                        <input type="checkbox" id="consignee" name="gst_payable[]" value="{{ $data?->payable_at }}"
+                            @if ($data?->payable_at) checked @endif>
+                        <label class="checkbox-label" for="consignee">To be Paid ({{ $data?->payable_at }})</label>
+                        <input type="checkbox" id="paid" name="gst_payable[]" value="{{ $data?->paid }}"
+                            @if ($data?->paid) checked @endif>
+                        <label class="checkbox-label" for="paid">Paid ({{ $data?->paid }})</label>
                     </div>
                 </div>
             </td>
-
         </tr>
     </table>
-
-
-    <!-- <table class="custom-table-pockets">
-        <tr>
-            <th class="col-no-of-pockets">No of Pockets</th>
-            <th class="col-goods-description">Goods Description (Said to Contain)</th>
-            <th class="col-weight">Weight</th>
-            <th class="col-details">Details</th>
-            <th class="col-amount">Amount</th>
-        </tr>
-
-        <tr>
-            <td style="font-size: 10.5px;">5</td>
-            <td style="font-size: 10.5px;">This consignment will not be detained, diverted, re-routed, or re-booked without consignee
-                bank's written permission. Will be delivered at the destination.
-            </td>
-            <td>
-        <table class="nested-table-pockets" style="border-collapse: collapse; width: 100%;">
-            <tr style="border-bottom: 1px solid lightgray;">
-                <th style="border-right: 1px solid lightgray; padding: 5px;">Actual</th>
-                <th style="padding: 5px;">Charged</th>
-            </tr>
-            <tr>
-                <td style="border-right: 1px solid lightgray; padding: 5px; font-size: 10.5px;">20</td>
-                <td style="padding: 5px; font-size: 10.5px;">20</td>
-            </tr>
-        </table>
-    </td>
-
-            <td>
-                <table class="details-table-pockets">
-                    <tr><td style="font-size: 10.5px;">Freight:</td></tr>
-                    <tr><td style="font-size: 10.5px;">Loading:</td></tr>
-                    <tr><td style="font-size: 10.5px;">Unloading:</td></tr>
-                    <tr><td style="font-size: 10.5px;">Packing:</td></tr>
-                    <tr><td style="font-size: 10.5px;">GST:</td></tr>
-                    <tr><td style="font-size: 10.5px;">Others:</td></tr>
-                </table>
-            </td>
-            <td>
-                <table class="details-table-pockets">
-                    <tr><td></td></tr>
-                    <tr><td></td></tr>
-                    <tr><td></td></tr>
-                    <tr><td></td></tr>
-                    <tr><td></td></tr>
-                    <tr><td></td></tr>
-                </table>
-            </td>
-        </tr>
-    </table> -->
-
-
-    <!-- newww -->
-    <style>
-        .dobl_table {
-            border-collapse: collapse;
-            width: 100%;
-            font-family: Arial;
-            height: fit-content;
-        }
-
-        .dobl_header_cell {
-            border: 1px solid black;
-            padding: 8px;
-            font-weight: bold;
-            font-size: 12px;
-            width: 10rem;
-
-        }
-
-        .dobl_pockets_cell,
-        .dobl_description_cell,
-        .dobl_weight_subcell,
-        .dobl_details_row,
-        .dobl_amount_cell {
-            font-size: 10px;
-            /* Same font size for specific header-related cells */
-        }
-
-        .dobl_table_cell {
-            border: 1px solid black;
-            padding: 5px;
-            font-size: 10px;
-            /* Apply 10px font size to regular table cells */
-        }
-
-        .dobl_weight_container {
-            border: 1px solid black;
-        }
-
-        .dobl_weight_subcell {
-            border: 1px solid black;
-            padding: 8px;
-            width: 50%;
-            text-align: center;
-        }
-
-        .dobl_details_cell {
-            width: 25%;
-        }
-
-        .dobl_amount_cell {
-            width: 15%;
-        }
-
-        .dobl_details_row {
-            border: 1px solid black;
-            padding: 4px 8px;
-        }
-    </style>
-
     <table class="dobl_table">
         <tr>
-            <td class="dobl_header_cell dobl_pockets_cell" style="width: 5rem;">No of Pockets</td>
+            <td class="dobl_header_cell dobl_pockets_cell" style="width: 5rem;">No of Packages</td>
             <td class="dobl_header_cell dobl_description_cell" style="width:15rem;">Goods Description (Said to
                 Contain)</td>
             <td class="dobl_header_cell" colspan="2">Weight</td>
@@ -914,72 +770,111 @@
         </tr>
         <tr>
             <td class="dobl_table_cell" rowspan="5">{{ $data?->goods_value }}</td>
-            <td class="dobl_table_cell" rowspan="4"> {{ $data?->note }}</td>
+            <td class="dobl_table_cell" style="border-bottom:1px solid white !important;" rowspan="4">
+                {{ $data?->goods_description }}</td>
             <td class="dobl_weight_subcell" style="width:3rem;">Actual</td>
             <td class="dobl_weight_subcell">Charged</td>
             <td class="dobl_details_row">Freight:</td>
             <td class="dobl_table_cell"> {{ $data?->freight }}</td>
         </tr>
         <tr>
-            <td class="dobl_weight_subcell">{{ $data?->actual_weight }}</td>
-            <td class="dobl_weight_subcell">{{ $data?->charged_weight }}</td>
+            <td class="dobl_weight_subcell">{{ $data?->actual_weight . ' ' . $data?->weight_unit }} </td>
+            <td class="dobl_weight_subcell">{{ $data?->charged_weight . ' ' . $data?->weight_unit }}</td>
             <td class="dobl_details_row">Loading:</td>
             <td class="dobl_table_cell"> {{ $data?->loading }}</td>
         </tr>
         <tr>
-            <td class="dobl_table_cell" colspan="2"></td>
+            <td class="dobl_table_cell" style="text-align:center;" colspan="2"><b>Priave Mark</b></td>
             <td class="dobl_details_row">Unloading:</td>
             <td class="dobl_table_cell">{{ $data?->unloading }}</td>
         </tr>
         <tr>
-            <td class="dobl_table_cell" colspan="2"></td>
+            <td class="dobl_table_cell text-center" colspan="2"
+                style="border-bottom: 1px solid white !important;">{{ $data?->private_marks }}</td>
             <td class="dobl_details_row">Packing:</td>
             <td class="dobl_table_cell">{{ $data?->packing }}</td>
         </tr>
         <tr>
-            <td class="dobl_table_cell" colspan="3"></td>
-            <td class="dobl_details_row">GST:</td>
-            <td class="dobl_table_cell">{{ $data?->gst_charge }}</td>
-        </tr>
-        <tr>
-            <td class="dobl_table_cell" colspan="4"></td>
+            <td class="dobl_table_cell" style="border-top:1px solid white !important;"></td>
+            <td class="dobl_table_cell"
+                style=" border-top:1px solid white !important; border-right:1px solid white; "></td>
+            <td class="dobl_table_cell" style="border-left:1px solid white !important"></td>
             <td class="dobl_details_row">Others:</td>
             <td class="dobl_table_cell">{{ $data?->other_charges }}</td>
         </tr>
+        <tr>
+            <td class="dobl_table_cell" colspan="4"><b>NOTE:</b>{{ ' ' . $data?->note }}</td>
+            <td class="dobl_details_row">GST:</td>
+            <td class="dobl_table_cell">{{ $data?->gst_charge }}</td>
+        </tr>
     </table>
-
-    <!-- newww -->
     @php
-        $Freight = $data?->freight;
-        $loading = $data?->loadind;
-        $unloading = $data?->unloading;
-        $packing = $data?->packing;
-        $gst = $data?->gst_charge;
-        $others = $data?->other_charges;
+        $Freight = $data?->freight ?? 0;
+        $loading = $data?->loading ?? 0;
+        $unloading = $data?->unloading ?? 0;
+        $packing = $data?->packing ?? 0;
+        $gst = $data?->gst_charge ?? 0;
+        $others = $data?->other_charges ?? 0;
         $total = $Freight + $loading + $unloading + $packing + $gst + $others;
 
         $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
         $totalInWords = $formatter->format($total);
     @endphp
-
     <table class="custom-table-invoices">
         <tr>
             <th class="col-goods-values" style="border-bottom: none;">Goods Values</th>
             <th class="col-invoice-number">Invoice Number</th>
             <th class="col-datee">Date</th>
-            <th class="col-totall" style="text-align: left;">Total</th>
+            <th class="col-totall" style="text-align:left;">Total</th>
         </tr>
         <tr>
-            <td class="col-goods-values">{{ $data?->goods_value }}</td>
+            <td class="col-goods-values">{{ $data?->goods_value }} </td>
             <td class="col-invoice-number">{{ $data?->invoice_number }}</td>
             <td class="col-datee"> {{ $data?->date }}</td>
-            <td><span style="float:right;margin-top:-20px;margin-right:0px;">{{$total}} {{ $totalInWords }} only</span></td>
+            <td>
+                <span style="float:right; margin-top:-20px; margin-right:0px;">
+                    {{ $total }}
+                    <small style="color: #666;">({{ $totalInWords }} rupees)</small>
+                </span>
+            </td>
         </tr>
-
     </table>
-    <div class="table-end-content" style="margin-top:12px;">
-        <h5 style="margin:0; padding:0; ">Note :</h5>
-        <p style="font-size: 12px; padding:0; margin:0; margin-top:8px;">{{ $data?->note }}</p>
+    <div class="table-end-content" style="margin-top:0px;">
+        <table style="width: 100%; border-collapse: collapse; text-align: center;">
+            <tr>
+                <td
+                    style="width: 200px; height: 10px !important; border: 2px dashed #000000; border-radius: 8px; background-color: #ffffff;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="text-align: left;">
+                            <div class="custom-stamp-title"
+                                style="font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #333;">
+                                Stamp
+                            </div>
+                        </div>
+                        <div>
+                            <img src="{{$stampBase64}}" alt="Image"
+                                style="width: 55px; height: 45px; margin-left: 10px;">
+                        </div>
+                    </div>
+                </td>
+                <td
+                    style="width: 200px; height: 10px !important; border: 2px dashed #000000; border-radius: 8px; background-color: #ffffff; padding: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="text-align: left;">
+                            <div class="custom-stamp-title"
+                                style="font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #333;">
+                                Sign
+                            </div>
+                        </div>
+                        <div>
+                            <img src="{{$signatureBase64}}" alt="Image"
+                                style="width: 60px; height: 45px; margin-left: 10px;">
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <x-footer />
     </div>
 </body>
 
