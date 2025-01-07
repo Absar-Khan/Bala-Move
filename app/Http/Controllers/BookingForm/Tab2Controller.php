@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Dto\BookingForm\Tab2Dto;
 use App\Http\Requests\Tab2Request;
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
 use App\Repositories\Tab2Repository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -95,4 +96,19 @@ class Tab2Controller extends Controller
             }
         }
     }
+
+    public function UpdateMovingDate(Request $request)
+    {
+
+    $booking = Booking::findOrFail($request->booking_id);
+    $dates = json_decode($booking->tab2->multiple_moving_dates, true);
+
+    $dates[$request->date_index] = $request->multiple_moving_dates;
+
+    $booking->tab2->multiple_moving_dates = json_encode($dates);
+    $booking->tab2->save();
+
+    return back()->with('success', 'Date updated successfully.');
+    }
+
 }

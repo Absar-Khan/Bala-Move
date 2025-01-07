@@ -65,9 +65,8 @@
 
                         <div class="mb-3">
                             <label for="lrDate" class="form-label">LR Date</label>
-                            <input type="date" class="form-control" id="lrDate" name="lr_date"
-                                value="{{ $data->lr_date ? \Carbon\Carbon::parse($data->lr_date)->format('Y-m-d') : '' }}"
-                                onclick="this.showPicker()">
+                            <input type="text" class="form-control" id="lrDate" name="lr_date"
+                                value="{{ $data->lr_date ? \Carbon\Carbon::parse($data->lr_date)->format('d-m-Y') : '' }}">
                         </div>
 
 
@@ -197,7 +196,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="actualWeight" class="form-label">Number</label>
-                            <input type="number" class="form-control" id="actualWeight" name="number"
+                            <input type="text" class="form-control" id="actualWeight" name="number"
                                 value="{{ $data?->number }}">
                         </div>
                         <div class="mb-3">
@@ -251,8 +250,8 @@
                         </div>
                         <div class="mb-3">
                             <label for="policyDate" class="form-label">Policy Date</label>
-                            <input type="date" class="form-control" id="policyDate" name="policy_date"
-                                value="{{ $data?->policy_date }}">
+                            <input type="text" class="form-control" id="policyDate" name="policy_date"
+                                value="{{ $data?->policy_date?\Carbon\Carbon::parse($data?->policy_date)->format('d-m-Y'):'' }}">
                         </div>
                         <div class="mb-3">
                             <label for="insuranceAmount" class="form-label">Insurance Amount</label>
@@ -368,7 +367,8 @@
                         </div>
                         <div class="mb-3">
                             <label for="freight" class="form-label">Date</label>
-                            <input type="date" class="form-control" id="freight" value="{{ $data?->date }}"
+                            <input type="text" class="form-control" id="invoice_date"
+                            value="{{ $data?->date?\Carbon\Carbon::parse($data?->date)->format('d-m-Y'):'' }}"
                                 name="date">
                         </div>
                     </div>
@@ -383,6 +383,24 @@
         </x-auth.form>
     </x-auth.card>
 </x-layouts.auth>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        flatpickr("#lrDate", {
+            dateFormat: "d-m-Y",
+            minDate: new Date(),
+            defaultDate: $data->lr_date ? $data->lr_date : new Date()
+        });
+        flatpickr("#policyDate", {
+            dateFormat: "d-m-Y",
+            minDate: new Date(),
+        });
+        flatpickr("#invoice_date", {
+            dateFormat: "d-m-Y",
+            minDate: new Date(),
+        });
+    });
+</script>
 <script>
     const haltingAmountInput = document.getElementById('haltingAmount');
     const haltingPerDayInput = document.getElementById('haltingPerDay');

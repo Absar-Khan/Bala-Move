@@ -4,10 +4,12 @@
 
             <h5>{{ ucfirst($type) }} Details</h5>
             <div class="d-flex justify-content-end">
+                @if($type=='invoice')
                 <a href="#" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#shareToCAModal">
                     <i class="fa fa-share"></i>
                     Share to CA
                 </a>
+                @endif
                 <a href="{{ route('bills.create', ['type' => $type]) }}" class="btn btn-primary mx-2">
                     <i class="fa fa-plus"></i>
                     Create {{ ucfirst($type) }}
@@ -49,9 +51,9 @@
                                 </span>
                             @endif
                         </td>
-                        <td>{{ $item?->created_at?->format('d-m-Y') }}</td>
+                        <td>{{ \Carbon\Carbon::parse($item?->date)->format('d-m-Y') }}</td>
                         <td>{{ $item?->mobile }}</td>
-                        <td>{{ $item?->moving_date }}</td>
+                        <td>{{ \Carbon\Carbon::parse($item?->moving_date)->format('d-m-Y')}}</td>
                         <td>{{ $item?->total }}</td>
                         <td>{{ $item?->from_name }}</td>
                         <td>{{ $item?->to_name }}</td>

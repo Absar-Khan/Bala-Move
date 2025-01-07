@@ -85,7 +85,7 @@
                     </div>
                     <div class="col-md-6 text-end">
                         <label class="form-label">Date:</label>
-                        {{ $data?->created_at->format('Y-m-d') }}
+                        {{ $data?->created_at->format('d-m-Y') }}
                     </div>
                 </div>
                 <div class="mb-3">
@@ -119,7 +119,7 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Shifting Date:</label>
-                    {{ $data?->shifting_date }}
+                    {{ \Carbon\Carbon::parse($data?->shifting_date)->format('d-m-Y') }}
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Mobile No:</label>

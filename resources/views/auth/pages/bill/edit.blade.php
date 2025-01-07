@@ -40,9 +40,9 @@
                     <div class="tab-pane fade show active" id="bilty" role="tabpanel" aria-labelledby="bilty-tab">
                         <div class="mb-3">
                             <label for="date" class="form-label">Date</label>
-                            <input type="date"
-                                value="{{ old('date', \Carbon\Carbon::parse($data?->date)->format('Y-m-d')) }}"
-                                class="form-control" id="date" name="date" onclick="this.showPicker()">
+                            <input type="text"
+                                value="{{ \Carbon\Carbon::parse($data?->date)->format('d-m-Y') }}"
+                                class="form-control" id="date" name="date">
                         </div>
 
                         <div class="mb-3">
@@ -86,9 +86,9 @@
 
                         <div class="mb-3">
                             <label for="movingDate" class="form-label">Moving date</label>
-                            <input type="date"
-                                value="{{ old('moving_date', \Carbon\Carbon::parse($data?->moving_date)->format('Y-m-d')) }}"
-                                class="form-control" id="movingDate" name="moving_date" onclick="this.showPicker()">
+                            <input type="text"
+                                value="{{ \Carbon\Carbon::parse($data?->moving_date)->format('d-m-Y') }}"
+                                class="form-control" id="movingDate" name="moving_date">
                         </div>
 
                     </div>
@@ -461,6 +461,19 @@
         </x-auth.form>
     </x-auth.card>
 </x-layouts.auth>
+ <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+ <script>
+     document.addEventListener('DOMContentLoaded', function() {
+         flatpickr("#movingDate", {
+             dateFormat: "d-m-Y",
+             minDate: new Date(),
+         });
+         flatpickr("#date", {
+             dateFormat: "d-m-Y",
+             minDate: new Date(),
+         });
+     });
+ </script>
 <script>
     function toggleInput(selectId, inputId) {
         var selectElement = document.getElementById(selectId);

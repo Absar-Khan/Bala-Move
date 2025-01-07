@@ -81,7 +81,7 @@ class CarConditionDto
             'to' => $this->to,
             'mobile_number' => $this->mobile_number,
             'email_id' => $this->email_id,
-            'date' => $this->date,
+            'date' => $this->date ? \Carbon\Carbon::createFromFormat('d-m-Y',$this->date)->format('Y-m-d'):null,
             'number' => $this->number,
             'vehicle_type' => $this->vehicle_type,
             'brand_name' => $this->brand_name,

@@ -99,7 +99,7 @@
                     <div>{{ $data?->email_id }}</div>
                 </div>
                 <div class="field"><span>Date:</span>
-                    <div>{{ $data?->date }}</div>
+                    <div>{{ \Carbon\Carbon::parse($data?->date)->format('d-m-Y') }}</div>
                 </div>
             </div>
             <br>

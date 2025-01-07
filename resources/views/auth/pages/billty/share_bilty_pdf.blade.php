@@ -508,7 +508,7 @@
             <td class="center-col">
                 <div class="lr-line lr-bottom-border">
                     <span class="lr-left">L.R.No : <span class="lr-number"><u>{{ $data?->lr_number }}</u></span></span>
-                    <span class="lr-right">L.R.Date : <span class="lr-date"><u>{{ $data?->lr_date }}</u></span></span>
+                    <span class="lr-right">L.R.Date : <span class="lr-date"><u>{{ \Carbon\Carbon::parse($data?->lr_date)->format('d-m-Y') }}</u></span></span>
                 </div>
                 <div class="form-row">
                     <span class="form-label">From:</span>
@@ -563,7 +563,7 @@
                         </span>
                         <span class="underline"
                             style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 40px);">
-                            {{ $data?->policy_date }}
+                            {{ \Carbon\Carbon::parse($data?->policy_date)->format('d-m-Y') }}
                         </span>
                     </div>
                     <div class="form-row" style="overflow: hidden; width: 100%;">
@@ -769,9 +769,10 @@
             <td class="dobl_header_cell dobl_amount_cell" style="width:5rem;">Amount</td>
         </tr>
         <tr>
-            <td class="dobl_table_cell" rowspan="5">{{ $data?->goods_value }}</td>
-            <td class="dobl_table_cell" style="border-bottom:1px solid white !important;" rowspan="4">
-                {{ $data?->goods_description }}</td>
+
+            <td class="dobl_table_cell" rowspan="5">{{ $data?->number }}</td>
+            <td class="dobl_table_cell" rowspan="4"> {{ $data?->note }}</td>
+
             <td class="dobl_weight_subcell" style="width:3rem;">Actual</td>
             <td class="dobl_weight_subcell">Charged</td>
             <td class="dobl_details_row">Freight:</td>
@@ -830,13 +831,10 @@
         <tr>
             <td class="col-goods-values">{{ $data?->goods_value }} </td>
             <td class="col-invoice-number">{{ $data?->invoice_number }}</td>
-            <td class="col-datee"> {{ $data?->date }}</td>
-            <td>
-                <span style="float:right; margin-top:-20px; margin-right:0px;">
-                    {{ $total }}
-                    <small style="color: #666;">({{ $totalInWords }} rupees)</small>
-                </span>
-            </td>
+
+            <td class="col-datee"> {{ \Carbon\Carbon::parse($data?->date)->format('d-m-Y') }}</td>
+            <td><span style="float:right;margin-top:-20px;margin-right:0px;">{{$total}} {{ $totalInWords }} only</span></td>
+
         </tr>
     </table>
     <div class="table-end-content" style="margin-top:0px;">

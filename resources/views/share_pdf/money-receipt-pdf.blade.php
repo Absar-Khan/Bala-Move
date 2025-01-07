@@ -148,7 +148,7 @@
                     <p><strong>Receipt No:</strong> {{ $data?->receipt_number }}</p>
                 </div>
                 <div class="col-half" style="text-align: right; margin-left:300px">
-                    <p><strong>Date:</strong> {{ $data?->created_at?->format('Y-m-d') }}</p>
+                    <p><strong>Date:</strong> {{ $data?->created_at?->format('d-m-Y') }}</p>
                 </div>
             </div>
 
@@ -173,7 +173,7 @@
             </div>
 
             <div class="info">
-                <p><strong>Shifting Date:</strong> {{ $data?->shifting_date }}</p>
+                <p><strong>Shifting Date:</strong> {{ \Carbon\Carbon::parse($data?->shifting_date)->format('d-m-Y') }}</p>
             </div>
 
             <div class="info">

@@ -79,10 +79,10 @@ class Bill extends Model
         'note',
         'tag',
     ];
-    public function getDateAttribute()
-    {
-        return DateFormatHelper::format($this->created_at);
-    }
+    // public function getDateAttribute()
+    // {
+    //     return DateFormatHelper::format($this->created_at);
+    // }
     public function booking()
     {
         return $this->belongsTo(Booking::class, 'booking_id');

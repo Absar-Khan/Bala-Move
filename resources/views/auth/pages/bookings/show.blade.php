@@ -149,13 +149,13 @@
                         </div>
                     @endif
                     <!-- Add New Moving Date Button -->
-                    {{-- <div class="text-end mb-3">
+                    <div class="text-end mb-3">
                         <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addDateModal">
                             + Add New Moving Date
                         </button>
-                    </div> --}}
+                    </div>
 
-                    {{-- <table class="table table-striped">
+                    <table class="table table-striped">
                         <thead>
                             <tr>
                                 <th scope="col">#</th>
@@ -164,29 +164,64 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>{{ $data->id }}</td>
-                                <td>
-                                    @if ($data->tab2->multiple_moving_dates )
-                                        <ul class="list-unstyled">
-                                            @foreach ($data->tab2->multiple_moving_dates as $date)
-                                                <li class="text-black">{{ $date }}</li>
-                                            @endforeach
-                                        </ul>
-                                    @else
-                                        <p class="text-black">No dates available</p>
-                                    @endif
-                                </td>
-                                <td>
-                                    <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
-                                        data-bs-target="#addDateModal">
-                                        <i class="bi bi-pencil-square"></i> Update
-                                    </button>
-                                </td>
-                            </tr>
+                            @if ($data?->tab2?->multiple_moving_dates)
+                                @php
+                                    $dates = json_decode($data->tab2->multiple_moving_dates);
+                                @endphp
+                                @foreach ($dates as $key => $date)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td class="text-black">{{ $date }}</td>
+                                        <td>
+                                            <button class="btn btn-warning btn-sm update-date-btn"
+                                                data-index="{{ $key }}"
+                                                data-date="{{ $date }}"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#updateDateModal">
+                                                <i class="bi bi-pencil-square"></i> Update
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @else
+                                <tr>
+                                    <td colspan="3" class="text-black text-center">No dates available</td>
+                                </tr>
+                            @endif
                         </tbody>
+
                     </table>
 
+                    {{-- update date model --}}
+                    <div class="modal fade" id="updateDateModal" tabindex="-1" aria-labelledby="updateDateModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <form action="{{route('tab2s.update-moiving-date')}}" method="POST">
+                                    @csrf
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="updateDateModalLabel">Update Moving Date</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <input type="hidden" name="booking_id" value="{{ $data->id }}">
+                                        <input type="hidden" name="date_index" id="dateIndex">
+                                        <div class="mb-3">
+                                            <label for="multiple_moving_dates" class="form-label">Moving Date</label>
+                                            <input type="date" class="form-control" id="movingDateInput"
+                                               name="multiple_moving_dates" >
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                        <button type="submit" class="btn btn-primary">Submit</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- add date model --}}
                     <div class="modal fade" id="addDateModal" tabindex="-1" aria-labelledby="addDateModalLabel"
                         aria-hidden="true">
                         <div class="modal-dialog">
@@ -196,7 +231,7 @@
                                     method="POST">
                                     @csrf
                                     <div class="modal-header">
-                                        <h5 class="modal-title" id="addDateModalLabel">Update or Add Moving Date</h5>
+                                        <h5 class="modal-title" id="addDateModalLabel"> Add Moving Date</h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal"
                                             aria-label="Close"></button>
                                     </div>
@@ -216,7 +251,7 @@
                                 </form>
                             </div>
                         </div>
-                    </div> --}}
+                    </div>
 
 
 
@@ -2137,4 +2172,15 @@
             alert(`No matching ID for: ${sectionId}`);
         }
     }
+</script>
+<script>
+    document.querySelectorAll('.update-date-btn').forEach(button => {
+    button.addEventListener('click', function () {
+        const index = this.getAttribute('data-index');
+        const date = this.getAttribute('data-date');
+
+        document.getElementById('dateIndex').value = index;
+        document.getElementById('movingDateInput').value = date;
+    });
+});
 </script>

@@ -35,8 +35,8 @@
                             aria-labelledby="bilty-tab">
                             <div class="mb-3">
                                 <label for="date" class="form-label">Date</label>
-                                <input type="date" class="form-control" id="date"
-                                    name="date" value="{{ now()->toDateString() }}">
+                                <input type="text" class="form-control" id="date"
+                                    name="date">
                             </div>
                             <input type="hidden" class="form-control" id="type" name="type"
                                 value="{{ $type }}">
@@ -79,8 +79,8 @@
 
                             <div class="mb-3">
                                 <label for="movingDate" class="form-label">Moving date</label>
-                                <input type="date" class="form-control" id="shifting_date"
-                                    name="moving_date"onclick="this.showPicker()">
+                                <input type="text" class="form-control" id="movingDate"
+                                    name="moving_date">
                             </div>
                         </div>
 
@@ -359,6 +359,20 @@
         </x-auth.form>
     </x-auth.card>
 </x-layouts.auth>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+ <script>
+     document.addEventListener('DOMContentLoaded', function() {
+         flatpickr("#movingDate", {
+             dateFormat: "d-m-Y",
+             minDate: new Date(),
+         });
+         flatpickr("#date", {
+             dateFormat: "d-m-Y",
+             minDate: new Date(),
+             defaultDate: new Date()
+         });
+     });
+ </script>
 <script>
     const visibilityDropdowns = document.querySelectorAll('.freight-visibility');
 
