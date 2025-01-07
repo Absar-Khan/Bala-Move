@@ -151,7 +151,8 @@
                     <!-- Add New Moving Date Button -->
                     <div class="text-end mb-3">
                         <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addDateModal">
-                            + Add New Moving Date
+                           <i class="fa fa-plus"></i>
+                           Add New Moving Date
                         </button>
                     </div>
 
@@ -180,7 +181,16 @@
                                                 data-bs-target="#updateDateModal">
                                                 <i class="bi bi-pencil-square"></i> Update
                                             </button>
+                                                <form action="{{route('tab2s.delete-moving-date')}}" method="POST" onsubmit="return confirm('Are you sure?')">
+                                                    @csrf
+                                                    <input type="hidden" name="booking_id" value="{{ $data->id }}">
+                                                    <input type="hidden" name="date_index" value="{{ $key }}">
+                                                    <button type="submit" class="btn btn-danger btn-sm mt-2">
+                                                        <i class="bi bi-trash"></i> Delete
+                                                    </button>
+                                                </form>
                                         </td>
+
                                     </tr>
                                 @endforeach
                             @else
@@ -197,7 +207,7 @@
                         aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
-                                <form action="{{route('tab2s.update-moiving-date')}}" method="POST">
+                                <form action="{{route('tab2s.update-moving-date')}}" method="POST">
                                     @csrf
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="updateDateModalLabel">Update Moving Date</h5>

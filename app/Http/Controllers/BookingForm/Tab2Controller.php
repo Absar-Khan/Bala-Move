@@ -101,7 +101,7 @@ class Tab2Controller extends Controller
     {
 
     $booking = Booking::findOrFail($request->booking_id);
-    $dates = json_decode($booking->tab2->multiple_moving_dates, true);
+    $dates = json_decode($booking?->tab2?->multiple_moving_dates, true);
 
     $dates[$request->date_index] = $request->multiple_moving_dates;
 
@@ -109,6 +109,19 @@ class Tab2Controller extends Controller
     $booking->tab2->save();
 
     return back()->with('success', 'Date updated successfully.');
+    }
+
+    public function DeleteMovingDate(Request $request)
+    {
+        $booking = Booking::findOrFail($request->booking_id);
+        $dates = json_decode($booking->tab2->multiple_moving_dates, true);
+
+        unset($dates[$request->date_index]);
+
+        $booking->tab2->multiple_moving_dates = json_encode(array_values($dates));
+        $booking->tab2->save();
+
+        return back()->with('success', 'Date deleted successfully.');
     }
 
 }
