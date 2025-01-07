@@ -33,9 +33,9 @@ class CarConditionController extends Controller
      */
     public function index()
     {
-        $type= "carcondition";
+        $type = "carcondition";
         $data['all'] = $this->_repo->index();
-        return view($this->_directory . '.all', compact('data','type'));
+        return view($this->_directory . '.all', compact('data', 'type'));
     }
 
     /**
@@ -147,9 +147,9 @@ class CarConditionController extends Controller
         if (!$data) {
             abort(404, 'Car Condition not found');
         }
-
+        $type = "CarCondition";
         $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
-        return $pdf->download('bill_' . $id . '.pdf');
+        return $pdf->download(ucfirst($type) . '.pdf');
     }
     public function viewPdf($id)
     {
@@ -158,8 +158,9 @@ class CarConditionController extends Controller
         if (!$data) {
             abort(404, 'Car Condition not found');
         }
+        $type = "CarCondition";
 
         $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
-        return $pdf->stream('bill_' . $id . '.pdf');
+        return $pdf->stream(ucfirst($type) . '.pdf');
     }
 }
