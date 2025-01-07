@@ -470,7 +470,7 @@
                     style="width: auto; height: auto; max-width: 100%; max-height: 100%;">
             </div>
             <div class="details-center">
-                <strong>&nbsp;<span>{{ $data?->booking?->company?->name }}</span></strong><br>
+                <strong>&nbsp;<span style="color:red; width:50%">{{ $data?->booking?->company?->name }}</span></strong><br>
                 <b>Company Address:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->address)[0]??'-' }}</span><br>
                 <b>Number:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->address_number)[0]??'-' }}</span><br>
             </div>
@@ -727,14 +727,14 @@
             <td class="right-side-col">
                 <div class="insurance-detailsf">
                     <div class="form-row">
-                        <span class="" style="font-size: 10px; font-weight: normal;">Schedule of demurrage
-                            charges:- Demurrage chargeable after
+                        <span class="" style="font-size: 10px; font-weight: normal;"><strong>Schedule of demurrage
+                            charges:- Demurrage chargeable after</strong>
                         </span>
                         <span class="form-label3 underline"
-                            style="font-size: 10px; font-weight: bold;">{{ $data?->halting_per_day }}</span>
+                            style="font-size: 10px; font-weight: bold; "><u>{{ $data?->halting_per_day }}</u></span>
                         <span>days from L.R. Date Rs</span>
                         <span class="form-label3 underline"
-                            style="font-size: 10px; font-weight: bold;">{{ $data?->halting_amount }}</span> <br>
+                            style="font-size: 10px; font-weight: bold;"><u>{{ $data?->halting_amount }}</u></span> <br>
                         <span class="" style="font-size: 10px; font-weight: normal;">per day. Local
                             transportation & handling charges extra.
                         </span>

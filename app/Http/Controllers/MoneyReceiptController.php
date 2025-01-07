@@ -12,6 +12,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+
 class MoneyReceiptController extends Controller
 {
     private $_repo = null;
@@ -35,9 +36,9 @@ class MoneyReceiptController extends Controller
      */
     public function index()
     {
-        $type= 'moneyreceipt';
+        $type = 'moneyreceipt';
         $data['all'] = $this->_repo->index();
-        return view($this->_directory . '.all', compact('data','type'));
+        return view($this->_directory . '.all', compact('data', 'type'));
     }
 
     /**
@@ -121,7 +122,7 @@ class MoneyReceiptController extends Controller
     public function update(MoneyReceiptRequest $request, $id)
     {
         try {
-           $data= $this->_repo->update($id, MoneyReceiptDto::fromRequest($request->validated()));
+            $data = $this->_repo->update($id, MoneyReceiptDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Updated succesfully');
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
@@ -191,9 +192,10 @@ class MoneyReceiptController extends Controller
         if (!$data) {
             abort(404, 'Bill not found');
         }
+        $type = "MoneyReceipt";
 
         $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
-        return $pdf->download('bill_' . $id . '.pdf');
+        return $pdf->download(ucfirst($type) . '.pdf');
     }
     public function viewPdf($id)
     {
@@ -202,9 +204,9 @@ class MoneyReceiptController extends Controller
         if (!$data) {
             abort(404, 'Bill not found');
         }
-
+        $type = "MoneyReceipt";
         $pdf = Pdf::loadView($this->_directory . '.pdf', compact('data'));
-        return $pdf->stream('bill_' . $id . '.pdf');
+        return $pdf->stream(ucfirst($type) . '.pdf');
     }
     public function getRecipt()
     {
