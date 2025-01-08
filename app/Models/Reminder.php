@@ -53,4 +53,16 @@ class Reminder extends Model
         $value = $this->attributes['represantative'];
         return is_string($value) ? json_decode($value, true) ?? [] : (array) $value;
     }
+
+    public function getRepresantativeNameAttribute(){
+        $repIds = $this->represantative;
+
+        $representatives = $this->user->whereIn('id', $repIds)->pluck('name');
+
+        if(count($representatives) == 0){
+            return 'Not assigned';
+        }
+
+        return $representatives->implode(', ');
+    }
 }
