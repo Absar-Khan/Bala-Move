@@ -48,4 +48,9 @@ class Reminder extends Model
     {
         return $this->user ? $this->user->name : 'Not Assigned';
     }
+
+    public function getRepresantativeAttribute(){
+        $value = $this->attributes['represantative'];
+        return is_string($value) ? json_decode($value, true) ?? [] : (array) $value;
+    }
 }

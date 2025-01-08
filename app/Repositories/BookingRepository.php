@@ -104,16 +104,18 @@ class BookingRepository
             $date = Carbon::today()->addDays($i);
             $formattedDate = $date->format('Y-m-d');
 
-            $count = $this->_model
-                ->where(function ($query) {
-                    $query->where('status', BookingStatus::CONFIRM->value)
-                        ->orWhere('status', BookingStatus::COMPLETED->value);
-                })
-                ->whereHas('tab2', function ($query) use ($formattedDate) {
-                    $query->where('moving_date', $formattedDate);
-                })
-                ->count();
-
+             $count = $this->_model
+            ->where(function ($query) {
+                $query->where('status', BookingStatus::CONFIRM->value)
+                    ->orWhere('status', BookingStatus::COMPLETED->value);
+            })
+            ->whereHas('tab2', function ($query) use ($formattedDate) {
+                $query->where(function ($subQuery) use ($formattedDate) {
+                    $subQuery->where('moving_date', $formattedDate)
+                        ->orWhereJsonContains('multiple_moving_dates', $formattedDate);
+                });
+            })
+            ->count();
             $bookingsCount[] = [
                 'date' => $date->toDateString(),
                 'count' => $count
@@ -131,7 +133,10 @@ class BookingRepository
                     ->orWhere('status', BookingStatus::COMPLETED->value);
             })
             ->whereHas('tab2', function ($query) use ($date) {
-                $query->where('moving_date', $date);
+                $query->where(function ($subQuery) use ($date) {
+                    $subQuery->where('moving_date', $date)
+                        ->orWhereJsonContains('multiple_moving_dates', $date);
+                });
             })
             ->orderBy('created_at', 'asc')
             ->get();

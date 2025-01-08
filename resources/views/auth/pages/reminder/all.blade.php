@@ -33,6 +33,7 @@
                             <th>Edit</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         @foreach ($reminder as $alert)
                             <tr>
