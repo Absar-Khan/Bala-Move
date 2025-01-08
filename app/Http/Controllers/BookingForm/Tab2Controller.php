@@ -70,8 +70,8 @@ class Tab2Controller extends Controller
         try {
             $this->_repo->update($id, Tab2Dto::fromRequest($request->validated()));
 
-            return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
-
+            // return redirect()->route('bookings.preview', ['company_id' => $request->company_id, 'booking_id' => $request->booking_id])->with('success', 'Updated succesfully');
+            return back()->with('success', 'Updated succesfully');
         } catch (\Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
                 $message = $th->getMessage();

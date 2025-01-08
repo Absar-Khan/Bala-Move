@@ -24,10 +24,8 @@
                                 place="{{ __('Contact Number') }}" val="{{ $data?->mobile_number }}" extraclasses="mb-3"
                                 label="{{ __('Contact Number') }}" />
                         </div>
-
-                        <div class="col-md-6">
-                            <x-auth.employee-list label="" />
-
+                        <div class="col-md-6 mt-2">
+                            <x-auth.employee-list label="Select Represantative" :existingId="$data?->representative->pluck('represantative')->toArray()" />
                         </div>
                     </div>
 

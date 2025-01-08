@@ -326,10 +326,9 @@ class Booking extends Model
 
     public function representative_name()
     {
-        $names = $this->representatives->map(function ($representative) {
+        $names = $this->representative->map(function ($representative) {
             return $representative->user?->name;
         })->filter();
-
         return $names->isEmpty() ? 'Not Assigned Yet' : $names->implode(', ');
     }
 
