@@ -138,7 +138,7 @@
                                     <div class="furniture-section">
                                         <h6 class="subheading font-weight-bold"
                                             style="font-size: 1.2em; color: #dc3545;">
-                                            Sofa:</h6>
+                                            Sofxxxa:</h6>
                                         <ul class="list-unstyled pl-4">
                                             @if ($data?->sofa?->single_seater_sofa > 0)
                                                 <li><i class="fas fa-couch"></i> Single seater sofa:
