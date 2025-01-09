@@ -44,7 +44,15 @@
 
 
                     </div>
-
+                    @if(is_array($data?->tab4?->full_address_from))
+                    <div class="row">
+                        <div class="col-md-12">
+                            <x-auth.text-area name="address" id="address" required="true"
+                                place="{{ __('Full Address') }}" val="{{ $data?->tab4?->full_address_from[0] }}" extraclasses="mb-3"
+                                label="{{ __('Full Address') }}" />
+                        </div>
+                    </div>
+                    @else
                     <div class="row">
                         <div class="col-md-12">
                             <x-auth.text-area name="address" id="address" required="true"
@@ -52,7 +60,7 @@
                                 label="{{ __('Full Address') }}" />
                         </div>
                     </div>
-
+                    @endif
                     <div class="row">
                         <div class="col-md-6">
                             <label for="shift_date" class="form-label">{{ __('Shifting Date') }}</label>

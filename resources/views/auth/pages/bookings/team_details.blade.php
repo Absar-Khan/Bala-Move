@@ -1550,8 +1550,6 @@
                                             @elseif ($loop->iteration == 2 && in_array('stop', $permissions))
                                                 <h5 class="heading text-danger">Add Stop</h5>
                                                 <div><strong>Full Address: </strong>{{ $fullAddressFrom }}</div>
-                                                <div><strong>Size: </strong>{{ $data?->tab4?->size[$index] ?? '---' }}
-                                                </div>
                                                 <div><strong>Floor:
                                                     </strong>{{ $data?->tab4?->floor_from[$index] ?? '---' }}</div>
                                                 <div><strong>Lift:
@@ -1561,7 +1559,7 @@
                                                 </div>
                                             @endif
                                         </div>
-                                        @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false))
+                                        @if ($loop->iteration == 2 && ($data?->tab4?->note[$index] ?? false) && !in_array('none', $permissions))
                                             <div class="col-12">
                                                 <div class="mb-2"><strong class="text-danger">Note:
                                                     </strong>{{ $data?->tab4?->note ?? '---' }}</div>
@@ -1603,8 +1601,6 @@
                                             @elseif ($loop->iteration == 2 && in_array('stop', $permissions))
                                                 <h5 class="heading text-danger">Add Stop</h5>
                                                 <div><strong>Full Address: </strong>{{ $fullAddressTo }}</div>
-                                                <div><strong>Size:
-                                                    </strong>{{ $data?->tab5?->size_to[$index] ?? '---' }}</div>
                                                 <div><strong>Floor:
                                                     </strong>{{ $data?->tab5?->floor_to[$index] ?? '---' }}</div>
                                                 <div><strong>Lift:

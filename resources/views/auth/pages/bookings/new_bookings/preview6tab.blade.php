@@ -2065,11 +2065,11 @@
                                             <div class="mb-3">
                                                 <label class="fw-bold"
                                                     for="moving_date">{{ __('Full Address') }}</label>
-                                                <p>{{ $fullAddress }}</p> <!-- Displaying the full address -->
+                                                <p>{{ $fullAddress??'---' }}</p> <!-- Displaying the full address -->
                                             </div>
                                         </div>
 
-                                        <!-- Size Dropdown -->
+                                        @if($loop->iteration==1)
                                         <div class="col-md-6">
                                             <div class="mb-3">
                                                 <label class="fw-bold" for="size">{{ __('Size') }}</label>
@@ -2079,12 +2079,12 @@
                                                             ? json_decode($data?->tab4?->size)
                                                             : $data->tab4->size;
                                                     @endphp
-                                                    {{ $sizes[$index] ?? __('Select Size') }}
+                                                    {{ $sizes[$index] ?? '---' }}
                                                     <!-- Displaying size -->
                                                 </p>
                                             </div>
                                         </div>
-
+                                        @endif
                                         <!-- Floor Dropdown -->
                                         <div class="col-md-6">
                                             <div class="mb-3">
@@ -2183,10 +2183,11 @@
                                             <div class="mb-3">
                                                 <label class="fw-bold">{{ __('Full Address') }}</label>
                                                 <!-- Bold label -->
-                                                <p>{{ $fullAddress }}</p> <!-- Displaying the full address -->
+                                                <p>{{ $fullAddress??'---' }}</p> <!-- Displaying the full address -->
                                             </div>
                                         </div>
 
+                                        @if($loop->iteration==1)
                                         <div class="col-md-6">
                                             <div class="mb-3">
                                                 <label class="fw-bold">{{ __('Size') }}</label>
@@ -2197,7 +2198,7 @@
 
                                             </div>
                                         </div>
-
+                                        @endif
                                         <!-- Floor Display -->
                                         <div class="col-md-6">
                                             <div class="mb-3">

@@ -7,7 +7,7 @@
     {{-- Header --}}
     <div class="bg-light border-bottom py-2 mt-5">
         <div class="container d-flex justify-content-center gap-3">
-            @if ($data?->status === BookingStatus::CONFIRM->value)
+            @if ($data?->status === BookingStatus::CONFIRM->value || $data?->status === BookingStatus::COMPLETED->value)
                 <button class="btn btn-primary d-flex align-items-center gap-2"
                     onclick="scrollToSection('Crew-and-Vehicle-Information')">
                     <i class="bi bi-person-bounding-box"></i>Crew and Vehicle Information
@@ -1515,8 +1515,10 @@
                                 @endif
 
                                 <div><strong class="text-black">Full Address: </strong>{{ $fullAddressFrom }}</div>
+                                @if($loop->iteration==1)
                                 <div><strong class="text-black">Size:
                                     </strong>{{ $data?->tab4?->size[$index] ?? '---' }}</div>
+                                @endif
                                 <div><strong class="text-black">Floor:
                                     </strong>{{ $data?->tab4?->floor_from[$index] ?? '---' }}</div>
                                 <div><strong class="text-black">Lift:
@@ -1551,8 +1553,10 @@
                                 @endif
 
                                 <div><strong class="text-black">Full Address: </strong>{{ $fullAddressTo }}</div>
+                                @if($loop->iteration==1)
                                 <div><strong class="text-black">Size:
-                                    </strong>{{ $data?->tab5?->size_to[$index] ?? '---' }}</div>
+                                    </strong>{{ $data?->tab5?->size[$index] ?? '---' }}</div>
+                                    @endif
                                 <div><strong class="text-black">Floor:
                                     </strong>{{ $data?->tab5?->floor_to[$index] ?? '---' }}</div>
                                 <div><strong class="text-black">Lift:
@@ -1758,7 +1762,7 @@
             </x-auth.datatable>
         </x-auth.card>
     </div>
-    @if ($data->status === BookingStatus::CONFIRM->value)
+    @if ($data->status === BookingStatus::CONFIRM->value || $data?->status === BookingStatus::COMPLETED->value)
         <div id="Crew-and-Vehicle-Information"></div>
         <x-auth.card card-header="Crew and Vehicle Information" card-title-class="text-danger">
             <x-slot:header-custom>
@@ -1793,13 +1797,14 @@
             </div>
         </x-auth.card>
     @endif
+    {{-- @dd($data->bill) --}}
     @if (
         $data->status === BookingStatus::COMPLETED->value ||
             $data->status === BookingStatus::QUOTED->value ||
             $data->status === BookingStatus::CONFIRM->value)
         <x-auth.card card-header="Money Receipt Details" card-title-class="text-danger">
             <x-slot:header-custom>
-                <a href="{{ route('moneyreceipts.index') }}" class="btn btn-primary text-white" target="_blank"
+                <a href="{{ route('moneyreceipts.create',['booking_id'=>$data?->id]) }}" class="btn btn-primary text-white" target="_blank"
                     rel="noopener noreferrer">
                     <i class="bi bi-currency-dollar"></i> Generate Money Receipt
                 </a>
@@ -1825,7 +1830,7 @@
                             </td>
 
                             <td>{{ $item?->payment_type ? $item?->payment_type : '--' }}</td>
-                            <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
+                            <td>{{ $item?->booking?->tab10?->units[9] ? $item?->booking?->tab10?->units[9] : '--' }}
                             </td>
                             @if ($item?->booking?->user && $item?->booking?->user?->username)
                                 <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
@@ -1849,7 +1854,7 @@
 
         <x-auth.card card-header="Bill Details" card-title-class="text-danger">
             <x-slot:header-custom>
-                <a href="{{ route('bills.index', ['type' => 'bill']) }}" class="btn btn-primary text-white"
+                <a href="{{ route('bills.create', ['type' => 'bill','booking_id'=>$data?->id]) }}" class="btn btn-primary text-white"
                     target="_blank" rel="noopener noreferrer">
                     <i class="bi bi-file-earmark-text"></i> Generate Bill
                 </a>
@@ -1873,7 +1878,7 @@
                                 <td>{{ $item?->number ? 'Bill-' . $item->number : '--' }}</td>
                                 <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
                                 </td>
-                                <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
+                                <td>{{ $item?->booking?->tab10?->units[9] ? $item?->booking?->tab10?->units[9] : '--' }}
                                 </td>
                                 @if ($item?->booking?->user && $item?->booking?->user?->username)
                                     <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
@@ -1901,7 +1906,7 @@
 
         <x-auth.card card-header="Invoice Details" card-title-class="text-danger">
             <x-slot:header-custom>
-                <a href="{{ route('bills.index', ['type' => 'invoice']) }}" class="btn btn-primary text-white"
+                <a href="{{ route('bills.create', ['type' => 'invoice','booking_id'=>$data?->id]) }}" class="btn btn-primary text-white"
                     target="_blank" rel="noopener noreferrer">
                     <i class="bi bi-file-earmark-lock"></i> Generate Invoice
                 </a>
@@ -1925,7 +1930,7 @@
                                 <td>{{ 'Invoice' . '-' . $item?->number }}</td>
                                 <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
                                 </td>
-                                <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
+                                <td>{{ $item?->booking?->tab10?->units[9] ? $item?->booking?->tab10?->units[9] : '--' }}
                                 </td>
                                 @if ($item?->booking?->user && $item?->booking?->user?->username)
                                     <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
@@ -1952,7 +1957,7 @@
 
         <x-auth.card card-header="Bilty Details" card-title-class="text-danger">
             <x-slot:header-custom>
-                <a href="{{ route('bilties.index') }}" class="btn btn-primary text-white" target="_blank"
+                <a href="{{ route('bilties.create',['booking_id'=>$data?->id]) }}" class="btn btn-primary text-white" target="_blank"
                     rel="noopener noreferrer">
                     <i class="bi bi-box"></i> Generate Bilty
                 </a>
@@ -1975,7 +1980,7 @@
                             <td>{{ $item?->lr_number ? $item?->lr_number : '--' }}</td>
                             <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
                             </td>
-                            <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
+                            <td>{{ $item?->booking?->tab10?->units[9] ? $item?->booking?->tab10?->units[9] : '--' }}
                             </td>
                             @if ($item?->booking?->user && $item?->booking?->user?->username)
                                 <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
@@ -2024,7 +2029,7 @@
                             <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
                             </td>
                             <td>{{ $item?->vehicle_type ? $item?->vehicle_type : '--' }}</td>
-                            <td>{{ $item?->booking?->tab10->units[9] ? $item?->booking?->tab10->units[9] : '--' }}
+                            <td>{{ $item?->booking?->tab10?->units[9] ? $item?->booking?->tab10?->units[9] : '--' }}
                             </td>
                             @if ($item?->booking?->user && $item?->booking?->user?->username)
                                 <td>{{ $item?->booking?->user?->username ?? '--' }}</td>

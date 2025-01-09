@@ -1,4 +1,11 @@
-<x-auth.select2 label="" name="booking_id" id="booking_id" label="{{ $label }}" :data="$bookings"
+@php
+    use App\Helper\BookingStatus;
+    $filteredBookings = $bookings->filter(function ($booking) {
+        return $booking->status !== BookingStatus::ONSITE->value;
+    });
+@endphp
+
+<x-auth.select2 label="" name="booking_id" id="booking_id" label="{{ $label }}" :data="$filteredBookings"
     column="job_no" existing-id="{{ $existing }}" extra="onchange=getBookingDetail()" />
 
 <script>
