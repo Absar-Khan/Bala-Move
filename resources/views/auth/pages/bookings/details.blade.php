@@ -1529,7 +1529,9 @@
                                         @endif
 
                                         <div><strong>Full Address: </strong>{{ $fullAddressFrom }}</div>
+                                        @if($loop->iteration==1)
                                         <div><strong>Size: </strong>{{ $data?->tab4?->size[$index] ?? '---' }}</div>
+                                        @endif
                                         <div><strong>Floor: </strong>{{ $data?->tab4?->floor_from[$index] ?? '---' }}
                                         </div>
                                         <div><strong>Lift: </strong>{{ $data?->tab4?->lift_from[$index] ?? '---' }}
@@ -1549,7 +1551,7 @@
                 </div>
         @endif
         <!-- Stops Section -->
-        @if ($data?->tab4 != null)
+        @if ($data?->tab5 != null)
             <div id="stops-wrapper">
                 <div class="card mb-4">
                     <div class="card-header bg-secondary  text-white">
@@ -1568,8 +1570,10 @@
                                             @endif
 
                                             <div><strong>Full Address: </strong>{{ $fullAddressTo }}</div>
+                                            @if($loop->iteration==1)
                                             <div><strong>Size: </strong>{{ $data?->tab5?->size_to[$index] ?? '---' }}
                                             </div>
+                                            @endif
                                             <div><strong>Floor:
                                                 </strong>{{ $data?->tab5?->floor_to[$index] ?? '---' }}</div>
                                             <div><strong>Lift: </strong>{{ $data?->tab5?->lift_to[$index] ?? '---' }}

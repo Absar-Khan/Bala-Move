@@ -41,7 +41,6 @@
 @elseif ($loop->iteration == 2 && in_array('stop', $permissionData))
 ### Add Stop From:
 - **Full Address**: {{ $fullAddressFrom }}
-- **Size**: {{ $booking?->tab4?->size[$index] ?? '---' }}
 - **Floor**: {{ $booking?->tab4?->floor_from[$index] ?? '---' }}
 - **Lift Available**: {{ $booking?->tab4?->lift_from[$index] ?? '---' }}
 - **Distance from Vehicle to Stairs**: {{ $booking?->tab4?->distance_from[$index] ?? '---' }}
@@ -68,7 +67,6 @@
 @elseif ($loop->iteration == 2 && in_array('stop', $permissionData))
 ### Add Stop To:
 - **Full Address**: {{ $fullAddressTo }}
-- **Size**: {{ $booking?->tab5?->size_to[$index] ?? '---' }}
 - **Floor**: {{ $booking?->tab5?->floor_to[$index] ?? '---' }}
 - **Lift Available**: {{ $booking?->tab5?->lift_to[$index] ?? '---' }}
 - **Distance from Vehicle to Stairs**: {{ $booking?->tab5?->distance_to[$index] ?? '---' }}

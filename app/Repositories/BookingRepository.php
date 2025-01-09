@@ -114,7 +114,7 @@ class BookingRepository
                     $subQuery->where('moving_date', $formattedDate)
                         ->orWhereJsonContains('multiple_moving_dates', $formattedDate);
                 });
-            })
+            })->orWhereDate('completed_at', $formattedDate)
             ->count();
             $bookingsCount[] = [
                 'date' => $date->toDateString(),
@@ -137,7 +137,7 @@ class BookingRepository
                     $subQuery->where('moving_date', $date)
                         ->orWhereJsonContains('multiple_moving_dates', $date);
                 });
-            })
+            })->orWhereDate('completed_at', $date)
             ->orderBy('created_at', 'asc')
             ->get();
     }
@@ -220,8 +220,10 @@ class BookingRepository
     public function onsite_update(OnsiteDto $data, $id)
     {
         $dataArr = $data->toArray();
+        // dd($dataArr);
         $dataArr['status'] = BookingStatus::ONSITE->value;
         $booking = $this->update($id, $data);
+        // dd($booking);
         $representativeData = [
             'represantative' => isset($dataArr['represantative']) ? $dataArr['represantative'] : null,
             'booking_id' => $booking->id,
@@ -234,7 +236,9 @@ class BookingRepository
             $this->representativeRepository->store($representativeDto);
         }
         $dataArr['moving_date'] = $dataArr['shift_date'];
+        // dd($dataArr);
         $tab2Dto = Tab2Dto::fromRequest($dataArr);
+
         $updatedRecord = $this->tab2Repository->update($id, $tab2Dto);
         if ($updatedRecord == null) {
             $booking->tab2()->create($tab2Dto->toArray());

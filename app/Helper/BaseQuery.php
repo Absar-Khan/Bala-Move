@@ -18,9 +18,9 @@ trait BaseQuery
     public function get_all($model, $relation = null)
     {
         if ($relation == null) {
-            return $model->orderBy('created_at', 'asc')->get();
+            return $model->latest()->get();
         } else {
-            return $model->with($relation)->orderBy('created_at', 'asc')->get();
+            return $model->with($relation)->latest()->get();
         }
     }
 

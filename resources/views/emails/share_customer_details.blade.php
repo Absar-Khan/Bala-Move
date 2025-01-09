@@ -1090,7 +1090,7 @@ $booking?->plant?->big_plants > 0)
 ---
 ### From Address:
 - **Full Address**: {{ is_array($booking?->tab4?->full_address_from) ? implode(', ', $booking?->tab4?->full_address_from) : ($booking?->tab4?->full_address_from ?? '---') }}
-- **Size**: {{ is_array($booking?->tab4?->size) ? implode(', ', $booking?->tab4?->size) : ($booking?->tab4?->size ?? '---') }}
+- **Size**: {{ is_array($booking?->tab4?->size) ? ($booking?->tab4?->size[0] ?? '---') : ($booking?->tab4?->size ?? '---') }}
 - **Floor**: {{ is_array($booking?->tab4?->floor_from) ? implode(', ', $booking?->tab4?->floor_from) : ($booking?->tab4?->floor_from ?? '---') }}
 - **Lift Available**: {{ is_array($booking?->tab4?->lift_from) ? implode(', ', $booking?->tab4?->lift_from) : ($booking?->tab4?->lift_from ?? '---') }}
 - **Distance from Vehicle to Stairs**: {{ is_array($booking?->tab4?->distance_from) ? implode(', ', $booking?->tab4?->distance_from) : ($booking?->tab4?->distance_from ?? '---') }}
@@ -1103,7 +1103,7 @@ $booking?->plant?->big_plants > 0)
 ---
 ### To Address:
 - **Full Address**: {{ is_array($booking?->tab5?->full_address_to) ? implode(', ', $booking?->tab5?->full_address_to) : ($booking?->tab5?->full_address_to ?? '---') }}
-- **Size**: {{ is_array($booking?->tab5?->size) ? implode(', ', $booking?->tab5?->size) : ($booking?->tab5?->size ?? '---') }}
+- **Size**: {{ is_array($booking?->tab5?->size) ? ($booking?->tab5?->size[0] ?? '---') : ($booking?->tab5?->size ?? '---') }}
 - **Floor**: {{ is_array($booking?->tab5?->floor_to) ? implode(', ', $booking?->tab5?->floor_to) : ($booking?->tab5?->floor_to ?? '---') }}
 - **Lift Available**: {{ is_array($booking?->tab5?->lift_to) ? implode(', ', $booking?->tab5?->lift_to) : ($booking?->tab5?->lift_to ?? '---') }}
 - **Distance from Vehicle to Stairs**: {{ is_array($booking?->tab5?->distance_to) ? implode(', ', $booking?->tab5?->distance_to) : ($booking?->tab5?->distance_to ?? '---') }}

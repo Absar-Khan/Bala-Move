@@ -24,10 +24,11 @@ class Tab2Request extends FormRequest
      */
     public function rules(): array
     {
+    //    dd( request()->all());
         return [
-            'moving_date' => 'nullable|date|after_or_equal:today',
+           'moving_date' => 'nullable|date|date_format:Y-m-d|after_or_equal:today',
+           'visit_date' => 'nullable|date|date_format:Y-m-d|before_or_equal:moving_date',
             'multiple_moving_dates' => 'nullable|date|after_or_equal:today',
-            'visit_date' => 'nullable|date|before_or_equal:moving_date',
             'time' => 'nullable',Rule::in(['Morning', 'Afternoon', 'Evening']),
             'flexible_date' => 'nullable',
             'one_day_advance' => 'nullable',
