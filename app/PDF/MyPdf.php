@@ -49,17 +49,17 @@ class MyPdf extends TCPDF
         $y_position = 7; // Position at the top of the page
 
         // Get the logo image size
-        $image_info = getimagesize($this->logo);
-        $image_width = $image_info[0];
-        $image_height = $image_info[1];
+        // $image_info = getimagesize($this->logo);
+        // $image_width = $image_info[0];
+        // $image_height = $image_info[1];
 
-        // Calculate the proportional height based on the desired width
-        $proportional_height = $desired_width * $image_height / $image_width;
+        // // Calculate the proportional height based on the desired width
+        // $proportional_height = $desired_width * $image_height / $image_width;
 
         // Display the image
-        $this->Image($this->logo, $x_position, 15, $desired_width, $proportional_height, 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        // $this->Image($this->logo, $x_position, 15, $desired_width, $proportional_height, 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
 
-        $this->SetFont($this->font, 'B', $this->smallFontSize);
+        // $this->SetFont($this->font, 'B', $this->smallFontSize);
 
         // Calculate the center position for the heading
         $page_width = $this->getPageWidth();
@@ -155,12 +155,12 @@ class MyPdf extends TCPDF
         $header_height = $this->baseHeader; // Base padding
 
         // Logo height
-        $desired_logo_width = $this->logoSize;
-        $image_info = getimagesize($this->logo);
-        $image_width = $image_info[0];
-        $image_height = $image_info[1];
-        $logo_height = $desired_logo_width * $image_height / $image_width;
-        $header_height += $logo_height;
+        // $desired_logo_width = $this->logoSize;
+        // $image_info = getimagesize($this->logo);
+        // $image_width = $image_info[0];
+        // $image_height = $image_info[1];
+        // $logo_height = $desired_logo_width * $image_height / $image_width;
+        // $header_height += $logo_height;
 
         // Add height for details (phone, email, website, GST)
         $details = [

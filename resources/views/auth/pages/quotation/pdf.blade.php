@@ -68,62 +68,21 @@
         <th class="thborder">SR. NO.</th>
         <th class="thborder">Particular</th>
         <th class="thborder">Unit</th>
-        <th class="thborder">Charges</th>
+        <th class="thborder">Amounts</th>
     </tr>
-    <tr>
-        <td class="thborder">1</td>
-        <td class="thborder">Packing Charges</td>
-        <td class="thborder">0</td>
-        <td class="thborder">40000</td>
-    </tr>
-    <tr>
-        <td class="thborder">2</td>
-        <td class="thborder">Freight</td>
-        <td class="thborder">0</td>
-        <td class="thborder">Inc</td>
-    </tr>
-    <tr>
-        <td class="thborder">3</td>
-        <td class="thborder">Loading</td>
-        <td class="thborder">0</td>
-        <td class="thborder">Inc</td>
-    </tr>
-    <tr>
-        <td class="thborder">4</td>
-        <td class="thborder">Unloading</td>
-        <td class="thborder">0</td>
-        <td class="thborder">Inc</td>
-    </tr>
-    <tr>
-        <td class="thborder">5</td>
-        <td class="thborder">Unpacking</td>
-        <td class="thborder">0</td>
-        <td class="thborder">Inc</td>
-    </tr>
-    <tr>
-        <td class="thborder">6</td>
-        <td class="thborder">Insurance</td>
-        <td class="thborder">0</td>
-        <td class="thborder">0</td>
-    </tr>
-    <tr>
-        <td class="thborder">7</td>
-        <td class="thborder">Car</td>
-        <td class="thborder">0</td>
-        <td class="thborder">0</td>
-    </tr>
-    <tr>
-        <td class="thborder">8</td>
-        <td class="thborder">Storage</td>
-        <td class="thborder">Upto 4 days</td>
-        <td class="thborder">Included</td>
-    </tr>
-    <tr>
-        <td class="thborder">9</td>
-        <td class="thborder">GST</td>
-        <td class="thborder">Extra</td>
-        <td class="thborder">5%</td>
-    </tr>
+    @php
+            $particular=$data?->tab10?->particulars;
+            $units=$data?->tab10?->units;
+            $amounts=$data?->tab10?->amounts;
+    @endphp
+   @foreach ($data?->tab10?->particulars as $index => $particular)
+   <tr>
+       <td class="thborder">{{ $index + 1 }}</td>
+       <td class="thborder">{{ $particular }}</td>
+       <td class="thborder">{{ is_array($data?->tab10?->amounts) ? ($data?->tab10?->amounts[$index] ?? '') : '' }}</td>
+       <td class="thborder">{{ is_array($data?->tab10?->units) ? ($data?->tab10?->units[$index] ?? '') : '' }}</td>
+   </tr>
+ @endforeach
 </table>
 
 <br>
@@ -132,7 +91,7 @@
     <tr>
         <td class="thborder" style="width: 50%; text-align: center"><strong>Advance: 0</strong></td>
         <td class="thborder" style="width: 25%;"><strong>Total Amount : </strong></td>
-        <td class="thborder" style="width: 25%;"><strong>Rs. 40000</strong></td>
+        <td class="thborder" style="width: 25%;"><strong>{{is_array($data?->tab10?->amounts) ? $data?->tab10?->units[9] :''}}</strong></td>
     </tr>
 </table>
 

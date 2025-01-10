@@ -71,6 +71,7 @@ return new class extends Migration
             $table->string('gst_payable')->nullable();
             $table->string('st_charge')->nullable();
             $table->string('gst_charge')->nullable();
+            $table->string('total')->nullable();
             $table->string('status')->default('1');
 
             // invoice

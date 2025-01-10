@@ -62,7 +62,7 @@ class BiltyController extends Controller
      */
     public function store(BiltyRequest $request)
     {
-        dd($request->validated());
+        // dd($request->validated());
         try {
             $this->_repo->store(BiltyDto::fromRequest($request->validated()));
             return redirect()->route($this->_route . '.index')->with('success', 'Successfully created.');

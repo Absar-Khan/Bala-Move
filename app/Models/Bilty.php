@@ -65,6 +65,7 @@ class Bilty extends Model
         'gst_payable',
         'st_charge',
         'gst_charge',
+        'total',
         'invoice_number',
         'goods_value',
         'date',

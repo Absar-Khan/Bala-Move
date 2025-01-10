@@ -66,7 +66,7 @@
                 <div class="col-md-6">
 
                     <label for="shifting_date" class="form-label">Shifting Date</label>
-                    <input type="text" name="shifting_date" id="shift_date" class="form-control"
+                    <input type="text" name="shifting_date" id="shifting_date" class="form-control"
                         placeholder="{{ __('Shifting Date') }}"
                         value="{{\Carbon\Carbon::parse($data?->shifting_date)->format('d-m-Y')}}" required>
                 </div>

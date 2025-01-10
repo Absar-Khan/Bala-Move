@@ -40,12 +40,19 @@ class BiltyRepository
      */
     public function store(BiltyDto $data)
     {
+        $Freight = $data?->freight ?? 0;
+        $loading = $data?->loading ?? 0;
+        $unloading = $data?->unloading ?? 0;
+        $packing = $data?->packing ?? 0;
+        $gst = $data?->gst_charge ?? 0;
+        $others = $data?->other_charges ?? 0;
+        $total = $Freight + $loading + $unloading + $packing + $gst + $others;
+
         $dataArray = $data->toArray();
+        $dataArray['total']=$total;
         $dataResult = $this->add($this->_model, $dataArray);
 
-
-
-        return true;
+        return $dataResult;
     }
 
     /**
