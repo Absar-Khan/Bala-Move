@@ -55,12 +55,12 @@
 
         .details-center {
             text-align: center;
-            width: 60%;
+            width: 55%;
         }
 
         .details-right {
             text-align: right;
-            width: 20%;
+            width: 25%;
         }
 
         b {
@@ -463,20 +463,20 @@
             }
         }
     @endphp
-    <div class="container" style="margin-bottom:10px;">
+    <div class="container">
         <div class="row">
             <div class="logo">
                 <img src="{{ $logoBase64 }}" alt="Logo"
                     style="width: auto; height: auto; max-width: 100%; max-height: 100%;">
             </div>
             <div class="details-center">
-                <strong>&nbsp;<span style="color:red; width:50%">{{ $data?->booking?->company?->name }}</span></strong><br>
+                <strong>&nbsp;<span style="color:red; width:40%; font-size: 55px;">{{ $data?->booking?->company?->name }}</span></strong><br>
                 <b>Company Address:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->address)[0]??'-' }}</span><br>
                 <b>Number:</b>&nbsp;<span>{{ json_decode($data?->booking?->company?->address_number)[0]??'-' }}</span><br>
             </div>
             <div class="details-right">
-                <b>GST No:</b>&nbsp;<span>{{ $data?->consignor_gst }}</span>
-                <b>Email:</b>&nbsp;<span>{{ $data?->booking?->company?->email }}</span><br>
+                <b>GST No:</b>&nbsp;<span>{{ $data?->consignor_gst }}</span> <br>
+                <b>Email: </b>&nbsp;<span>{{ $data?->booking?->company?->email }}</span><br>
                 <b>Website:</b>&nbsp;<span>{{ $data?->booking?->company?->domain }}</span><br>
             </div>
         </div>
@@ -502,7 +502,8 @@
                     <div class="header caution-header">Notice</div>
                     <p class="caution-text">The consignment under this lorry receipt shall be stored at the destination
                         under the transport operator's control and delivered rupees to the consignee or their order as
-                        named. Delivery to others requires written authorization from the consignee.</p>
+                        named. Delivery to others requires written authorization from the consignee.
+                    </p>
                 </div>
             </td>
             <td class="center-col">
@@ -769,10 +770,9 @@
             <td class="dobl_header_cell dobl_amount_cell" style="width:5rem;">Amount</td>
         </tr>
         <tr>
-
             <td class="dobl_table_cell" rowspan="5">{{ $data?->number }}</td>
-            <td class="dobl_table_cell" rowspan="4"> {{ $data?->note }}</td>
-
+            <td class="dobl_table_cell" style="border-bottom:1px solid white !important;" rowspan="4">
+                {{ $data?->goods_description }}</td>
             <td class="dobl_weight_subcell" style="width:3rem;">Actual</td>
             <td class="dobl_weight_subcell">Charged</td>
             <td class="dobl_details_row">Freight:</td>
@@ -831,10 +831,13 @@
         <tr>
             <td class="col-goods-values">{{ $data?->goods_value }} </td>
             <td class="col-invoice-number">{{ $data?->invoice_number }}</td>
-
             <td class="col-datee"> {{ \Carbon\Carbon::parse($data?->date)->format('d-m-Y') }}</td>
-            <td><span style="float:right;margin-top:-20px;margin-right:0px;">{{$total}} {{ $totalInWords }} only</span></td>
-
+            <td>
+                <span style="float:right; margin-top:-20px; margin-right:0px;">
+                    {{ $total }}
+                    <small style="color: #666;">({{ $totalInWords }} rupees)</small>
+                </span>
+            </td>
         </tr>
     </table>
     <div class="table-end-content" style="margin-top:0px;">

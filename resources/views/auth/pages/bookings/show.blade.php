@@ -1830,7 +1830,7 @@
                             </td>
 
                             <td>{{ $item?->payment_type ? $item?->payment_type : '--' }}</td>
-                            <td>{{ $item?->booking?->tab10?->units[9] ? $item?->booking?->tab10?->units[9] : '--' }}
+                            <td>{{ $item?->payment_amount ? $item?->payment_amount : '--' }}
                             </td>
                             @if ($item?->booking?->user && $item?->booking?->user?->username)
                                 <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
@@ -1878,7 +1878,7 @@
                                 <td>{{ $item?->number ? 'Bill-' . $item->number : '--' }}</td>
                                 <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
                                 </td>
-                                <td>{{ $item?->booking?->tab10?->units[9] ? $item?->booking?->tab10?->units[9] : '--' }}
+                                <td>{{ $item?->total ? $item?->total : '--' }}
                                 </td>
                                 @if ($item?->booking?->user && $item?->booking?->user?->username)
                                     <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
@@ -1930,7 +1930,7 @@
                                 <td>{{ 'Invoice' . '-' . $item?->number }}</td>
                                 <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
                                 </td>
-                                <td>{{ $item?->booking?->tab10?->units[9] ? $item?->booking?->tab10?->units[9] : '--' }}
+                                <td>{{ $item?->total ? $item?->total : '--' }}
                                 </td>
                                 @if ($item?->booking?->user && $item?->booking?->user?->username)
                                     <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
@@ -1980,7 +1980,7 @@
                             <td>{{ $item?->lr_number ? $item?->lr_number : '--' }}</td>
                             <td>{{ $item?->created_at->format('Y-m-d') ? $item?->created_at->format('Y-m-d') : '--' }}
                             </td>
-                            <td>{{ $item?->booking?->tab10?->units[9] ? $item?->booking?->tab10?->units[9] : '--' }}
+                            <td>{{ $item?->total ? $item?->total: '--' }}
                             </td>
                             @if ($item?->booking?->user && $item?->booking?->user?->username)
                                 <td>{{ $item?->booking?->user?->username ?? '--' }}</td>
@@ -2004,7 +2004,7 @@
 
         <x-auth.card card-header="Car Conditation Details" card-title-class="text-danger">
             <x-slot:header-custom>
-                <a href="{{ route('carconditions.index') }}" class="btn btn-primary text-white" target="_blank"
+                <a href="{{ route('carconditions.create',['booking_id'=>$data?->id]) }}" class="btn btn-primary text-white" target="_blank"
                     rel="noopener noreferrer">
                     <i class="bi bi-car"></i> Generate Car Condition
                 </a>
