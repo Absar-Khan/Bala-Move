@@ -333,7 +333,7 @@ class BookingController extends Controller
             'name' => $data?->name,
             'move_from' => $data?->from,
             'move_to' => $data?->to,
-            'shifting_date' => $data?->tab2?->moving_date ? \Carbon\Carbon::parse($data->tab2->moving_date)->format('Y-m-d') : null,
+            'shifting_date' => $data?->tab2?->moving_date ? \Carbon\Carbon::parse($data->tab2->moving_date)->format('d-m-Y') : null,
             'mobile_number' => $data?->mobile_number,
             'from_address' =>  is_array($data?->tab4?->full_address_from)
             ? ( $data?->tab4?->full_address_from[0])
