@@ -59,7 +59,9 @@ class Booking extends Model
     }
     public function getDateAttribute()
     {
-        return DateFormatHelper::format($this->attributes['date']);
+        return isset($this->attributes['date'])
+        ? DateFormatHelper::format($this->attributes['date'])
+        : null;
     }
 
     protected $casts = [
