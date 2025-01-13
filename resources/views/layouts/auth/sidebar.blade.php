@@ -1,5 +1,6 @@
 @php
     use App\Helper\BookingStatus;
+    use App\Models\Booking;
 @endphp
 <nav id="sidebar" class="sidebar">
     <a class="sidebar-brand" href="{{ route('auth') }}">
@@ -104,7 +105,12 @@
                             class="align-middle">Reviews</span>
                     </a>
                 </li>
-
+                @php
+                // dd(auth()->user()->booking->status)
+                    // $status=Booking::get();
+                    // $status=$status->contains('status',BookingStatus::NEW->value);
+                    // dd($status);
+                @endphp
                 <li class="sidebar-item">
                     <a data-bs-target="#users" data-bs-toggle="collapse" class="sidebar-link collapsed">
                         <i class="align-middle me-2 fas fa-fw fa-building"></i> <span class="align-middle">Bills &

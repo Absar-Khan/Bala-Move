@@ -304,7 +304,6 @@ class BookingController extends Controller
             $this->_repo->complete_booking(CompleteBookingDto::fromRequest($request->validated()));
             return back()->with('success', 'Booking Completed');
         } catch (\Throwable $th) {
-
             return back()->with('error', 'Something went wrong. Please try again.');
         }
     }

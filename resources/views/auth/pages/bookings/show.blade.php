@@ -1845,6 +1845,9 @@
 
                             <td>
                                 <x-share-job-number-detail :itemdatacustomer="$item" type="moneyreceipt" />
+                                <a href="{{route('moneyreceipts.edit', $item->id)}}" class="btn btn-primary text-white">
+                                    <i class="fa fa-edit"></i>
+                                    Edit</a>
                             </td>
                         </tr>
                     @endforeach
@@ -1872,7 +1875,7 @@
                 </thead>
                 <tbody>
 
-                    @foreach ($data->billinvoice as $item)
+                    @foreach ($data?->billinvoice as $item)
                         @if ($item?->type == 'bill')
                             <tr>
                                 <td>{{ $item?->number ? 'Bill-' . $item->number : '--' }}</td>
@@ -1896,6 +1899,9 @@
 
                                 <td>
                                     <x-share-job-number-detail :itemdatacustomer="$item" type="bill" />
+                                    <a href="{{route('bills.edit', ['id' => $item->id, 'type' => 'bill'])}}" class="btn btn-primary text-white">
+                                        <i class="fa fa-edit"></i>
+                                        Edit</a>
                                 </td>
                             </tr>
                         @endif
@@ -1924,7 +1930,7 @@
                 </thead>
                 <tbody>
 
-                    @foreach ($data->billinvoice as $item)
+                    @foreach ($data?->billinvoice as $item)
                         @if ($item?->type == 'invoice')
                             <tr>
                                 <td>{{ 'Invoice' . '-' . $item?->number }}</td>
@@ -1947,6 +1953,9 @@
 
                                 <td>
                                     <x-share-job-number-detail :itemdatacustomer="$item" type="invoice" />
+                                    <a href="{{route('bills.edit', ['id' => $item->id, 'type' => 'invoice'])}}" class="btn btn-primary text-white">
+                                        <i class="fa fa-edit"></i>
+                                        Edit</a>
                                 </td>
                             </tr>
                         @endif
@@ -1995,6 +2004,9 @@
 
                             <td>
                                 <x-share-job-number-detail :itemdatacustomer="$item" type="bilty" />
+                                <a href="{{ route('bilties.edit', $item->id) }}" class="btn btn-primary text-white">
+                                    <i class="fa fa-edit"></i>
+                                    Edit</a>
                             </td>
                         </tr>
                     @endforeach
@@ -2045,6 +2057,9 @@
 
                             <td>
                                 <x-share-job-number-detail :itemdatacustomer="$item" type="carcondition" />
+                                <a href="{{ route('carconditions.edit', $item?->id) }}" class="btn btn-primary text-white">
+                                    <i class="fa fa-edit"></i>
+                                    Edit</a>
                             </td>
 
                         </tr>

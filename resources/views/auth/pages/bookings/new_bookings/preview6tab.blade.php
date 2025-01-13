@@ -32,6 +32,50 @@
                 {{ __('Job Number: ') . $data->job_no }}
             </a>
         </div>
+        <div class="text-center">
+            <a href="#" class="btn btn-success btn-sm text-white">
+                @switch($data->status)
+                    @case(BookingStatus::ALL->value)
+                        {{ __('All') }}
+                        @break
+
+                    @case(BookingStatus::NEW->value)
+                        {{ __('New') }}
+                        @break
+
+                    @case(BookingStatus::ONSITE->value)
+                        {{ __('Onsite') }}
+                        @break
+
+                    @case(BookingStatus::CONFIRM->value)
+                        {{ __('Confirmed') }}
+                        @break
+
+                    @case(BookingStatus::COMPLETED->value)
+                        {{ __('Completed Job') }}
+                        @break
+
+                    @case(BookingStatus::LOST->value)
+                        {{ __('Lost') }}
+                        @break
+
+                    @case(BookingStatus::BOGUS->value)
+                        {{ __('Bogus') }}
+                        @break
+
+                    @case(BookingStatus::SAVED->value)
+                        {{ __('Saved') }}
+                        @break
+
+                    @case(BookingStatus::QUOTED->value)
+                        {{ __('Quoted') }}
+                        @break
+
+                    @default
+                        {{ __('Unknown Status') }}
+                @endswitch
+            </a>
+        </div>
         {{-- ====================================== Tab 1 ================================= --}}
 
         <x-auth.card card-header="Basic Details" class="mt-2">

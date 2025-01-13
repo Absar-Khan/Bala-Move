@@ -116,9 +116,31 @@ class BookingRepository
                 });
             })->orWhereDate('completed_at', $formattedDate)
             ->count();
+
+
+            $statuses = $this->_model
+            ->where(function ($query) {
+                $query->where('status', BookingStatus::CONFIRM->value)
+                    ->orWhere('status', BookingStatus::COMPLETED->value);
+            })
+            ->whereHas('tab2', function ($query) use ($formattedDate) {
+                $query->where(function ($subQuery) use ($formattedDate) {
+                    $subQuery->where('moving_date', $formattedDate)
+                        ->orWhereJsonContains('multiple_moving_dates', $formattedDate);
+                });
+            })->orWhereDate('completed_at', $formattedDate)
+            ->get();
+
+            if ($statuses->contains('status', BookingStatus::COMPLETED->value)) {
+                $status = 'job_completed';
+            } elseif ($statuses->contains('status', BookingStatus::CONFIRM->value)) {
+                $status = 'confirm';
+            }
+
             $bookingsCount[] = [
                 'date' => $date->toDateString(),
-                'count' => $count
+                'count' => $count,
+                'status' => $status
             ];
         }
 
@@ -385,6 +407,8 @@ class BookingRepository
 
         $booking = $this->statusUpdate($dataArr['booking_id'], BookingStatus::CONFIRM->value, BookingStatus::COMPLETED->value);
         $booking->completed_at = $dataArr['completed_at'];
+        $booking->tab2->moving_date = $dataArr['completed_at'];
+        $booking->tab2->save();
         return $booking->update();
     }
 
