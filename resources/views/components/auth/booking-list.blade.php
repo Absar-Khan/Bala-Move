@@ -1,7 +1,11 @@
 @php
     use App\Helper\BookingStatus;
     $filteredBookings = $bookings->filter(function ($booking) {
-        return $booking->status !== BookingStatus::ONSITE->value;
+        return in_array($booking->status, [
+            BookingStatus::CONFIRM->value,
+            BookingStatus::COMPLETED->value,
+            BookingStatus::QUOTED->value
+        ]);
     });
 @endphp
 

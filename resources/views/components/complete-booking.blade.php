@@ -24,7 +24,7 @@
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="booking_id" value="{{ $booking->id }}">
-                    <input type="date" name="completed" id="completed" value="{{ $booking?->tab2?->moving_date }}"
+                    <input type="date" name="completed" id="completed" value="{{ \Carbon\Carbon::parse($booking?->tab2?->moving_date)->format('d-m-Y') }}"
                         class="form-control" max="{{ now()->format('Y-m-d') }}" required>
                 </div>
                 <div class="modal-footer">

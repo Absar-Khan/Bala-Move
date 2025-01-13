@@ -19,16 +19,24 @@
                         <tr>
                             <th class="text-center">Date</th>
                             <th class="text-center">Total Bookings</th>
+                            <th class="text-center">Status</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($data['all'] as $key => $item)
+                        {{-- @dd($data['all']) --}}
                             <tr onclick="window.location='{{ route('bookings.confirm_date', $item['date']) }}'"
                                 style="cursor: pointer;"
                                 class="{{ $item['count'] > 0 ? 'fw-bold' : '' }} {{ $item['date'] == Carbon::today()->toDateString() ? 'bg-warning' : '' }}">
                                 <td class="text-center">{{ DateFormatHelper::format($item['date']) }}</td>
-
                                 <td class="text-center">{{ $item['count'] }}</td>
+                                <td class="text-center">
+                                    @if ($item['status'] === 'job_completed' && $item['count'] > 0)
+                                        <span class="badge bg-success">Job Done</span>
+                                    @elseif ($item['status'] === 'confirm' && $item['count'] > 0)
+                                        <span class="badge bg-primary">Confirmed</span>
+                                    @endif
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
