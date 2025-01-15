@@ -86,15 +86,15 @@
         }
 
         .left-col {
-            width: 25%;
-        }
-
-        .center-col {
             width: 45%;
         }
 
+        .center-col {
+            width: 35%;
+        }
+
         .right-col {
-            width: 30%;
+            width: 20%;
         }
 
         .left-side-col {
@@ -107,12 +107,14 @@
 
         .caution,
         .notice {
-            padding: 5px;
+            padding: 2px;
         }
 
         .header {
             font-weight: bold;
             font-size: 12px;
+            margin-bottom: 2px !important;
+            padding-bottom: 2px !important;
         }
 
         .headertitle {
@@ -192,6 +194,8 @@
 
         .caution-header {
             font-size: 14px;
+            margin-bottom: 2px !important;
+            padding-bottom: 2px !important;
         }
 
         .consignor-section {
@@ -481,7 +485,7 @@
             </div>
         </div>
     </div>
-
+{{-- tes --}}
     <table class="first-row">
         <thead>
             <tr>
@@ -511,19 +515,24 @@
                     <span class="lr-left">L.R.No : <span class="lr-number"><u>{{ $data?->lr_number }}</u></span></span>
                     <span class="lr-right">L.R.Date : <span class="lr-date"><u>{{ \Carbon\Carbon::parse($data?->lr_date)->format('d-m-Y') }}</u></span></span>
                 </div>
-                <div class="form-row">
+                <style>
+                    .form-row-lftt{
+                        text-align: left;
+                    }
+                </style>
+                <div class="form-row form-row-lftt" >
                     <span class="form-label">From:</span>
                     <span class="form-details">{{ $data?->from_location }}</span>
                 </div>
-                <div class="form-row">
+                <div class="form-row form-row-lftt">
                     <span class="form-label">To:</span>
                     <span class="form-details">{{ $data?->to_location }}</span>
                 </div>
-                <div class="form-row">
+                <div class="form-row form-row-lftt">
                     <span class="form-label">Vehicle No:</span>
                     <span class="form-details">{{ $data?->vehicle_number }}</span>
                 </div>
-                <div class="form-row">
+                <div class="form-row form-row-lftt">
                     <span class="form-label">Mobile No:</span>
                     <span class="form-details">{{ $data?->mobile_number }}</span>
                 </div>
@@ -538,7 +547,7 @@
                         &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Insurance &nbsp;&nbsp;
                     </div> --}}
-                    <div class="form-row" style="overflow: hidden; width: 100%;">
+                    <div class="form-row form-row-lftt" style="overflow: hidden; width: 100%;">
                         <span class="form-label1"
                             style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
                             Company:
@@ -547,33 +556,33 @@
                             {{ $data?->insurance_company }}
                         </span>
                     </div>
-                    <div class="form-row" style="overflow: hidden; width: 100%;">
+                    <div class="form-row form-row-lftt" style="overflow: hidden; width: 100%;">
                         <span class="form-label1"
                             style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
                             Policy No:
                         </span>
-                        <span class="underline"
-                            style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 70px);">
+                        {{-- <span class="underline" style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 40px);"> --}}
+                        <span class="underline" style="font-size: 10px; font-weight: normal;">
                             {{ $data?->policy_number }}
                         </span>
                     </div>
-                    <div class="form-row" style="overflow: hidden; width: 100%;">
+                    <div class="form-row form-row-lftt" style="overflow: hidden; width: 100%;">
                         <span class="form-label1"
                             style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
                             Date:
                         </span>
                         <span class="underline"
-                            style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 40px);">
+                            style="font-size: 10px; font-weight: normal;">
                             {{ \Carbon\Carbon::parse($data?->policy_date)->format('d-m-Y') }}
                         </span>
                     </div>
-                    <div class="form-row" style="overflow: hidden; width: 100%;">
+                    <div class="form-row form-row-lftt" style="overflow: hidden; width: 100%;">
                         <span class="form-label1"
                             style="font-size: 10px; font-weight: bold; float: left; margin-right: 5px;">
                             Amount:
                         </span>
                         <span class="underline"
-                            style="font-size: 10px; font-weight: normal; text-align: justify; display: inline-block; width: calc(100% - 50px);">
+                            style="font-size: 10px; font-weight: normal; ">
                             {{ $data?->insurance_amount }}
                         </span>
                     </div>
@@ -852,9 +861,9 @@
                                 Stamp
                             </div>
                         </div>
-                        <div>
-                            <img src="{{$stampBase64}}" alt="Image"
-                                style="width: 55px; height: 45px; margin-left: 10px;">
+                        <div class="image-sizing" style="height: 50px; width:100px;">
+                            {{-- <img src="{{asset('assets/img/bruce-mars.jpg')}}" alt="Image"
+                                style="width: 55px; height: 45px; margin-left: 10px;"> --}}
                         </div>
                     </div>
                 </td>

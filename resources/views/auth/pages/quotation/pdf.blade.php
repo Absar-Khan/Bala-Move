@@ -25,32 +25,89 @@
 
 <table>
     <tr>
-        <td>Customer Details</td>
+        <td style="color: red"><strong>Customer Details</strong></td>
 
         <td style="text-align: right">Quotation No.:  {{ 'SAIPM-' . ($data?->user?->defaultvalue?->quotation_value ?? '1') }}</td>
     </tr>
 </table>
 
-<table>
+<style>
+    .bgg-lit-clr{
+        background-color: #c4bebe;
+    }
+</style>
+
+{{-- <table>
     <tr>
-        <td class="thborder"><strong>Name:</strong></td>
+        <td class="thborder bgg-lit-clr"><strong>Name:</strong></td>
         <td class="thborder" colspan="3">{{ $data?->name }}</td>
     </tr>
 
-    <tr style="background-color: #f2f2f2;">
-        <td class="thborder"><strong>From:</strong></td>
+    <tr >
+        <td class="thborder bgg-lit-clr" style=""><strong>From:</strong></td>
         <td class="thborder">{{ $data?->from }}</td>
-        <td class="thborder"><strong>To:</strong></td>
+        <td class="thborder bgg-lit-clr" ><strong>To:</strong></td>
         <td class="thborder">{{ $data?->to }}</td>
     </tr>
 
     <tr>
-        <td class="thborder"><strong>Date of Shifting:</strong></td>
+        <td class="thborder bgg-lit-clr"><strong>Date of Shifting:</strong></td>
         <td class="thborder">{{ $data?->tab2?->moving }}</td>
-        <td class="thborder"><strong>Contact No.:</strong></td>
+        <td class="thborder bgg-lit-clr"><strong>Contact No.:</strong></td>
         <td class="thborder">{{ $data->mobile_number }}</td>
     </tr>
+</table> --}}
+
+<table>
+    {{-- <tr>
+        <td class="thborder bgg-lit-clr"><strong>Name:</strong></td>
+        <td class="thborder" colspan="3">{{ $data?->name }}</td>
+    </tr>
+
+    <tr>
+        <td class="thborder bgg-lit-clr"><strong>From:</strong></td>
+        <td class="thborder">{{ $data?->from }}</td>
+        <td class="thborder bgg-lit-clr"><strong>To:</strong></td>
+        <td class="thborder">{{ $data?->to }}</td>
+    </tr>
+
+    <tr>
+        <td class="thborder bgg-lit-clr"><strong>Date of Shifting:</strong></td>
+        <td class="thborder">{{ $data?->tab2?->moving }}</td>
+        <td class="thborder bgg-lit-clr"><strong>Contact No.:</strong></td>
+        <td class="thborder">{{ $data->mobile_number }}</td>
+    </tr> --}}
+
+
+
 </table>
+
+<table>
+    <thead>
+        <tr class="bgg-lit-clr">
+            <th class="thborder th-padding-left">Name:</th>
+            <th class="thborder">From:</th>
+            <th class="thborder">To:</th>
+            <th class="thborder">Date of Shifting:</th>
+            <th class="thborder">Contact No.:</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="thborder">{{ $data?->name }}</td>
+            <td class="thborder">{{ $data?->from }}</td>
+            <td class="thborder">{{ $data?->to }}</td>
+            <td class="thborder">{{ $data?->tab2?->moving }}</td>
+            <td class="thborder">{{ $data->mobile_number }}</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+
+
+
 
 <p style="font-size: 12px; margin-top: 12px; text-align: center;">We
     Thank You For Your Enquiry for Packing & Moving of Your Belongings. We Have Pleasure in Quotating Our
@@ -64,7 +121,7 @@
 </p>
 
 <table>
-    <tr>
+    <tr class="bgg-lit-clr">
         <th class="thborder">SR. NO.</th>
         <th class="thborder">Particular</th>
         <th class="thborder">Unit</th>
@@ -122,7 +179,7 @@ Contact: {{ $data?->user?->mobile_number }}<br>
 <p></p>
 
 <div style="color: red; font-size: 20px; text-align: center; margin: 20px 0;">
-    <strong>From Details</strong>
+    <strong style="color: red;">From Details</strong>
 </div>
 <br>
 <!-- From Details Section -->
@@ -134,9 +191,9 @@ Contact: {{ $data?->user?->mobile_number }}<br>
                 <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th class="thborder" colspan="5"><strong>From Details</strong></th>
+                            <th class="thborder" colspan="5"><strong style="color: red;">From Details</strong></th>
                         </tr>
-                        <tr>
+                        <tr class="bgg-lit-clr">
                             <th class="thborder"><strong>Full Address</strong></th>
                             <th class="thborder"><strong>Size</strong></th>
                             <th class="thborder"><strong>Floor</strong></th>
@@ -177,9 +234,9 @@ Contact: {{ $data?->user?->mobile_number }}<br>
                 <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th class="thborder" colspan="5"><strong>To Details</strong></th>
+                            <th class="thborder" colspan="5"><strong style="color: red">To Details</strong></th>
                         </tr>
-                        <tr>
+                        <tr class="bgg-lit-clr">
                             <th class="thborder"><strong>Full Address</strong></th>
                             <th class="thborder"><strong>Size</strong></th>
                             <th class="thborder"><strong>Floor</strong></th>
@@ -645,7 +702,7 @@ Contact: {{ $data?->user?->mobile_number }}<br>
                     $data?->homeutility?->mirror_big > 0 ||
                     $data?->homeutility?->ladder > 0)
                 <div>
-                    <h5 class="heading" style="color: #dc3545; font-size: 1.5em; font-weight: bold;">Appliances
+                    <h5 class="heading" style="color: black; font-size: 1.5em; font-weight: bold;">Appliances
                     </h5>
                     <hr>
                         <tr>
@@ -849,7 +906,7 @@ Contact: {{ $data?->user?->mobile_number }}<br>
                     $data?->kithchenutility?->exhaust_fan > 0 ||
                     $data?->kithchenutility?->chimney > 0)
                 <div>
-                    <h5 class="heading" style="color: #dc3545; font-size: 1.5em; font-weight: bold;">
+                    <h5 class="heading" style="color: black; font-size: 1.5em; font-weight: bold;">
                         Kitchen/Bathroom
                     </h5>
                     <hr>
@@ -986,7 +1043,7 @@ Contact: {{ $data?->user?->mobile_number }}<br>
                         $data?->trunk?->iron_wooden_trunk_medium > 0 ||
                         $data?->trunk?->iron_wooden_trunk_big > 0))
                 <div>
-                    <h5 class="heading" style="color: #dc3545; font-size: 1.5em; font-weight: bold;">Boxes/Bags
+                    <h5 class="heading" style="color: black; font-size: 1.5em; font-weight: bold;">Boxes/Bags
                     </h5>
                     <hr>
                     <div >
@@ -1132,7 +1189,8 @@ Contact: {{ $data?->user?->mobile_number }}<br>
                     ($data?->plant?->small_plants > 0 || $data?->plant?->medium_plants > 0 || $data?->plant?->big_plants > 0) ||
                     $data?->invertor?->invertor > 0)
                 <div class="container mb-4">
-                    <h5 class="heading" style="color: #dc3545; font-size: 1.5em; font-weight: bold;">Other/Vehicle
+
+                    <h5 class="heading" style="color: black; font-size: 1.5em; font-weight: bold;">Other/Vehicle
                     </h5>
                     <hr>
                     <div class="utility-container">
@@ -1290,11 +1348,11 @@ Contact: {{ $data?->user?->mobile_number }}<br>
             @endif
         </div>
 <table style= " margin-bottom: 12px;">
-    <tr style="background-color: #f2f2f2;">
+    <tr class="bgg-lit-clr">
         <th class="thborder" style="width: 20%;">A/C</th>
         <th class="thborder" style="width: 80%; ">A/C Dismental & Assemble</th>
     </tr>
-    <tr style= "background-color: transparent;">
+    <tr style= "background-color: white;">
         <td class="thborder">Number of A/C's
         </td>
         <td class="thborder"></td>
@@ -1314,7 +1372,7 @@ Contact: {{ $data?->user?->mobile_number }}<br>
 </div>
 <br>
 @if (isset($data))
-    <table>
+    {{-- <table>
         <tbody>
             <tr style="background-color: #f9f9f9;">
                 <td class="thborder">Company Name</td>
@@ -1359,7 +1417,62 @@ Contact: {{ $data?->user?->mobile_number }}<br>
                 </td>
             </tr>
         </tbody>
+    </table> --}}
+    <table>
+        <thead>
+            <tr class="bgg-lit-clr">
+                <th class="thborder">Company Name</th>
+                <th class="thborder">Job No</th>
+                <th class="thborder">Name</th>
+                <th class="thborder">Phone Number</th>
+                <th class="thborder">WhatsApp Number</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="thborder">{{ $data?->company->name ?? 'N/A' }}</td>
+                <td class="thborder">{{ $data?->job_no ?? 'N/A' }}</td>
+                <td class="thborder">{{ $data?->name ?? 'N/A' }}</td>
+                <td class="thborder">{{ $data?->mobile_number ?? 'N/A' }}</td>
+                <td class="thborder">{{ $data?->whatsaap ?? 'N/A' }}</td>
+            </tr>
+        </tbody>
     </table>
+    <br>
+
+    <style>
+
+        .table-container4 {
+            padding-top: 30px;
+        }
+        .table-container6 {
+            margin-top: 30px;
+        }
+    </style>
+    <div class="table-container4">
+        <table>
+            <thead>
+                <tr class="bgg-lit-clr">
+                    <th class="thborder">Email</th>
+                    <th class="thborder">From</th>
+                    <th class="thborder">To</th>
+                    <th class="thborder">Moving Date</th>
+                    <th class="thborder">Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="thborder">{{ $data?->email ?? 'N/A' }}</td>
+                    <td class="thborder">{{ $data?->from ?? 'N/A' }}</td>
+                    <td class="thborder">{{ $data?->to ?? 'N/A' }}</td>
+                    <td class="thborder">{{ $data?->tab2?->moving_date ?? 'No date set' }}</td>
+                    <td class="thborder">{{ $data?->tab2?->time ?? 'No time selected' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
 @endif
 <br>
 {{-- ------------------- Tab2 ----------------------- --}}
@@ -1408,12 +1521,9 @@ Contact: {{ $data?->user?->mobile_number }}<br>
 
             <tr style="background-color: #f9f9f9;">
                 <td class="thborder">Discount</td>
-                <td class="thborder">{{ $data->discount ?? 'No discount' }}</td>
+                <td class="thborder">{{ $data->discount ?? '-' }}</td>
             </tr>
-            <tr>
-                <td class="thborder">Status</td>
-                <td class="thborder">{{ ucfirst($data->status) }}</td>
-            </tr>
+
         </tbody>
     </table>
 @endif
@@ -1471,7 +1581,7 @@ Contact: {{ $data?->user?->mobile_number }}<br>
 @if (!empty($data?->tab7['services']))
     <table class="table">
         <thead>
-            <tr class="table-row">
+            <tr class="table-row bgg-lit-clr">
                 <th class="thborder">Service Type</th>
                 <th class="thborder">Amount</th>
                 <th class="thborder">Quantity</th>
@@ -1504,15 +1614,26 @@ Contact: {{ $data?->user?->mobile_number }}<br>
 <br>
 {{-- ------------------- Tab8 ----------------------- --}}
 
-<div style="color: red; font-size: 16px; text-align: center;">
-    <strong>Note</strong>
-</div>
+
 <br>
 <br>
+<style>
+
+    .table-container5 {
+        padding-top: 60px;
+    }
+</style>
 @if (isset($data) && isset($data?->tab8))
-    <table class="table">
+<div class="table-container5">
+    <div style="color: red; font-size: 16px; text-align: center; margin-top: 12px;">
+        <strong>Note</strong>
+    </div>
+    <div class="table-container5">
+
+    </div>
+    <table class="table table-container6">
         <thead>
-            <tr class="table-row">
+            <tr class="table-row bgg-lit-clr" style="margin-top: 15px !important;">
                 <th class="thborder">Note Type</th>
                 <th class="thborder">Note Content</th>
             </tr>
@@ -1528,6 +1649,7 @@ Contact: {{ $data?->user?->mobile_number }}<br>
             </tr>
         </tbody>
     </table>
+</div>
 @else
     <div class="text-muted">No note available.</div>
 @endif
@@ -1543,7 +1665,7 @@ Contact: {{ $data?->user?->mobile_number }}<br>
 @if (isset($data) && isset($data?->tab9))
     <table class="table">
         <thead>
-            <tr class="table-row">
+            <tr class="table-row bgg-lit-clr">
                 <th class="thborder">Detail Type</th>
                 <th class="thborder">Value</th>
             </tr>
@@ -1570,13 +1692,12 @@ Contact: {{ $data?->user?->mobile_number }}<br>
 <br>
 {{-- ------------------- Tab10 ----------------------- --}}
 
-<div style="color: red; font-size: 16px; text-align: center;">
+{{-- <div style="color: red; font-size: 16px; text-align: center;">
     <strong>Quote & Save Detail</strong>
-</div>
-<br>
-<br>
+</div> --}}
+
 @if (isset($data) && isset($data?->tab10))
-    <table class="table">
+    {{-- <table class="table">
         <thead>
             <tr class="table-row">
                 <th class="thborder" colspan="4">
@@ -1617,7 +1738,7 @@ Contact: {{ $data?->user?->mobile_number }}<br>
                 @endforeach
             </tbody>
         @endif
-    </table>
+    </table> --}}
 @else
     <div class="text-muted">No Option are Selected.</div>
 @endif
