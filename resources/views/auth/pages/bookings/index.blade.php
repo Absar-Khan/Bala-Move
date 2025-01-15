@@ -68,20 +68,20 @@
                                         class="btn btn-info" target="_blank">Preview</a>
                                 </td>
 
-                                <td>
-
-
+                                <td class="d-flex align-items-center">
                                     <form action="{{ route('bookings.destroy', $item->id) }}" method="POST"
                                         onsubmit="return confirm('Are you sure you want to delete this booking?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-danger m-2">
+                                        <button type="submit" class="btn btn-danger m-2" title="Delete">
                                             <i class="fa fa-trash"></i>
                                         </button>
                                     </form>
-
-
+                                    <a href="{{route('bookings.booking_history',$item->id)}}" class="btn btn-warning" title="History">
+                                        <i class="fa fa-history"></i>
+                                    </a>
                                 </td>
+
 
                             </tr>
                         @endforeach

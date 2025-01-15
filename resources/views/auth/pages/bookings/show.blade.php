@@ -45,6 +45,9 @@
 
                 <x-share-with-customer-modal :itemdatacustomer="$data" />
                 <x-share-with-team-modal :itemdatateam="$data" />
+                <a href="{{route('bookings.booking_history',$data?->id)}}" class="btn btn-warning" title="History">
+                    <i class="fa fa-history"></i>
+                </a>
             </div>
         </x-slot>
 

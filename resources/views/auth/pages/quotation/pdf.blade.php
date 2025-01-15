@@ -71,10 +71,11 @@
         <th class="thborder">Amounts</th>
     </tr>
     @php
-            $particular=$data?->tab10?->particulars;
-            $units=$data?->tab10?->units;
-            $amounts=$data?->tab10?->amounts;
+            $particular=$data?->tab10?->particulars??[];
+            $units=$data?->tab10?->units??[];
+            $amounts=$data?->tab10?->amounts??[];
     @endphp
+  @if (is_array($particular) && count($particular) > 0)
    @foreach ($data?->tab10?->particulars as $index => $particular)
    <tr>
        <td class="thborder">{{ $index + 1 }}</td>
@@ -83,36 +84,29 @@
        <td class="thborder">{{ is_array($data?->tab10?->units) ? ($data?->tab10?->units[$index] ?? '') : '' }}</td>
    </tr>
  @endforeach
+ @endif
 </table>
 
 <br>
 <br>
 <table>
+    @php
+    $formatter = new \NumberFormatter('en', \NumberFormatter::SPELLOUT);
+    $totalInWords = $formatter->format(is_array($data?->tab10?->units) ? $data?->tab10?->units[9] : 0);
+    @endphp
     <tr>
-        <td class="thborder" style="width: 50%; text-align: center"><strong>Advance: 0</strong></td>
-        <td class="thborder" style="width: 25%;"><strong>Total Amount : </strong></td>
-        <td class="thborder" style="width: 25%;"><strong>{{is_array($data?->tab10?->amounts) ? $data?->tab10?->units[9] :''}}</strong></td>
+        <td class="thborder" style="width: 50%; text-align: center"><strong>Total Amount :</strong></td>
+        <td class="thborder" style="width: 25%;"><strong>{{is_array($data?->tab10?->units) ? $data?->tab10?->units[9] :''}}</strong></td>
+        <td class="thborder" style="width: 25%;"><strong>({{$totalInWords}})</strong></td>
     </tr>
 </table>
 
-<br>
-<br>
-Other Services
-<br>
-<table>
-    <tr>
-        <td class="thborder" style="width: 50%;">0</td>
-        <td class="thborder" style="width: 25%;"><strong>0</strong></td>
-        <td class="thborder" style="width: 25%;"><strong>0</strong></td>
-    </tr>
-</table>
 
 <br>
 <br>
 <strong>Yours Sincerely,</strong><br>
 {{ $data?->user?->name }}<br>
-Contact: {{ $data?->user?->ph_no }}<br>
-<strong>{{ $data?->company?->name }}</strong>
+Contact: {{ $data?->user?->mobile_number }}<br>
 
 <p style="text-align: center;"><strong>If you have any questions concerning this quotation, Please feel free
         to contact us.</strong></p>

@@ -77,6 +77,12 @@ class BookingController extends Controller
         return view($this->_directory . '.create');
     }
 
+    public function BookingHistory($id)
+    {
+        $data = $this->_repo->history($id);
+        return view($this->_directory . '.booking_history', compact('data'));
+    }
+
     public function confirm_bookings()
     {
         try {

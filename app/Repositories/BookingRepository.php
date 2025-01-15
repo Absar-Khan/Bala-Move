@@ -283,6 +283,25 @@ class BookingRepository
     {
         return $this->get_by_id($this->_model, $id);
     }
+    public function history($id)
+    {
+        $booking = $this->_model->find($id);
+
+        if (!$booking) {
+            return collect();
+        }
+
+        $email = $booking->email;
+        $phone = $booking->mobile_number;
+        $whatsapp = $booking->whatsaap;
+
+        $data = $this->_model->where('email', $email)
+        ->orWhere('mobile_number', $phone)
+        ->orWhere('whatsaap', $whatsapp)
+        ->get();
+
+        return $data;
+    }
 
     /**
      * Update the specified resource in storage.
