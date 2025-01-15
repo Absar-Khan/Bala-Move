@@ -103,6 +103,7 @@ Route::group(
             Route::post('change/status/booking', 'change_status')->name('change_status');
             Route::post('change/moving-date', 'change_date')->name('change_date');
             Route::post('change/visit-date', 'change_visit_date')->name('change_visit_date');
+            Route::get('booking/history/{id}', 'BookingHistory')->name('booking_history');
 
             Route::prefix('bookings')->group(function () {
                 Route::get('detail/{booking_id}', 'show')->name('show')->middleware('can:view_booking');
