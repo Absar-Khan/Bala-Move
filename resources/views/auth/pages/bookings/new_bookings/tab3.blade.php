@@ -1,5 +1,44 @@
 <x-new-bookings page-title="Tab 3">
+<style>
+.voice-search-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
 
+#item-search {
+  width: 100%;
+  padding: 10px 40px 10px 15px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+#item-search:focus {
+  border-color: #007bff;
+}
+
+#voiceSearchButton {
+  position: absolute;
+  right: 94px;
+  background: none;
+  border: none;
+  color: #333;
+  cursor: pointer;
+  font-size: 20px;
+  outline: none;
+  transition: color 0.3s;
+}
+
+#voiceSearchButton:hover {
+  color: #007bff;
+}
+    </style>
     <x-auth.form form-action="{{ route('tab3s.store') }}" enctype="">
         <input type="hidden" name="booking_id" value="{{ request()->booking_id }}">
         <input type="hidden" name="company_id" value="{{ request()->company_id }}">
@@ -9,11 +48,20 @@
                 <h3 style="color: red;">{{ __('Inventory') }}</h3>
             </div>
 
-            <div class="col-md-6 text-right">
+            <div class="voice-search-container">
+                <input type="text" placeholder="Search..." id="item-search" />
+                <a id="search-link" href="#" class="btn btn-primary btn-sm mx-2" style="border-radius: 18px">Search</a>
+                <button type="button" id="voiceSearchButton" aria-label="Start voice search">
+                  <i class="fas fa-microphone"></i>
+                </button>
+              </div>
+
+            {{-- <div class="col-md-6 text-right">
                 <input type="text" id="item-search" class="form-control d-inline w-75"
                     placeholder="Search items here....">
                 <a id="search-link" href="#" class="btn btn-primary btn-sm ml-2">Search</a>
-            </div>
+                <button type="button" id="voiceSearchButton" class="btn btn-primary btn-sm">🎤 Start Voice Search</button>
+            </div> --}}
         </div>
 
         <div class="col-md-12 pt-4">
@@ -93,8 +141,8 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
-                                    <b>2 Seater Sofa</b>
+                                <div class="col-md-6" id="2-Seater-Sofa">
+                                    <b >2 Seater Sofa</b>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="row">
@@ -111,7 +159,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="3-Seater-Sofa">
                                     <b>3 Seater Sofa</b>
                                 </div>
                                 <div class="col-md-6">
@@ -129,7 +177,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="4-Seater-Sofa">
                                     <b>4 Seater Sofa</b>
                                 </div>
                                 <div class="col-md-6">
@@ -147,7 +195,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="5-Seater-Sofa">
                                     <b>5 Seater Sofa</b>
                                 </div>
                                 <div class="col-md-6">
@@ -165,7 +213,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="6-Seater-Sofa">
                                     <b>6 Seater Sofa</b>
                                 </div>
                                 <div class="col-md-6">
@@ -183,7 +231,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Recliner-Sofa">
                                     <b>Recliner Sofa</b>
                                 </div>
                                 <div class="col-md-6">
@@ -201,7 +249,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Sofa-cum-bed">
                                     <b>Sofa cum bed</b>
                                 </div>
                                 <div class="col-md-6">
@@ -219,7 +267,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="L-shape-sofa">
                                     <b>L shape sofa</b>
                                 </div>
                                 <div class="col-md-6">
@@ -237,7 +285,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Puffy">
                                     <b>Puffy</b>
                                 </div>
                                 <div class="col-md-6">
@@ -254,7 +302,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Settee-Setty">
                                     <b>Settee/Setty</b>
                                 </div>
                                 <div class="col-md-6">
@@ -275,7 +323,7 @@
                         <div id="bed-content"
                             class="tab-pane fade esubtab-p2 @if (session()->has('subtab') && session('subtab') == 2) active show @endif">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Double-bed">
                                     <b>Double bed (Dismantallable)
                                     </b>
                                 </div>
@@ -294,7 +342,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Double-bed-non">
                                     <b>Double bed (Non -Dismantallable)</b>
                                 </div>
                                 <div class="col-md-6">
@@ -312,7 +360,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Single-bed">
                                     <b>Single bed (Dismantallable)</b>
                                 </div>
                                 <div class="col-md-6">
@@ -330,7 +378,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Single-bed-non">
                                     <b>Single bed (Non -Dismantallable)</b>
                                 </div>
                                 <div class="col-md-6">
@@ -348,7 +396,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Bunk-bed">
                                     <b>Bunk bed</b>
                                 </div>
                                 <div class="col-md-6">
@@ -366,7 +414,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Folding-cot">
                                     <b>Folding cot</b>
                                 </div>
                                 <div class="col-md-6">
@@ -384,7 +432,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Diwan">
                                     <b>Diwan
                                     </b>
                                 </div>
@@ -402,7 +450,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Hospital-bed">
                                     <b>Hospital bed
                                     </b>
                                 </div>
@@ -421,7 +469,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Diwan-cum-bed">
                                     <b>Diwan cum bed</b>
                                 </div>
                                 <div class="col-md-6">
@@ -439,7 +487,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Baby-Bed">
                                     <b>Baby Bed</b>
                                 </div>
                                 <div class="col-md-6">
@@ -457,7 +505,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Cradle">
                                     <b>Cradle</b>
                                 </div>
                                 <div class="col-md-6">
@@ -477,7 +525,7 @@
                         <div id="matress-content"
                             class="tab-pane fade esubtab-p3 @if (session()->has('subtab') && session('subtab') == 3) active show @endif">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Single-matress-foldable">
                                     <b>Single matress foldable
                                     </b>
                                 </div>
@@ -496,7 +544,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Single-matress-non-foldable">
                                     <b>Single matress non foldable
                                     </b>
                                 </div>
@@ -515,7 +563,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Double-mattress-foldable">
                                     <b>Double mattress foldable
                                     </b>
                                 </div>
@@ -534,7 +582,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Double-mattress-non-foldable">
                                     <b>Double mattress non foldable
                                     </b>
                                 </div>
@@ -555,7 +603,7 @@
                         </div>
                         <div class="tab-pane fade esubtab-p4 @if (session()->has('subtab') && session('subtab') == 4) active show @endif">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Half-size-almirah">
                                     <b>Half size almirah
                                     </b>
                                 </div>
@@ -574,7 +622,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Double-door-almirah-metal">
                                     <b>Double door almirah (metal)
 
                                     </b>
@@ -595,7 +643,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Double-door-almirah-wooden">
                                     <b>Double door almirah ( wooden )
 
                                     </b>
@@ -616,7 +664,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Double-door-almirah-plastic">
                                     <b>Double door almirah ( plastic )
 
                                     </b>
@@ -637,7 +685,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Sliding-door-almirah">
                                     <b>Sliding door almirah
 
                                     </b>
@@ -657,7 +705,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Triple-door-almirah-metal">
                                     <b>Triple door almirah (metal)
                                     </b>
                                 </div>
@@ -677,7 +725,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Triple-door-almirah-wooden">
                                     <b>Triple door almirah (wooden)
                                     </b>
                                 </div>
@@ -697,7 +745,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Four-door-almirah-metal">
                                     <b>Four door almirah (metal)
                                     </b>
                                 </div>
@@ -717,7 +765,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Four-door-almirah-wooden">
                                     <b>Four door almirah (wooden)
                                     </b>
                                 </div>
@@ -737,7 +785,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Five-door-almirah-metal">
                                     <b>Five door almirah (metal)
                                     </b>
                                 </div>
@@ -757,7 +805,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Five-door-almirah-wooden">
                                     <b>Five door almirah (wooden)
                                     </b>
                                 </div>
@@ -777,7 +825,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Chest-of-drawer-small-size">
                                     <b>Chest of drawer (small size)
                                     </b>
                                 </div>
@@ -796,7 +844,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Chest-of-drawer-medium size">
                                     <b>Chest of drawer (medium size)
                                     </b>
                                 </div>
@@ -815,7 +863,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Cloth-wardrobe">
                                     <b>Cloth wardrobe
                                     </b>
                                 </div>
@@ -834,7 +882,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Sliding-door-wardrobe">
                                     <b>Sliding door wardrobe
                                     </b>
                                 </div>
@@ -855,7 +903,7 @@
                         </div>
                         <div class="tab-pane fade esubtab-p5 @if (session()->has('subtab') && session('subtab') == 5) active show @endif">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Plastic-chair">
                                     <b>Plastic chair
                                     </b>
                                 </div>
@@ -874,7 +922,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Dinning-Table-chair">
                                     <b>Dinning Table chair
                                     </b>
                                 </div>
@@ -893,7 +941,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Office-chair">
                                     <b>Office chair
                                     </b>
                                 </div>
@@ -912,7 +960,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Computer-chair">
                                     <b>Computer chair
                                     </b>
                                 </div>
@@ -931,7 +979,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Rocking-chair">
                                     <b>Rocking chair
                                     </b>
                                 </div>
@@ -950,7 +998,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Bean-Bag">
                                     <b>Bean Bag
                                     </b>
                                 </div>
@@ -969,7 +1017,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Puffy">
                                     <b>Puffy
                                     </b>
                                 </div>
@@ -988,7 +1036,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Folding-Chair">
                                     <b>Folding Chair
                                     </b>
                                 </div>
@@ -1007,7 +1055,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Bench">
                                     <b>Bench
                                     </b>
                                 </div>
@@ -1025,7 +1073,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Wooden-chair">
                                     <b>Wooden chair
                                     </b>
                                 </div>
@@ -1044,7 +1092,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Cane-chair">
                                     <b>Cane chair
                                     </b>
                                 </div>
@@ -1065,7 +1113,7 @@
                         </div>
                         <div class="tab-pane fade esubtab-p6 @if (session()->has('subtab') && session('subtab') == 6) active show @endif">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Office-Table">
                                     <b>Office Table
                                     </b>
                                 </div>
@@ -1084,7 +1132,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Study-Table">
                                     <b>Study Table
                                     </b>
                                 </div>
@@ -1103,7 +1151,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Computer-Table">
                                     <b>Computer Table
                                     </b>
                                 </div>
@@ -1122,7 +1170,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Center-Table">
                                     <b>Center Table
                                     </b>
                                 </div>
@@ -1141,7 +1189,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Teapoy-Table">
                                     <b>Teapoy Table
                                     </b>
                                 </div>
@@ -1160,7 +1208,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Dinning-Table">
                                     <b>Dinning Table
                                     </b>
                                 </div>
@@ -1179,7 +1227,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Bed-side-Table">
                                     <b>Bed side Table
                                     </b>
                                 </div>
@@ -1198,7 +1246,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Side-Table">
                                     <b>Side Table
                                     </b>
                                 </div>
@@ -1217,7 +1265,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Corner-Table">
                                     <b>Corner Table
                                     </b>
                                 </div>
@@ -1236,7 +1284,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Folding-Table-Small">
                                     <b>Folding Table Small
                                     </b>
                                 </div>
@@ -1255,7 +1303,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Folding-Table-Big">
                                     <b>Folding Table Big
                                     </b>
                                 </div>
@@ -1274,7 +1322,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Console-Table">
                                     <b>Console Table
                                     </b>
                                 </div>
@@ -1293,7 +1341,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Plastic-Table">
                                     <b>Plastic Table
                                     </b>
                                 </div>
@@ -1315,7 +1363,7 @@
                         <div id="others-content"
                             class="tab-pane fade esubtab-p7 @if (session()->has('subtab') && session('subtab') == 7) active show @endif">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Wall-unit">
                                     <b>Wall unit
                                     </b>
                                 </div>
@@ -1334,7 +1382,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="TV-unit">
                                     <b>TV unit/TV trolley
                                     </b>
                                 </div>
@@ -1353,7 +1401,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Bookshelf-small">
                                     <b>Bookshelf (small)
                                     </b>
                                 </div>
@@ -1372,7 +1420,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Bookshelf-big">
                                     <b>Bookshelf (big)
                                     </b>
                                 </div>
@@ -1391,7 +1439,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Crockery-unit">
                                     <b>Crockery unit
                                     </b>
                                 </div>
@@ -1410,7 +1458,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Glass-crockery-showcase">
                                     <b>Glass (crockery) showcase
                                     </b>
                                 </div>
@@ -1431,7 +1479,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Showcase">
                                     <b>Showcase
                                     </b>
                                 </div>
@@ -1450,7 +1498,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Marble-mandir-big">
                                     <b>Marble mandir big
                                     </b>
                                 </div>
@@ -1469,7 +1517,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Marble-mandir-medium">
                                     <b>Marble mandir medium
                                     </b>
                                 </div>
@@ -1490,7 +1538,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Wooden-mandir">
                                     <b>Wooden mandir
                                     </b>
                                 </div>
@@ -1509,7 +1557,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Dressing-table">
                                     <b> Dressing table
                                     </b>
                                 </div>
@@ -1528,7 +1576,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Shoe-rack">
                                     <b> Shoe rack
                                     </b>
                                 </div>
@@ -1547,7 +1595,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Bar-Unit">
                                     <b> Bar Unit
                                     </b>
                                 </div>
@@ -1566,7 +1614,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Mirror">
                                     <b>Mirror
                                     </b>
                                 </div>
@@ -1585,7 +1633,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Corner-stand">
                                     <b>Corner stand
                                     </b>
                                 </div>
@@ -1604,7 +1652,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Bar-trolley">
                                     <b>Bar trolley
                                     </b>
                                 </div>
@@ -1623,7 +1671,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="File-Rack">
                                     <b>File Rack
                                     </b>
                                 </div>
@@ -1669,7 +1717,7 @@
                     <div class="tab-content">
                         <div id="tv-content" class="tab-pane  active show fade esubtab-p8">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Upto-28">
                                     <b>Upto 28"
                                     </b>
                                 </div>
@@ -1688,7 +1736,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="29-to-43">
                                     <b>29" to 43"
                                     </b>
                                 </div>
@@ -1707,7 +1755,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="49-to-55">
                                     <b>49" to 55"
                                     </b>
                                 </div>
@@ -1726,7 +1774,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Above-55">
                                     <b>Above 55"
                                     </b>
                                 </div>
@@ -1745,7 +1793,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Home-Theater">
                                     <b>Home Theater
                                     </b>
                                 </div>
@@ -1767,7 +1815,7 @@
                         <div id="fridge-content"
                             class="tab-pane fade esubtab-p9 @if (session()->has('subtab') && session('subtab') == 9) active show @endif">
                             <div class="row mt-2 item-row" data-name="Mini Fridge">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Mini-Fridge">
                                     <b>Mini Fridge
                                     </b>
                                 </div>
@@ -1786,7 +1834,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Small-Upto-80-Ltrs">
                                     <b>Small - Upto 80 Ltrs
                                     </b>
                                 </div>
@@ -1805,7 +1853,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Medium-Upto-300-Ltrs">
                                     <b>Medium - Upto 300 Ltrs
                                     </b>
                                 </div>
@@ -1824,7 +1872,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Large-upto-400-Ltrs">
                                     <b>Large upto 400 Ltrs
                                     </b>
                                 </div>
@@ -1843,7 +1891,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Large-Above-450-Ltrs">
                                     <b>Large Above 450 Ltrs
                                     </b>
                                 </div>
@@ -1865,7 +1913,7 @@
                         <div id="ac-content"
                             class="tab-pane fade esubtab-p10 @if (session()->has('subtab') && session('subtab') == 10) active show @endif">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="AC-Split">
                                     <b>AC (Split)
                                     </b>
                                 </div>
@@ -1884,7 +1932,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="AC-WIndow">
                                     <b>AC (WIndow)
                                     </b>
                                 </div>
@@ -1903,7 +1951,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="AC-tower">
                                     <b>AC tower
                                     </b>
                                 </div>
@@ -1922,7 +1970,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Cooler">
                                     <b>Cooler
                                     </b>
                                 </div>
@@ -1940,7 +1988,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Ceiling-Fan">
                                     <b>Ceiling Fan
                                     </b>
                                 </div>
@@ -1959,7 +2007,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Table-Fan">
                                     <b>Table Fan
                                     </b>
                                 </div>
@@ -1981,7 +2029,7 @@
                         <div id="computer-content"
                             class="tab-pane fade esubtab-p11 @if (session()->has('subtab') && session('subtab') == 11) active show @endif">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Computer">
                                     <b>Computer
                                     </b>
                                 </div>
@@ -2000,7 +2048,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Printer">
                                     <b>Printer
                                     </b>
                                 </div>
@@ -2019,7 +2067,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Scanner">
                                     <b>Scanner
                                     </b>
                                 </div>
@@ -2040,7 +2088,7 @@
                         </div>
                         <div class="tab-pane fade esubtab-p12 @if (session()->has('subtab') && session('subtab') == 12) active show @endif">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Swing-Machine">
                                     <b>Swing Machine
                                     </b>
                                 </div>
@@ -2059,7 +2107,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Vaccum-Cleaner">
                                     <b>Vaccum Cleaner
                                     </b>
                                 </div>
@@ -2078,7 +2126,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6"  id="Lamp">
                                     <b>Lamp
                                     </b>
                                 </div>
@@ -2097,7 +2145,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Iron-Board">
                                     <b>Iron Board
                                     </b>
                                 </div>
@@ -2116,7 +2164,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Dish-Antenna">
                                     <b>Dish Antenna
                                     </b>
                                 </div>
@@ -2135,7 +2183,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Decorative-Items">
                                     <b>Decorative Items
                                     </b>
                                 </div>
@@ -2154,7 +2202,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Mirror-Big">
                                     <b>Mirror Big
                                     </b>
                                 </div>
@@ -2173,7 +2221,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Ladder">
                                     <b>Ladder
                                     </b>
                                 </div>
@@ -2210,7 +2258,7 @@
                     <div class="tab-content">
                         <div id="bathroom-content" class="tab-pane active show fade esubtab-p13">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Washing-Machine">
                                     <b>Washing Machine
                                     </b>
                                 </div>
@@ -2229,7 +2277,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Bucket">
                                     <b>Bucket
                                     </b>
                                 </div>
@@ -2248,7 +2296,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Tub">
                                     <b>Tub
                                     </b>
                                 </div>
@@ -2267,7 +2315,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Geyser">
                                     <b>Geyser
                                     </b>
                                 </div>
@@ -2286,7 +2334,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Bath-Tub">
                                     <b>Bath Tub
                                     </b>
                                 </div>
@@ -2305,7 +2353,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Water-Drum">
                                     <b>Water Drum
                                     </b>
                                 </div>
@@ -2327,7 +2375,7 @@
                         <div id="kitchen-content"
                             class="tab-pane fade esubtab-p14 @if (session()->has('subtab') && session('subtab') == 14) active show @endif">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Kitchen-trolly">
                                     <b>Kitchen trolly
                                     </b>
                                 </div>
@@ -2346,7 +2394,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Kitchen-Wall-unit">
                                     <b>Kitchen Wall unit
                                     </b>
                                 </div>
@@ -2365,7 +2413,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Gas-Stove">
                                     <b>Gas Stove
                                     </b>
                                 </div>
@@ -2384,7 +2432,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Kitchen-Rack">
                                     <b>Kitchen Rack
                                     </b>
                                 </div>
@@ -2403,7 +2451,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Cooking-Range">
                                     <b>Cooking Range
                                     </b>
                                 </div>
@@ -2422,7 +2470,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Gas-Cylinder">
                                     <b>Gas Cylinder
                                     </b>
                                 </div>
@@ -2441,7 +2489,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Microwave-otg">
                                     <b>Microwave/otg
 
                                     </b>
@@ -2461,7 +2509,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Water-Purifier">
                                     <b>Water Purifier
 
                                     </b>
@@ -2481,7 +2529,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Dish-washer">
                                     <b>Dish washer
                                     </b>
                                 </div>
@@ -2500,7 +2548,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Exhaust-Fan">
                                     <b>Exhaust Fan
                                     </b>
                                 </div>
@@ -2519,7 +2567,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Chimney">
                                     <b>Chimney
                                     </b>
                                 </div>
@@ -2556,7 +2604,7 @@
                     <div class="tab-content">
                         <div id="carton-content" class="tab-pane show active show esubtab-p15">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Self-packed-boxes">
                                     <b>Self packed boxes
                                     </b>
                                 </div>
@@ -2575,7 +2623,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Company-carton-boxes">
                                     <b>Company carton boxes
                                     </b>
                                 </div>
@@ -2596,7 +2644,7 @@
                         </div>
                         <div id="gbags-content" class="tab-pane fade esubtab-p16">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Self-packed-bags">
                                     <b>Self packed bags
                                     </b>
                                 </div>
@@ -2615,7 +2663,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Company-gunny-bags">
                                     <b>Company gunny bags
                                     </b>
                                 </div>
@@ -2634,7 +2682,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Self-packed-jumbo-plastic-bags">
                                     <b>Self packed jumbo plastic bags
                                     </b>
                                 </div>
@@ -2657,7 +2705,7 @@
                         </div>
                         <div id="bags-content" class="tab-pane fade esubtab-p17">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Small-suitcase-Bags">
                                     <b>Small suitcase/Bags
                                     </b>
                                 </div>
@@ -2676,7 +2724,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Medium-suitcase-Bags">
                                     <b>Medium suitcase/Bags
                                     </b>
                                 </div>
@@ -2695,7 +2743,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Large-suitcase-Bags">
                                     <b>Large suitcase/Bags
                                     </b>
                                 </div>
@@ -2716,7 +2764,7 @@
                         </div>
                         <div id="trunk-content" class="tab-pane fade esubtab-p18">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Iron-wooden-trunk-small">
                                     <b>Iron/wooden trunk (small)
                                     </b>
                                 </div>
@@ -2737,7 +2785,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Iron-wooden-trunk-medium">
                                     <b>Iron/wooden trunk (medium)
                                     </b>
                                 </div>
@@ -2758,7 +2806,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Iron-wooden-trunk-big">
                                     <b>Iron/wooden trunk (big)
                                     </b>
                                 </div>
@@ -2804,7 +2852,7 @@
                     <div class="tab-content">
                         <div id="vehicle-content" class="tab-pane show active fade esubtab-p19">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Cycle">
                                     <b>Cycle
                                     </b>
                                 </div>
@@ -2823,7 +2871,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Scooty">
                                     <b>Scooty
                                     </b>
                                 </div>
@@ -2842,7 +2890,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Bike">
                                     <b>Bike
                                     </b>
                                 </div>
@@ -2861,7 +2909,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Car">
                                     <b>Car
                                     </b>
                                 </div>
@@ -2881,7 +2929,7 @@
                         </div>
                         <div id="gym-content" class="tab-pane fade esubtab-p20">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Exercise-Cycle">
                                     <b>Exercise Cycle
                                     </b>
                                 </div>
@@ -2900,7 +2948,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Treadmil">
                                     <b>Treadmil
                                     </b>
                                 </div>
@@ -2919,7 +2967,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Weights-Dumbbells">
                                     <b>Weights/Dumbbells
                                     </b>
                                 </div>
@@ -2940,7 +2988,7 @@
                         </div>
                         <div id="instruments-content" class="tab-pane fade esubtab-p21">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Piano">
                                     <b>Piano
                                     </b>
                                 </div>
@@ -2959,7 +3007,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Guitar">
                                     <b>Guitar
                                     </b>
                                 </div>
@@ -2978,7 +3026,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Veena">
                                     <b>Veena
                                     </b>
                                 </div>
@@ -2997,7 +3045,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Tabla">
                                     <b>Tabla
                                     </b>
                                 </div>
@@ -3016,7 +3064,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Drums">
                                     <b>Drums
                                     </b>
                                 </div>
@@ -3037,7 +3085,7 @@
                         </div>
                         <div id="plant-content" class="tab-pane fade esubtab-p22">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Small-Plants">
                                     <b>Small Plants
                                     </b>
                                 </div>
@@ -3056,7 +3104,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Medium-Plants">
                                     <b>Medium Plants
                                     </b>
                                 </div>
@@ -3075,7 +3123,7 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Big-Plants">
                                     <b>Big Plants
                                     </b>
                                 </div>
@@ -3096,7 +3144,7 @@
                         </div>
                         <div id="inventory-content" class="tab-pane fade esubtab-p23">
                             <div class="row mt-2">
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="Invertor-Battery">
                                     <b>Invertor /Battery
                                     </b>
                                 </div>
@@ -3137,25 +3185,100 @@
     <script>
         const inputField = document.getElementById('item-search');
         const searchLink = document.getElementById('search-link');
+        const voiceSearchButton = document.getElementById('voiceSearchButton');
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+
+            voiceSearchButton.addEventListener('click', () => {
+                recognition.start();
+            });
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                inputField.value = transcript;
+                updateSearchLink();
+                searchLink.click()
+
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error: ', event.error);
+            };
+        } else {
+            alert("Your browser doesn't support voice search.");
+        }
 
 
         const tabMapping = {
             //FURNITURE KEYWORDS
             'sofa': {
                 mainTab: 'furniture-tab',
-                subTab: 'sofa-subtab'
+                subTab: 'sofa-subtab',
+                items: {
+                    'single seater sofa': 'single-seater-sofa',
+                    '2 seater sofa': '2-Seater-Sofa',
+                    '3 seater sofa': '3-Seater-Sofa',
+                    '4 seater sofa': '4-Seater-Sofa',
+                    '5 seater sofa': '5-Seater-Sofa',
+                    '6 seater sofa': '5-Seater-Sofa',
+                    'Recliner Sofa': 'Recliner-Sofa',
+                    'Sofa cum bed': 'Sofa-cum-bed',
+                    'L shape sofa': 'L-shape-sofa',
+                    'Puffy': 'Puffy',
+                    'Settee/Setty': 'Settee-Setty',
+                },
             },
             'bed': {
                 mainTab: 'furniture-tab',
-                subTab: 'bed-subtab'
+                subTab: 'bed-subtab',
+                items: {
+                    'Double bed (Dismantallable)': 'Double-bed',
+                    'Double bed (Non -Dismantallable)': 'Double-bed-non',
+                    'Single bed (Dismantallable)': 'Single-bed',
+                    'Single bed (Non -Dismantallable)': 'Single-bed-non',
+                    'Bunk bed': 'Bunk-bed',
+                    'Folding cot': 'Folding-cot',
+                    'Diwan': 'Diwan',
+                    'Hospital bed': 'Hospital-bed',
+                    'Diwan cum bed': 'Diwan-cum-bed',
+                    'Baby Bed': 'Baby-Bed',
+                    'Cradle': 'Cradle',
+                },
             },
             'matress': {
                 mainTab: 'furniture-tab',
-                subTab: 'matress-subtab'
+                subTab: 'matress-subtab',
+                items:{
+                    'Single matress foldable': 'Single-matress-foldable',
+                    'Single matress non foldable': 'Single-matress-non-foldable',
+                    'Double mattress foldable': 'Double-mattress-foldable',
+                    'Double mattress non foldable': 'Double-mattress-non-foldable',
+                },
             },
             'almirah': {
                 mainTab: 'furniture-tab',
-                subTab: 'almirah-subtab'
+                subTab: 'almirah-subtab',
+                items: {
+                    'Half size almirah': 'Half size almirah',
+                    'Double door almirah (metal)': 'Double-door-almirah-metal',
+                    'Double door almirah ( wooden )': 'Double-door-almirah-wooden',
+                    'Double door almirah ( plastic )': 'Double-door-almirah-plastic',
+                    'Sliding door almirah': 'Sliding-door-almirah',
+                    'Triple door almirah (metal)': 'Triple-door-almirah-metal',
+                    'Triple door almirah (wooden)': 'Triple-door-almirah-wooden',
+                    'Four door almirah (metal)': 'Four-door-almirah-metal',
+                    'Four door almirah (wooden)': 'Four-door-almirah-wooden',
+                    'Five door almirah (metal)': 'Five-door-almirah-metal',
+                    'Five door almirah (wooden)': 'Five-door-almirah-wooden',
+                    'Chest of drawer (small size)':'Chest-of-drawer-small-size',
+                    'Chest of drawer (medium size)':'Chest-of-drawer-medium-size',
+                    'Cloth wardrobe':'Cloth-wardrobe',
+                    'Sliding door wardrobe':'Sliding-door-wardrobe'
+                },
             },
             'wardrobe': {
                 mainTab: 'furniture-tab',
@@ -3163,132 +3286,242 @@
             },
             'chair': {
                 mainTab: 'furniture-tab',
-                subTab: 'chair-subtab'
+                subTab: 'chair-subtab',
+                items:{
+                    'Plastic chair': 'Plastic-chair',
+                    'Dinning Table chair': 'Dinning-Table-chair',
+                    'Office chair': 'Office-chair',
+                    'Computer chair': 'Computer-chair',
+                    'Rocking chair': 'Rocking-chair',
+                    'Bean Bag': 'Bean-Bag',
+                    'Puffy': 'Puffy',
+                    'Folding Chair': 'Folding-Chair',
+                    'Bench': 'Bench',
+                    'Wooden chair': 'Wooden-chair',
+                    'Cane chair':'Cane-chair',
+                },
             },
             'table': {
                 mainTab: 'furniture-tab',
-                subTab: 'table-subtab'
+                subTab: 'table-subtab',
+                items:{
+                    'Office Table': 'Office-Table',
+                    'Study Table': 'Study-Table',
+                    'Computer Table': 'Computer-Table',
+                    'Center Table': 'Center-Table',
+                    'Teapoy Table': 'Teapoy-Table',
+                    'Dinning Table': 'Dinning-Table',
+                    'Bed side Table': 'Bed-side-Table',
+                    'Side Table': 'Side-Table',
+                    'Corner Table': 'Corner-Table',
+                    'Folding Table Small': 'Folding-Table-Small',
+                    'Folding Table Big': 'Folding-Table-Big',
+                    'Console Table': 'Console-Table',
+                    'Plastic Table': 'Plastic-Table',
+                },
             },
             'wall unit': {
                 mainTab: 'furniture-tab',
-                subTab: 'other-subtab'
+                subTab: 'other-subtab',
+                items:{
+                    'Wall unit': 'Wall-unit',
+                    'TV unit/TV trolley': 'TV-unit',
+                    'Bookshelf (small)': 'Bookshelf-small',
+                    'Bookshelf (big)': 'Bookshelf-big',
+                    'Crockery unit': 'Crockery-unit',
+                    'Glass (crockery) showcase': 'Glass-crockery-showcase',
+                    'Showcase': 'Showcase',
+                    'Marble mandir big': 'Marble-mandir-big',
+                    'Marble mandir medium': 'Marble-mandir-medium',
+                    'Wooden mandir': 'Wooden-mandir',
+                    'Dressing table': 'Dressing-table',
+                    'Shoe rack': 'Shoe-rack',
+                    'Bar Unit': 'Bar-Unit',
+                    'Mirror': 'Mirror',
+                    'Corner stand': 'Corner-stand',
+                    'Bar trolley': 'Bar-trolley',
+                    'File Rack': 'File-Rack',
+                },
             },
 
             //TABS KEYWORDS
             'appliances': {
                 mainTab: 'appliances-tab',
-                subTab: 'tv-subtab'
+                subTab: 'tv-subtab',
+                items:{
+                    'Upto 28"': 'Upto 28',
+                    '29" to 43"': '29-to-43',
+                    '49" to 55"': '49-to-55',
+                    'Above 55"': 'Above-55',
+                    'Home Theater': 'Home-Theater',
+                },
             },
             'kitchen': {
                 mainTab: 'kitchen-tab',
-                subTab: 'kitchen-subtab'
+                subTab: 'kitchen-subtab',
+                items:{
+                    'Kitchen trolly': 'Kitchen-trolly',
+                    'Kitchen Wall unit': 'Kitchen-Wall-unit',
+                    'Gas Stove': 'Gas-Stove',
+                    'Kitchen Rack': 'Kitchen-Rack',
+                    'Cooking Range': 'Cooking-Range',
+                    'Gas Cylinder': 'Gas-Cylinder',
+                    'Microwave/otg': 'Microwave-otg',
+                    'Water Purifier': 'Water-Purifier',
+                    'Dish washer': 'Dish-washer',
+                    'Exhaust Fan': 'Exhaust-Fan',
+                    'Chimney': 'Chimney',
+                },
             },
             'bathroom': {
                 mainTab: 'kitchen-tab',
-                subTab: 'bathroom-subtab'
+                subTab: 'bathroom-subtab',
+                items:{
+                    'Washing Machine': 'Washing-Machine',
+                    'Bucket': 'Bucket',
+                    'Tub': 'Tub',
+                    'Geyser': 'Geyser',
+                    'Bath Tub': 'Bath-Tub',
+                    'Water Drum': 'Water-Drum',
+                },
             },
-            'boxes': {
-                mainTab: 'boxes-tab',
-                subTab: 'carton-subtab'
-            },
-            'bags': {
-                mainTab: 'boxes-tab',
-                subTab: 'bags-subtab'
-            },
-            'vehicle': {
-                mainTab: 'vehicle-tab',
-                subTab: 'vehicle-subtab'
-            },
+
             //APPLIANCES KEYWORDS
-            'tv': {
-                mainTab: 'appliances-tab',
-                subTab: 'tv-subtab'
-            },
             'fridge': {
                 mainTab: 'appliances-tab',
-                subTab: 'fridge-subtab'
+                subTab: 'fridge-subtab',
+                items:{
+                    'Mini Fridge': 'Mini-Fridge',
+                    'Small - Upto 80 Ltrs': 'Small-Upto-80-Ltrs',
+                    'Medium - Upto 300 Ltrs': 'Medium-Upto-300-Ltrs',
+                    'Large upto 400 Ltrs': 'Large-upto-400-Ltrs',
+                    'Large Above 450 Ltrs': 'Large-Above-450-Ltrs',
+                },
             },
             'AC': {
                 mainTab: 'appliances-tab',
-                subTab: 'ac-subtab'
-            },
-            'cooler': {
-                mainTab: 'appliances-tab',
-                subTab: 'ac-subtab'
-            },
-            'fan': {
-                mainTab: 'appliances-tab',
-                subTab: 'ac-subtab'
+                subTab: 'ac-subtab',
+                items:{
+                    'AC (Split)': 'AC-Split',
+                    'AC (WIndow)': 'AC-WIndow',
+                    'AC tower': 'AC-tower',
+                    'Cooler': 'Cooler',
+                    'Ceiling Fan': 'Ceiling-Fan',
+                    'Table Fan': 'Table-Fan',
+                },
             },
             'computer': {
                 mainTab: 'appliances-tab',
-                subTab: 'computer-subtab'
-            },
-            'printer': {
-                mainTab: 'appliances-tab',
-                subTab: 'computer-subtab'
+                subTab: 'computer-subtab',
+                items:{
+                    'Computer': 'Computer',
+                    'Printer': 'Printer',
+                    'Scanner': 'Scanner',
+                },
             },
             'home': {
                 mainTab: 'appliances-tab',
-                subTab: 'home-subtab'
+                subTab: 'home-subtab',
+                items:{
+                    'Swing Machine': 'Swing-Machine',
+                    'Vaccum Cleaner': 'Vaccum-Cleaner',
+                    'Lamp': 'Lamp',
+                    'Iron Board': 'Iron-Board',
+                    'Dish Antenna': 'Dish-Antenna',
+                    'Decorative Items': 'Decorative-Items',
+                    'Mirror Big': 'Mirror-Big',
+                    'Ladder': 'Ladder',
+                },
             },
             //  BOXES KEYWORDS
             'carton': {
                 mainTab: 'boxes-tab',
-                subTab: 'carton-subtab'
-            },
-            'gunny': {
-                mainTab: 'boxes-tab',
-                subTab: 'gbags-subtab'
+                subTab: 'carton-subtab',
+                items:{
+                    'Self packed boxes': 'Self-packed-boxes',
+                    'Company carton boxes': 'Company-carton-boxes',
+                },
             },
             'gunny bags': {
                 mainTab: 'boxes-tab',
-                subTab: 'gbags-subtab'
+                subTab: 'gbags-subtab',
+                items:{
+                    'Self packed bags': 'Self-packed-bags',
+                    'Company gunny bags': 'Company-gunny-bags',
+                    'Self packed jumbo plastic bags': 'Self-packed-jumbo-plastic-bags',
+                },
             },
             'bags': {
                 mainTab: 'boxes-tab',
-                subTab: 'bags-subtab'
+                subTab: 'bags-subtab',
+                items:{
+                    'Small suitcase/Bags': 'Small-suitcase-Bags',
+                    'Medium suitcase/Bags': 'Medium-suitcase-Bags',
+                    'Large suitcase/Bags': 'Large-suitcase-Bags',
+                },
             },
             'trunk': {
                 mainTab: 'boxes-tab',
-                subTab: 'trunk-subtab'
+                subTab: 'trunk-subtab',
+                items:{
+                    'Iron/wooden trunk (small)': 'Iron-wooden-trunk-small',
+                    'Iron/wooden trunk (medium)': 'Iron-wooden-trunk-medium',
+                    'Iron/wooden trunk (big)': 'Iron-wooden-trunk-big',
+                },
             },
             //VEHICLE KEYWORDS
-            'gym': {
+            'vehicle': {
                 mainTab: 'vehicle-tab',
-                subTab: 'gym-subtab'
-            },
-            'gym equipments': {
-                mainTab: 'vehicle-tab',
-                subTab: 'gym-subtab'
+                subTab: 'vehicle-subtab',
+                items:{
+                    'Cycle': 'Cycle',
+                    'Scooty': 'Scooty',
+                    'Bike': 'Bike',
+                    'Car': 'Car',
+                },
             },
             'gym equipment': {
                 mainTab: 'vehicle-tab',
-                subTab: 'gym-subtab'
-            },
-            'instrument': {
-                mainTab: 'vehicle-tab',
-                subTab: 'instrument-subtab'
+                subTab: 'gym-subtab',
+                items:{
+                    'Exercise Cycle': 'Exercise-Cycle',
+                    'Treadmil': 'Treadmil',
+                    'Weights/Dumbbells': 'Weights-Dumbbells',
+                },
             },
             'instruments': {
                 mainTab: 'vehicle-tab',
-                subTab: 'instrument-subtab'
-            },
-            'plant': {
-                mainTab: 'vehicle-tab',
-                subTab: 'plant-subtab'
+                subTab: 'instrument-subtab',
+                items:{
+                    'Piano': 'Piano',
+                    'Guitar': 'Guitar',
+                    'Veena': 'Veena',
+                    'Tabla':'Tabla',
+                    'Drums':'Drums',
+                },
             },
             'plants': {
                 mainTab: 'vehicle-tab',
-                subTab: 'plant-subtab'
+                subTab: 'plant-subtab',
+                items:{
+                    'Small Plants': 'Small-Plants',
+                    'Medium Plants': 'Medium-Plants',
+                    'Big Plants': 'Big-Plants',
+                },
             },
             'inventory': {
                 mainTab: 'vehicle-tab',
-                subTab: 'inventory-subtab'
+                subTab: 'inventory-subtab',
+                items:{
+                    'Invertor /Battery':'Invertor-Battery',
+                },
             },
             'battery': {
                 mainTab: 'vehicle-tab',
-                subTab: 'inventory-subtab'
+                subTab: 'inventory-subtab',
+                items:{
+                    'Invertor /Battery':'Invertor-Battery',
+                },
             },
 
         };
@@ -3309,22 +3542,48 @@
 
         function activateTabBasedOnSearch(searchTerm) {
             const term = searchTerm.toLowerCase().trim();
+            console.log('Search term:', term);
 
+            for (const category in tabMapping) {
+                const { mainTab, subTab, items } = tabMapping[category];
 
-            if (tabMapping.hasOwnProperty(term)) {
-                const tabs = tabMapping[term];
+                if (term === category || (items && Object.keys(items).some(key => key.toLowerCase().includes(term)))) {
+                    console.log(`Match found in category: ${category}`);
 
+                    if (mainTab) {
+                        const mainTabElement = new bootstrap.Tab(document.getElementById(mainTab));
+                        mainTabElement.show();
+                    }
 
-                const mainTabElement = new bootstrap.Tab(document.getElementById(tabs.mainTab));
-                mainTabElement.show();
+                    if (subTab) {
+                        const subTabElement = new bootstrap.Tab(document.getElementById(subTab));
+                        subTabElement.show();
+                    }
 
+                    if (items) {
+                        for (const [item, contentId] of Object.entries(items)) {
+                            if (item.toLowerCase().includes(term)) {
+                                const innerContentElement = document.getElementById(contentId);
 
-                const subTabElement = new bootstrap.Tab(document.getElementById(tabs.subTab));
-                subTabElement.show();
-            } else {
-                console.log('No matching tab found for the search term.');
+                                if (innerContentElement) {
+                                    innerContentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                    setTimeout(() => innerContentElement.classList.remove('highlight'), 2000); // Remove
+                                }
+                                return;
+                            }
+                        }
+                    }
+
+                    return;
+                }
             }
-        }
+
+    console.log('No matching tab found for the search term.');
+}
+
+
+
+
 
 
         function updateSearchLink() {
@@ -3342,7 +3601,6 @@
         searchLink.addEventListener('click', function(event) {
             event.preventDefault();
             updateSearchLink();
-
         });
     </script>
     <script>
