@@ -20,7 +20,7 @@
                 <div class="col-md-6">
                     <div class="mb-3">
                         <label for="moving_date">{{ __('Moving Date') }}</label>
-                        <input type="date" name="moving_date" id="moving_date" class="form-control"
+                        <input type="text" name="moving_date" id="moving_date" class="form-control"
                             value="{{ $data?->moving_date }}" placeholder="{{ __('Moving Date') }}">
                     </div>
                 </div>
