@@ -158,7 +158,7 @@
                     <x-slot:header-custom>
                         <a href="{{ $data?->tab2?->id
                             ? route('tab2s.edit', [
-                                'id' => $data->tab2->id,
+                                'id' => $data?->tab2?->id,
                                 'company_id' => request()->company_id,
                                 'booking_id' => request()->booking_id,
                             ])
