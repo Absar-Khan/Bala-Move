@@ -1480,53 +1480,31 @@ Contact: {{ $data?->user?->mobile_number }}<br>
 <div style="color: red; font-size: 20px; text-align: center; margin: 20px 0;">
     <strong>Shifting Details</strong>
 </div>
-<br>
-@if (isset($data) && isset($data->tab2))
-    <table
-        style="width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 14px; color: #333;">
-        <tbody>
-            @if (is_array($data->service_type))
-                <tr style="background-color: #f9f9f9;">
-                    <td class="thborder">Service Type</td>
-                    <td class="thborder">
-                        @foreach ($data->service_type as $service)
-                            {{ $service }}@if (!$loop->last)
-                                ,
-                            @endif
-                        @endforeach
-                    </td>
-                </tr>
-            @endif
-
-            @if ($data?->tab2?->flexible_date)
-                <tr>
-                    <td colspan="2" class="thborder"><strong>Selected date is
-                            flexible</strong></td>
-                </tr>
-            @endif
-
-            @if ($data?->tab2?->one_day_advance)
-                <tr style="background-color: #f9f9f9;">
-                    <td colspan="2" class="thborder"><strong>One day advance
-                            packing</strong></td>
-                </tr>
-            @endif
-
-            @if ($data?->tab2?->shift_in_2_days)
-                <tr>
-                    <td colspan="2" class="thborder"><strong>Shifting in 2
-                            days</strong></td>
-                </tr>
-            @endif
-
-            <tr style="background-color: #f9f9f9;">
-                <td class="thborder">Discount</td>
-                <td class="thborder">{{ $data->discount ?? '-' }}</td>
+<div class="table-container4">
+    <table>
+        <thead>
+            <tr class="bgg-lit-clr">
+                <th class="thborder">Movind Date</th>
+                <th class="thborder">Time</th>
+                <th class="thborder">Type</th>
             </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="thborder">{{ $data?->tab2?->moving_date ?? 'N/A' }}</td>
+                <td class="thborder">{{ $data?->tab2?->time ?? 'N/A' }}</td>
+                <td class="thborder">
+                    {{
+                        ($data->tab2->flexible_date == 1 ? 'Selected data is flexible' : '') .
+                        ($data->tab2->one_day_advance == 1 ? ', One day advance packing' : '') .
+                        ($data->tab2->shift_in_2_days == 1 ? ', Shifting in 2 days' : '')
+                    }}
+                </td>
 
+            </tr>
         </tbody>
     </table>
-@endif
+</div>
 <br>
 {{-- ------------------- Tab6 ----------------------- --}}
 <div style="color: red; font-size: 20px; text-align: center; margin: 20px 0;">

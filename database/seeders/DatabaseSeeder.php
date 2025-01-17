@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
         $this->call(UserSeeder::class);
         $this->call(SettingSeeder::class);
         $this->call(SizeSeeder::class);
+        $this->call(CompanyPolicySeeder::class);
         // $this->call(BookingSeeder::class);
         // $this->call(ReviewSeeder::class);
 

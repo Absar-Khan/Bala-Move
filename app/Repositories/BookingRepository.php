@@ -242,7 +242,6 @@ class BookingRepository
     public function onsite_update(OnsiteDto $data, $id)
     {
         $dataArr = $data->toArray();
-        // dd($dataArr);
         $dataArr['status'] = BookingStatus::ONSITE->value;
         $booking = $this->update($id, $data);
         // dd($booking);

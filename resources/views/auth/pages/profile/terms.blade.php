@@ -21,15 +21,31 @@
             @foreach ($data->filter(function ($terms) { return $terms->terms !== null; }) as $terms)
                 <li class="list-group-item d-flex justify-content-between align-items-center">
                     <div>
-                        <strong>{{ $terms?->company?->name }}: </strong>{{ $terms?->terms }}
+
+                            {{ $loop->iteration }}. <strong style="color: red;"> {{ $terms?->company?->name }}:
+                        </strong>
+                        <span>{{ $terms?->terms }}</span>
                     </div>
-                    <div>
-                        <button class="btn btn-sm btn-success me-1 toggle-status" data-id="{{ $terms?->id }}" data-status="1" {{ $terms->status == 1 ? 'disabled' : '' }}>Show</button>
-                        <button class="btn btn-sm btn-danger toggle-status" data-id="{{ $terms?->id }}" data-status="0" {{ $terms?->status == 0 ? 'disabled' : '' }}>Hide</button>
+                    <div class="d-flex align-items-center">
+                        <button
+                            class="btn btn-sm btn-outline-success me-2 toggle-status"
+                            data-id="{{ $terms?->id }}"
+                            data-status="1"
+                            {{ $terms->status == 1 ? 'disabled' : '' }}>
+                            Show
+                        </button>
+                        <button
+                            class="btn btn-sm btn-outline-danger toggle-status"
+                            data-id="{{ $terms?->id }}"
+                            data-status="0"
+                            {{ $terms->status == 0 ? 'disabled' : '' }}>
+                            Hide
+                        </button>
                     </div>
                 </li>
             @endforeach
         </ul>
+
     </x-auth.card>
 </x-my-profile>
 <script>
