@@ -70,6 +70,8 @@ class Tab2Repository
     {
         $result = $this->checkRecord($id);
 
+        $dataArray = $data->toArray();
+
         $records = $this->get_by_column_single($this->_model, ['booking_id' => $id]);
         if (!empty($data->multiple_moving_dates)) {
             $currentDates = $records->multiple_moving_dates ? json_decode($records->multiple_moving_dates, true) : [];
@@ -83,9 +85,15 @@ class Tab2Repository
             $records->multiple_moving_dates = json_encode($currentDates);
             $records->save();
         }
+        
+        if(isset($result)){
+            return $result->update($dataArray);
+        }
 
+        if (!isset($records)) {
+            return null;
+        }
 
-        $dataArray = $data->toArray();
 
         if (isset($records)) {
             $updateData = [
@@ -95,7 +103,7 @@ class Tab2Repository
             return $records->update($updateData);
         }
 
-        return $result->update($dataArray);
+
     }
 
     /**
