@@ -25,8 +25,9 @@ class CompanyPolicyRequest extends FormRequest
         return [
             'user_id' => 'nullable|integer|exists:users,id',
             'company_id' => 'required|exists:companies,id',
-            'content' => ['required'],
+            'content' => ['nullable'],
             'status' => ['nullable'],
+            'terms' => ['nullable'],
         ];
     }
 }

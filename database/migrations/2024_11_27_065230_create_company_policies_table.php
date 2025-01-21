@@ -23,6 +23,8 @@ return new class extends Migration
 
 
             $table->longText('terms')->nullable();
+            $table->longText('terms_update')->nullable();
+            $table->string('terms_update_status')->default(0);
             $table->longText('privacy')->nullable();
             $table->string('status')->default(1);
 

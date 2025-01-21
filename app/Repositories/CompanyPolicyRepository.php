@@ -100,12 +100,30 @@ class CompanyPolicyRepository
     }
     public function updateContent(array $data, $column)
     {
+        // dd($data);
             $this->_model->create([
                 'company_id' => $data['company_id'],
                 'user_id' => $data['user_id'],
                 $column => $data['content']
             ]);
 
+        return true;
+    }
+    public function updateterm(array $data, $id)
+    {
+        $result = $this->show($id);
+        $result->user_id=$data['user_id'];
+        $result->company_id=$data['company_id'];
+        $result->terms_update=$data['terms'];
+        $result->terms_update_status=1;
+        $result->save();
+        return true;
+    }
+    public function reverseterm($id)
+    {
+        $result = $this->show($id);
+        $result->terms_update_status=0;
+        $result->save();
         return true;
     }
 }

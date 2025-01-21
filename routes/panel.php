@@ -228,6 +228,9 @@ Route::group(
             Route::get('privacy-policy', 'edit_privacy')->name('edit_privacy');
             Route::put('update_privacy', 'update_privacy')->name('update_privacy');
             Route::put('{id}/status/{status}', 'updateStatus')->name('update_status');
+            Route::post('term/{id}', 'term')->name('term');
+            Route::post('term/{id}', 'term')->name('term');
+            Route::get('reverse_term/{id}', 'reverseterm')->name('reverse_term');
         });
     }
 );

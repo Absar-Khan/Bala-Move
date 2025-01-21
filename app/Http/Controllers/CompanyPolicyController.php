@@ -169,7 +169,25 @@ class CompanyPolicyController extends Controller
             return redirect()->back()->with('error', $th->getMessage() ?: 'Something went wrong.');
         }
     }
+    public function term(CompanyPolicyRequest $request,$id)
+    {
+        try {
+            $this->_repo->updateterm($request->validated(), $id);
+            return redirect()->back()->with('success', 'Updated successfully');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', $th->getMessage() ?: 'Something went wrong.');
+        }
+    }
 
+    public function reverseterm($id)
+    {
+        try {
+            $this->_repo->reverseterm($id);
+            return redirect()->back()->with('success', 'Term reverse successfully');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', $th->getMessage() ?: 'Something went wrong.');
+        }
+    }
     public function edit_privacy()
     {
         $data = $this->_repo->getAllTerms();
